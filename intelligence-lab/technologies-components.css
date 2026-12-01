@@ -1,0 +1,74 @@
+/* Matches the approved compact Global Search / Account Intelligence family. */
+.technologies-checkpoint .tech-collection{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;gap:0!important;overflow:visible;display:flex!important;flex-direction:column;height:auto;align-items:stretch}
+.technologies-checkpoint .pai-tech-buckets-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px!important;padding:0 0 20px}
+.technologies-checkpoint .pai-tech-buckets-head h2{font:700 14px/20px Manrope!important;margin:0}
+.technologies-checkpoint .pai-tech-buckets-head p{font:500 12px/18px Manrope!important;margin:0;color:var(--text2)!important}
+.technologies-checkpoint .pai-tech-buckets-head .pai-v3-toolbar{grid-column:2;grid-row:1 / 3;align-self:center;margin:0!important;gap:8px}
+.technologies-checkpoint .pai-v3-toolbar :is(.pai-search,.pai-control){height:32px!important;min-height:32px!important;box-sizing:border-box;border-radius:8px!important}
+.technologies-checkpoint .pai-v3-toolbar .pai-search{width:260px!important;padding:0 10px!important}
+.technologies-checkpoint .pai-search input{font:var(--gs-control-font)!important;min-width:0}
+.technologies-checkpoint .pai-tech-bucket{border:0!important;border-radius:0!important;overflow:hidden!important;flex:none;height:auto;min-height:0}
+.technologies-checkpoint .pai-tech-bucket+.pai-tech-bucket{border-top:1px solid var(--hair)!important;margin-top:12px}
+.technologies-checkpoint .pai-tech-bucket summary{padding:16px 0!important;gap:12px!important;border:0!important}
+.technologies-checkpoint .pai-tech-bucket summary strong{font:700 12.75px/18.5px Manrope!important}
+.technologies-checkpoint .pai-tech-bucket summary small{font:500 12px/18px Manrope!important;color:var(--text2)!important}
+.technologies-checkpoint .pai-tech-bucket summary>.tech-group-icon{display:flex!important;align-items:center;justify-content:center;width:32px;height:32px;flex:none;background:var(--accent-soft);color:var(--accent);border-radius:8px}
+.technologies-checkpoint .tech-group-icon svg{width:16px;height:16px;transform:none!important}
+.technologies-checkpoint .pai-tech-flat-list{gap:12px!important;padding:0 0 4px;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.technologies-checkpoint .pai-tech-flat-list .pai-tech-unified-card{border:1px solid var(--border)!important;border-radius:10px!important;padding:16px!important;min-width:0;gap:12px!important;min-height:88px;box-shadow:none}
+.technologies-checkpoint .pai-tech-unified-card:hover{background:var(--softer)!important}
+.technologies-checkpoint .pai-tech-unified-copy{min-width:0}
+.technologies-checkpoint .pai-tech-flat-list .pai-tech-unified-copy>strong{font:600 12.75px/18.5px Manrope!important}
+.technologies-checkpoint .pai-tech-unified-meta{gap:6px!important;flex-wrap:wrap}
+.technologies-checkpoint .pai-tech-unified-meta .pai-badge,.technologies-checkpoint .pai-tech-unified-fit .pai-badge{font:600 10.5px/16px Manrope!important}
+.technologies-checkpoint .pai-tech-evidence{font:500 11px/16px Manrope!important}
+.technologies-checkpoint .pai-tech-flat-empty{padding:24px 0!important;font:500 12px/18px Manrope;color:var(--text2)}
+.technologies-checkpoint .tech-detail .pai-drawer-head h2{font:650 20px/28px Manrope!important}
+.technologies-checkpoint .tech-detail .pai-drawer-head .pai-social-icon{background:var(--accent-soft);border:0}
+.technologies-checkpoint .tech-detail .pai-drawer-head .pai-social-icon svg{color:var(--accent);width:16px;height:16px}
+.technologies-checkpoint .tech-detail :is(.pai-drawer-head p,.pai-tech-drawer-section p,.pai-tech-drawer-note){font:500 12px/18px Manrope!important;color:var(--text2)!important}
+.technologies-checkpoint .pai-tech-drawer{gap:20px!important}
+.technologies-checkpoint .pai-tech-drawer-identity{padding:16px!important;border:0!important;border-radius:10px!important}
+.technologies-checkpoint .pai-tech-drawer-identity strong{font:600 14px/20px Manrope!important}
+.technologies-checkpoint .pai-tech-drawer-identity :is(small,em){font:500 12px/18px Manrope!important;letter-spacing:0!important;color:var(--text2)!important}
+.technologies-checkpoint .pai-tech-drawer-evidence{border:0!important;background:var(--softer);border-radius:8px!important}
+.technologies-checkpoint .pai-tech-drawer-evidence>div{padding:12px 16px!important}
+.technologies-checkpoint .pai-tech-drawer-evidence small{font:500 11px/16px Manrope!important;color:var(--text2)!important}
+.technologies-checkpoint .pai-tech-drawer-evidence strong{font:600 12.75px/18.5px Manrope!important}
+.technologies-checkpoint .pai-tech-drawer-section h3{font:700 14px/20px Manrope!important}
+.technologies-checkpoint .pai-tech-job{padding:12px 0!important;border:0!important;border-radius:0!important;border-bottom:1px solid var(--hair)!important;gap:12px!important}
+.technologies-checkpoint .pai-tech-job>span:nth-child(2){min-width:0}
+.technologies-checkpoint .pai-tech-job strong{font:600 12.75px/18.5px Manrope!important}
+.technologies-checkpoint .pai-tech-job small{font:500 11px/16px Manrope!important;color:var(--text2)!important}
+.account-workspace.technologies-checkpoint .tech-detail .pai-tech-job .tech-level{background:var(--soft)!important;color:var(--text2)!important;border-color:var(--border)!important}
+.technologies-checkpoint .pai-tech-job-empty{padding:16px!important;background:var(--softer);border-radius:8px!important}
+@media(max-width:800px){.technologies-checkpoint .pai-tech-buckets-head{grid-template-columns:1fr}.technologies-checkpoint .pai-tech-buckets-head .pai-v3-toolbar{grid-column:1;grid-row:3;margin-top:12px!important;flex-wrap:wrap}.technologies-checkpoint .pai-tech-flat-list{grid-template-columns:1fr!important}.technologies-checkpoint .pai-v3-toolbar .pai-search{width:min(260px,100%)!important}.technologies-checkpoint .pai-tech-unified-card{flex-wrap:wrap}}
+
+.technologies-checkpoint .pai-tech-flat-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:1000px){.technologies-checkpoint .pai-tech-flat-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){.technologies-checkpoint .pai-tech-flat-list{grid-template-columns:1fr!important}}
+
+.technologies-checkpoint .pai-tech-bucket summary>span:not(.tech-group-icon){flex:1}.technologies-checkpoint .tech-title-count{display:inline-flex;margin-left:8px;color:var(--text2);font:var(--gs-control-font)}
+.technologies-checkpoint .pai-tech-bucket summary>span:not(.tech-group-icon){display:block!important}.technologies-checkpoint .pai-tech-bucket summary strong{display:inline!important}.technologies-checkpoint .pai-tech-bucket summary .tech-title-count{position:static!important;display:inline!important;margin-left:8px!important;width:auto!important;float:none!important}.technologies-checkpoint .pai-tech-bucket summary small{display:block!important;margin-top:4px!important}
+
+/* Filled group counts and top-aligned technology records. */
+.gs-ui.gs-ui.technologies-checkpoint #app .pai-tech-bucket summary .tech-title-count{display:inline-flex!important;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px!important;margin-left:8px!important;vertical-align:middle;border-radius:5px;background:var(--border);color:var(--text2);font:var(--gs-control-font);font-variant-numeric:tabular-nums;box-sizing:border-box}
+.gs-ui.gs-ui.technologies-checkpoint #app .pai-tech-flat-list .pai-tech-unified-card{align-items:start!important;align-content:start!important;text-align:left!important}
+.gs-ui.gs-ui.technologies-checkpoint #app .pai-tech-unified-card>:is(.pai-tech-unified-logo,.pai-tech-unified-copy,.pai-tech-unified-fit){align-self:start!important;margin-top:0!important}
+.tech-filter-menu .tech-filter-options{overscroll-behavior:contain}
+.tech-filter-menu .pop-item[hidden],.tech-filter-menu .tech-filter-empty[hidden]{display:none}
+.tech-filter-menu .pop-item .rt{display:flex;align-items:center;gap:8px;margin-left:auto}
+.tech-filter-menu .tech-filter-count{color:var(--text2);font-size:12px;font-weight:500}
+.tech-filter-menu .pcheck{width:16px;display:inline-flex;align-items:center;justify-content:center}
+.tech-filter-menu .tech-filter-search{display:flex;align-items:center;gap:8px;height:34px;margin:2px 4px 6px;padding:0 9px;border:1px solid var(--border);border-radius:8px;color:var(--text2)}
+.tech-filter-menu .tech-filter-search:focus-within{border-color:var(--accent);outline:none}
+.tech-filter-menu .tech-filter-search input{width:100%;min-width:0;border:0;outline:none!important;background:transparent;color:var(--ink);font:500 12px/18px Manrope}
+.gs-ui #popRoot .pai-component-menu.tech-filter-menu .tech-filter-search:focus-within{outline:none!important}
+.gs-ui #popRoot .pai-component-menu.tech-filter-menu .tech-filter-search input:focus{outline:none!important;box-shadow:none!important;font:500 13px/20px Manrope!important}
+.tech-filter-menu .tech-filter-empty{padding:12px;color:var(--text2);font:500 12px/18px Manrope}
+.technologies-checkpoint .tech-refresh{position:relative;min-width:86px;justify-content:center}
+.technologies-checkpoint .tech-refresh.is-refreshing{opacity:1!important;cursor:progress;color:var(--accent-ink)!important}
+.technologies-checkpoint .tech-refresh.is-refreshing svg.ic--refresh{transform-origin:50% 50%;animation:tech-refresh-rotate 900ms linear infinite}
+.technologies-checkpoint .tech-refresh-updated{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:5px;background:var(--accent-soft);color:var(--accent-ink);font:600 10px/16px Manrope}
+@keyframes tech-refresh-rotate{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.technologies-checkpoint .tech-refresh.is-refreshing svg.ic--refresh{animation:none}}

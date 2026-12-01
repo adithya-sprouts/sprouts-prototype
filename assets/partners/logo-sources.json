@@ -1,0 +1,720 @@
+{
+  "assets": [
+    {
+      "url": "https://prototype.sprouts.ai/assets/capio-mark.png",
+      "path": "assets/partners/logos/capio-mark.png",
+      "origin": "product prototype"
+    },
+    {
+      "url": "https://prototype.sprouts.ai/assets/jk-mark.png",
+      "path": "assets/partners/logos/jk-mark.png",
+      "origin": "product prototype"
+    },
+    {
+      "url": "https://prototype.sprouts.ai/assets/starhub-mark.png",
+      "path": "assets/partners/logos/starhub-mark.png",
+      "origin": "product prototype"
+    },
+    {
+      "url": "https://prototype.sprouts.ai/assets/nanyang-mark.png",
+      "path": "assets/partners/logos/nanyang-mark.png",
+      "origin": "product prototype"
+    },
+    {
+      "domain": "99.co",
+      "url": "https://www.google.com/s2/favicons?domain=99.co&sz=64",
+      "path": "assets/partners/logos/99.co.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "aem.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=aem.com.sg&sz=64",
+      "path": "assets/partners/logos/aem.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "aia.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=aia.com.sg&sz=64",
+      "path": "assets/partners/logos/aia.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "airwallex.com",
+      "url": "https://www.google.com/s2/favicons?domain=airwallex.com&sz=64",
+      "path": "assets/partners/logos/airwallex.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "aliciabots.com",
+      "url": "https://www.google.com/s2/favicons?domain=aliciabots.com&sz=64",
+      "path": "assets/partners/logos/aliciabots.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "allkin.org.sg",
+      "url": "https://www.google.com/s2/favicons?domain=allkin.org.sg&sz=64",
+      "path": "assets/partners/logos/allkin.org.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "alphaeus.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=alphaeus.com.sg&sz=64",
+      "path": "assets/partners/logos/alphaeus.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "appliedmaterials.com",
+      "url": "https://www.google.com/s2/favicons?domain=appliedmaterials.com&sz=64",
+      "path": "assets/partners/logos/appliedmaterials.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "arloid.com",
+      "url": "https://www.google.com/s2/favicons?domain=arloid.com&sz=64",
+      "path": "assets/partners/logos/arloid.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "aspireapp.com",
+      "url": "https://www.google.com/s2/favicons?domain=aspireapp.com&sz=64",
+      "path": "assets/partners/logos/aspireapp.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "atomionics.com",
+      "url": "https://www.google.com/s2/favicons?domain=atomionics.com&sz=64",
+      "path": "assets/partners/logos/atomionics.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "blackpanda.com",
+      "url": "https://www.google.com/s2/favicons?domain=blackpanda.com&sz=64",
+      "path": "assets/partners/logos/blackpanda.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "browserstack.com",
+      "url": "https://www.google.com/s2/favicons?domain=browserstack.com&sz=64",
+      "path": "assets/partners/logos/browserstack.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "bznz.co",
+      "url": "https://www.google.com/s2/favicons?domain=bznz.co&sz=64",
+      "path": "assets/partners/logos/bznz.co.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "capitaland.com",
+      "url": "https://www.google.com/s2/favicons?domain=capitaland.com&sz=64",
+      "path": "assets/partners/logos/capitaland.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "carousell.com",
+      "url": "https://www.google.com/s2/favicons?domain=carousell.com&sz=64",
+      "path": "assets/partners/logos/carousell.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "castlery.com",
+      "url": "https://www.google.com/s2/favicons?domain=castlery.com&sz=64",
+      "path": "assets/partners/logos/castlery.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "changiairport.com",
+      "url": "https://www.google.com/s2/favicons?domain=changiairport.com&sz=64",
+      "path": "assets/partners/logos/changiairport.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "chemlex.com",
+      "url": "https://www.google.com/s2/favicons?domain=chemlex.com&sz=64",
+      "path": "assets/partners/logos/chemlex.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "cloud.google.com",
+      "url": "https://www.google.com/s2/favicons?domain=cloud.google.com&sz=64",
+      "path": "assets/partners/logos/cloud.google.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "cloudflare.com",
+      "url": "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=64",
+      "path": "assets/partners/logos/cloudflare.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "comfortdelgro.com",
+      "url": "https://www.google.com/s2/favicons?domain=comfortdelgro.com&sz=64",
+      "path": "assets/partners/logos/comfortdelgro.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "cooley.com",
+      "url": "https://www.google.com/s2/favicons?domain=cooley.com&sz=64",
+      "path": "assets/partners/logos/cooley.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "creative.com",
+      "url": "https://www.google.com/s2/favicons?domain=creative.com&sz=64",
+      "path": "assets/partners/logos/creative.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "databricks.com",
+      "url": "https://www.google.com/s2/favicons?domain=databricks.com&sz=64",
+      "path": "assets/partners/logos/databricks.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "datadoghq.com",
+      "url": "https://www.google.com/s2/favicons?domain=datadoghq.com&sz=64",
+      "path": "assets/partners/logos/datadoghq.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "dbs.com",
+      "url": "https://www.google.com/s2/favicons?domain=dbs.com&sz=64",
+      "path": "assets/partners/logos/dbs.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "deliveryhero.com",
+      "url": "https://www.google.com/s2/favicons?domain=deliveryhero.com&sz=64",
+      "path": "assets/partners/logos/deliveryhero.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "dori.co",
+      "url": "https://www.google.com/s2/favicons?domain=dori.co&sz=64",
+      "path": "assets/partners/logos/dori.co.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "dsv.com",
+      "url": "https://www.google.com/s2/favicons?domain=dsv.com&sz=64",
+      "path": "assets/partners/logos/dsv.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "efa-group.net",
+      "url": "https://www.google.com/s2/favicons?domain=efa-group.net&sz=64",
+      "path": "assets/partners/logos/efa-group.net.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "elgo.app",
+      "url": "https://www.google.com/s2/favicons?domain=elgo.app&sz=64",
+      "path": "assets/partners/logos/elgo.app.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "frasersproperty.com",
+      "url": "https://www.google.com/s2/favicons?domain=frasersproperty.com&sz=64",
+      "path": "assets/partners/logos/frasersproperty.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "freshworks.com",
+      "url": "https://www.google.com/s2/favicons?domain=freshworks.com&sz=64",
+      "path": "assets/partners/logos/freshworks.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "fwd.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=fwd.com.sg&sz=64",
+      "path": "assets/partners/logos/fwd.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "gentingsingapore.com",
+      "url": "https://www.google.com/s2/favicons?domain=gentingsingapore.com&sz=64",
+      "path": "assets/partners/logos/gentingsingapore.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "gf.com",
+      "url": "https://www.google.com/s2/favicons?domain=gf.com&sz=64",
+      "path": "assets/partners/logos/gf.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "globalpsa.com",
+      "url": "https://www.google.com/s2/favicons?domain=globalpsa.com&sz=64",
+      "path": "assets/partners/logos/globalpsa.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "gprnt.ai",
+      "url": "https://www.google.com/s2/favicons?domain=gprnt.ai&sz=64",
+      "path": "assets/partners/logos/gprnt.ai.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "grab.com",
+      "url": "https://www.google.com/s2/favicons?domain=grab.com&sz=64",
+      "path": "assets/partners/logos/grab.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "greateasternlife.com",
+      "url": "https://www.google.com/s2/favicons?domain=greateasternlife.com&sz=64",
+      "path": "assets/partners/logos/greateasternlife.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "greencop.sg",
+      "url": "https://www.google.com/s2/favicons?domain=greencop.sg&sz=64",
+      "path": "assets/partners/logos/greencop.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "greenphyto.com",
+      "url": "https://www.google.com/s2/favicons?domain=greenphyto.com&sz=64",
+      "path": "assets/partners/logos/greenphyto.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "gxs.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=gxs.com.sg&sz=64",
+      "path": "assets/partners/logos/gxs.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "hawksburn.com",
+      "url": "https://www.google.com/s2/favicons?domain=hawksburn.com&sz=64",
+      "path": "assets/partners/logos/hawksburn.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "henkel.com",
+      "url": "https://www.google.com/s2/favicons?domain=henkel.com&sz=64",
+      "path": "assets/partners/logos/henkel.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "highradius.com",
+      "url": "https://www.google.com/s2/favicons?domain=highradius.com&sz=64",
+      "path": "assets/partners/logos/highradius.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "hrnetgroup.com",
+      "url": "https://www.google.com/s2/favicons?domain=hrnetgroup.com&sz=64",
+      "path": "assets/partners/logos/hrnetgroup.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "hyphensgroup.com",
+      "url": "https://www.google.com/s2/favicons?domain=hyphensgroup.com&sz=64",
+      "path": "assets/partners/logos/hyphensgroup.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "ihhhealthcare.com",
+      "url": "https://www.google.com/s2/favicons?domain=ihhhealthcare.com&sz=64",
+      "path": "assets/partners/logos/ihhhealthcare.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "income.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=income.com.sg&sz=64",
+      "path": "assets/partners/logos/income.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "infineon.com",
+      "url": "https://www.google.com/s2/favicons?domain=infineon.com&sz=64",
+      "path": "assets/partners/logos/infineon.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "info-tech.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=info-tech.com.sg&sz=64",
+      "path": "assets/partners/logos/info-tech.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "innowave.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=innowave.com.sg&sz=64",
+      "path": "assets/partners/logos/innowave.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "keppel.com",
+      "url": "https://www.google.com/s2/favicons?domain=keppel.com&sz=64",
+      "path": "assets/partners/logos/keppel.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "lazada.sg",
+      "url": "https://www.google.com/s2/favicons?domain=lazada.sg&sz=64",
+      "path": "assets/partners/logos/lazada.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "lovebonito.com",
+      "url": "https://www.google.com/s2/favicons?domain=lovebonito.com&sz=64",
+      "path": "assets/partners/logos/lovebonito.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "maivenpoint.com",
+      "url": "https://www.google.com/s2/favicons?domain=maivenpoint.com&sz=64",
+      "path": "assets/partners/logos/maivenpoint.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "manulife.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=manulife.com.sg&sz=64",
+      "path": "assets/partners/logos/manulife.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "mapletree.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=mapletree.com.sg&sz=64",
+      "path": "assets/partners/logos/mapletree.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "mce.sg",
+      "url": "https://www.google.com/s2/favicons?domain=mce.sg&sz=64",
+      "path": "assets/partners/logos/mce.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "micron.com",
+      "url": "https://www.google.com/s2/favicons?domain=micron.com&sz=64",
+      "path": "assets/partners/logos/micron.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "morgenrot.net",
+      "url": "https://www.google.com/s2/favicons?domain=morgenrot.net&sz=64",
+      "path": "assets/partners/logos/morgenrot.net.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "ncs.co",
+      "url": "https://www.google.com/s2/favicons?domain=ncs.co&sz=64",
+      "path": "assets/partners/logos/ncs.co.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "nemo.inc",
+      "url": "https://www.google.com/s2/favicons?domain=nemo.inc&sz=64",
+      "path": "assets/partners/logos/nemo.inc.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "ninjavan.co",
+      "url": "https://www.google.com/s2/favicons?domain=ninjavan.co&sz=64",
+      "path": "assets/partners/logos/ninjavan.co.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "nium.com",
+      "url": "https://www.google.com/s2/favicons?domain=nium.com&sz=64",
+      "path": "assets/partners/logos/nium.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "noahgroup.com",
+      "url": "https://www.google.com/s2/favicons?domain=noahgroup.com&sz=64",
+      "path": "assets/partners/logos/noahgroup.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "ntegrator.com",
+      "url": "https://www.google.com/s2/favicons?domain=ntegrator.com&sz=64",
+      "path": "assets/partners/logos/ntegrator.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "nti-nanofilm.com",
+      "url": "https://www.google.com/s2/favicons?domain=nti-nanofilm.com&sz=64",
+      "path": "assets/partners/logos/nti-nanofilm.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "ocbc.com",
+      "url": "https://www.google.com/s2/favicons?domain=ocbc.com&sz=64",
+      "path": "assets/partners/logos/ocbc.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "olamgroup.com",
+      "url": "https://www.google.com/s2/favicons?domain=olamgroup.com&sz=64",
+      "path": "assets/partners/logos/olamgroup.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "plifereit.com",
+      "url": "https://www.google.com/s2/favicons?domain=plifereit.com&sz=64",
+      "path": "assets/partners/logos/plifereit.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "propertyguru.com",
+      "url": "https://www.google.com/s2/favicons?domain=propertyguru.com&sz=64",
+      "path": "assets/partners/logos/propertyguru.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "prudential.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=prudential.com.sg&sz=64",
+      "path": "assets/partners/logos/prudential.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "rafflesmedicalgroup.com",
+      "url": "https://www.google.com/s2/favicons?domain=rafflesmedicalgroup.com&sz=64",
+      "path": "assets/partners/logos/rafflesmedicalgroup.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "rapsystechnologies.com",
+      "url": "https://www.google.com/s2/favicons?domain=rapsystechnologies.com&sz=64",
+      "path": "assets/partners/logos/rapsystechnologies.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "razer.com",
+      "url": "https://www.google.com/s2/favicons?domain=razer.com&sz=64",
+      "path": "assets/partners/logos/razer.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "razorpay.com",
+      "url": "https://www.google.com/s2/favicons?domain=razorpay.com&sz=64",
+      "path": "assets/partners/logos/razorpay.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "redmart.com",
+      "url": "https://www.google.com/s2/favicons?domain=redmart.com&sz=64",
+      "path": "assets/partners/logos/redmart.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "ricoh-ap.com",
+      "url": "https://www.google.com/s2/favicons?domain=ricoh-ap.com&sz=64",
+      "path": "assets/partners/logos/ricoh-ap.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "rolls-royce.com",
+      "url": "https://www.google.com/s2/favicons?domain=rolls-royce.com&sz=64",
+      "path": "assets/partners/logos/rolls-royce.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "sanofi.com",
+      "url": "https://www.google.com/s2/favicons?domain=sanofi.com&sz=64",
+      "path": "assets/partners/logos/sanofi.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "se.com",
+      "url": "https://www.google.com/s2/favicons?domain=se.com&sz=64",
+      "path": "assets/partners/logos/se.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "sea.com",
+      "url": "https://www.google.com/s2/favicons?domain=sea.com&sz=64",
+      "path": "assets/partners/logos/sea.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "secretlab.co",
+      "url": "https://www.google.com/s2/favicons?domain=secretlab.co&sz=64",
+      "path": "assets/partners/logos/secretlab.co.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "sembcorp.com",
+      "url": "https://www.google.com/s2/favicons?domain=sembcorp.com&sz=64",
+      "path": "assets/partners/logos/sembcorp.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "shopback.com",
+      "url": "https://www.google.com/s2/favicons?domain=shopback.com&sz=64",
+      "path": "assets/partners/logos/shopback.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "shopee.sg",
+      "url": "https://www.google.com/s2/favicons?domain=shopee.sg&sz=64",
+      "path": "assets/partners/logos/shopee.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "singaporeair.com",
+      "url": "https://www.google.com/s2/favicons?domain=singaporeair.com&sz=64",
+      "path": "assets/partners/logos/singaporeair.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "singdata.com",
+      "url": "https://www.google.com/s2/favicons?domain=singdata.com&sz=64",
+      "path": "assets/partners/logos/singdata.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "singtel.com",
+      "url": "https://www.google.com/s2/favicons?domain=singtel.com&sz=64",
+      "path": "assets/partners/logos/singtel.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "skyfy.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=skyfy.com.sg&sz=64",
+      "path": "assets/partners/logos/skyfy.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "sleekflow.io",
+      "url": "https://www.google.com/s2/favicons?domain=sleekflow.io&sz=64",
+      "path": "assets/partners/logos/sleekflow.io.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "smrt.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=smrt.com.sg&sz=64",
+      "path": "assets/partners/logos/smrt.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "squareroot8.tech",
+      "url": "https://www.google.com/s2/favicons?domain=squareroot8.tech&sz=64",
+      "path": "assets/partners/logos/squareroot8.tech.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "stellarlifestyle.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=stellarlifestyle.com.sg&sz=64",
+      "path": "assets/partners/logos/stellarlifestyle.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "stengg.com",
+      "url": "https://www.google.com/s2/favicons?domain=stengg.com&sz=64",
+      "path": "assets/partners/logos/stengg.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "stripe.com",
+      "url": "https://www.google.com/s2/favicons?domain=stripe.com&sz=64",
+      "path": "assets/partners/logos/stripe.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "thepyxis.co",
+      "url": "https://www.google.com/s2/favicons?domain=thepyxis.co&sz=64",
+      "path": "assets/partners/logos/thepyxis.co.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "trustbank.sg",
+      "url": "https://www.google.com/s2/favicons?domain=trustbank.sg&sz=64",
+      "path": "assets/partners/logos/trustbank.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "umsgroup.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=umsgroup.com.sg&sz=64",
+      "path": "assets/partners/logos/umsgroup.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "uobgroup.com",
+      "url": "https://www.google.com/s2/favicons?domain=uobgroup.com&sz=64",
+      "path": "assets/partners/logos/uobgroup.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "uvjc.com",
+      "url": "https://www.google.com/s2/favicons?domain=uvjc.com&sz=64",
+      "path": "assets/partners/logos/uvjc.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "vccp.com",
+      "url": "https://www.google.com/s2/favicons?domain=vccp.com&sz=64",
+      "path": "assets/partners/logos/vccp.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "websparks.sg",
+      "url": "https://www.google.com/s2/favicons?domain=websparks.sg&sz=64",
+      "path": "assets/partners/logos/websparks.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "westmarinesubsea.com.sg",
+      "url": "https://www.google.com/s2/favicons?domain=westmarinesubsea.com.sg&sz=64",
+      "path": "assets/partners/logos/westmarinesubsea.com.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "wilmar-international.com",
+      "url": "https://www.google.com/s2/favicons?domain=wilmar-international.com&sz=64",
+      "path": "assets/partners/logos/wilmar-international.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "wise.com",
+      "url": "https://www.google.com/s2/favicons?domain=wise.com&sz=64",
+      "path": "assets/partners/logos/wise.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "wohhup.com",
+      "url": "https://www.google.com/s2/favicons?domain=wohhup.com&sz=64",
+      "path": "assets/partners/logos/wohhup.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "y3technologies.com",
+      "url": "https://www.google.com/s2/favicons?domain=y3technologies.com&sz=64",
+      "path": "assets/partners/logos/y3technologies.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "you.co",
+      "url": "https://www.google.com/s2/favicons?domain=you.co&sz=64",
+      "path": "assets/partners/logos/you.co.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "yygroupholding.com",
+      "url": "https://www.google.com/s2/favicons?domain=yygroupholding.com&sz=64",
+      "path": "assets/partners/logos/yygroupholding.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "zalora.sg",
+      "url": "https://www.google.com/s2/favicons?domain=zalora.sg&sz=64",
+      "path": "assets/partners/logos/zalora.sg.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "domain": "zendesk.com",
+      "url": "https://www.google.com/s2/favicons?domain=zendesk.com&sz=64",
+      "path": "assets/partners/logos/zendesk.com.png",
+      "origin": "same favicon source as product prototype"
+    },
+    {
+      "partner": "nemo",
+      "path": "assets/partners/logos/nemo-brand.png",
+      "origin": "User-provided Nemo logo, used unchanged"
+    }
+  ],
+  "unavailable": []
+}

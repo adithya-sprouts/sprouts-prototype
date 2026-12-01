@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "updated": "2026-11-04",
+  "basis": "Source values from the approved clean copy, not generic design-system defaults. Later CSS rules can override earlier declarations.",
+  "recipes": [
+    {
+      "id": "composer-layout",
+      "title": "Composer layout",
+      "components": [
+        "composer",
+        "plan-mode",
+        "inline-voice",
+        "attachments"
+      ],
+      "trigger": "Text, mode, banner or attachment changes the composer height.",
+      "duration": "240ms",
+      "easing": "cubic-bezier(.16,1,.3,1)",
+      "reducedMotion": "Apply final geometry immediately; cancel existing WAAPI transitions when the preference changes.",
+      "interrupt": "Cancel the prior layout transition, measure the current box, then move to the new layout.",
+      "sources": [
+        {
+          "file": "savant-composer-motion.js",
+          "line": 3
+        },
+        {
+          "file": "savant-composer-motion.js",
+          "line": 6
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "attachment-presence",
+      "title": "Attachment presence",
+      "components": [
+        "attachments",
+        "sent-context"
+      ],
+      "trigger": "A file enters or leaves the draft.",
+      "duration": "Enter240ms; remove160ms; remove control160ms",
+      "easing": "cubic-bezier(.16,1,.3,1)",
+      "reducedMotion": "No travel or fade delay. The final attachment state applies immediately.",
+      "interrupt": "Removal uses a noninteractive visual ghost; clean up the ghost on cancellation/page hide.",
+      "sources": [
+        {
+          "file": "savant-composer-motion.js",
+          "line": 66
+        },
+        {
+          "file": "savant-composer-motion.js",
+          "line": 73
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "voice-status",
+      "title": "Voice status pulse",
+      "components": [
+        "inline-voice"
+      ],
+      "trigger": "The voice session is listening, thinking or speaking.",
+      "duration": "1.7s loop",
+      "easing": "ease-in-out",
+      "reducedMotion": "Keep the status dot static.",
+      "interrupt": "Stop the loop on session end; muted state stays visibly distinct.",
+      "sources": [
+        {
+          "file": "savant-main-input.css",
+          "line": 84
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "thinking-loader",
+      "title": "Thinking header tiles",
+      "components": [
+        "work-activity"
+      ],
+      "trigger": "The current task begins thinking.",
+      "duration": "800ms loop",
+      "easing": "cubic-bezier(.4,0,.2,1)",
+      "reducedMotion": "Retain the label and static tile identity.",
+      "interrupt": "Stop when the task settles or is cancelled; do not reuse the step spinner in the header.",
+      "sources": [
+        {
+          "file": "savant-studio-activity.css",
+          "line": 119
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "active-step",
+      "title": "Active-step arc",
+      "components": [
+        "work-activity"
+      ],
+      "trigger": "A tool step becomes active.",
+      "duration": "1s loop",
+      "easing": "linear",
+      "reducedMotion": "Keep a static active marker.",
+      "interrupt": "Only the active step loops. Completed and future steps do not animate.",
+      "sources": [
+        {
+          "file": "savant-studio-activity.css",
+          "line": 98
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "step-shimmer",
+      "title": "Activity text shimmer",
+      "components": [
+        "work-activity"
+      ],
+      "trigger": "The active step has a progress label.",
+      "duration": "2.4s loop",
+      "easing": "ease-in-out",
+      "reducedMotion": "Use ordinary readable text; remove the animated text fill.",
+      "interrupt": "Change the active label without rebuilding the entire trace.",
+      "sources": [
+        {
+          "file": "savant-studio-activity.css",
+          "line": 143
+        }
+      ],
+      "notes": "This later rule overrides the older2s declaration in the same file."
+    },
+    {
+      "id": "step-entry",
+      "title": "Next activity step",
+      "components": [
+        "work-activity"
+      ],
+      "trigger": "A new activity step appears.",
+      "duration": "280ms",
+      "easing": "cubic-bezier(.16,1,.3,1)",
+      "reducedMotion": "Show the row immediately.",
+      "interrupt": "Retain existing rows and scroll position.",
+      "sources": [
+        {
+          "file": "savant-studio-activity.css",
+          "line": 126
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "trace-disclosure",
+      "title": "Activity disclosure",
+      "components": [
+        "work-activity"
+      ],
+      "trigger": "The user expands or collapses the trace.",
+      "duration": "JS320ms; CSS fallback height300ms / opacity240ms",
+      "easing": "cubic-bezier(.16,1,.3,1)",
+      "reducedMotion": "No height transition.",
+      "interrupt": "Reverse from the currently rendered height rather than restarting at zero.",
+      "sources": [
+        {
+          "file": "savant-studio-activity.js",
+          "line": 317
+        },
+        {
+          "file": "savant-studio-activity.css",
+          "line": 124
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "widget-entry",
+      "title": "Response and decision handoff",
+      "components": [
+        "work-response",
+        "work-question",
+        "work-plan",
+        "work-permission",
+        "work-save"
+      ],
+      "trigger": "Streaming settles into an interactive widget.",
+      "duration": "Entry520ms; decision change360ms; disclosure320ms",
+      "easing": "cubic-bezier(.16,1,.3,1)",
+      "reducedMotion": "Reveal final content without spatial travel.",
+      "interrupt": "Controls remain inert during the transition; restore interactivity/focus only after the active handoff.",
+      "sources": [
+        {
+          "file": "savant-studio-activity.js",
+          "line": 387
+        },
+        {
+          "file": "savant-studio-activity.js",
+          "line": 445
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chat-atmosphere",
+      "title": "Chat atmosphere",
+      "components": [
+        "work-response",
+        "inline-voice"
+      ],
+      "trigger": "Savant responds or voice is active.",
+      "duration": "Response6.4s; voice5.6s; speaking4.8s; muted12s",
+      "easing": "Layered continuous easing in shared CSS",
+      "reducedMotion": "Keep the appropriate static tint; disable the loop.",
+      "interrupt": "Fade down after work ends; do not animate an idle conversation.",
+      "sources": [
+        {
+          "file": "savant-response-atmosphere.css",
+          "line": 98
+        },
+        {
+          "file": "savant-response-atmosphere.css",
+          "line": 101
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cursor-flight",
+      "title": "Computer-use cursor travel",
+      "components": [
+        "work-computer"
+      ],
+      "trigger": "A target is resolved for the next action.",
+      "duration": "Travel220ms; arrival180ms; dwell120ms; press100ms; feedback520ms",
+      "easing": "Cubic ease-out travel; damped sinusoidal arrival swivel",
+      "reducedMotion": "Travel and arrival durations become0; retain action feedback and task status.",
+      "interrupt": "Re-resolve a moving target until press; lock its position during click feedback. Stop cancels the current frame loop.",
+      "sources": [
+        {
+          "file": "savant-takeover.js",
+          "line": 6
+        },
+        {
+          "file": "savant-takeover.js",
+          "line": 102
+        }
+      ],
+      "notes": "Travel turns10\u00b0; arrival swivels up to44\u00b0 with damping. These are cursor feedback timings, not a task execution schedule."
+    },
+    {
+      "id": "cursor-click",
+      "title": "Computer-use click",
+      "components": [
+        "work-computer"
+      ],
+      "trigger": "The cursor presses a resolved control.",
+      "duration": "620ms",
+      "easing": "cubic-bezier(.16,1,.3,1)",
+      "reducedMotion": "No ripple travel or press scaling.",
+      "interrupt": "Each click restarts its own ripple once. No blue outline is added to the clicked control.",
+      "sources": [
+        {
+          "file": "savant-takeover.css",
+          "line": 20
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cursor-fill",
+      "title": "Cursor fill and soft spot",
+      "components": [
+        "work-computer"
+      ],
+      "trigger": "Computer use is active.",
+      "duration": "Dark fill2.8s; inner sheen1.4s; hold1.4s",
+      "easing": "Fill/hold ease-in-out; sheen linear",
+      "reducedMotion": "Use static dark fill and spot.",
+      "interrupt": "Pause when hidden; remove all effects when the run is disposed.",
+      "sources": [
+        {
+          "file": "savant-takeover.css",
+          "line": 41
+        },
+        {
+          "file": "savant-takeover.css",
+          "line": 50
+        },
+        {
+          "file": "savant-takeover.css",
+          "line": 57
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "edge-glow",
+      "title": "Workspace edge glow",
+      "components": [
+        "work-computer"
+      ],
+      "trigger": "Savant takes control of the work surface.",
+      "duration": "2s loop",
+      "easing": "ease-in-out",
+      "reducedMotion": "Use static opacity .65.",
+      "interrupt": "Pulse in place; do not rotate or sweep a border around the screen.",
+      "sources": [
+        {
+          "file": "savant-takeover.css",
+          "line": 6
+        },
+        {
+          "file": "savant-takeover.css",
+          "line": 7
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "takeover-dock",
+      "title": "Computer-use controls",
+      "components": [
+        "work-computer"
+      ],
+      "trigger": "The active work dock appears.",
+      "duration": "360ms entrance; hover160ms; press100ms",
+      "easing": "cubic-bezier(.16,1,.3,1)",
+      "reducedMotion": "Show controls immediately.",
+      "interrupt": "Keep the Stop target stable while phase text changes; phase text remains available to assistive technology.",
+      "sources": [
+        {
+          "file": "savant-takeover.css",
+          "line": 8
+        },
+        {
+          "file": "savant-takeover.css",
+          "line": 13
+        }
+      ],
+      "notes": "The working dock is44px minimum height,40px above the workspace bottom. Its phase subtext is visually hidden."
+    }
+  ]
+}

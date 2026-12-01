@@ -1,0 +1,6 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../contact-sourcing-flow.js'),'utf8');
+function setup(origin='discover'){let picked=0,committed=0;const c={campaignReview:{origin,target:'paused'},window:{SproutsCampaigns:{audienceTargets:()=>[{id:'running',status:'Running'},{id:'paused',status:'Paused'},{id:'draft',status:'Draft'}],commitReviewedAudience:()=>committed++}},toast:()=>{},pickCampaign:()=>picked++};vm.createContext(c);vm.runInContext(source.slice(source.indexOf('  function campaignTargets()'),source.indexOf('  function pickCampaign()')),c);vm.runInContext(source.slice(source.indexOf('  function commit(){'),source.indexOf('  window.SourceContactsFlow=')),c);return{c,picked:()=>picked,committed:()=>committed};}
+test('Discover lists only active campaigns',()=>{const {c}=setup();assert.deepEqual(Array.from(c.campaignTargets(),x=>x.id),['running']);});
+test('Other origins retain draft and paused targets',()=>{const {c}=setup('prospects');assert.equal(c.campaignTargets().length,3);});
+test('Campaign paused during review returns to picker without committing',()=>{const {c,picked,committed}=setup();c.commit();assert.equal(picked(),1);assert.equal(committed(),0);});

@@ -1,0 +1,32 @@
+/* Shared platform field/menu anatomy, scoped to Dialer. */
+.dialer-select-shell{display:inline-flex;vertical-align:middle;min-width:0;max-width:100%}
+.dialer-select-shell>select[hidden]{display:none!important}
+.dialer-select-shell>.dialer-select-trigger{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-width:96px;min-height:33px;margin:0;padding:6px 10px 6px 12px;border:1px solid var(--border,var(--line));border-radius:6px;background:var(--surface,var(--panel));color:var(--ink);font-family:inherit;font-size:11.5px;line-height:18px;font-weight:600;text-align:left;cursor:pointer;box-shadow:none}
+.dialer-select-trigger>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dialer-select-trigger>.ic{flex:none;width:14px;height:14px;color:var(--text3,var(--muted))}
+.dialer-select-trigger>svg.ic{background:none;mask:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dialer-select-trigger:hover:not(:disabled),.dialer-select-trigger[aria-expanded=true]{background:var(--softer,var(--soft));border-color:var(--border-strong,var(--line))}
+.dialer-select-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dialer-select-trigger:disabled{opacity:.5;cursor:default}
+.ds .ds-field>.dialer-select-shell{width:100%}
+.as-select:has(>.dialer-select-shell)>.ic{display:none}
+.as-select>.dialer-select-shell{width:100%}
+.dm .dm-metrics-filter>.dialer-select-shell{width:96px}
+.dm .dm-toolbar>.dialer-select-shell{min-width:154px}
+:is(#dialer-manager,#studio) .dialer-script-group>.dialer-select-shell{height:31px;max-width:160px;border-radius:7px 0 0 7px}
+:is(#dialer-manager,#studio) .dialer-script-group .dialer-select-trigger{height:31px;min-height:31px;min-width:112px;padding:6px 10px 6px 11px;border:0;border-radius:7px 0 0 7px;background:transparent}
+:is(#dialer-manager,#studio) .dialer-script-group .dialer-select-trigger:hover,:is(#dialer-manager,#studio) .dialer-script-group .dialer-select-trigger[aria-expanded=true]{background:var(--soft)}
+.dialer-select-pop{position:fixed;inset:auto;margin:0;padding:6px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-float);max-width:calc(100vw - 16px);overflow:hidden;font-family:inherit}
+.dialer-select-pop>.pop-head{padding:8px 10px;color:var(--text3);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.dialer-select-pop>[role=listbox]{max-height:min(280px,calc(100dvh - 90px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;position:relative}
+.dialer-select-pop .pop-item{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;margin:0;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font-family:inherit;font-size:13px;line-height:20px;font-weight:500;letter-spacing:0;text-align:left;cursor:pointer}
+.dialer-select-pop .pop-item>span{flex:1;min-width:0}
+.dialer-select-pop .pop-item>.dialer-select-avatar{display:inline-grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;color:#fff;font-size:8px;line-height:1;font-weight:800}
+.dialer-select-pop .pop-item>.ic{flex:none;width:14px;height:14px;color:var(--text3)}
+.dialer-select-pop .pop-item.on{background:var(--accent-soft);color:var(--accent-ink)}
+.dialer-select-pop .pop-item:hover{background:var(--softer)}
+.dialer-select-pop .pop-item.on:hover{background:var(--accent-soft)}
+.dialer-select-pop .pop-item:focus{outline:none}
+.dialer-select-pop[data-keyboard=true] .pop-item:focus{outline:2px solid var(--accent-line);outline-offset:-2px}
+.dialer-select-pop .pop-item:disabled{opacity:.45;cursor:default}
+@media(max-width:850px){.dm .dm-metrics-filter>.dialer-select-shell{width:90px}}

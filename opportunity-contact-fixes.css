@@ -1,0 +1,279 @@
+.oc-workspace{display:flex!important;flex-direction:column;gap:16px}
+.oc-views{align-self:flex-start;margin:0!important}
+.oc-filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 16px 16px}
+.oc-workspace .pai-crm-people-header{gap:12px;flex-wrap:wrap}
+.oc-workspace .pai-crm-people-controls{margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.oc-workspace .pai-search{height:32px;min-height:32px;width:260px;margin:0}
+.oc-workspace .pai-crm-people-card>.cbox{position:absolute;top:12px;left:12px}
+.oc-workspace .pai-crm-people-card{padding-left:38px!important;position:relative}
+.oc-workspace .filrail .fr-item[hidden]{display:none}
+.oc-workspace .filrail .fr-search{display:flex;align-items:center}
+#popRoot .oc-filter-option{min-height:32px;gap:8px;font:600 12px/18px Manrope,system-ui,sans-serif}
+#popRoot .oc-filter-option .cbox{width:15px;height:15px;flex:none}
+#popRoot .oc-filter-option:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#popRoot .pop:has(.oc-filter-option){max-height:min(320px,calc(100vh - 24px));overflow-y:auto}
+.oc-org{padding:16px}.oc-org header h2{font-size:14px;margin:0}.oc-org header p{font-size:12px;color:var(--text2);margin:6px 0 16px}
+.oc-org-level{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--hair)}
+.oc-org-level h3{font-size:12px;margin:0}.oc-org-level>div{display:flex;flex-wrap:wrap;gap:12px}.oc-org-person{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.oc-org-person>div{display:grid;gap:6px}.oc-org-person small{font-size:11.5px;color:var(--text2)}
+html body #app .oc-workspace>.pai-crm-panel{width:100%;max-width:none;box-sizing:border-box}
+html body #app .oc-workspace .pai-crm-hover-select{opacity:1!important;visibility:visible!important;transform:none!important}
+html body #app .oc-workspace .pai-crm-people-card{padding-left:40px!important}
+/* Keep the header divider clear of the contact filter controls. */
+html body #app .oc-workspace .oc-filter-row{padding:12px 16px 16px}
+
+html body #app .oc-workspace>.aca-toolbar{width:100%;box-sizing:border-box;min-height:28px;padding:0;gap:10px}
+html body #app .oc-workspace>.aca-toolbar>.aca-bulk-actions{margin-left:auto}
+/* Unmapped contacts: compact header followed by a consistent card grid. */
+html body #app .oc-workspace .pai-crm-unmapped{display:grid!important;grid-template-columns:minmax(0,1fr) 240px!important;gap:12px!important;padding:12px!important;align-items:center!important}
+html body #app .oc-workspace .pai-crm-unmapped>header{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:0!important}
+html body #app .oc-workspace .pai-crm-unmapped>.pai-search{width:100%!important;margin:0!important;height:32px!important;min-height:32px!important}
+html body #app .oc-workspace .pai-crm-pool{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;width:100%!important;min-width:0!important;padding:0!important}
+html body #app .oc-workspace .pai-crm-pool>.pai-crm-person{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;box-sizing:border-box;min-height:56px;display:flex;align-items:center;gap:10px;padding:10px!important}
+html body #app .oc-workspace .pai-crm-pool>.pai-crm-person>span{min-width:0;flex:1}
+html body #app .oc-workspace .pai-crm-pool>.pai-crm-person>i{flex-shrink:0}
+@media(max-width:540px){html body #app .oc-workspace .pai-crm-unmapped{grid-template-columns:1fr!important}html body #app .oc-workspace .pai-crm-pool{grid-template-columns:1fr!important}}
+
+@media(min-width:541px) and (max-width:1000px){html body #app .oc-workspace .pai-crm-pool{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Global Search typography and semantic status pills for the committee header. */
+html body #app .oc-workspace .pai-crm-map-head{align-items:center;gap:12px;margin-bottom:16px}
+html body #app .oc-workspace .pai-crm-map-head h2{font:700 13px/20px Manrope,system-ui,sans-serif!important;margin:0}
+html body #app .oc-workspace .pai-crm-map-head p{font:600 12px/18px Manrope,system-ui,sans-serif!important;color:var(--text2)!important;margin:4px 0 0}
+html body #app .oc-workspace .pai-crm-map-key{gap:6px}
+html body #app .oc-workspace .pai-crm-map-key>.pill{font-size:10.5px!important;font-weight:800!important;line-height:16px;padding:2px 9px;border-radius:99px}
+html body #app .oc-workspace .pai-crm-map-key>.pill i{display:none}
+html body #app .oc-workspace .pai-crm-map-count{padding:0 4px;background:transparent;border:0;font:600 11.5px/18px Manrope,system-ui,sans-serif;color:var(--text2)}
+.oc-contact-preview{padding:12px;font-size:12px;line-height:18px;color:var(--ink)}
+.oc-contact-preview header{display:flex;gap:10px;align-items:center}.oc-contact-preview header .pai-crm-avatar{width:36px;height:36px}.oc-contact-preview strong{font-size:13px;font-weight:700}.oc-contact-preview p{margin:4px 0 12px;color:var(--text2);font-weight:500}
+.oc-contact-preview dl{margin:12px 0;padding:12px 0;border-block:1px solid var(--hair)}.oc-contact-preview dl>div{display:flex;gap:12px;justify-content:space-between;margin:4px 0}.oc-contact-preview dt{color:var(--text2)}.oc-contact-preview dd{margin:0;font-weight:600;text-align:right}
+.oc-preview-label{font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--text3);letter-spacing:.04em;margin:14px 0 8px}.oc-contact-preview .seg{display:inline-flex}.oc-contact-preview .seg button{font-size:11.5px;font-weight:700}.oc-org-person .oc-tag{justify-self:start;display:inline-flex;gap:6px;align-items:center;width:auto!important}.oc-org-person .oc-tag .pill{padding:0;background:none;border:0}
+
+/* Org identity cards reuse the contact-card hierarchy and compact controls. */
+.oc-org-person{display:grid;grid-template-columns:32px minmax(0,1fr) 24px;gap:8px 12px;width:300px;max-width:100%;box-sizing:border-box;padding:12px;align-items:start}
+.oc-org-person>.pai-crm-avatar{width:32px;height:32px}
+.oc-org-person>div:not(.oc-org-card-meta){display:grid;gap:2px;min-width:0}
+.oc-org-person .pai-link{color:var(--ink);font-size:13px;line-height:20px;font-weight:700;text-align:left}
+.oc-org-person small{font-size:12px;line-height:18px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc-org-person>.pai-icon-btn{width:24px;height:24px;padding:4px;border-color:transparent;background:transparent;color:var(--text3)}
+.oc-org-person>.pai-icon-btn:hover{background:var(--surface2);color:var(--ink)}
+.oc-org-person>.oc-org-card-meta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}
+.oc-org-card-meta>.pai-badge{font-size:11px;font-weight:600;background:transparent;padding:0;color:var(--text2)}
+.oc-org-card-meta>.oc-tag{height:28px;padding:0 8px;font-size:11.5px;font-weight:700}
+
+.pai2-page .oc-org-person .pai-link{color:var(--ink)!important;font-size:13px!important;line-height:20px!important;font-weight:700!important}
+.pai2-page .oc-org-card-meta>.pai-badge{font-size:11px!important;font-weight:600!important;background:transparent!important;padding:0!important;color:var(--text2)!important}
+.pai2-page .oc-org-person>.pai-icon-btn{width:24px!important;height:24px!important;border-color:transparent!important;background:transparent!important}
+
+/* Global Search typography; selected segments use a surfaced fill, focus stays separate. */
+html body #popRoot .oc-contact-preview{font-family:Manrope,sans-serif;font-size:12px;line-height:18px;font-weight:600}
+html body #popRoot .oc-contact-preview strong{font-size:13px;line-height:20px;font-weight:700!important}
+html body #popRoot .oc-contact-preview p,html body #popRoot .oc-contact-preview dt{font-size:12px;line-height:18px;font-weight:600!important}
+html body #popRoot .oc-contact-preview dd{font-size:12px;line-height:18px;font-weight:700!important}
+html body #popRoot .oc-contact-preview .oc-preview-label{font-size:10.5px;line-height:16px;font-weight:800!important}
+html body #popRoot .oc-contact-preview .seg{padding:3px;background:var(--surface2);border:1px solid var(--hair);border-radius:10px;gap:2px}
+html body #popRoot .oc-contact-preview .seg button{font-size:11.5px;line-height:18px;font-weight:700!important;border:0!important;border-radius:7px;padding:4px 10px;color:var(--text2);background:transparent;box-shadow:none}
+html body #popRoot .oc-contact-preview .seg button[aria-pressed="true"]{background:var(--surface)!important;color:var(--ink)!important;box-shadow:0 1px 3px #00000014!important}
+html body #popRoot .oc-contact-preview .seg button:focus{outline:none!important}
+html body #popRoot .oc-contact-preview .seg button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px}
+html body #popRoot .oc-contact-preview .btn{font-size:11.5px;line-height:18px;font-weight:700!important}
+.committee-view-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.committee-history{padding:16px;font-size:12px;line-height:18px;font-weight:600}.committee-history-intro{color:var(--text2);margin:0 0 16px}.committee-history>ol{list-style:none;padding:0;margin:0}.committee-history>ol>li{padding:16px 0;border-bottom:1px solid var(--hair)}.committee-history>ol>li:first-child{padding-top:0}.committee-history strong{font-size:13px;font-weight:700}.committee-history time{display:block;font-size:11.5px;font-weight:600;color:var(--text3);margin-top:4px}.committee-history ul{padding-left:16px;margin:8px 0 0;color:var(--text2)}.committee-history-empty{padding:24px 16px;text-align:center;border:1px solid var(--border);border-radius:12px}.committee-history-empty p{color:var(--text2);margin:8px 0 0}
+
+/* Compact history timeline using the shared contact identity and type hierarchy. */
+.committee-history{padding:0 8px 16px}
+.ch-summary{display:flex;justify-content:space-between;color:var(--text3);font-size:11.5px;font-weight:600;margin-bottom:24px}
+.ch-summary>span:first-child{color:var(--text2);font-weight:700}
+.ch-day{font-size:10.5px!important;font-weight:800!important;line-height:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--text3);margin:20px 0 16px}
+.ch-event{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;position:relative;padding-bottom:24px}
+.ch-event:not(:last-child):before{content:"";position:absolute;left:13px;top:36px;bottom:8px;width:1px;background:var(--border)}
+.ch-event-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border))}
+.ch-event-body>header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px;margin-bottom:8px}
+.ch-event-body>header strong{font-size:12px!important;font-weight:700!important}
+.ch-event-body>header time{margin:0;white-space:nowrap;font-size:11px;font-weight:600}
+.ch-changes{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.ch-change{display:flex;align-items:center;gap:10px;padding:12px;background:var(--surface)}
+.ch-change+.ch-change{border-top:1px solid var(--hair)}
+.ch-change>.pai-crm-avatar{width:28px;height:28px;flex:0 0 28px}
+.ch-change>div{min-width:0}.ch-change strong{font-size:12px!important;line-height:18px;font-weight:700!important}
+.ch-change-detail{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11.5px;line-height:18px;font-weight:600;color:var(--text3);margin-top:2px}.ch-role{color:var(--text2)}.ch-old{color:var(--text3)}
+
+/* History stays an activity feed; bulk details are disclosed on demand. */
+.committee-history{padding:0 4px 16px}
+.ch-summary{margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--hair)}
+.ch-day{margin:20px 0 20px;font-size:11px!important;text-transform:none;letter-spacing:0;font-weight:700!important;color:var(--text2)}
+.ch-event{grid-template-columns:32px minmax(0,1fr);gap:12px;padding-bottom:28px}
+.ch-event-icon{width:32px;height:32px;border-radius:10px}
+.ch-event:not(:last-child):before{left:15px;top:40px;bottom:8px}
+.ch-event-body>header{align-items:flex-start;margin-bottom:10px;padding-top:5px}
+.ch-event-body>header strong{font-size:13px!important;line-height:20px}
+.ch-source{display:block;font-size:11.5px;font-weight:600;color:var(--text3);line-height:18px;margin-top:2px}
+.ch-event-body>header time{padding-top:2px}
+.ch-changes{border:0;border-radius:0;overflow:visible}
+.ch-change{padding:8px 0;gap:10px;background:transparent}
+.ch-change+.ch-change{border:0;margin-top:4px}
+.ch-change>.pai-crm-avatar{width:32px;height:32px;flex-basis:32px}
+.ch-change-detail{margin-top:4px}.ch-change-detail .pill{font-size:10.5px!important;font-weight:700!important;padding:1px 8px}
+.ch-bulk{margin-top:4px}.ch-bulk summary{display:flex;align-items:center;gap:6px;width:fit-content;list-style:none;cursor:pointer;font-size:11.5px;font-weight:700;color:var(--text2);padding:4px 0}
+.ch-bulk summary::-webkit-details-marker{display:none}.ch-bulk summary::marker{content:""}.ch-bulk[open] summary .ic{transform:rotate(180deg)}
+.ch-bulk .ch-changes{padding-top:8px}.ch-bulk summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+
+/* One event owns its heading, timestamp and aligned change rows. */
+.committee-history{padding:0}
+.ch-summary{border:0;padding:0;margin-bottom:20px}
+.ch-day{background:var(--surface2);border-radius:6px;padding:8px 12px;margin:0 0 16px!important}
+.ch-event{display:block;padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid var(--hair)}
+.ch-event:last-child{border-bottom:0}.ch-event:before{display:none}.ch-event>.ch-event-icon{display:none}
+.ch-event-body>header{justify-content:flex-start;align-items:baseline;gap:8px;padding:0;margin:0 0 12px;flex-wrap:wrap}
+.ch-event-body>header>div{display:contents}.ch-event-body>header time{font-size:11.5px;padding:0;color:var(--text3)}
+.ch-event-body>header time:before{content:"·";margin-right:8px}.ch-source{order:3;flex-basis:100%;margin-top:-4px}
+.ch-changes{background:var(--surface2);border-radius:8px;padding:4px 12px}
+.ch-change{display:grid;grid-template-columns:28px minmax(0,1fr);padding:10px 0;gap:10px}
+.ch-change+.ch-change{border-top:1px solid var(--hair);margin:0}
+.ch-change>.pai-crm-avatar{width:28px;height:28px;align-self:center}
+.ch-change>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:12px}
+.ch-change-detail{margin:0;gap:4px}
+.ch-bulk{margin-top:0}.ch-bulk summary{padding:0 0 8px}.ch-bulk .ch-changes{padding:4px 12px}
+.ch-collapse-label{display:none}.ch-bulk[open] .ch-expand-label{display:none}.ch-bulk[open] .ch-collapse-label{display:inline}
+@media(max-width:480px){.ch-change>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* Keep every event in one compact section, with its contact changes beneath it. */
+.ch-summary{margin-bottom:16px}.ch-day{padding:0!important;background:none!important;margin:0 0 12px!important}
+.ch-event{padding:16px;margin-bottom:12px;border:1px solid var(--border)!important;border-radius:12px;background:var(--surface)}
+.ch-event-body>header{margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--hair);justify-content:space-between}
+.ch-event-body>header>div{display:block}.ch-event-body>header time:before{content:none}.ch-source{margin-top:2px}
+.ch-changes,.ch-bulk .ch-changes{padding:0;background:transparent}
+.ch-change{padding:8px 0;align-items:center}.ch-change:first-child{padding-top:0}.ch-change:last-child{padding-bottom:0}
+.ch-change+.ch-change{border:0;margin-top:4px}
+.ch-change>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ch-change-detail{justify-content:flex-end;font-size:11.5px}.ch-change-detail:has(.ch-role){flex-basis:100%;justify-content:flex-start;margin-top:-8px}
+@media(max-width:480px){.ch-change>div{display:flex;gap:6px}.ch-change-detail{justify-content:flex-start}}
+/* Quiet board scrollbars reveal without shifting column or card geometry. */
+html body .pai-v3-kanban.pai-v4-kanban,html body #app .pai-crm-lane-cards{scrollbar-width:thin;scrollbar-color:transparent transparent}
+html body .pai-v3-kanban.pai-v4-kanban:hover,html body .pai-v3-kanban.pai-v4-kanban:focus-within,html body #app .pai-crm-lane-cards:hover,html body #app .pai-crm-lane-cards:focus-within{scrollbar-color:color-mix(in srgb,var(--text3) 32%,transparent) transparent}
+html body .pai-v3-kanban.pai-v4-kanban::-webkit-scrollbar,html body #app .pai-crm-lane-cards::-webkit-scrollbar{width:5px;height:5px}
+html body .pai-v3-kanban.pai-v4-kanban::-webkit-scrollbar-track,html body #app .pai-crm-lane-cards::-webkit-scrollbar-track{background:transparent;border:0}
+html body .pai-v3-kanban.pai-v4-kanban::-webkit-scrollbar-thumb,html body #app .pai-crm-lane-cards::-webkit-scrollbar-thumb{background:transparent;border:0;border-radius:999px}
+html body .pai-v3-kanban.pai-v4-kanban:hover::-webkit-scrollbar-thumb,html body .pai-v3-kanban.pai-v4-kanban:focus-within::-webkit-scrollbar-thumb,html body #app .pai-crm-lane-cards:hover::-webkit-scrollbar-thumb,html body #app .pai-crm-lane-cards:focus-within::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--text3) 32%,transparent)}
+
+/* Map header: identity/actions first; supporting status has its own lane. */
+html body .oc-workspace .pai-crm-map-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:16px!important;border:0!important}
+html body .oc-workspace .pai-crm-map-head h2{font-size:13px!important;line-height:20px!important;font-weight:700!important}
+html body .oc-workspace .pai-crm-map-head p{font-size:12px!important;line-height:18px!important;font-weight:600!important;margin-top:4px!important}
+html body .oc-workspace .pai-crm-map-actions{display:flex!important;gap:8px!important;flex-shrink:0;align-items:center}
+.oc-map-status{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 16px 12px}
+.oc-map-status .pai-crm-map-count{padding:0!important;background:transparent!important;font-size:11.5px!important;font-weight:600!important;color:var(--text2)}
+.oc-map-status .pai-crm-map-key{display:flex;gap:12px!important;align-items:center}
+html body .oc-map-status .pai-crm-map-key>.pill{background:transparent!important;border:0!important;padding:0!important;color:var(--text3)!important;font-size:11px!important;font-weight:600!important;display:inline-flex;align-items:center;gap:5px}
+html body .oc-map-status .pai-crm-map-key i{display:inline-block!important;width:5px!important;height:5px!important;border-radius:50%}
+@media(max-width:800px){html body .oc-workspace .pai-crm-map-head{flex-wrap:wrap}.oc-map-status{justify-content:flex-start}}
+/* Cohesive committee matrix with predictable cell geometry. */
+html body .oc-workspace .pai-crm-grid{grid-template-columns:96px repeat(6,minmax(190px,1fr))!important;background:var(--surface)!important}
+html body .oc-workspace .pai-crm-grid-head{padding:12px!important;background:var(--surface2)!important;min-height:56px;box-sizing:border-box;color:var(--text2)!important}
+html body .oc-workspace .pai-crm-grid-head strong{font-size:11.5px!important;font-weight:700!important;line-height:18px}
+html body .oc-workspace .pai-crm-grid-head small{font-size:10px!important;font-weight:600!important;line-height:16px}
+html body .oc-workspace .pai-crm-grid-label{padding:16px 12px!important;font-size:11.5px!important;font-weight:700!important;background:var(--surface2)!important}
+html body .oc-workspace .pai-crm-grid-cell{min-height:92px!important;padding:12px!important;background:var(--surface)!important;min-width:0;text-align:left}
+html body .oc-workspace .pai-crm-grid-cell:hover{background:var(--surface2)!important}
+html body .oc-workspace .pai-crm-assigned{display:grid!important;grid-template-columns:28px minmax(0,1fr) 5px!important;gap:8px!important;align-items:center;width:100%;min-width:0}
+html body .oc-workspace .pai-crm-assigned>span:not(.pai-crm-avatar){min-width:0;overflow:hidden}
+html body .oc-workspace .pai-crm-assigned strong{font-size:12px!important;font-weight:700!important;color:var(--ink)!important;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .oc-workspace .pai-crm-assigned small{font-size:11px!important;font-weight:500!important;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .oc-workspace .pai-crm-grid-gap{width:100%;box-sizing:border-box;min-width:0;padding:8px!important;gap:8px!important;background:transparent!important;border:0!important}
+html body .oc-workspace .pai-crm-grid-gap>span:last-child{min-width:0}
+html body .oc-workspace .pai-crm-grid-gap strong{font-size:11px!important;font-weight:600!important;white-space:normal!important;line-height:16px!important}
+html body .oc-workspace .pai-crm-grid-gap small{font-size:10.5px!important;line-height:16px!important}
+/* Relationship workspace: controls belong to the results panel. */
+html body .rel-unified-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 16px 12px}
+html body .rel-unified-controls .pai-search{width:260px;height:32px!important}
+html body .rel-unified-controls #ph-trigger{height:32px!important;border:1px solid var(--border);border-radius:8px;padding:0 12px;background:var(--surface)}
+html body .rel-unified-controls .pai-rel-colleagues{margin-left:auto;height:32px!important}
+html body .pai-rel-network-v2 .pai-rel-network-head{padding:16px!important;align-items:center!important}
+html body .pai-rel-network-v2 .aca-toolbar{margin:0!important;padding:0 0 12px!important;min-height:28px!important}
+html body .pai-rel-network-v2 .pai-context-contact{display:grid!important;grid-template-columns:52px minmax(0,1fr) auto!important;gap:8px 10px!important;padding:16px!important;align-items:start!important}
+html body .pai-rel-network-v2 .rel-card-leading{display:flex;gap:8px;align-items:center;grid-row:1;grid-column:1}
+html body .pai-rel-network-v2 .rel-card-leading .pai-context-avatar{width:28px!important;height:28px!important;margin:0!important}
+html body .pai-rel-network-v2 .pai-context-identity{grid-row:1!important;grid-column:2!important;min-width:0}
+html body .pai-rel-network-v2 .pai-context-actions{grid-row:1!important;grid-column:3!important;position:static!important}
+html body .pai-rel-network-v2 .pai-context-path{grid-column:1/-1!important;grid-row:2!important;margin-top:4px!important}
+
+/* Contact workspace alignment: one inset, stable result columns. */
+html body .oc-discovery-body{display:flex;gap:16px;padding:16px;align-items:flex-start}
+html body .oc-discovery-body>.pai2-people-grid{flex:1;min-width:0;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body .oc-discovery-body:has(.ph-rail)>.pai2-people-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body .org-contained-controls{padding:0 16px 16px;margin:0;flex-wrap:wrap}
+html body .pai-rel-network-v2{padding:16px!important}
+html body .pai-rel-network-v2 .pai-rel-network-head{padding:0!important;margin:0 0 16px!important}
+html body .rel-unified-controls{padding:0!important;margin:0 0 12px!important}
+html body .pai-rel-network-v2 .pai-rel-results{padding:0!important;margin:0!important}
+html body .pai-rel-network-v2 .aca-toolbar{padding:0!important;margin:0 0 12px!important}
+html body .pai-rel-network-v2 .pai-rel-cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+html body .pai-rel-network-v2 .pai-context-contact{min-width:0}
+html body .pai-rel-network-v2 .pai-pagination{padding:16px 0 0!important}
+@media(max-width:1100px){html body .pai-rel-network-v2 .pai-rel-cards,html body .oc-discovery-body>.pai2-people-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body .oc-discovery-body:has(.ph-rail)>.pai2-people-grid{grid-template-columns:1fr!important}}
+@media(max-width:700px){html body .pai-rel-network-v2 .pai-rel-cards,html body .oc-discovery-body>.pai2-people-grid{grid-template-columns:1fr!important}html body .oc-discovery-body{flex-direction:column}html body .oc-discovery-body>.pai2-people-grid{width:100%}html body .oc-discovery-body .ph-rail{width:100%;flex-basis:auto;position:static}}
+html body .pai-rel-network-v2{gap:0!important}
+html body .pai-rel-network-v2 .pai-rel-results{gap:0!important}
+
+html body .pai-org-table-head:has(.org-contained-controls){display:flex;align-items:center;gap:16px;flex-wrap:wrap}html body .org-contained-controls{padding:0;margin:0;flex:1;justify-content:flex-end}html body .org-contained-controls .sp{flex:0}
+
+html body .committee-insights{margin-bottom:16px;padding:16px!important}
+.committee-insights header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.committee-insights h3{font-size:13px;font-weight:700;margin:0}
+.committee-insights header p,.committee-insights small{font-size:11px;color:var(--text3);margin:3px 0 0}
+.committee-insights-actions{display:flex;gap:8px;margin-left:auto}
+.committee-insights-body{padding-top:12px;font-size:12px;line-height:1.65;color:var(--text2)}
+.committee-insights-body p{margin:0 0 8px}.committee-insights-body strong{color:var(--ink);font-weight:700;margin-right:6px}
+html body #app .committee-insights-icon .ag-colored-glyph{--ag-glyph:#7655d6;width:36px;height:36px;display:grid;place-items:center}
+.pai-tech-flat .pai-v3-toolbar{flex-wrap:wrap}.pai-tech-flat .tech-refresh{margin-left:auto}
+
+/* CRM and potential opportunity contacts share the approved People & Hiring card atoms.
+   The map action and opportunity-specific department/location remain intact. */
+html body #app .oc-workspace .pai-crm-people-card{
+  grid-template-columns:28px minmax(0,1fr) auto;
+  column-gap:10px;
+  padding:16px 16px 16px 40px!important;
+  border-radius:12px;
+}
+html body #app .oc-workspace .pai-crm-people-card>.cbox{top:16px;left:16px}
+html body #app .oc-workspace .pai-crm-people-card>.pai-avatar{
+  width:28px;height:28px;border:0;outline:0;
+}
+html body #app .oc-workspace .pai-crm-card-copy .pai-contact-title{
+  font:var(--gs-cell-font)!important;color:var(--text2)!important;
+}
+html body #app .oc-workspace .pai-crm-card-chips{gap:6px;margin-top:8px}
+html body #app .oc-workspace .pai-crm-card-chips .pai-badge.green{
+  background:var(--pos-soft);border-color:var(--pos-line);color:var(--pos);
+}
+
+/* A mapped contact is the same card family as the discovery cards below it.
+   Its action lane changes from Add to map to Remove; tags stay interactive. */
+html body #app .oc-workspace .oc-org-person{
+  width:405px;max-width:100%;min-height:132px;
+  grid-template-columns:28px minmax(0,1fr) 24px;
+  column-gap:10px;row-gap:8px;
+  padding:16px 16px 16px 40px;
+  border-radius:12px;
+}
+html body #app .oc-workspace .oc-org-person>.pai-crm-avatar{
+  width:28px;height:28px;border:0;outline:0;
+}
+html body #app .oc-workspace .oc-org-person .pai-link{
+  font:700 12.75px/1.45 var(--gs-font)!important;
+}
+html body #app .oc-workspace .oc-org-person small{
+  font:var(--gs-cell-font);color:var(--text2);
+}
+html body #app .oc-workspace .oc-org-person>.oc-org-card-meta{
+  grid-column:2/-1;display:flex;justify-content:flex-start;align-items:center;
+  flex-wrap:wrap;gap:6px;padding:0;margin-top:8px;
+}
+html body #app .oc-workspace .oc-org-card-meta>.pai-badge{
+  font:800 10.5px/15.225px var(--gs-font)!important;
+  padding:2px 8px!important;background:var(--soft)!important;
+  border:1px solid var(--hair);border-radius:99px;color:var(--text2)!important;
+}
+html body #app .oc-workspace .oc-org-card-meta>.oc-tag{
+  height:22px;padding:0 8px;border-radius:99px;
+}

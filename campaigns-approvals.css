@@ -1,0 +1,274 @@
+/* Host layout and campaign controls. The contact rail, reader and companion use Prospects CSS. */
+#campaigns .cp-main:has(>.cp-shared-message-host){padding:0;display:flex;flex-direction:column;overflow:hidden}
+#campaigns .cp-shared-message-host{display:flex;flex:1;min-height:0;min-width:0;container-type:inline-size}
+#campaigns .cp-contact-message-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 12px 24px 0;
+}
+#campaigns .cp-contact-message-heading h2 {
+  font-size: 14px;
+  font-weight: 700;
+}
+#sprouts-message-flow.mg-campaign-inline{position:relative;inset:auto;z-index:auto;flex:1;min-height:0}
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-filters .seg{display:flex;width:100%}
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-filters .seg button{display:flex;flex:1;justify-content:center;align-items:center;gap:6px}
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-filters .seg button span{color:var(--text3);font-size:10.75px}
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-filters .cp-field{margin:0;min-width:0}
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-footer{padding:10px 16px;border-top:1px solid var(--border);background:var(--surface);display:flex}
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-footer button{width:100%;justify-content:center}
+#sprouts-message-flow.mg-campaign-inline .cp-mail-actions{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 16px;border-top:1px solid var(--border);background:var(--surface);flex:none;flex-wrap:wrap}
+#sprouts-message-flow.mg-campaign-inline .pm-inbox-shell .cp-mail-person{flex-wrap:wrap;gap:12px}
+#sprouts-message-flow.mg-campaign-inline .pm-recipient-actions{max-width:100%;flex-wrap:wrap;gap:4px;margin-left:0}
+#sprouts-message-flow.mg-campaign-inline .pm-recipient-actions [data-cp]{border-color:transparent;background:transparent;color:var(--text2)}
+#sprouts-message-flow.mg-campaign-inline .pm-recipient-actions [data-cp]:hover{background:var(--softer);color:var(--text)}
+#sprouts-message-flow.mg-campaign-inline .cp-message-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;flex:none;gap:8px 16px;padding:12px 32px;border-block:1px solid var(--border)}
+#sprouts-message-flow.mg-campaign-inline .pm-inbox-shell .cp-message-toolbar .cp-draft-navigation{min-width:0;max-width:100%;padding:0;border:0}
+#sprouts-message-flow.mg-campaign-inline .cp-mail-actions .cp-actions{margin-left:auto;flex-wrap:wrap}
+#sprouts-message-flow.mg-campaign-inline .cp-mail-actions small{font-size:11px;color:var(--text3)}
+#sprouts-message-flow.mg-campaign-inline .cp-approved-label{display:flex;align-items:center;gap:6px;color:var(--pos);font-size:12px;font-weight:650}
+#sprouts-message-flow.mg-campaign-inline .cp-message-step-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px 14px;margin-block-end:12px}
+#sprouts-message-flow.mg-campaign-inline .cp-message-step-controls:empty{display:none}
+#sprouts-message-flow.mg-campaign-inline .cp-message-step-controls>.cp-field{margin:0;min-width:0;flex:0 1 300px}
+#sprouts-message-flow.mg-campaign-inline .cp-message-step-controls>.cp-note{margin:0;flex-basis:100%}
+#sprouts-message-flow.mg-campaign-inline .cp-mail-empty{justify-content:center;align-items:center}
+#sprouts-message-flow.mg-campaign-inline .cp-mail-empty .cp-empty{max-width:360px}
+@container (900px <= width <= 1100px){
+  #sprouts-message-flow.mg-campaign-inline .with-companion .cp-approval-queue{display:flex}
+  #sprouts-message-flow.mg-campaign-inline .with-companion .cp-approval-inbox{grid-template-columns:224px minmax(0,1fr)}
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-shell>.pm-companion-stack{width:300px;flex-basis:300px}
+}
+@container (width < 900px){
+  #sprouts-message-flow.mg-campaign-inline .with-companion .cp-approval-queue{display:none}
+  #sprouts-message-flow.mg-campaign-inline .with-companion .cp-approval-inbox{grid-template-columns:minmax(0,1fr)}
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-shell>.pm-companion-stack{width:min(340px,45cqi);flex-basis:min(340px,45cqi)}
+}
+@container (max-width:740px){
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-workspace{padding:10px}
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-shell>.cp-approval-inbox{grid-template-columns:minmax(166px,32%) minmax(0,1fr)}
+  #sprouts-message-flow.mg-campaign-inline .with-companion .cp-approval-inbox{display:none}
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-shell>.pm-companion-stack{width:100%;flex-basis:100%;height:100%;min-height:0;border:0}
+  #sprouts-message-flow.mg-campaign-inline .cp-mail-person{padding:14px 16px;flex-wrap:wrap}
+  #sprouts-message-flow.mg-campaign-inline .cp-mail-scroll,#sprouts-message-flow.mg-campaign-inline .cp-message-toolbar{padding-inline:16px}
+}
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-person-copy small.cp-contact-enrichment{display:block;white-space:normal}
+#sprouts-message-flow.mg-campaign-inline .cp-mail-identity small.cp-contact-enrichment{font-size:11px;color:var(--text2)}
+@container (max-width:450px) {
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-shell>.cp-approval-inbox {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto minmax(0,1fr);
+  }
+  #sprouts-message-flow.mg-campaign-inline .cp-approval-queue {
+    max-height: 180px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-shell .cp-inbox-heading,
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-shell .cp-inbox-filters {
+    padding: 8px 12px;
+  }
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-shell .cp-inbox-filters {
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    align-items: end;
+    gap: 8px;
+  }
+  #sprouts-message-flow.mg-campaign-inline .cp-inbox-filters .seg {
+    grid-column: 1 / -1;
+  }
+  #sprouts-message-flow.mg-campaign-inline .pm-inbox-shell .cp-inbox-list {
+    display: flex;
+    min-height: 44px;
+    overflow-x: auto;
+    scrollbar-gutter: auto;
+  }
+  #sprouts-message-flow.mg-campaign-inline .cp-inbox-person {
+    width: auto;
+    flex: none;
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+  #sprouts-message-flow.mg-campaign-inline .cp-inbox-person-copy > :not(.pm-person-name) {
+    display: none;
+  }
+}
+
+/* A composite search field has one focus boundary. */
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-filters .psearch:focus-within {
+  border-color: var(--border-strong);
+}
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-filters .psearch:has([data-contact-search]:focus-visible) {
+  border-color: var(--accent);
+}
+#sprouts-message-flow.mg-campaign-inline .cp-inbox-filters [data-contact-search]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* The draft bar identifies edit mode. Keep the text surface calm and show which field has focus. */
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .is-editing .pm-reader-copy {
+  border-color: var(--border);
+  box-shadow: none;
+}
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .is-editing .pm-reader-copy:focus-within {
+  border-color: var(--text3);
+}
+/* The rich email pane supplies its own border. The reader wrapper only lays it out. */
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .is-editing .pm-reader-copy:has(> [data-message-editor]) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: auto;
+}
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .mg-call-sections {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 16px;
+}
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .mg-call-sections p:empty:not([contenteditable]) {
+  display: none;
+}
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .mg-call-sections [contenteditable]:empty {
+  min-height: 1lh;
+}
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .mg-call-sections [contenteditable]:focus {
+  background: var(--softer);
+  box-shadow: none;
+}
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .mg-call-sections [contenteditable]:focus-visible {
+  outline: 1px solid var(--text3);
+  outline-offset: 3px;
+}
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .pm-message-title[contenteditable] {
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+#sprouts-message-flow.mg-campaign-inline .pm-sequence-message .pm-message-title[contenteditable]:focus {
+  border-color: var(--text3);
+}
+
+/* Draft actions take the place of approval actions while a draft is open. */
+#sprouts-message-flow.mg-campaign-inline .cp-draft-edit-bar {
+  background: var(--softer);
+}
+#sprouts-message-flow.mg-campaign-inline .cp-draft-edit-context {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+#sprouts-message-flow.mg-campaign-inline .cp-draft-edit-context strong {
+  font-size: 12px;
+  font-weight: 700;
+}
+#sprouts-message-flow.mg-campaign-inline .cp-draft-locate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-ink);
+  text-align: start;
+  font: 600 11.5px/18px Manrope, sans-serif;
+  cursor: pointer;
+}
+#sprouts-message-flow.mg-campaign-inline .cp-draft-locate:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#sprouts-message-flow.mg-campaign-inline .cp-draft-locate > span {
+  overflow-wrap: anywhere;
+}
+#sprouts-message-flow.mg-campaign-inline .cp-draft-locate .ic {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* Match the Add to Segment frame and use the contact-and-step row as the task content. */
+#campaigns .cp-dialog.cp-draft-navigation-dialog {
+  width: min(480px, 94vw);
+  border-radius: 16px;
+}
+#campaigns .cp-draft-navigation-dialog .cp-dialog-head {
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px 0;
+  border-bottom: 0;
+}
+#campaigns .cp-draft-navigation-dialog .cp-dialog-head h2 {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 21px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+#campaigns .cp-draft-navigation-dialog .cp-dialog-head > .cp-icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+#campaigns .cp-draft-navigation-dialog .cp-dialog-body {
+  display: grid;
+  gap: 12px;
+  padding: 14px 18px;
+}
+#campaigns .cp-draft-navigation-dialog :is(.mo-lead, .cp-error) {
+  margin: 0;
+}
+#campaigns .cp-draft-modal-context {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctl);
+  background: var(--softer);
+}
+#campaigns .cp-draft-modal-person {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#campaigns .cp-draft-modal-context > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#campaigns .cp-draft-modal-context strong {font-size: 13px; font-weight: 700; line-height: 18px;}
+#campaigns .cp-draft-modal-context > div > span {color: var(--text2); font-size: 12px; line-height: 18px;}
+#campaigns .cp-draft-navigation-dialog .cp-dialog-foot {
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px 16px;
+}
+#campaigns .cp-draft-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+#campaigns .cp-draft-navigation-dialog [data-cp="leave-message-draft"] {
+  padding-inline: 8px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--neg);
+}
+#campaigns .cp-draft-navigation-dialog [data-cp="leave-message-draft"]:hover {
+  background: var(--neg-soft);
+}
+@media (max-width: 420px) {
+  #campaigns .cp-draft-modal-actions {width: 100%;}
+}
+@media (prefers-reduced-motion: no-preference) {
+  #campaigns .cp-draft-navigation-dialog[open] {
+    animation: cp-delete-enter var(--motion-standard,240ms) var(--ease-out);
+  }
+  #campaigns .cp-draft-navigation-dialog[open]::backdrop {
+    animation: cp-delete-overlay var(--motion-standard,240ms) var(--ease-out);
+  }
+}

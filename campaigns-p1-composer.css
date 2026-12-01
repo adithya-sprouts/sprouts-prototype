@@ -1,0 +1,121 @@
+/* Campaign step authoring uses the existing inspector and message surface tokens. */
+#campaigns .cp-p1-compose {
+  display:grid;
+  align-content:start;
+  gap:12px;
+  min-width:0;
+  margin:0;
+}
+#campaigns .cp-p1-compose [hidden] {display:none}
+#campaigns .cp-p1-compose .cp-field {min-width:0;margin:0}
+#campaigns .cp-p1-compose textarea.cp-input {height:auto;resize:vertical;min-height:84px;background:var(--surface)}
+#campaigns .cp-p1-compose textarea.cp-p1-message {min-height:120px;line-height:1.55}
+#campaigns .cp-p1-compose :is(input.cp-input,textarea.cp-input):focus {
+  outline:0;
+  box-shadow:none;
+  border-color:var(--border-strong);
+}
+#campaigns .cp-p1-compose :is(input.cp-input,textarea.cp-input):focus-visible {
+  background:var(--softer);
+}
+#campaigns .cp-p1-compose .cp-actions {flex-wrap:wrap;min-width:0}
+#campaigns .cp-p1-compose .cp-field>span.cp-muted {font-size:11px;font-weight:500}
+#campaigns .cp-p1-variant-panes,
+#campaigns .cp-p1-variant-pane,
+#campaigns .cp-p1-write,
+#campaigns .cp-p1-tool-panel {display:grid;min-width:0;gap:10px}
+#campaigns .cp-p1-variant-switch:not(:has([data-p1-variants]:not([hidden]))) {display:none}
+#campaigns .cp-p1-variant-switch .seg {width:max-content;max-width:100%}
+#campaigns .cp-p1-variant-pane .cp-email-message-editor {gap:9px}
+#campaigns .cp-p1-variant-pane .cp-signature-content {min-height:164px}
+#campaigns .cp-p1-envelope {position:relative}
+#campaigns .cp-p1-compose details.cp-p1-recipients {padding:0;border:0}
+#campaigns .cp-p1-recipients>summary {
+  position:absolute;
+  inset-block-start:-3px;
+  inset-inline-end:0;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  color:var(--text2);
+  font-size:11px;
+  font-weight:700;
+}
+#campaigns .cp-p1-recipients>summary:hover {color:var(--ink)}
+#campaigns .cp-p1-recipients>summary>.ic {width:12px;height:12px;margin:0;transform:none}
+#campaigns .cp-p1-recipients[open]>summary>.ic {transform:rotate(180deg)}
+#campaigns .cp-p1-recipients-fields {display:grid;gap:8px;margin-top:8px}
+#campaigns .cp-p1-write>.cp-actions>.btn {
+  min-height:28px;
+  border-color:transparent;
+  background:transparent;
+  box-shadow:none;
+  padding-inline:8px;
+}
+#campaigns .cp-p1-write>.cp-actions>.btn:hover {background:var(--soft)}
+#campaigns .cp-p1-write [data-cp=preview-step] {margin-inline-start:auto;color:var(--text2)}
+#campaigns .cp-p1-compose details.cp-signature-view-menu {border:0;padding:0}
+#campaigns .cp-p1-write .btn[aria-expanded=true],
+#campaigns .cp-p1-topics .btn[aria-pressed=true] {
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+}
+#campaigns .cp-p1-tool-panel {
+  overflow-wrap:anywhere;
+  border:1px solid var(--border);
+  border-radius:var(--r-ctl);
+  background:var(--surface);
+  padding:12px;
+}
+#campaigns .cp-p1-tool-panel>.cp-actions:last-child {justify-content:flex-end}
+#campaigns .cp-p1-tool-panel p {margin:0}
+#campaigns .cp-p1-suggest-copy {
+  min-width:0;
+  padding:10px 12px;
+  border-radius:var(--r-ctl);
+  background:var(--softer);
+  color:var(--ink);
+  white-space:pre-wrap;
+  font-size:13px;
+  line-height:1.55;
+}
+#campaigns .cp-p1-note-row,
+#campaigns .cp-p1-hint,
+#campaigns .cp-p1-call-route {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+#campaigns .cp-p1-note-row>.cp-icon {flex:none}
+#campaigns .cp-p1-hint {margin:0}
+#campaigns .cp-p1-hint>.ic,
+#campaigns .cp-p1-call-route>.ic {flex:none}
+#campaigns .cp-p1-call-route {align-items:flex-start;margin:0}
+#campaigns .cp-p1-call-route p {margin:3px 0}
+#campaigns .cp-p1-call-route small {color:var(--text2)}
+#campaigns .cp-p1-option-block {display:grid;gap:10px;border-top:1px solid var(--hair);padding-top:10px}
+#campaigns .cp-p1-option-block h4 {margin:0;font-size:12px;font-weight:700}
+#campaigns .cp-p1-option-block p {margin:0}
+#campaigns .cp-p1-inline {justify-self:start}
+#campaigns .cp-p1-form-note {margin:0}
+#campaigns .cp-p1-form-note:empty,
+#campaigns .cp-p1-attachments:empty {display:none}
+#campaigns .cp-p1-attachments {display:grid;gap:4px;min-width:0}
+#campaigns .cp-p1-attachment {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  gap:8px;
+  padding:5px 8px 5px 12px;
+  border:1px solid var(--border);
+  border-radius:var(--r-ctl);
+  background:var(--softer);
+}
+#campaigns .cp-p1-attachment>span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#campaigns .cp-preview-attachments {
+  margin:0;
+  padding-inline-start:18px;
+  color:var(--text2);
+  overflow-wrap:anywhere;
+}

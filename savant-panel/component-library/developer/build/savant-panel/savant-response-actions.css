@@ -1,0 +1,34 @@
+/* Quiet response utilities; selection is local to each message. */
+.savant-response-actions{display:flex;align-items:center;gap:3px;margin-top:10px;height:26px;color:#85858b}
+.savant-response-actions button{position:relative;display:grid;place-items:center;width:26px;height:26px;padding:5px;border:0;border-radius:7px;background:transparent;color:inherit;cursor:pointer;transition:background 150ms,color 150ms,transform 180ms cubic-bezier(.2,.8,.2,1)}
+.savant-response-actions svg{width:14px;height:14px;stroke-width:1.6;pointer-events:none}
+.savant-response-actions button:hover{background:#eeeef0;color:#30343c}
+.savant-response-actions button:active{transform:scale(.9)}
+.savant-response-actions button[aria-pressed=true]{background:#eeeeef;color:#313842}
+.savant-response-actions button[aria-pressed=true] svg{fill:#31384218}
+.savant-response-actions button:focus:not(:focus-visible){outline:none}
+.savant-response-actions button:focus-visible{outline:2px solid #476ce0;outline-offset:2px}
+.savant-response-actions button:disabled{opacity:.35;cursor:default}
+.studio-message-streaming .savant-response-actions{visibility:hidden;pointer-events:none}
+.savant-response-actions .panel-reply-action{margin:0;width:26px;height:26px;padding:5px;opacity:1;min-height:26px}
+.savant-response-copy-fallback{width:100%;max-height:80px;margin-top:8px;font:inherit;font-size:12px;border:1px solid #ddd;border-radius:6px;padding:8px}
+
+/* Sent context returns to its source inside this chat, without scrolling the workspace. */
+.panel-sent-reply button{display:block;width:100%;margin:0;padding:0;border:0;background:transparent;text-align:left;color:inherit;font:inherit;white-space:inherit;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.panel-sent-reply button:hover{color:var(--sv-accent,var(--accent))}
+.panel-sent-reply button:focus-visible{outline:2px solid var(--sv-accent,var(--accent));outline-offset:-2px;border-radius:3px}
+.topbar-message:focus{outline:none}
+.topbar-message:focus-visible{outline:2px solid var(--sv-accent,var(--accent));outline-offset:4px;border-radius:var(--sv-radius,9px)}
+.savant-selection-reply{position:fixed;z-index:1000;display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:4px 8px;border:1px solid var(--sv-border,var(--border));border-radius:var(--sv-radius,9px);background:var(--sv-surface,var(--surface));box-shadow:0 3px 12px #16181d14;color:var(--sv-secondary,var(--text2));font:600 12px/18px var(--sv-font,var(--font));white-space:nowrap;cursor:pointer}
+.savant-selection-reply[hidden]{display:none}
+.savant-selection-reply svg{width:14px;height:14px;flex:none}
+.savant-selection-reply:hover{background:var(--sv-hover,var(--soft));color:var(--sv-ink,var(--ink))}
+.savant-selection-reply:focus-visible{outline:2px solid var(--sv-accent,var(--accent));outline-offset:2px}
+
+#input-component .input-reply{height:40px}
+.input-reply-copy{display:flex;flex:1;min-width:0;flex-direction:column}
+.input-reply-label{color:var(--sv-secondary,var(--text2));font:600 11px/14px var(--sv-font,var(--font))}
+.input-reply-copy .input-reply-preview{display:block;flex:none;font:600 12px/16px var(--sv-font,var(--font));color:var(--sv-muted,var(--text3))}
+
+/* A clearer return arrow, with the existing response action hit area. */
+.savant-response-actions .panel-reply-action svg{width:16px;height:16px;stroke-width:2}

@@ -1,0 +1,55 @@
+/* Campaign refinements reuse the Global Search control, color and type tokens. */
+.cp-type-menu{padding:6px;min-width:240px;color:var(--ink);font:inherit}
+.cp-type-menu-head,.cp-type-menu-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 8px;font-size:12px}
+.cp-type-menu-head strong{font-weight:600}
+.cp-type-menu-footer{border-top:1px solid var(--border);margin-top:6px;color:var(--text3)}
+.cp-type-option{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:var(--r-ctl);cursor:pointer;font-size:12px}
+.cp-type-option:hover,.cp-type-option:focus-within{background:var(--hover)}
+.cp-type-option input{width:15px;height:15px;margin:0;accent-color:var(--accent)}
+.cp-type-option small{margin-left:auto;color:var(--text3);font-size:11px;font-variant-numeric:tabular-nums}
+#campaigns .cp-review-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+#campaigns .cp-review-tools .seg{flex-shrink:0}
+#campaigns .cp-message-reading{white-space:pre-wrap;min-height:260px;font-size:13px;line-height:24px;padding:6px 0;color:var(--ink);overflow-wrap:anywhere}
+#campaigns .cp-inbox-person,#campaigns .cp-draft-navigation button{transition:background-color 120ms ease,color 120ms ease,box-shadow 120ms ease}
+#campaigns .cp-inbox-person:active{background:var(--accent-soft)}
+#campaigns .cp-mail-reader:focus-within .cp-mail-person{border-bottom-color:var(--border-strong)}
+#campaigns .cp-word-count{font-size:11px;color:var(--text3);margin-left:auto;font-variant-numeric:tabular-nums}
+#campaigns .cp-enrichment-result{display:grid;gap:12px;padding:16px 0;border-bottom:1px solid var(--border)}
+#campaigns .cp-enrichment-result h3{font-size:13px;font-weight:600;margin:0}
+#campaigns .cp-note.warning .btn{margin-left:8px}
+#campaigns #cpTypeFilter{max-width:290px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container(max-width:620px){#campaigns .cp-review-tools{flex-wrap:wrap}#campaigns .cp-mail-person>.cp-actions{flex-wrap:wrap}#campaigns #cpTypeFilter{max-width:100%}}
+@media(prefers-reduced-motion:reduce){#campaigns .cp-inbox-person,#campaigns .cp-draft-navigation button{transition:none}}
+
+/* Contact details use the shared Prospects field renderer and enrichment controls. */
+#campaigns .cp-email-col .em-cell{max-width:100%}
+#campaigns .cp-email-col .em-mask{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#campaigns .cp-email-col .pill{flex:none}
+#campaigns [data-contact-field]:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#campaigns .cp-audience-data{min-width:0;max-width:calc(100% - 32px)}
+#campaigns .cp-audience-scroll{min-width:0;max-width:100%}
+
+/* Agents step tile dimensions and family treatment; scoped to funnel stages. */
+.cp-stage-tile[data-family]{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--surface) 65%,var(--stage-bg));color:var(--stage-ink);border:1px solid color-mix(in srgb,var(--stage-ink) 18%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 70%,transparent),0 1px 2px color-mix(in srgb,var(--stage-ink) 8%,transparent)}
+.cp-stage-tile[data-family=discovery]{--stage-bg:var(--ag-discovery-bg,#eaf1ff);--stage-ink:var(--ag-discovery-ink,#365db7)}
+.cp-stage-tile[data-family=enrichment]{--stage-bg:var(--ag-enrichment-bg,#e3f4ef);--stage-ink:var(--ag-enrichment-ink,#247260)}
+.cp-stage-tile[data-family=outreach]{--stage-bg:var(--ag-outreach-bg,#ffebe2);--stage-ink:var(--ag-outreach-ink,#a75532)}
+.cp-stage-tile[data-family=approval]{--stage-bg:var(--ag-approval-bg,#fce7ef);--stage-ink:var(--ag-approval-ink,#a6476d)}
+.cp-stage-tile .ic{width:14px;height:14px}
+#campaigns .cpo-stage-label{align-items:center;gap:8px;min-height:36px}
+:root[data-theme=dark] .cp-stage-tile{background:color-mix(in srgb,var(--stage-bg) 12%,var(--surface));color:color-mix(in srgb,var(--stage-ink) 45%,var(--ink))}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cp-stage-tile{background:color-mix(in srgb,var(--stage-bg) 12%,var(--surface));color:color-mix(in srgb,var(--stage-ink) 45%,var(--ink))}}
+#campaigns .cp-stage-tile>.ic,.cp-stage-editor .cp-stage-tile>.ic{width:14px;height:14px}
+
+#campaigns .cp-field-copy{flex:none;width:22px;height:22px;opacity:0;color:var(--text3)}
+#campaigns [data-contact-field]:hover .cp-field-copy,#campaigns [data-contact-field]:focus-within .cp-field-copy{opacity:1}
+@media(hover:none){#campaigns .cp-field-copy{opacity:1}}
+
+/* Current location and selected sequence context use existing tab/inspector tokens. */
+#campaigns .cp-setup-stages button[aria-current=step]{box-shadow:inset 0 0 0 1px var(--accent-line)}
+#campaigns .cp-setup-stages button[aria-current=step] .cp-stage-number:not(.is-complete){border-color:var(--accent-line);color:var(--accent-ink)}
+#campaigns .cp-setup-stages button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#campaigns .cp-selected-context{display:flex;align-items:center;gap:8px;color:var(--text2);font-size:11px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#campaigns .cp-selected-context>.ic{flex:none;color:var(--accent-ink)}
+#campaigns .cp-workbench .cp-editor-head h2{font-size:12px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
+#campaigns .cp-canvas-node[aria-current=true] .cp-step-copy>strong{color:var(--accent-ink)}

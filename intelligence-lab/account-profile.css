@@ -1,0 +1,208 @@
+/* Company/Profile only. Starfish panel, row, disclosure and detail roles.
+   Existing nodes and callbacks are retained; no other workspace is restyled. */
+.account-profile .pai-body-inner{display:flex!important;flex-direction:column;gap:20px}
+.account-profile .profile-provenance{font-size:11px;line-height:18px;color:var(--text2);margin:0}
+.account-profile .profile-panel{padding:0;overflow:hidden;margin:0!important}
+.account-profile .profile-panel-head,
+.account-profile .pai2-intent-head,
+.account-profile .pai2-office-head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;box-sizing:border-box;padding:20px;margin:0!important;border-bottom:0;background:var(--softer)}
+.account-profile .pai-section-heading-icon{background:var(--accent-soft)!important;color:var(--accent-ink)!important;border-color:var(--accent-line)!important}
+.account-profile .pai2-section-head:not(.profile-panel-head){margin:0!important}
+.account-profile .profile-panel-head h2,
+.account-profile .pai2-intent-head h2,
+.account-profile .pai2-office-head h2,
+.account-profile .pai2-section-head h2{font-size:14px!important;line-height:20px!important;font-weight:700!important;letter-spacing:0!important;margin:0}
+.account-profile .profile-panel-head h2 .ic{width:16px;height:16px}
+.account-profile .profile-panel-head .pai-link{padding:0;border:0;background:transparent;white-space:nowrap}
+.account-profile .pai-company-priority{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 20px;border-top:1px solid var(--border)}
+.account-profile .pai-company-priority:first-of-type{border-top:0}
+.account-profile .pai-company-priority-index{background:var(--accent-soft);border:0;border-radius:8px;padding:4px;font-size:11px;color:var(--accent-ink);height:28px;box-sizing:border-box;display:grid;place-items:center}
+.account-profile :is(.pai-company-priority-copy h3,.pai2-intent-topic strong,.pai-person-row strong,.pai-route-row strong,.pai2-product-row strong,.pai2-changelog-row strong){font:700 12.75px/1.45 var(--gs-font)!important;letter-spacing:0!important}
+.account-profile .pai-company-priority-copy p{margin:4px 0 8px}
+.account-profile .pai-company-priority-actions{display:flex;align-items:center;gap:12px;grid-column:2}
+.account-profile .pai2-intent-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0 20px}
+.account-profile .pai2-intent-topic{display:grid;grid-template-columns:minmax(0,1fr) 32px 32px;gap:12px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;padding:14px 0;min-width:0;box-shadow:none;text-align:left}
+.account-profile .pai2-intent-topic:nth-child(odd){margin-right:24px}
+.account-profile .pai2-intent-topic:nth-last-child(-n+2){border-bottom:0}
+.account-profile .pai2-company-two{display:grid;grid-template-columns:1fr 1fr;gap:20px!important;margin:0}
+.account-profile .pai2-company-two>div{min-width:0}
+.account-profile .pai2-contact-routes{grid-template-rows:none;grid-auto-rows:max-content;align-content:start}
+.account-profile .pai-person-row,.account-profile .pai-route-row{padding:16px 20px;gap:10px;min-height:64px}
+.account-profile .pai-route-row .company-contact-copy{min-width:0;flex:1}
+.account-profile .pai-route-row .company-contact-copy small{overflow-wrap:anywhere}
+.account-profile .company-contact-custom{grid-template-columns:32px minmax(0,1fr) auto!important}
+.account-profile .company-contact-custom .pai-route-icon{background:var(--accent-soft);color:var(--accent)}
+.account-profile .company-contact-actions{display:flex;align-items:center;gap:6px}
+.account-profile .company-contact-actions .pai-route-action{width:28px;height:28px;display:grid;place-items:center;cursor:pointer}
+.account-profile .company-contact-actions .pai-route-action:hover{background:var(--accent-soft);color:var(--accent)}
+.account-profile .company-contact-actions .ic{width:14px;height:14px}
+.account-profile .company-contact-extra-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;font:var(--gs-control-font)}
+.account-profile .company-contact-extra-links a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+.account-profile .pai-person-row img{width:28px;height:28px}
+.account-profile .pai2-products-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0}
+.account-profile .pai2-product-row{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 20px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:none;box-shadow:none}
+.account-profile .pai2-product-row:nth-last-child(-n+2){border-bottom:0}
+.account-profile .pai2-bottom-three{gap:20px;margin:0}
+.account-profile .pai2-mini-panel{padding:20px}
+.account-profile .pai2-mini-panel h3{margin:0 0 16px;font-size:14px!important;font-weight:700!important}
+.account-profile .pai2-changelog-row{padding:12px 20px;min-height:56px!important}
+.account-profile .pai2-changelog-content{border:0!important;padding:0!important}
+/* Office view uses the shared .seg control and table atoms, not a local copy. */
+.account-profile .account-recorded-context{padding:0}
+.account-profile .account-recorded-context summary{display:flex;align-items:center;list-style:none;padding:16px 20px;font-size:14px;font-weight:600;line-height:20px}
+.account-profile .account-recorded-context summary::-webkit-details-marker{display:none}
+.account-profile .account-recorded-context summary:after{content:'+';margin-left:auto;font-size:18px;color:var(--text2)}
+.account-profile .account-recorded-context[open] summary:after{content:'−'}
+.account-profile .account-recorded-context>p,.account-profile .account-recorded-context>.pai2-company-hero-stats{margin:0;padding:12px 20px}
+.account-profile .pai-drawer{width:min(640px,94vw)}
+.account-profile .pai-drawer-head{padding:24px;gap:12px}
+.account-profile .pai-drawer-head h2{font-size:20px!important;font-weight:600!important;line-height:28px!important;letter-spacing:0!important}
+.account-profile .pai-drawer-head p{font-size:12px;line-height:20px}
+.account-profile .pai-drawer-body{padding:24px}
+.account-profile .pai-drawer-section{padding:20px 0}
+.account-profile .pai-drawer-section h3{font-size:14px;line-height:20px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink)}
+.account-profile .pai-drawer-foot{padding:16px 24px;justify-content:flex-end}
+.account-profile .pai-drawer-foot .btn{flex:initial}
+.account-profile .pai-company-record-drawer{width:min(640px,94vw)!important}
+.account-profile .pai-whats-record-head{padding:24px!important}
+.account-profile .pai-whats-record-head h2{font-size:20px!important;font-weight:600!important;line-height:28px!important;letter-spacing:0!important}
+.account-profile .pai-whats-record-body{padding:24px!important;font-size:12px!important;line-height:1.65!important}
+.account-profile .pai-whats-record-label{font-size:14px!important;line-height:20px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)!important}
+.account-profile .pai-whats-record-foot{padding:16px 24px!important;justify-content:flex-end}
+.account-profile .pai-whats-record-foot .btn{flex:initial!important}
+@media(max-width:760px){.account-profile .pai2-company-two,.account-profile .pai2-bottom-three{grid-template-columns:1fr}.account-profile .pai-company-priority{grid-template-columns:24px minmax(0,1fr)}.account-profile .pai-company-priority-actions{grid-column:2}.account-profile .pai2-intent-topics,.account-profile .pai2-products-list{grid-template-columns:1fr}.account-profile .pai2-intent-topic:nth-child(odd){margin:0}.account-profile .pai2-intent-topic:nth-last-child(2),.account-profile .pai2-product-row:nth-last-child(2){border-bottom:1px solid var(--border)}}
+
+/* Approved two-pattern composition pilot. Tokens/control fonts still belong
+   to Global Search; these roles own only the grouping of Profile content. */
+.account-profile :is(.profile-catalogue,.profile-intent)>:is(.profile-panel-head,.pai2-intent-head){background:var(--softer);padding:16px 20px;min-height:60px}
+.account-profile .profile-item-icon{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;color:var(--accent-ink);background:var(--accent-soft)}
+.account-profile .profile-item-icon .ic{width:16px;height:16px;stroke-width:2}
+.account-profile .profile-item-arrow{display:inline-flex;color:var(--accent-ink)}
+.account-profile .profile-item-arrow .ic{width:14px;height:14px}
+.account-profile .profile-catalogue .pai-section-heading-icon{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-line)}
+.account-profile .profile-catalogue .pai2-products-list{padding:16px;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.account-profile .profile-catalogue .pai2-product-row{display:grid;grid-template-columns:28px minmax(0,1fr) 14px;align-items:center;gap:12px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);height:auto;min-height:88px}
+.account-profile .profile-item-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.account-profile .profile-catalogue .pai2-product-row small{text-align:left;font:500 12px/18px var(--gs-font)!important;color:var(--text2)}
+.account-profile .profile-intent .pai2-intent-head h2{display:flex;align-items:center;gap:12px}
+.account-profile .profile-intent .pai2-intent-topics{display:flex;flex-direction:column;padding:0 20px 12px;gap:0!important;margin:0}
+.account-profile .profile-intent-labels,.account-profile .profile-intent .pai2-intent-topic{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,1fr) 80px 14px;gap:20px;align-items:center}
+.account-profile .profile-score{display:flex;align-items:center;gap:12px;min-width:0}
+.account-profile .profile-score-track{height:6px;flex:1;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+.account-profile .profile-score-track>span{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.account-profile .profile-intent-labels{padding:12px 20px 8px;font:600 11px/16px var(--gs-font);color:var(--text2)}
+.account-profile .profile-intent-labels>span:not(:first-child){text-align:center}
+.account-profile .profile-intent .pai2-intent-topic{width:100%;min-height:48px;height:auto;padding:12px 0;margin:0!important;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:transparent}
+.account-profile .profile-intent .pai2-intent-topic:last-child{border-bottom:0}
+.account-profile .profile-intent .pai2-intent-topic b{justify-self:center;min-width:40px;padding:4px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font:700 12.75px/1.45 var(--gs-font);font-variant-numeric:tabular-nums}
+.account-profile .profile-intent .pai2-intent-topic em{justify-self:center;min-width:44px;box-sizing:border-box;text-align:center;padding:2px 9px;border-radius:99px;font:800 10.5px/1.45 var(--gs-font);background:var(--soft);color:var(--text2)}
+.account-profile .profile-intent .pai2-intent-topic em.up{background:var(--pos-soft);color:var(--pos)}
+.account-profile .profile-intent .pai2-intent-topic em.down{background:var(--neg-soft);color:var(--neg)}
+.account-profile :is(.profile-catalogue .pai2-product-row,.profile-intent .pai2-intent-topic):hover{background:var(--softer);border-color:var(--accent-line)}
+@media(max-width:760px){
+  .account-profile .profile-catalogue .pai2-products-list{grid-template-columns:1fr}
+  .account-profile .profile-intent-labels,.account-profile .profile-intent .pai2-intent-topic{grid-template-columns:minmax(0,1fr) 68px 52px 14px;gap:8px}
+  .account-profile .profile-score{justify-content:center}
+  .account-profile .profile-score-track{display:none}
+}
+
+.account-profile .profile-item-icon svg{width:16px!important;height:16px!important}.account-profile .pai2-office-map{background:var(--surface)!important}
+
+.account-profile .pai2-company-two{display:block}.account-profile .profile-intent-labels,.account-profile .pai2-intent-topic{display:grid!important;grid-template-columns:minmax(0,1fr) 120px!important;gap:16px}.profile-data-note{padding:12px 16px;font-size:12px;color:var(--text3)}.company-contact-form{display:grid;gap:12px;padding:16px;border-bottom:1px solid var(--border)}.company-contact-form label{display:grid;gap:4px;font-size:12px}.company-contact-form input{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)}.company-contact-form>div{display:flex;gap:8px;justify-content:flex-end}.company-contact-form p{font-size:12px;color:var(--text3)}.account-profile .pai2-office-marker.office-open .pai2-office-tip{opacity:1;visibility:visible;transform:translate(-50%,0)}.account-profile .pai2-office-tip{width:240px;max-width:70vw;white-space:normal;pointer-events:none}.account-profile .pai2-office-tip strong:not(:first-child){margin-top:8px}
+
+.account-profile .pai2-office-marker[data-tip-align="left"] .pai2-office-tip{left:0!important;right:auto!important;transform:none!important}.account-profile .pai2-office-marker[data-tip-align="right"] .pai2-office-tip{right:0!important;left:auto!important;transform:none!important}
+
+.account-profile .pai2-office-tip{transition:opacity 160ms ease!important}
+
+.account-profile .priority-evidence{margin-top:8px;font:500 12px/20px var(--gs-font)}
+.account-profile .priority-evidence summary{display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;list-style:none;cursor:pointer;color:var(--accent-ink);font:var(--gs-control-font);padding:4px 0}
+.account-profile .priority-evidence summary::-webkit-details-marker{display:none}
+.account-profile .priority-evidence summary>.ic{flex:none;width:14px;height:14px}
+.account-profile .priority-evidence[open] summary>.ic:last-child{transform:rotate(180deg)}
+.account-profile .priority-evidence summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.account-profile .priority-source-list{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.account-profile .priority-source-list li{display:flex;align-items:center;gap:8px;min-width:0;font:500 12px/20px var(--gs-font)}
+.account-profile .priority-source-list li>.ic{flex:none;color:var(--text2)}
+.account-profile .priority-source-list :is(a,span){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-profile .priority-source-list a{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.account-profile .priority-source-list a .ic{flex:none}
+.account-profile .priority-source-list li>span{color:var(--text2)}
+/* Embedded Profile ends at the last panel; the outer page owns the next gap. */
+.account-profile #app :is(.pai-body,.pai-body-inner,.pai-ai-stacked-section){padding-bottom:0!important}
+.account-profile .pai-company-priority-copy h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.account-profile .priority-suggested{font:500 11px/16px var(--gs-font);color:var(--text2)}
+
+.account-profile .pai-office-zoom{display:flex;gap:8px;padding:12px;justify-content:flex-end}
+.account-profile .pai-office-viewport{overflow:auto;max-height:520px;min-height:240px}
+.account-profile .pai-office-map-stage{aspect-ratio:1000/480;min-height:240px}
+.account-profile .pai-chip-row{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px}
+.account-profile .priority-source-list li{overflow-wrap:anywhere}
+.account-profile .pai2-office-map.pai-office-geo-map{display:block;height:auto;padding:0;overflow:hidden}
+.account-profile .pai-office-zoom{flex-wrap:wrap}
+.account-profile .pai-office-viewport{width:100%;height:340px;min-height:0}
+.account-profile .pai-office-map-stage{max-height:none;height:auto;aspect-ratio:18/7;min-height:0}
+.account-profile .pai-office-geo-map .pai2-office-map-foot{position:static;padding:12px;flex-wrap:wrap}
+@media(max-width:600px){.account-profile .pai-office-viewport{height:240px}.account-profile .pai-office-map-stage{min-width:620px}}
+
+/* Requested compact intent chips and direct map gestures. */
+.account-profile .profile-intent-chips .pai2-intent-topics{display:flex!important;flex-wrap:wrap;gap:8px;padding:16px}
+.account-profile .profile-intent-chips .pai2-intent-topic{display:inline-flex!important;width:auto!important;min-height:36px!important;padding:8px 12px!important;gap:8px!important;border:1px solid var(--border)!important;border-radius:8px!important;background:var(--surface)!important}
+.account-profile .profile-intent-chips .pai2-intent-topic strong{font:var(--gs-control-font)}
+.account-profile .profile-intent-chips .pai2-intent-topic b,.account-profile .profile-intent-chips .pai2-intent-topic em{font:var(--gs-control-font);padding:0;background:none!important}
+.account-profile .pai-office-viewport{overflow:hidden!important;touch-action:none;cursor:grab;position:relative}
+.account-profile .pai-office-viewport.is-dragging{cursor:grabbing}
+.account-profile .pai-office-map-stage{transform-origin:0 0;will-change:transform;user-select:none}
+.account-profile .pai-office-map-stage>img{pointer-events:none}
+.account-profile .pai-office-viewport.is-dragging .pai2-office-tip{display:none}
+.account-profile .pai2-office-marker.hq{font:600 10px/18px var(--gs-font);min-width:24px}
+.company-contact-form{border:0;padding:0}.company-contact-form input{width:100%;box-sizing:border-box}
+.company-contact-modal-body{max-height:65dvh;overflow:auto;padding:4px}
+.account-profile .profile-intent-chips .pai2-intent-topics{flex-direction:row!important;align-items:flex-start!important;gap:8px!important}.account-profile .profile-intent-chips .pai2-intent-topic{flex:0 0 auto!important;align-items:center!important}.account-profile .profile-intent-chips .pai2-intent-topic :is(b,em){width:auto!important;min-width:0!important;margin:0!important}
+.account-profile .profile-intent-chips .pai2-intent-topic{cursor:default!important}
+.account-profile .profile-intent-chips .pai2-intent-topic:hover{background:var(--surface)!important;border-color:var(--border)!important}
+
+.account-profile .pai-office-viewport{overscroll-behavior:contain}
+
+.account-profile .pai2-office-marker.tip-below .pai2-office-tip{top:calc(100% + 12px)!important;bottom:auto!important}
+/* Fit the complete world initially; constrain gestures within its viewport. */
+.account-profile .pai-office-viewport{height:auto!important;aspect-ratio:18/7;max-height:none!important;min-height:0!important;width:100%}
+.account-profile .pai-office-map-stage{height:100%;min-width:0!important;min-height:0!important;max-height:none!important;aspect-ratio:18/7}
+.account-profile .pai2-office-table td:last-child,.account-profile .pai2-office-table th:last-child{text-align:left!important}
+.account-profile .pai-company-priority .pai-badge{background:var(--accent-soft)!important;color:var(--accent-ink)!important;border:1px solid color-mix(in srgb,var(--accent-ink) 15%,transparent)!important}
+.account-profile .pai-company-priority .pai-badge:nth-child(3n+2){background:var(--pos-soft)!important;color:var(--pos)!important}
+.account-profile .pai-company-priority .pai-badge:nth-child(3n){background:var(--amber-soft,#fff4dc)!important;color:var(--amber,#996600)!important}
+.account-profile .priority-evidence{margin-top:12px}.account-profile .priority-evidence>summary{display:flex;align-items:center;gap:6px;color:var(--accent-ink);font:600 12px/18px var(--gs-font);cursor:pointer;list-style:none}.account-profile .priority-evidence>summary::-webkit-details-marker{display:none}.account-profile .priority-evidence[open]>summary>.ic:last-child{transform:rotate(180deg)}
+.account-profile .priority-source-list a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.account-profile .pai2-office-table td:last-child{padding-left:40px!important}
+
+/* Use the Global Search segment dialog's compact modal anatomy. */
+#overlays .company-contact-dialog{width:min(480px,94vw);max-height:88vh;border-radius:16px;overflow:hidden}
+#overlays .company-contact-dialog .mo-head{padding:16px 18px 0}
+#overlays .company-contact-dialog .pai-modal-title{display:flex;align-items:center;gap:16px}
+#overlays .company-contact-dialog .pai-modal-title>div{flex:1}
+#overlays .company-contact-dialog .mo-head h2{font-size:15.5px;line-height:22px;font-weight:800;letter-spacing:-.01em;margin:0}
+#overlays .company-contact-dialog .mo-body{padding:16px 18px;overflow:auto;min-height:0}
+#overlays .company-contact-dialog .mo-foot{padding:12px 18px 16px;gap:8px;justify-content:flex-end}
+#overlays .company-contact-dialog .mo-foot .sp{display:none}
+#overlays .company-contact-dialog label{font-size:12px;line-height:18px;font-weight:700;gap:6px}
+#overlays .company-contact-dialog input{height:36px;font-size:12.5px;line-height:20px;font-weight:600;font-family:inherit;border-radius:8px}
+#overlays .company-contact-dialog input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#overlays .company-contact-dialog .btn{font-size:11.5px;font-weight:700}
+#overlays .company-contact-dialog p{margin:0;font-weight:600;line-height:18px}
+#overlays .company-contact-dialog [role=alert]{color:var(--neg)}
+#overlays .company-contact-dialog [role=alert]:empty{display:none}
+
+.company-contact-extra summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--text2)}.company-contact-extra[open] label{margin-top:12px}#overlays .company-contact-dialog .mo-foot .ghost{margin-right:0}#overlays .company-contact-dialog .mo-foot .primary{margin-left:0}
+
+html body #overlays .company-contact-dialog label{font-weight:700!important}
+html body #overlays .company-contact-dialog input{font-weight:600!important;font-size:12.5px!important;color:var(--ink);background:var(--surface);border:1px solid var(--border);padding:0 12px;box-shadow:none}
+html body #overlays .company-contact-dialog input::placeholder{color:var(--text3);font-weight:500;opacity:1}
+html body #overlays .company-contact-dialog .company-contact-extra summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font-size:12px;font-weight:700;line-height:20px;padding:4px 0}
+.company-contact-extra summary::-webkit-details-marker{display:none}
+.company-contact-extra summary::marker{content:""}
+.company-contact-extra summary svg{width:14px;height:14px;flex:none;transition:transform 160ms ease}
+.company-contact-extra[open] summary svg{transform:rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.company-contact-extra summary svg{transition:none}}
+
+html body #overlays .company-contact-dialog .company-contact-agent-icon{--ag-glyph:#7655d6;display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:color-mix(in srgb,var(--ag-glyph) 21%,var(--surface));color:color-mix(in srgb,var(--ag-glyph) 88%,var(--ink));border:1px solid color-mix(in srgb,var(--ag-glyph) 24%,var(--border));box-shadow:inset 0 1px 0 var(--surface),0 2px 3px color-mix(in srgb,var(--ag-glyph) 8%,transparent)}
+html body #overlays .company-contact-agent-icon svg{width:20px;height:20px}

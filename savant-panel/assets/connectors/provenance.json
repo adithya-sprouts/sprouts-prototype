@@ -1,0 +1,383 @@
+{
+  "pipedrive": {
+    "source": "https://cdn.dub-1.pipedriveassets.com/www-main-renderer/_next/static/media/favicon-196x196.98c71512.png",
+    "page": "https://www.pipedrive.com",
+    "kind": "official website icon",
+    "resolved_url": "https://cdn.dub-1.pipedriveassets.com/www-main-renderer/_next/static/media/favicon-196x196.98c71512.png",
+    "asset": "assets/connectors/pipedrive.png",
+    "bytes": 2175,
+    "sha256": "32005547b7dae4c70db57eb3541de15e8a20ab020ac501aef84e3fc8c3566a7b",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      196,
+      196
+    ]
+  },
+  "attio": {
+    "source": "https://attio.com/brand/v1/attio-logomark.svg",
+    "page": "https://attio.com/brand",
+    "kind": "official press-kit SVG",
+    "asset": "assets/connectors/attio.svg",
+    "bytes": 1215,
+    "sha256": "c4737394bc1e071e8f06fe22466c65279f66b508d26d4a06e95a2deaed2c2927",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 37 30"
+  },
+  "circleback": {
+    "source": "https://circleback.ai/apple-touch-icon.png",
+    "page": "https://circleback.ai",
+    "kind": "official website app icon",
+    "asset": "assets/connectors/circleback.png",
+    "bytes": 96479,
+    "sha256": "debf4cc62986840c43c255e165fc9486e86926a61cdc2395fde544af48ce83c4",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      1024,
+      1024
+    ]
+  },
+  "gong": {
+    "source": "https://www.gong.io/marketing-assets/favicon.svg",
+    "page": "https://www.gong.io",
+    "kind": "official website icon",
+    "resolved_url": "https://www.gong.io/marketing-assets/favicon.svg",
+    "asset": "assets/connectors/gong.svg",
+    "bytes": 2528,
+    "sha256": "68520f07a7dcb9dd665c3773cc87d33be0a795cfc7169f9fcf7f98461495a2ee",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 512 512"
+  },
+  "fireflies": {
+    "source": "https://fireflies.ai/icon.png?8ca41d3ade63e552",
+    "page": "https://fireflies.ai",
+    "kind": "official website icon",
+    "resolved_url": "https://fireflies.ai/icon.png?8ca41d3ade63e552",
+    "asset": "assets/connectors/fireflies.png",
+    "bytes": 86298,
+    "sha256": "ae4bf3e2208a6e3eebf4b33e469f0eb8fdfb0393a4873cffeb70aa1b1f5bee9d",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      512,
+      512
+    ]
+  },
+  "fathom": {
+    "source": "https://cdn.prod.website-files.com/6899da9beccbdbe92be49b5d/6a4282cf5eaacfd4a9c45526_fathom_favicon.png",
+    "page": "https://www.fathom.ai",
+    "kind": "official website icon",
+    "resolved_url": "https://cdn.prod.website-files.com/6899da9beccbdbe92be49b5d/6a4282cf5eaacfd4a9c45526_fathom_favicon.png",
+    "asset": "assets/connectors/fathom.png",
+    "bytes": 11979,
+    "sha256": "99b63354e347412a51cc6b490f8981a3fbc2b1b5814764e2a9df347fce654f31",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      512,
+      512
+    ]
+  },
+  "granola": {
+    "source": "https://www.granola.ai/favicon/favicon.svg",
+    "page": "https://www.granola.ai",
+    "kind": "official website icon",
+    "resolved_url": "https://www.granola.ai/favicon/favicon.svg",
+    "asset": "assets/connectors/granola.svg",
+    "bytes": 41099,
+    "sha256": "c42653671d2257bd9605d1794456734012bcfc1632a344fed638116839c8e7a9",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 1024 1024"
+  },
+  "readai": {
+    "source": "https://cdn.prod.website-files.com/614e5e239ea0f25fe5b6a797/615f71de842b191ea061fda6_ReadLogomark_256x256.png",
+    "page": "https://www.read.ai",
+    "kind": "official website icon",
+    "resolved_url": "https://cdn.prod.website-files.com/614e5e239ea0f25fe5b6a797/615f71de842b191ea061fda6_ReadLogomark_256x256.png",
+    "asset": "assets/connectors/readai.png",
+    "bytes": 48851,
+    "sha256": "12f4e478c92b472b7d0afcb1b9dd02f305e4f27d3b23b8a95b07cc15b1898010",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      256,
+      256
+    ]
+  },
+  "apollo": {
+    "source": "https://www.apollo.io/icon.svg?icon.11df6mby0rn6l.svg",
+    "page": "https://www.apollo.io",
+    "kind": "official website icon",
+    "resolved_url": "https://www.apollo.io/icon.svg?icon.11df6mby0rn6l.svg",
+    "asset": "assets/connectors/apollo.svg",
+    "bytes": 9423,
+    "sha256": "a879057d70f90d0620da34b98a85c1de587b3eaa2c025e78cef5932cba3727ca",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 256 256"
+  },
+  "zoominfo": {
+    "source": "https://cws-zoominfo-assets.zoominfo.com/Contentful/favicon/favicon-512x512-1.png",
+    "page": "https://www.zoominfo.com",
+    "kind": "official website icon",
+    "resolved_url": "https://cws-zoominfo-assets.zoominfo.com/Contentful/favicon/favicon-512x512-1.png",
+    "asset": "assets/connectors/zoominfo.png",
+    "bytes": 2801,
+    "sha256": "5dd56fdf778b4d3db13d8756629fbe06eb1986c36f3ce718f45c99444cbcbf19",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      512,
+      512
+    ]
+  },
+  "lusha": {
+    "source": "https://www.lusha.com/wp-content/uploads/2020/09/cropped-Favicon-192x192.png",
+    "page": "https://www.lusha.com",
+    "kind": "official website icon",
+    "resolved_url": "https://www.lusha.com/wp-content/uploads/2020/09/cropped-Favicon-192x192.png",
+    "asset": "assets/connectors/lusha.webp",
+    "bytes": 7308,
+    "sha256": "68d1a9f5c0a2a5d2660c33734f91cf0a4a54f259454cceb839c91402ee35d41e",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      192,
+      192
+    ]
+  },
+  "leadiq": {
+    "source": "https://cdn.prod.website-files.com/60819f9be381394642b5659e/60dccbfd2f79b364f4272d82_leadiq-icon-2.png",
+    "page": "https://leadiq.com",
+    "kind": "official website icon",
+    "resolved_url": "https://cdn.prod.website-files.com/60819f9be381394642b5659e/60dccbfd2f79b364f4272d82_leadiq-icon-2.png",
+    "asset": "assets/connectors/leadiq.png",
+    "bytes": 52274,
+    "sha256": "e11350d04f5e7b87bef7e206d7694809ec0e8ae133d61b9e3b45b31ddc560858",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      256,
+      256
+    ]
+  },
+  "clay": {
+    "source": "https://cdn.prod.website-files.com/61477f2c24a826836f969afe/6a3a92ab2ebcb50096cbd51a_dot-com_favicon_2026_512.png",
+    "page": "https://www.clay.com",
+    "kind": "official website icon",
+    "resolved_url": "https://cdn.prod.website-files.com/61477f2c24a826836f969afe/6a3a92ab2ebcb50096cbd51a_dot-com_favicon_2026_512.png",
+    "asset": "assets/connectors/clay.png",
+    "bytes": 267230,
+    "sha256": "9b58d69fd3686ab080b990fcf417caa579a7d5bca197976aa70c8b9c7c3426b6",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      512,
+      512
+    ]
+  },
+  "outreach": {
+    "source": "https://cdn.prod.website-files.com/696ea7504e736c595e9a2313/699fa8741dc26f0119aa1286_webclip.png",
+    "page": "https://www.outreach.ai/",
+    "kind": "official website icon",
+    "resolved_url": "https://cdn.prod.website-files.com/696ea7504e736c595e9a2313/699fa8741dc26f0119aa1286_webclip.png",
+    "asset": "assets/connectors/outreach.png",
+    "bytes": 4953,
+    "sha256": "1c7fa3cde4f67e5bf99687fbda4ac192fe5d00e12fc1039097b9a5725197265d",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      256,
+      256
+    ]
+  },
+  "salesloft": {
+    "source": "https://www.salesloft.com/icon.svg",
+    "page": "https://www.salesloft.com",
+    "kind": "official website icon",
+    "resolved_url": "https://www.salesloft.com/icon.svg",
+    "asset": "assets/connectors/salesloft.svg",
+    "bytes": 4800,
+    "sha256": "d54b21738ed4c3322aa9cb5e24f8d34920b7f6cbd4b8120de3334b85abfd0361",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 48 48"
+  },
+  "heyreach": {
+    "source": "https://cdn.prod.website-files.com/6a295ff72cf042cd2bb5d03a/6a2961140e583986f645e176_HQ-Favicon-1000x1000.png",
+    "page": "https://www.heyreach.io",
+    "kind": "official website icon",
+    "resolved_url": "https://cdn.prod.website-files.com/6a295ff72cf042cd2bb5d03a/6a2961140e583986f645e176_HQ-Favicon-1000x1000.png",
+    "asset": "assets/connectors/heyreach.png",
+    "bytes": 337589,
+    "sha256": "171b84d5c1067cb2147a05f3b083c92c47cb3e702dd749b3fa3b9c9a81b50138",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      512,
+      512
+    ]
+  },
+  "airtable": {
+    "source": "https://www.airtable.com/favicon.ico",
+    "page": "https://www.airtable.com",
+    "kind": "official website icon",
+    "resolved_url": "https://www.airtable.com/favicon.ico",
+    "asset": "assets/connectors/airtable.png",
+    "bytes": 1505,
+    "sha256": "8020f46841434ab3782fa38d6b8d6c47b3ea69fc025ba8f8d3608e87c36c9aa3",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      48,
+      48
+    ]
+  },
+  "notion": {
+    "source": "https://www.notion.com/front-static/logo-ios.png",
+    "page": "https://www.notion.com",
+    "kind": "official website icon",
+    "resolved_url": "https://www.notion.com/front-static/logo-ios.png",
+    "asset": "assets/connectors/notion.png",
+    "bytes": 8078,
+    "sha256": "483846a85e43e22879445047b83b22033e70fcc25ab34809ebadb7f856507ee0",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      512,
+      512
+    ]
+  },
+  "linkedin": {
+    "source": "https://content.linkedin.com/lem/static/etc.clientlibs/linkedin-experience-manager/clientlibs/clientlib-site/resources/icons/favicon.svg",
+    "page": "https://business.linkedin.com/sell/sales-navigator",
+    "kind": "official website icon",
+    "resolved_url": "https://content.linkedin.com/lem/static/etc.clientlibs/linkedin-experience-manager/clientlibs/clientlib-site/resources/icons/favicon.svg",
+    "asset": "assets/connectors/linkedin.svg",
+    "bytes": 833,
+    "sha256": "b1f9ca49adf83cc0c5953d1067f56dc0ba8d46b3262b7078792f19b96cb11bcd",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 64 64"
+  },
+  "zapier": {
+    "source": "https://zapier.com/favicon.ico",
+    "page": "https://zapier.com",
+    "kind": "official website icon",
+    "resolved_url": "https://zapier.com/favicon.ico",
+    "asset": "assets/connectors/zapier.ico",
+    "bytes": 57638,
+    "sha256": "733fdd5c9e5b3020cbae07b0f9f6b0e21653b4975b400f8fe230c2a4e10f931a",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      192,
+      192
+    ]
+  },
+  "hubspot": {
+    "source": "Embedded SVG in official page (global-nav-logo -fixed)",
+    "page": "https://www.hubspot.com",
+    "kind": "official inline brand SVG",
+    "asset": "assets/connectors/hubspot.svg",
+    "bytes": 1003,
+    "sha256": "b06912289dd946cfbfe63598efe503c495a17e591fa44faf2a05dad8eb6c36e3",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 345.8 356"
+  },
+  "zoho": {
+    "source": "https://www.zohowebstatic.com/sites/zweb/images/crm/zoho-crm-product-logo.svg",
+    "page": "https://www.zoho.com/en-in/crm/",
+    "kind": "official product logo",
+    "resolved_url": "https://www.zohowebstatic.com/sites/zweb/images/crm/zoho-crm-product-logo.svg",
+    "asset": "assets/connectors/zoho.svg",
+    "bytes": 2666,
+    "sha256": "80afc36c15ac54ae45737d659527b3afab73c29bf46c8ce6a1374ed3b8925511",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 138.9 44"
+  },
+  "sheets": {
+    "source": "https://www.gstatic.com/images/branding/productlogos/sheets_2026q3/v1/web/192px.svg",
+    "page": "https://workspace.google.com/products/sheets/",
+    "kind": "official product SVG",
+    "resolved_url": "https://www.gstatic.com/images/branding/productlogos/sheets_2026q3/v1/web/192px.svg",
+    "asset": "assets/connectors/sheets.svg",
+    "bytes": 1825,
+    "sha256": "3dd989706d03cf9ed780beb45af592bb46aa777edcc18543ea0764463ec936d2",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 192 192"
+  },
+  "gmail": {
+    "source": "https://www.gstatic.com/images/branding/productlogos/gmail_2026/v2/web/192px.svg",
+    "page": "https://workspace.google.com/products/gmail/",
+    "kind": "official product SVG",
+    "resolved_url": "https://www.gstatic.com/images/branding/productlogos/gmail_2026/v2/web/192px.svg",
+    "asset": "assets/connectors/gmail.svg",
+    "bytes": 1298,
+    "sha256": "0a242131424b796a26247a8edd41d66fa294da6d177897526a19b7e81aedfdb8",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 192 192"
+  },
+  "calendar": {
+    "source": "https://www.gstatic.com/images/branding/productlogos/calendar_2026/v2/web/192px.svg",
+    "page": "https://workspace.google.com/products/calendar/",
+    "kind": "official product SVG",
+    "resolved_url": "https://www.gstatic.com/images/branding/productlogos/calendar_2026/v2/web/192px.svg",
+    "asset": "assets/connectors/calendar.svg",
+    "bytes": 3330,
+    "sha256": "7f55cd877b2261948168db3d2e9468c0cf3f07766789489e853a0f9931dff8ea",
+    "retrieved": "2026-10-11",
+    "viewBox": null
+  },
+  "salesforce": {
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/salesforce.svg",
+    "page": "https://github.com/pheralb/svgl",
+    "kind": "SVGL brand repository",
+    "resolved_url": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/salesforce.svg",
+    "asset": "assets/connectors/salesforce.svg",
+    "bytes": 8567,
+    "sha256": "aa6d730bbb164c2df9ab8355731a8b5c327b54640ae9f9a6a25527785dda5682",
+    "retrieved": "2026-10-11",
+    "viewBox": ".5 .5 999 699.242"
+  },
+  "slack": {
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/slack.svg",
+    "page": "https://github.com/pheralb/svgl",
+    "kind": "SVGL brand repository",
+    "resolved_url": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/slack.svg",
+    "asset": "assets/connectors/slack.svg",
+    "bytes": 1497,
+    "sha256": "29734796b3a85f9d0e03150d53142fab0b7f994ae80c7e3e1efd0bef52c12f5d",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 2447.6 2452.5"
+  },
+  "outlook": {
+    "source": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/microsoft-outlook.svg",
+    "page": "https://github.com/pheralb/svgl",
+    "kind": "SVGL brand repository",
+    "resolved_url": "https://raw.githubusercontent.com/pheralb/svgl/main/static/library/microsoft-outlook.svg",
+    "asset": "assets/connectors/outlook.svg",
+    "bytes": 8541,
+    "sha256": "334bf1a0ef366570a80d62faa0dc9c34de094cbc18c4935f2ceb26a140875d5b",
+    "retrieved": "2026-10-11",
+    "viewBox": "60 90.4 570.02 539.67"
+  },
+  "dynamics": {
+    "source": "https://download.microsoft.com/download/498606aa-6d27-4f13-aa5c-1401078c153b/Dynamics-365-icons-scalable.zip",
+    "page": "https://learn.microsoft.com/en-us/dynamics365/get-started/icons",
+    "kind": "official Microsoft SVG pack",
+    "archive_member": "Dynamics 365 Product Family Icons/Dynamics365_scalable.svg",
+    "asset": "assets/connectors/dynamics.svg",
+    "bytes": 4317,
+    "sha256": "5017e931a0f5e724247a9c49e15e22bb22e252d5343e0a40f7f38366d2aeb388",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 96 96"
+  },
+  "close": {
+    "source": "https://close.com/apple-touch-icon.png",
+    "page": "https://close.com/about",
+    "kind": "official website app icon",
+    "asset": "assets/connectors/close.png",
+    "bytes": 12882,
+    "sha256": "95f6770978fe1b20f1f1e809169579db085330e4a1473be3e88dfd84070bc415",
+    "retrieved": "2026-10-11",
+    "dimensions": [
+      256,
+      256
+    ]
+  },
+  "make": {
+    "source": "https://cdn.simpleicons.org/make",
+    "page": "https://dashboardicons.com/icons/external/make",
+    "kind": "Simple Icons authentic brand SVG in official brand color",
+    "asset": "assets/connectors/make.svg",
+    "bytes": 613,
+    "sha256": "454b57e9280a5218d256ac35974408a6a955f089fd6a854c14bb08add3a088c4",
+    "retrieved": "2026-10-11",
+    "viewBox": "0 0 24 24"
+  }
+}

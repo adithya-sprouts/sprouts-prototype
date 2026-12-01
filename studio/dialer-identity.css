@@ -1,0 +1,9 @@
+.sl-company,.sl-role-company {display:inline-flex;align-items:center;gap:5px;max-width:100%;vertical-align:middle}
+.sl-role-company {flex-wrap:wrap;gap:3px 6px}
+.sl-company .sl-logo {position:relative;display:inline-grid;place-items:center;box-sizing:border-box;flex:none;width:18px;height:18px;overflow:hidden;border:1px solid var(--hair,var(--line));border-radius:5px;background:#fff;color:#354055;font:700 7px/1 Manrope,system-ui,sans-serif;vertical-align:middle}
+.sl-company .sl-logo img {position:absolute;inset:0;display:block;box-sizing:border-box;width:100%;height:100%;padding:0;border:none;object-fit:contain;background:white}
+
+.sl-company .sl-logo[data-fit=padded] img {transform:scale(1.4)}
+.sl-company .sl-logo[data-fit=inset] img {transform:scale(1.95)}
+.sl-company .sl-logo[data-fit=edge] img,.sl-company .sl-logo[data-fit=symbol] img {padding:1px}
+.identity .sl-logo,.cw-contact .sl-logo,.saved-call-person .sl-logo,.call-person .sl-logo {width:20px;height:20px}

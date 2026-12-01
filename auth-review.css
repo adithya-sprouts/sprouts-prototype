@@ -1,0 +1,36 @@
+.auth-review-control{position:fixed;z-index:90;top:24px;right:40px;color:var(--auth-text);font-family:Manrope,ui-sans-serif,sans-serif}
+.auth-review-trigger{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--auth-border);border-radius:8px;background:var(--auth-surface);color:var(--auth-muted);box-shadow:0 1px 2px rgba(16,24,40,.04);font-size:11px;font-weight:700;white-space:nowrap}
+.auth-review-trigger:hover,.auth-review-trigger[aria-expanded="true"]{border-color:var(--auth-border-strong);background:var(--auth-canvas);color:var(--auth-text)}
+.auth-review-trigger .ic{width:14px;height:14px}
+.auth-review-trigger .ic:last-child{width:12px;height:12px;color:var(--auth-muted)}
+.auth-review-trigger:focus-visible,.auth-review-menu button:focus-visible,.auth-review-search input:focus-visible{outline:2px solid var(--auth-focus);outline-offset:2px}
+.auth-review-menu{position:absolute;top:40px;right:0;width:min(340px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 72px));display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--auth-border);border-radius:12px;background:var(--auth-surface);box-shadow:0 18px 48px rgba(20,29,48,.16),0 3px 10px rgba(20,29,48,.06)}
+.auth-review-menu[hidden],.auth-review-group[hidden],.auth-review-group button[hidden]{display:none}
+.auth-review-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:16px 16px 10px}
+.auth-review-head strong{font-size:13px;line-height:19px;font-weight:800}
+.auth-review-head span{color:var(--auth-muted);font-size:10px;line-height:16px;font-weight:650}
+.auth-review-search{display:flex;align-items:center;gap:8px;height:34px;margin:0 12px 8px;padding:0 10px;border:1px solid var(--auth-border);border-radius:8px;color:var(--auth-muted)}
+.auth-review-search:focus-within{border-color:var(--auth-focus)}
+.auth-review-search .ic{width:14px;height:14px;flex:none}
+.auth-review-search input{width:100%;min-width:0;border:0;outline:0!important;background:transparent;color:var(--auth-text);font:500 11px/18px Manrope,sans-serif}
+.auth-review-search input::placeholder{color:var(--auth-muted)}
+.auth-review-list{overflow:auto;overscroll-behavior:contain;padding:0 8px 8px}
+.auth-review-group{padding:5px 4px 2px}
+.auth-review-group+.auth-review-group{border-top:1px solid var(--auth-border)}
+.auth-review-group h2{margin:7px 8px 5px;color:var(--auth-muted);font-size:10px;line-height:15px;font-weight:800;letter-spacing:.01em}
+.auth-review-group button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:32px;padding:6px 8px;border-radius:7px;color:var(--auth-text);font-size:11px;line-height:17px;font-weight:600;text-align:left}
+.auth-review-group button:hover,.auth-review-group button:focus-visible{background:var(--auth-canvas)}
+.auth-review-group button[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:750}
+.auth-review-group button .ic{width:13px;height:13px;flex:none}
+.auth-review-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--auth-border)}
+.auth-review-foot span{color:var(--auth-muted);font-size:10px;line-height:16px}
+.auth-review-foot button{flex:none;color:var(--auth-focus);font-size:10.5px;line-height:18px;font-weight:750}
+.auth-review-foot button:hover{text-decoration:underline;text-underline-offset:3px}
+.auth-review-theme{display:flex;align-items:center;gap:4px;padding:0 14px 10px;color:var(--auth-muted);font-size:10px;line-height:16px}
+.auth-review-theme span{margin-right:auto;font-weight:700}
+.auth-review-theme button{min-width:42px;padding:4px 7px;border:1px solid var(--auth-border);border-radius:6px;color:var(--auth-muted);font-size:10px;font-weight:650}
+.auth-review-theme button[aria-pressed="true"]{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent-ink)}
+.auth-review-status{margin:0;padding:0 14px;color:var(--auth-muted);font-size:10px;line-height:0}
+.auth-review-status:not(:empty){padding-bottom:8px;line-height:15px}
+@media(max-width:900px){.auth-review-control{top:20px;right:24px}}
+@media(max-width:440px){.auth-review-control{top:18px;right:16px}.auth-review-menu{top:38px}}

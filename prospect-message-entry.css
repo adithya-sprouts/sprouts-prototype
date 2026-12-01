@@ -1,0 +1,543 @@
+.pm-choice-modal .card{width:min(620px,calc(100vw - 40px))}
+.pm-choice-modal .mo-body{padding:20px}
+.s04-modal.pm-choice-modal .mo-foot{display:none}
+.pm-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pm-method{width:100%;display:flex;flex-direction:column;align-items:stretch;min-height:228px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer;overflow:hidden;transition:border-color 160ms,background 160ms,box-shadow 160ms}
+.pm-method:hover{border-color:var(--accent-line);background:var(--softer);box-shadow:var(--shadow-card)}
+.pm-method:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pm-method-ai{border-color:var(--accent-line);background:color-mix(in srgb,var(--sel) 32%,var(--surface))}
+.pm-method-ai:hover{background:color-mix(in srgb,var(--sel) 54%,var(--surface))}
+.pm-method-art{display:grid;place-items:center start;width:100%;height:86px;margin-bottom:14px;border-radius:8px;background:color-mix(in srgb,var(--sel) 48%,var(--surface))}
+.pm-method-art img{display:block;width:74px;height:74px;object-fit:contain}
+.pm-method-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.pm-method strong{font-size:14px;line-height:20px;font-weight:700;letter-spacing:-.01em}
+.pm-method small{display:block;color:var(--text2);font-size:12px;line-height:18px;font-weight:500}
+.pm-method-action{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;gap:8px;min-height:32px;margin-top:14px;padding:6px 10px;border-radius:8px;background:var(--ink-btn);color:var(--ink-btn-fg);font-size:11.5px;line-height:18px;font-weight:700;white-space:nowrap}
+.pm-method-action .ic{width:13px;height:13px}
+.pm-method-manual .pm-method-art{background:transparent}
+.pm-method-manual .pm-method-action{border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+@media(max-width:600px){.pm-methods{grid-template-columns:1fr}.pm-method{min-height:210px}}
+@media(prefers-reduced-motion:reduce){.pm-method{transition:none}}
+#sprouts-message-flow.mg-prospects-page{font-size:13px;font-weight:500}
+#sprouts-message-flow.mg-prospects-page .mg-page-stage{flex:1;min-height:0;overflow:auto;padding:28px;display:flex;justify-content:center;align-items:flex-start;background:var(--surface)}
+#sprouts-message-flow.mg-prospects-page .mg-page-stage .mg-dialog{position:static;margin:0;width:min(720px,100%);max-height:none;box-shadow:none;border:1px solid var(--border);border-radius:12px}
+#sprouts-message-flow.mg-prospects-page .mg-shape-art{display:none}
+#sprouts-message-flow.mg-prospects-page .mg-shape-hero{padding:22px;text-align:left;background:var(--surface)}
+#sprouts-message-flow.mg-prospects-page .mg-shape-hero h2{font-size:18px;font-weight:700}
+#sprouts-message-flow.mg-prospects-page .mg-shape-channels{max-height:none;overflow:visible}
+#sprouts-message-flow.mg-prospects-page .btn{min-height:29px;padding:5px 10px;border-radius:8px;font:700 11.5px/16.675px Manrope, sans-serif}
+#sprouts-message-flow.mg-prospects-page .mg-select{min-height:30px;border-radius:8px;font-size:12px;font-weight:600}
+#sprouts-message-flow.mg-prospects-page .mg-header-title{font-size:13px;font-weight:700;letter-spacing:0}
+#sprouts-message-flow.mg-prospects-page h1{font-size:20px;font-weight:700}
+#sprouts-message-flow.mg-prospects-page .mg-preview-main{background:var(--surface);padding:22px}
+#sprouts-message-flow.mg-prospects-page .mg-eyebrow{font-size:10px;font-weight:700;letter-spacing:.05em}
+@media(max-width:680px){#sprouts-message-flow.mg-prospects-page .mg-page-stage{padding:12px}}
+#sprouts-message-flow.mg-prospects-page .mg-page-stage .mg-shape-dialog{height:auto}
+#sprouts-message-flow.mg-prospects-page .mg-copy{font-weight:500}
+#sprouts-message-flow.mg-prospects-page .mg-page-stage .mg-dialog-actions .btn.primary{background:var(--ink-btn);border-color:var(--ink-btn);color:var(--ink-btn-fg)}
+#sprouts-message-flow.mg-prospects-page .pm-format{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+#sprouts-message-flow.mg-prospects-page [data-edit-body]{min-height:160px;border:1px solid var(--border);border-radius:8px;padding:14px;outline-color:var(--accent)}
+#sprouts-message-flow.mg-prospects-page .mg-icon-btn{flex-shrink:0}
+@media(max-width:950px){#sprouts-message-flow.mg-prospects-page .mg-step-label{display:none}}
+/* The audience stays visible while both setup steps use the approved modal anatomy. */
+#sprouts-message-flow.pm-setup-overlay{background:transparent}
+#sprouts-message-flow.pm-setup-overlay .mg-modal-scrim{position:fixed}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-dialog{display:flex;flex-direction:column;width:min(620px,100%);height:auto;max-height:calc(100dvh - 40px);border-radius:16px;overflow:hidden}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-hero{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:start;padding:18px 20px 16px;border-bottom:1px solid var(--hair);background:var(--surface)}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-hero .pm-review-mark{grid-row:span 2;width:36px;height:36px;border-radius:10px}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-hero h2{font-size:15.5px;line-height:22px;font-weight:800;letter-spacing:-.01em}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-hero p{margin:2px 0 0;font-size:12px;line-height:18px;font-weight:500}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-hero>.mg-icon-btn{right:20px;top:18px;width:30px;height:30px}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channels{display:block;box-sizing:border-box;padding:4px 20px 12px;max-height:55vh;flex:0 1 auto;overflow:auto;scrollbar-gutter:auto}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channels section.mg-shape-channel,#sprouts-message-flow.pm-setup-overlay .mg-shape-channels section.mg-shape-channel.has-selection{padding:0;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:var(--surface)}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channels section.mg-shape-channel:last-child{border-bottom:0}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channel .mg-disclosure-trigger{min-height:70px;padding:12px 0;gap:12px;border-radius:0}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channel .mg-disclosure-trigger:hover{background:var(--softer)}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channel .mg-channel-icon{width:36px;height:36px;flex-basis:36px;border-radius:9px}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channel .mg-channel-copy strong{font-size:12.75px;line-height:19px;font-weight:700;gap:8px}
+#sprouts-message-flow.pm-setup-overlay .mg-channel-copy em{padding:2px 6px;border-radius:6px;font-size:10px;line-height:16px;font-weight:650}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channel .mg-channel-copy small{font-size:11px;line-height:17px;font-weight:500;color:var(--text3)}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channel .mg-disclosure-body{padding:0 0 12px 48px;border-top:0}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-channel .mg-credit-row{padding:7px 0;font-size:12px;font-weight:500}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-footer{padding:12px 20px 16px;margin-top:auto;border-top:0}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-footer .mg-credit-summary{margin:0;font-size:12.5px;font-weight:600}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-footer .mg-credit-summary strong{display:inline-flex;align-items:center;gap:7px;font-size:18px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-footer .pm-credit-icon{width:16px;height:16px;color:var(--text2)}
+#sprouts-message-flow.pm-setup-overlay .mg-shape-footer .mg-dialog-actions{margin-top:12px}
+#sprouts-message-flow .pm-prompt-dialog{display:flex;flex-direction:column;width:min(620px,100%);max-height:calc(100dvh - 40px);padding:0;border-radius:16px;overflow:hidden}
+#sprouts-message-flow .pm-setup-head{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 14px;border-bottom:1px solid var(--hair)}
+#sprouts-message-flow .pm-setup-head>.pm-review-mark{width:36px;height:36px;flex:0 0 36px;border-radius:10px}
+#sprouts-message-flow .pm-setup-head>div{flex:1;min-width:0}
+#sprouts-message-flow .pm-setup-head h2{font-size:15.5px;line-height:22px;font-weight:800;letter-spacing:-.01em}
+#sprouts-message-flow .pm-setup-head p{margin:2px 0 0;font-size:12px;line-height:18px;color:var(--text2);font-weight:600}
+#sprouts-message-flow .pm-setup-head .mg-icon-btn{width:30px;height:30px}
+#sprouts-message-flow .pm-prompt-content{display:grid;gap:12px;padding:18px;overflow:auto;min-height:0}
+#sprouts-message-flow .pm-prompt-content .mg-field{gap:6px;font-size:11px}
+#sprouts-message-flow .pm-prompt-content .mg-field>span{font-size:11px;color:var(--text2)}
+#sprouts-message-flow .pm-prompt-content .mg-field textarea{min-height:156px;resize:vertical}
+#sprouts-message-flow .pm-prompt-content .mg-prompt-tools{margin-top:-4px}
+#sprouts-message-flow .pm-prompt-hint{margin:-6px 0 0;color:var(--text3);font-size:11px;line-height:18px}
+#sprouts-message-flow .pm-save-prompt{justify-self:start}
+#sprouts-message-flow .pm-setup-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px 16px;border-top:1px solid var(--hair)}
+#sprouts-message-flow .pm-prompt-dialog :is(textarea,.pm-selectbox):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#sprouts-message-flow .pm-owner-dialog{width:min(480px,100%);padding:0;border-radius:16px;overflow:hidden}
+#sprouts-message-flow .pm-owner-list{padding:8px 20px 12px;max-height:min(420px,55vh);overflow:auto}
+#sprouts-message-flow .pm-owner-option{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 10px;border:0;border-bottom:1px solid var(--hair);background:var(--surface);color:var(--ink);text-align:left;font:600 12.75px/20px Manrope,sans-serif;cursor:pointer}
+#sprouts-message-flow .pm-owner-option:last-child{border-bottom:0}
+#sprouts-message-flow .pm-owner-option:hover,#sprouts-message-flow .pm-owner-option.on{background:var(--softer)}
+#sprouts-message-flow .pm-owner-option:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#sprouts-message-flow .pm-owner-avatar{display:grid;place-items:center;width:32px;height:32px;flex:none;overflow:hidden;border-radius:50%;background:var(--pm-owner-color);color:#fff;font-size:11px;font-weight:700}
+#sprouts-message-flow .pm-owner-avatar img{width:100%;height:100%;object-fit:cover}
+#sprouts-message-flow .pm-owner-avatar img[hidden],#sprouts-message-flow .pm-owner-avatar span[hidden]{display:none}
+#sprouts-message-flow .pm-owner-check{display:grid;place-items:center;width:20px;height:20px;margin-left:auto;color:var(--accent)}
+#sprouts-message-flow .pm-owner-check .ic{width:15px;height:15px}
+#sprouts-message-flow .mg-action-picker .mg-picker-row{justify-content:flex-start;min-height:52px;gap:10px;padding:8px 10px}
+#sprouts-message-flow .mg-action-picker .mg-action-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid var(--border);border-radius:8px;background:var(--softer);color:var(--text2)}
+#sprouts-message-flow .mg-action-picker .mg-action-icon .ic{width:15px;height:15px}
+#sprouts-message-flow .mg-action-picker .mg-action-copy{display:flex;flex-direction:column;min-width:0;gap:2px;font-size:12px;line-height:18px;font-weight:700}
+#sprouts-message-flow .mg-action-picker .mg-action-copy small{font-size:11px;line-height:16px;font-weight:500;color:var(--text3)}
+/* Message workspace: mail-client composition, existing Sprouts controls and tokens. */
+#sprouts-message-flow.mg-prospects-page .pm-page-header{height:64px;min-height:64px;padding:0 24px;border-bottom:1px solid var(--border)}
+#sprouts-message-flow .pm-page-header .mg-header-start{gap:10px}
+#sprouts-message-flow .pm-header-parent{font-size:13px;font-weight:600;color:var(--text2)}
+#sprouts-message-flow .pm-page-header .mg-header-start>.ic{width:12px;color:var(--text3)}
+#sprouts-message-flow.mg-account-intel-message .pm-page-header .mg-header-start{gap:16px}
+#sprouts-message-flow .pm-workspace-back{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 8px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--text2);font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+#sprouts-message-flow .pm-workspace-back .ic{width:16px;height:16px}
+#sprouts-message-flow .pm-workspace-back:hover{background:var(--softer);color:var(--ink)}
+#sprouts-message-flow .pm-workspace-back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#sprouts-message-flow .pm-workspace-divider{width:1px;height:20px;flex:none;background:var(--border)}
+#sprouts-message-flow.mg-account-intel-message .pm-page-header h1.mg-header-title{margin:0;font-size:14px;line-height:20px;font-weight:700;letter-spacing:0}
+#sprouts-message-flow .pm-workspace-status{display:flex;gap:6px;align-items:center;color:var(--text3);font-size:11px}
+#sprouts-message-flow .pm-workspace-status .ic{width:13px;color:var(--pos)}
+
+#sprouts-message-flow .pm-inbox-workspace{flex:1;min-height:0;min-width:0;padding:20px 24px 24px;background:var(--softer);display:flex}
+#sprouts-message-flow .pm-inbox-shell{display:flex;flex:1;min-width:0;min-height:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-card)}
+
+
+
+
+
+
+
+
+
+/* The inbox anatomy is shared with Campaigns, whose rules are scoped to #campaigns. */
+#sprouts-message-flow .pm-inbox-shell>.cp-approval-inbox{display:grid;grid-template-columns:304px minmax(0,1fr);flex:1;min-width:0;min-height:0;height:auto;overflow:hidden;border:0;border-radius:0;box-shadow:none}
+#sprouts-message-flow .pm-inbox-shell .cp-approval-queue{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--border)}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-heading{display:flex;align-items:center}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-filters{display:grid;gap:10px;border-bottom:1px solid var(--border)}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-filters .psearch{width:100%;min-width:0;max-width:none;margin:0}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-list{flex:1;min-height:0;overflow:auto}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person{display:flex;align-items:flex-start;width:100%;text-align:left}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person:hover{background:var(--softer)}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person-copy{display:grid;flex:1;min-width:0}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-empty{display:flex;align-items:center;flex-direction:column;gap:9px;padding:30px 14px;text-align:center;color:var(--text3);font-size:11.5px}
+#sprouts-message-flow .pm-inbox-shell .cp-mail-reader{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--surface)}
+#sprouts-message-flow .pm-inbox-shell .cp-mail-person{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#sprouts-message-flow .pm-inbox-shell .cp-mail-identity{display:flex;align-items:center;min-width:0}
+#sprouts-message-flow .pm-inbox-shell .cp-mail-identity>div{min-width:0}
+#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation{display:flex;overflow:auto;flex:none}
+#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation button{display:flex;align-items:center;white-space:nowrap;cursor:pointer}
+#sprouts-message-flow .pm-inbox-shell .cp-mail-scroll{flex:1;min-height:0;overflow:auto}
+/* Account Intelligence opens one known recipient, so it needs a reader, not a contact inbox. */
+#sprouts-message-flow .pm-inbox-shell>.cp-approval-inbox.pm-single-recipient{display:grid;grid-template-columns:minmax(0,1fr)}
+#sprouts-message-flow .pm-single-recipient .cp-mail-reader{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--surface)}
+#sprouts-message-flow .pm-single-recipient .cp-mail-person{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);min-height:88px}
+#sprouts-message-flow .pm-single-recipient .cp-mail-identity{display:flex;align-items:center;min-width:0}
+#sprouts-message-flow .pm-single-recipient .cp-mail-identity>div{min-width:0}
+#sprouts-message-flow .pm-single-recipient .cp-mail-identity p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sprouts-message-flow .pm-single-recipient .cp-draft-navigation{display:flex;align-items:center;overflow:auto;flex:none}
+#sprouts-message-flow .pm-single-recipient .cp-draft-navigation button{display:flex;align-items:center;white-space:nowrap;cursor:pointer}
+#sprouts-message-flow .pm-single-recipient .cp-mail-scroll{flex:1;min-height:0;overflow:auto}
+#sprouts-message-flow .pm-recipient-message-count{color:var(--text2);font-size:11.5px;font-weight:600;white-space:nowrap}
+#sprouts-message-flow .pm-inbox-shell .cp-approval-queue{background:var(--surface)}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-heading{padding:24px 20px 18px;flex-shrink:0}
+#sprouts-message-flow .pm-overline{display:block;font-size:10px;line-height:16px;font-weight:700;letter-spacing:.08em;color:var(--text3);margin-bottom:5px}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-heading h2{display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px;letter-spacing:0;font-weight:700}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-count{font-size:11px;line-height:16px;letter-spacing:0;align-self:center;background:var(--soft);color:var(--text2);border-radius:6px;padding:1px 6px}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-filters{padding:0 16px 12px;gap:16px;flex-shrink:0}
+#sprouts-message-flow .pm-inbox-shell .psearch{height:36px;min-height:36px;border:1px solid transparent;border-radius:8px;background:var(--softer);padding:0 10px;gap:8px}
+#sprouts-message-flow .pm-inbox-shell .psearch:focus-within{border-color:var(--accent);background:var(--surface)}
+#sprouts-message-flow .pm-inbox-shell .psearch input{font-size:12px;background:transparent;width:100%;min-width:0}
+#sprouts-message-flow .pm-list-label{display:flex;justify-content:space-between;gap:12px;padding:0 4px;font-size:10px;font-weight:600;line-height:16px;color:var(--text3)}
+#sprouts-message-flow .pm-list-label>span:first-child{letter-spacing:.06em}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-list{padding:0;scrollbar-gutter:stable;scrollbar-width:thin}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person{position:relative;padding:18px 16px 16px;border:0;border-bottom:1px solid var(--hair);border-radius:0;gap:10px;min-height:148px;box-shadow:none;transition:background 160ms}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person[aria-current=true]{background:color-mix(in srgb,var(--sel) 62%,var(--surface))}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person[aria-current=true]:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person .mg-avatar{width:32px;height:32px;min-width:32px;border-radius:50%;object-fit:cover}
+#sprouts-message-flow .pm-inbox-shell .pm-account-logo{display:grid;place-items:center;width:18px;height:18px;min-width:18px;overflow:hidden;border:1px solid var(--hair);border-radius:4px;background:#fff}
+#sprouts-message-flow .pm-inbox-shell .pm-account-logo img{display:block;width:100%;height:100%;object-fit:contain}
+#sprouts-message-flow .pm-inbox-shell .pm-account-logo img[hidden],#sprouts-message-flow .pm-inbox-shell .pm-account-logo-fallback[hidden]{display:none}
+#sprouts-message-flow .pm-inbox-shell .pm-account-logo-fallback{display:grid;place-items:center;width:100%;height:100%;background:var(--soft);color:var(--text2);font-size:8px;font-weight:700}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person-copy{gap:3px}
+#sprouts-message-flow .pm-person-name{display:flex;align-items:center;gap:6px;min-width:0}
+#sprouts-message-flow .pm-inbox-shell .pm-person-name strong{font-size:12.75px;line-height:19px;color:var(--ink);font-weight:700}
+#sprouts-message-flow .pm-person-count{margin-left:auto;font-size:10px;font-weight:600;color:var(--text3);flex:none;font-variant-numeric:tabular-nums}
+#sprouts-message-flow .pm-inbox-shell .pm-person-company{display:flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;line-height:17px;color:var(--text2)}
+#sprouts-message-flow .pm-inbox-shell .pm-person-company .pm-account-logo{width:16px;height:16px;min-width:16px}
+#sprouts-message-flow .pm-inbox-shell .pm-person-company>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sprouts-message-flow .pm-person-subject{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;line-height:18px;font-weight:600;color:var(--ink);margin-top:6px}
+#sprouts-message-flow .pm-inbox-shell .cp-inbox-person-copy small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;font-size:11.5px;line-height:18px;margin:0;color:var(--text2)}
+#sprouts-message-flow .pm-person-channels{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--text3)}
+#sprouts-message-flow .pm-person-channels>span{display:flex}#sprouts-message-flow .pm-person-channels .ic{width:12px;height:12px}
+#sprouts-message-flow .pm-person-channels .on{color:var(--accent)}
+#sprouts-message-flow .cp-inbox-footer{padding:14px 16px;flex-shrink:0;background:var(--softer)}
+#sprouts-message-flow .cp-inbox-footer>span{display:flex;align-items:center;gap:6px;font-size:11px;text-align:left;color:var(--text2)}
+#sprouts-message-flow .cp-inbox-footer .ic{width:13px;height:13px}
+#sprouts-message-flow .pm-reader-commandbar{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;border-bottom:1px solid var(--hair)}
+#sprouts-message-flow .pm-inbox-shell .cp-mail-person{padding:22px 32px 20px;border-bottom:0;min-height:84px;flex:none}
+#sprouts-message-flow .cp-mail-identity{gap:12px}
+#sprouts-message-flow .cp-mail-identity .mg-avatar{width:36px;height:36px;min-width:36px;border-radius:50%;object-fit:cover}
+#sprouts-message-flow .pm-inbox-shell .cp-mail-identity h2{font-size:13px;line-height:20px;font-weight:700;letter-spacing:0}
+#sprouts-message-flow .pm-inbox-shell .cp-mail-identity p{font-size:11.5px;line-height:18px;color:var(--text2)}
+#sprouts-message-flow .pm-draft-status{display:flex;align-items:center;gap:6px;flex:none;font-size:10px;font-weight:600;color:var(--text2);border:1px solid var(--border);border-radius:6px;padding:4px 7px;background:var(--softer)}
+#sprouts-message-flow .pm-draft-status>span{width:5px;height:5px;border-radius:50%;background:var(--pos)}
+#sprouts-message-flow .pm-draft-status.editing>span{background:var(--accent)}
+#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation{padding:0 32px 16px;gap:6px;border-bottom:1px solid var(--border)}
+#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation button{height:30px;padding:5px 8px;border-radius:8px;gap:6px;font-size:11.5px;font-weight:700}
+#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation button.on{border-color:var(--accent-line);background:var(--sel);font-weight:600}
+#sprouts-message-flow .cp-draft-navigation .ic{width:13px;height:13px}
+#sprouts-message-flow .pm-inbox-shell .cp-mail-scroll{padding:28px 32px 32px;scrollbar-gutter:stable;scrollbar-width:thin}
+#sprouts-message-flow .pm-letter{width:100%;max-width:760px;margin:0 auto}
+#sprouts-message-flow .pm-reader-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--text3);font-size:11px;margin-bottom:20px}
+#sprouts-message-flow .pm-reader-tools .ic{width:12px;height:12px}
+#sprouts-message-flow.mg-prospects-page .pm-message-title{font-size:24px;line-height:32px;letter-spacing:-.035em;font-weight:700;margin:0 0 14px;overflow-wrap:anywhere;color:var(--ink)}
+#sprouts-message-flow .pm-message-title[contenteditable]{min-height:32px;outline:0}
+#sprouts-message-flow .pm-letter-recipient{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--text2);margin-bottom:28px}
+#sprouts-message-flow .pm-letter-recipient>span:first-child{color:var(--text3)}
+#sprouts-message-flow .pm-letter-recipient .mg-avatar{width:18px;height:18px;min-width:18px;border-radius:50%;object-fit:cover}
+#sprouts-message-flow .pm-recipient-company{border-left:1px solid var(--border);padding-left:8px;margin-left:1px;color:var(--text3)}
+#sprouts-message-flow .pm-reader-copy .mg-copy{max-width:none;margin:0;font-size:13px;line-height:24px;font-weight:500;white-space:pre-wrap}
+#sprouts-message-flow .pm-message-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--hair);margin-top:28px;padding-top:16px;font-size:10px;color:var(--text3)}
+#sprouts-message-flow .pm-message-bottom>span{display:flex;align-items:center;gap:5px}
+#sprouts-message-flow .pm-message-bottom .ic{width:12px;height:12px}
+#sprouts-message-flow .pm-editor.is-editing{border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-xs);overflow:hidden}
+#sprouts-message-flow .pm-editor-heading{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--hair);font-size:11px;font-weight:600}
+#sprouts-message-flow .pm-editor-heading>span{margin-left:auto;font-size:10px;color:var(--text3);font-weight:500}
+#sprouts-message-flow .pm-editor-heading>.ic{width:13px;height:13px;color:var(--text2)}
+#sprouts-message-flow.mg-prospects-page .pm-editor .pm-format{padding:8px 12px;background:var(--softer);border-bottom:1px solid var(--hair);margin:0;gap:4px}
+#sprouts-message-flow.mg-prospects-page .pm-editor .pm-format .btn{width:28px;min-height:28px;height:28px;padding:4px;border:0;background:transparent;font-size:13px}
+#sprouts-message-flow .pm-format .btn:hover{background:var(--surface)}
+#sprouts-message-flow.mg-prospects-page .pm-editor [data-edit-body]{min-height:220px;padding:20px;border:0;outline:0;border-radius:0;font-size:13px;line-height:24px}
+#sprouts-message-flow .pm-save-actions{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--hair)}
+#sprouts-message-flow .pm-save-actions>span{margin-right:auto;color:var(--text3);font-size:10px}
+#sprouts-message-flow .pm-editor .mg-call-sections{padding:16px 20px}
+#sprouts-message-flow .pm-context-note{margin-top:22px}
+#sprouts-message-flow .pm-context-note>button{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:var(--accent-ink);background:transparent;padding:0;border:0}
+#sprouts-message-flow .pm-context-note .ic{width:13px;height:13px}
+#sprouts-message-flow .pm-draft-insight{margin-top:10px;padding:14px 16px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+#sprouts-message-flow .pm-insight-summary{margin:0;color:var(--text2);font-size:12px;font-weight:500;line-height:19px}
+#sprouts-message-flow .pm-insight-evidence{display:grid;gap:8px;margin-top:12px}
+#sprouts-message-flow .pm-insight-signal{display:grid;grid-template-columns:24px 72px minmax(0,1fr);align-items:center;column-gap:9px;min-width:0}
+#sprouts-message-flow .pm-insight-signal .pm-source-icon.ag-colored-glyph{width:24px;height:24px;border-radius:7px;box-shadow:none}
+#sprouts-message-flow .pm-insight-signal .pm-source-icon .ic{width:13px;height:13px}
+#sprouts-message-flow .pm-insight-signal small{font-size:11px;line-height:17px;color:var(--text3)}
+#sprouts-message-flow .pm-insight-signal strong{font-size:11px;line-height:17px;font-weight:600;color:var(--text2)}
+@media(max-width:540px){#sprouts-message-flow .pm-insight-signal{grid-template-columns:24px minmax(0,1fr)}#sprouts-message-flow .pm-insight-signal small{grid-column:2;align-self:end}#sprouts-message-flow .pm-insight-signal strong{grid-column:2;align-self:start}}
+#sprouts-message-flow .pm-reader-commandbar>strong{font-size:12.5px;line-height:20px;font-weight:700}
+#sprouts-message-flow .cp-actions{display:flex;align-items:center;gap:8px}
+#sprouts-message-flow .pm-message-position{font-size:11px;font-variant-numeric:tabular-nums;color:var(--text3);min-width:34px;text-align:center}
+#sprouts-message-flow .pm-blank-message{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px 0;color:var(--text2)}
+#sprouts-message-flow .pm-blank-message>.ic{color:var(--accent);width:24px;height:24px}
+#sprouts-message-flow .pm-blank-message p{font-size:12px;line-height:20px;max-width:360px}
+#sprouts-message-flow .pm-inbox-shell>.pm-companion-stack{position:relative;display:flex;width:384px;flex:0 0 384px;min-height:0;border-left:1px solid var(--border);background:var(--surface);overflow:hidden}
+#sprouts-message-flow .pm-enrichment-layer{display:flex;flex:1;min-width:0;min-height:0}
+#sprouts-message-flow .pm-enrichment-layer>.mg-assistant{width:100%;height:100%;border:0}
+#sprouts-message-flow .pm-companion-stack>.pm-contact-panel{position:absolute;inset:0;z-index:1;background:var(--surface)}
+#sprouts-message-flow .pm-contact-panel{display:flex;flex-direction:column;box-shadow:none;border-radius:0}
+#sprouts-message-flow .pm-contact-panel>header{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--border);flex:none}
+#sprouts-message-flow .pm-contact-panel>header h2{font-size:13px}
+#sprouts-message-flow .pm-contact-panel>.mg-scroll{overflow:auto;min-height:0;flex:1;padding:0}
+#sprouts-message-flow .pm-contact-panel .pai-contact-sheet-head{padding:0 0 16px}
+#sprouts-message-flow .pm-contact-panel .pai-contact-sheet-section{padding:16px 0}
+@media(min-width:1101px) and (max-width:1400px){#sprouts-message-flow .with-companion .cp-approval-inbox{grid-template-columns:248px minmax(0,1fr)}#sprouts-message-flow .with-companion .cp-mail-person{padding-left:24px;padding-right:24px}#sprouts-message-flow .with-companion .cp-mail-scroll{padding:24px}#sprouts-message-flow .with-companion .cp-draft-navigation{padding-left:24px;padding-right:24px}}
+@media(max-width:1100px){#sprouts-message-flow .pm-inbox-workspace{padding:12px}#sprouts-message-flow .pm-inbox-shell>.cp-approval-inbox{grid-template-columns:260px minmax(0,1fr)}#sprouts-message-flow .with-companion .cp-approval-queue{display:none}#sprouts-message-flow .with-companion .cp-approval-inbox{grid-template-columns:1fr}#sprouts-message-flow .pm-inbox-shell .cp-mail-person{padding:18px 24px}#sprouts-message-flow .pm-inbox-shell .cp-mail-scroll{padding:24px}#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation{padding-left:24px;padding-right:24px}#sprouts-message-flow .pm-reader-commandbar{padding:0 16px}}
+@media(max-width:800px){#sprouts-message-flow .pm-workspace-status{display:none}#sprouts-message-flow .pm-inbox-shell>.cp-approval-inbox{grid-template-columns:220px minmax(0,1fr)}#sprouts-message-flow .pm-inbox-shell .cp-inbox-person{padding:14px 12px}#sprouts-message-flow .pm-inbox-shell .cp-inbox-heading{padding:20px 16px 14px}#sprouts-message-flow .pm-reader-commandbar{justify-content:flex-end}#sprouts-message-flow .with-companion .cp-approval-inbox{grid-template-columns:1fr}#sprouts-message-flow .pm-inbox-shell>.pm-companion-stack{width:280px;flex-basis:280px}#sprouts-message-flow .pm-draft-status{display:none}#sprouts-message-flow.mg-prospects-page .pm-message-title{font-size:20px;line-height:28px}}
+@media(max-width:620px){#sprouts-message-flow .pm-inbox-workspace{overflow:auto;padding:8px}#sprouts-message-flow .pm-inbox-shell{overflow:visible;display:block;border-radius:8px}#sprouts-message-flow .pm-inbox-shell>.cp-approval-inbox{display:flex;flex-direction:column;min-height:100%;height:auto;overflow:visible}#sprouts-message-flow .pm-inbox-shell .cp-approval-queue{max-height:256px;flex:none;border-right:0;border-bottom:1px solid var(--border)}#sprouts-message-flow .pm-inbox-shell .cp-inbox-heading{padding:14px 16px 10px}#sprouts-message-flow .pm-inbox-shell .cp-inbox-heading h2{font-size:20px;line-height:24px}#sprouts-message-flow .pm-overline,#sprouts-message-flow .pm-list-label,#sprouts-message-flow .cp-inbox-footer{display:none}#sprouts-message-flow .pm-inbox-shell .cp-inbox-list{display:flex;gap:0;flex:none;overflow:auto;scrollbar-gutter:auto}#sprouts-message-flow .pm-inbox-shell .cp-inbox-person{width:240px;flex:0 0 240px;min-height:90px;border-right:1px solid var(--hair)}#sprouts-message-flow .cp-inbox-person-copy small,#sprouts-message-flow .pm-person-channels{display:none}#sprouts-message-flow .cp-mail-reader{min-height:620px;flex:none}#sprouts-message-flow .pm-inbox-shell>.pm-companion-stack{width:100%;height:600px;border-left:0;border-top:1px solid var(--border)}#sprouts-message-flow .pm-page-header{padding:0 12px!important}#sprouts-message-flow .pm-header-parent{display:none}#sprouts-message-flow .pm-page-header .mg-header-start>.ic{display:none}#sprouts-message-flow .pm-page-header .mg-header-title{font-size:12px}#sprouts-message-flow .pm-inbox-shell .cp-mail-scroll{padding:20px}#sprouts-message-flow .with-companion .cp-approval-queue{display:flex}}
+@media(prefers-reduced-motion:reduce){#sprouts-message-flow .pm-inbox-shell .cp-inbox-person{transition:none}}
+@media(max-width:620px){#sprouts-message-flow .pm-inbox-shell .cp-inbox-person-copy small{display:none}}
+@media(max-width:480px){#sprouts-message-flow.mg-prospects-page .pm-page-header{height:auto;min-height:96px;padding:12px!important}}
+@media(max-width:480px){#sprouts-message-flow .pm-page-header .mg-header-end{width:100%;gap:4px}#sprouts-message-flow .pm-page-header .mg-header-end .btn{flex:1 1 0;min-width:0;justify-content:center;white-space:normal;text-align:center;padding:5px 4px;font-size:10px;line-height:14px}}
+@media(max-width:620px){#sprouts-message-flow .with-companion .cp-approval-inbox{display:none}#sprouts-message-flow .with-companion .pm-inbox-shell>.pm-companion-stack{height:calc(100dvh - 122px);min-height:400px}}
+@media(max-width:620px){#sprouts-message-flow .with-companion .cp-approval-inbox.pm-single-recipient{display:flex}#sprouts-message-flow .pm-single-recipient .cp-mail-reader{min-height:620px}#sprouts-message-flow .pm-single-recipient .cp-mail-person{padding:18px 20px}}
+
+#sprouts-message-flow .pm-recipient-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+#sprouts-message-flow .pm-recipient-actions .btn{white-space:nowrap}
+@media(max-width:1100px){#sprouts-message-flow .pm-recipient-actions .pm-draft-status{display:none}}
+@media(max-width:620px){#sprouts-message-flow .pm-inbox-shell .cp-mail-person{flex-wrap:wrap;gap:12px}#sprouts-message-flow .pm-recipient-actions{margin-left:48px}}
+
+/* Message enrichment: stable navigation, direct choices, one review action. */
+#sprouts-message-flow .pm-enrichment-panel .mg-assistant-head{padding:20px;gap:12px;border-bottom:1px solid var(--border)}
+#sprouts-message-flow .pm-enrichment-panel .mg-assistant-head h2{font-size:14px;font-weight:700;margin:0}
+#sprouts-message-flow .pm-enrichment-panel .mg-assistant-head p{font-size:12px;line-height:20px}
+#sprouts-message-flow .pm-enrichment-panel .mg-savant-identity{gap:12px;min-width:0}
+#sprouts-message-flow .pm-enrichment-mark{width:36px;height:36px;display:grid;place-items:center;flex:none;border:1px solid var(--accent-line);border-radius:10px;color:var(--accent);background:linear-gradient(145deg,var(--sel),var(--accent-soft))}
+#sprouts-message-flow .pm-enrichment-panel .mg-assistant-scroll{padding:20px;scrollbar-gutter:stable}
+#sprouts-message-flow .pm-enrichment-trigger[aria-expanded=true]{background:var(--sel);border-color:var(--accent-line);color:var(--accent-ink)}
+#sprouts-message-flow .pm-enrich-scope{padding:16px 20px;display:grid;gap:8px}
+#sprouts-message-flow .pm-enrich-scope>span{font-size:11px;color:var(--text3);font-weight:600}
+#sprouts-message-flow .pm-enrich-scope .pm-scope-seg{justify-self:start;max-width:100%}
+#sprouts-message-flow .pm-enrich-scope .pm-scope-seg button{display:flex;align-items:center;justify-content:center;gap:8px}
+#sprouts-message-flow .pm-enrichment-panel .seg button{font:700 11.5px/16.675px Manrope,ui-sans-serif,system-ui,sans-serif;letter-spacing:0}
+#sprouts-message-flow .pm-enrich-scope .mg-avatar{width:20px;height:20px;font-size:9px;border:0}
+#sprouts-message-flow .pm-enrich-tabs{display:flex;gap:20px;padding:0 20px;border-bottom:1px solid var(--border);flex-shrink:0}
+#sprouts-message-flow .pm-enrich-tabs button{position:relative;flex:1;padding:12px 0;border:0;background:transparent;color:var(--text3);font-size:11.5px;font-weight:700}
+#sprouts-message-flow .pm-enrich-tabs button[aria-selected=true]{color:var(--accent-ink)}
+#sprouts-message-flow .pm-enrich-tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent);border-radius:2px}
+#sprouts-message-flow .pm-enrich-intro{margin-bottom:20px}
+#sprouts-message-flow .pm-enrich-intro h3,#sprouts-message-flow .pm-context-picker-heading h3{font-size:14px;line-height:20px;font-weight:700;margin:0}
+#sprouts-message-flow .pm-enrich-intro p,#sprouts-message-flow .pm-context-picker-heading p{font-size:12px;line-height:20px;color:var(--text3);margin:4px 0 0}
+#sprouts-message-flow .pm-context-auto{display:flex;gap:9px;align-items:center;margin:0 0 4px;padding:4px 4px 16px;border-bottom:1px solid var(--hair);color:var(--text2);font-size:11.5px;line-height:18px}
+#sprouts-message-flow .pm-context-auto strong{color:var(--ink);font-weight:600}
+#sprouts-message-flow .pm-context-auto .pm-source-icon.ag-colored-glyph{width:22px;height:22px;border-radius:7px;background:var(--accent-soft);color:var(--accent-ink);box-shadow:none}
+#sprouts-message-flow .pm-context-auto .pm-source-icon .ic{width:13px;height:13px}
+#sprouts-message-flow .pm-context-catalog{display:grid}
+#sprouts-message-flow .pm-context-source{display:flex;align-items:center;gap:12px;min-height:56px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid var(--hair);text-align:left;background:transparent;color:var(--ink);border-radius:0}
+#sprouts-message-flow .pm-context-source:hover{background:var(--softer)}
+#sprouts-message-flow .pm-source-icon.ag-colored-glyph{width:32px;height:32px;border-radius:9px;flex:none}
+#sprouts-message-flow .pm-source-icon.ag-colored-glyph>.ic{width:16px;height:16px}
+#sprouts-message-flow .pm-source-copy{display:grid;gap:4px;min-width:0;flex:1}
+#sprouts-message-flow .pm-source-copy strong{font-size:12.75px;line-height:18px;font-weight:600}
+#sprouts-message-flow .pm-source-copy small{font-size:11.5px;line-height:17px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sprouts-message-flow .pm-source-count{display:grid;place-items:center;min-width:20px;height:20px;padding:0 4px;background:var(--accent-soft);color:var(--accent-ink);border-radius:6px;font-size:11px;font-weight:600}
+#sprouts-message-flow .pm-context-source>.ic{width:12px;color:var(--text3);flex:none}
+#sprouts-message-flow .pm-enrich-note{display:flex;gap:8px;margin:20px 0 0;color:var(--text3);font-size:11px;line-height:20px}
+#sprouts-message-flow .pm-enrich-note .ic{flex:none;margin-top:3px;width:12px;height:12px}
+#sprouts-message-flow .pm-enrich-footer{flex-shrink:0;border-top:1px solid var(--border);padding:16px 20px;background:var(--surface)}
+#sprouts-message-flow .pm-context-selection button{padding:0;border:0;background:transparent;font-size:11px;color:var(--accent-ink);font-weight:600}
+#sprouts-message-flow .pm-enrich-total{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#sprouts-message-flow .pm-enrich-total>span{display:grid;gap:4px;font-size:12px;color:var(--text2)}
+#sprouts-message-flow .pm-enrich-total strong{font-size:12.75px;font-weight:700;color:var(--ink)}
+#sprouts-message-flow .pm-enrich-total small{font-size:11px;color:var(--text3)}
+#sprouts-message-flow .pm-enrich-actions{display:flex;align-items:center;gap:8px}
+#sprouts-message-flow .pm-reset-settings{min-height:32px;padding:0 4px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--accent-ink);font-size:11px;font-weight:600}
+#sprouts-message-flow .pm-enrich-total>.pm-enrich-estimate{display:flex;align-items:baseline;gap:4px;white-space:nowrap}
+#sprouts-message-flow .pm-enrich-estimate strong{font-size:12px;line-height:20px;font-weight:600}
+#sprouts-message-flow .pm-enrich-estimate small{font-size:11px;line-height:20px}
+#sprouts-message-flow .pm-enrich-total .btn{min-height:32px;padding:6px 12px;font-size:12px}
+#sprouts-message-flow .pm-enrich-validation{font-size:11px;color:var(--text2);line-height:20px;margin:12px 0 0}
+#sprouts-message-flow .pm-context-picker-heading{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+#sprouts-message-flow .pm-context-picker-heading .mg-icon-btn{width:28px;height:28px;flex:none;border:0;background:var(--soft)}
+#sprouts-message-flow .pm-context-selection{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;margin:12px 0 8px;font-size:11px;color:var(--text3)}
+#sprouts-message-flow .pm-enrichment-panel .pm-context-search{width:100%;min-width:0;height:36px;padding:0 12px;gap:8px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--surface)}
+#sprouts-message-flow .pm-enrichment-panel .pm-context-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+#sprouts-message-flow .pm-enrichment-panel .pm-context-search input{height:100%;flex:1;min-width:0;padding:0;border:0;border-radius:0;outline:0;box-shadow:none;background:transparent;color:var(--ink);font-size:12px;line-height:20px;font-weight:500}
+#sprouts-message-flow .pm-enrichment-panel .pm-context-search input:focus-visible{outline:0;box-shadow:none}
+#sprouts-message-flow .pm-context-search input::placeholder{color:var(--text3)}
+#sprouts-message-flow .pm-context-search>.ic{width:16px;height:16px}
+#sprouts-message-flow .pm-search-clear{display:grid;place-items:center;flex:none;width:24px;height:24px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--text3)}
+#sprouts-message-flow .pm-search-clear:hover{background:var(--soft);color:var(--ink)}
+#sprouts-message-flow .pm-search-clear .ic{width:12px;height:12px}
+#sprouts-message-flow .pm-context-options{display:grid;gap:4px}
+#sprouts-message-flow .pm-context-option{display:flex;gap:12px;align-items:center;min-height:48px;padding:12px;border:1px solid transparent;border-radius:var(--r-ctl);font-size:12.5px;line-height:20px;font-weight:600;color:var(--text2);cursor:pointer}
+#sprouts-message-flow .pm-context-option:has(input:checked){background:var(--softer);border-color:var(--hair);color:var(--ink)}
+#sprouts-message-flow .pm-context-option:hover{background:var(--soft)}
+#sprouts-message-flow .pm-context-option input,#sprouts-message-flow .pm-channel-check input,#sprouts-message-flow .pm-channel-steps input,#sprouts-message-flow .pm-keep-edits input{width:16px;height:16px;accent-color:var(--accent);flex:none;margin:0;cursor:pointer}
+#sprouts-message-flow .pm-context-option[hidden]{display:none}
+#sprouts-message-flow .pm-context-empty{display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 12px;color:var(--text3);font-size:12px;line-height:20px;text-align:center}
+#sprouts-message-flow .pm-context-empty-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--text2)}
+#sprouts-message-flow .pm-context-empty-icon .ic{width:16px;height:16px}
+#sprouts-message-flow .pm-context-empty h3{font-size:13px;line-height:20px;font-weight:600;color:var(--ink)}
+#sprouts-message-flow .pm-context-empty p{font-size:12px;line-height:20px;margin-top:4px}
+#sprouts-message-flow .pm-context-empty .btn{font-size:12px;font-weight:600}
+#sprouts-message-flow .pm-writing-mode{margin:0 0 12px}
+#sprouts-message-flow .pm-writing-helper,#sprouts-message-flow .pm-writing-section>p{font-size:12px;line-height:20px;color:var(--text3);margin:0 0 20px}
+#sprouts-message-flow .pm-writing-section{margin-top:24px}
+#sprouts-message-flow .pm-writing-section h4{font-size:12px;font-weight:700;margin:0 0 12px}
+#sprouts-message-flow .pm-writing-section .pm-tone-seg{margin-bottom:12px}
+#sprouts-message-flow .pm-model-setting{margin-top:24px;border-top:1px solid var(--hair);padding-top:20px}
+#sprouts-message-flow .pm-model-setting .mg-field{gap:8px;font-weight:700}
+#sprouts-message-flow .pm-enrichment-panel .mg-field>span{font-size:12px;font-weight:700}
+#sprouts-message-flow .pm-selectbox{width:100%;min-height:36px;justify-content:flex-start;text-align:left;font-size:12.5px;font-weight:700;letter-spacing:0}
+#sprouts-message-flow .pm-selectbox>span:not(.es-provider-logo){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sprouts-message-flow .pm-selectbox>.ic:last-child{margin-left:auto;flex:none;color:var(--text3)}
+#sprouts-message-flow .pm-selectbox[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+#sprouts-message-flow .mg-picker{padding:5px;border-radius:11px}
+#sprouts-message-flow .mg-picker-title{padding:7px 9px 6px;font-size:11px;font-weight:700;color:var(--text3)}
+#sprouts-message-flow .mg-picker-search{min-height:32px;margin-bottom:4px;padding:5px 9px 8px;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:transparent;font-size:12px;font-weight:600;outline:0;box-shadow:none}
+#sprouts-message-flow .mg-picker-search:focus{border-bottom-color:var(--accent);outline:0;box-shadow:none}
+#sprouts-message-flow .mg-picker-row{min-height:36px;padding:6px 9px;border-radius:7px;font-size:12.5px;font-weight:600}
+#sprouts-message-flow .mg-picker-row[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-ink)}
+#sprouts-message-flow .mg-picker-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#sprouts-message-flow .mg-model-picker{width:320px;max-width:calc(100vw - 24px)}
+#sprouts-message-flow .mg-model-picker .mg-picker-row{display:grid;grid-template-columns:20px minmax(0,1fr) 16px;gap:10px;min-height:38px}
+#sprouts-message-flow .mg-model-mark{display:grid;place-items:center;width:20px;height:20px}
+#sprouts-message-flow .mg-model-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sprouts-message-flow .mg-model-picker .mg-model-name{justify-self:start;text-align:left}
+#sprouts-message-flow .mg-model-picker .mg-picker-check{grid-column:3;justify-self:end}
+#sprouts-message-flow .pm-custom-prompt{padding-top:8px}
+#sprouts-message-flow .pm-custom-prompt textarea{min-height:160px;font-size:12px;line-height:20px;resize:vertical}
+#sprouts-message-flow .pm-custom-prompt .mg-prompt-tools .btn{font-size:11px;padding-inline:8px}
+#sprouts-message-flow .pm-channel-settings{display:grid;gap:12px}
+#sprouts-message-flow .pm-channel-setting{border:1px solid var(--border);border-radius:var(--r-ctl);padding:12px}
+#sprouts-message-flow .pm-channel-setting-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#sprouts-message-flow .pm-channel-check{display:flex;gap:8px;align-items:center;color:var(--text2);cursor:pointer}
+#sprouts-message-flow .pm-channel-check strong{font-size:12.75px;font-weight:600;color:var(--ink)}
+#sprouts-message-flow .pm-channel-setting-head>button{display:flex;align-items:center;gap:8px;min-height:28px;border:0;background:transparent;color:var(--text3);font-size:11px;padding:0 0 0 8px}
+#sprouts-message-flow .pm-channel-setting-head>button .ic{width:12px}
+#sprouts-message-flow .pm-channel-setting>p{margin:4px 0 0 24px;font-size:11px;line-height:20px;color:var(--text3)}
+#sprouts-message-flow .pm-channel-steps{border-top:1px solid var(--hair);margin-top:12px;padding-top:8px}
+#sprouts-message-flow .pm-channel-steps label{display:flex;gap:12px;align-items:center;min-height:36px;padding:8px 0;font-size:12px;color:var(--text2);cursor:pointer}
+#sprouts-message-flow .pm-keep-edits{display:flex;gap:12px;align-items:flex-start;margin-top:24px;padding-top:24px;border-top:1px solid var(--hair);cursor:pointer}
+#sprouts-message-flow .pm-keep-edits span{display:grid;gap:4px}
+#sprouts-message-flow .pm-keep-edits strong{font-size:12px;line-height:16px;font-weight:600}
+#sprouts-message-flow .pm-keep-edits small{font-size:11px;line-height:20px;color:var(--text3)}
+#sprouts-message-flow .pm-review-channels{display:grid;gap:16px;border-block:1px solid var(--hair);padding:20px 0}
+#sprouts-message-flow .pm-review-channels>div{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text2)}
+#sprouts-message-flow .pm-review-channels strong{margin-left:auto;color:var(--ink)}
+#sprouts-message-flow .pm-enrichment-panel button:focus-visible,#sprouts-message-flow .pm-enrichment-panel input:not([data-enrichment-search]):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#sprouts-message-flow .pm-enrichment-panel button{transition:color 160ms,background-color 160ms,border-color 160ms}
+@media(prefers-reduced-motion:reduce){#sprouts-message-flow .pm-enrichment-panel button{transition:none}}
+
+/* Connected drafts stay within their channel; a divider starts each new channel. */
+#sprouts-message-flow .pm-sequence-scroll{overflow:auto;overscroll-behavior:contain;overflow-anchor:none}
+#sprouts-message-flow .pm-sequence-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-message{position:relative;padding:0 0 32px 48px;border:0;margin:0 auto}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-message:before{content:"";position:absolute;left:15px;top:42px;bottom:10px;width:2px;background:var(--border)}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-message.is-channel-last:before{bottom:32px}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-channel-divider{display:flex;align-items:center;gap:8px;max-width:760px;min-height:42px;margin:0 auto 20px;padding:18px 0 0;border-top:1px solid var(--hair);color:var(--ink)}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-channel-divider-icon{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--border);border-radius:7px;background:var(--softer);color:var(--text2)}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-channel-divider-icon .ic{width:13px;height:13px}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-channel-divider strong{font-size:12.75px;line-height:20px;font-weight:700}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-channel-divider small{margin-left:auto;color:var(--text3);font-size:11px;line-height:16px;font-weight:500}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-message .pm-sequence-channel{position:absolute;left:0;top:2px;z-index:1}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-message .pm-reader-copy{padding:18px 20px;background:var(--softer);border:1px solid var(--hair);border-radius:10px;cursor:text}
+#sprouts-message-flow .pm-sequence-message .pm-editor.is-editing{border:0;box-shadow:none;overflow:visible}
+#sprouts-message-flow .pm-sequence-message .is-editing .pm-reader-copy{background:var(--surface);border-color:var(--accent-line);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 6%,transparent)}
+#sprouts-message-flow.mg-prospects-page .pm-sequence-message [data-edit-body]{min-height:24px;padding:0;border:0;outline:0;border-radius:0;background:transparent}
+#sprouts-message-flow .pm-sequence-message .pm-editor .mg-call-sections{padding:16px 20px}
+#sprouts-message-flow .pm-sequence-message .mg-call-sections [contenteditable]{outline:0}
+#sprouts-message-flow .pm-sequence-message .mg-call-sections [contenteditable]:focus{box-shadow:0 1px 0 var(--accent-line)}
+#sprouts-message-flow .pm-sequence-message .pm-message-title{cursor:text;min-height:28px}
+#sprouts-message-flow .pm-sequence-message .pm-message-title:empty:before{content:attr(data-placeholder);color:var(--text3)}
+#sprouts-message-flow .pm-sequence-message .pm-message-title[contenteditable]{min-height:48px;padding:9px 14px;border:1px solid var(--accent-line);border-radius:10px;outline:0;background:var(--surface);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 6%,transparent)}
+#sprouts-message-flow .pm-edit-tools{flex:none;min-height:32px;display:flex;align-items:center}
+#sprouts-message-flow .pm-edit-pencil{opacity:0;color:var(--text3);transition:opacity 120ms,background-color 120ms}
+#sprouts-message-flow .pm-sequence-message:hover .pm-edit-pencil,#sprouts-message-flow .pm-sequence-message:focus-within .pm-edit-pencil{opacity:1}
+#sprouts-message-flow .pm-edit-pencil:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#sprouts-message-flow.mg-prospects-page .pm-edit-tools .pm-format{margin:0;padding:2px;gap:2px;background:var(--soft);border-radius:8px}
+#sprouts-message-flow.mg-prospects-page .pm-edit-tools .pm-format .btn{width:28px;min-height:28px;height:28px;padding:4px;border:0;background:transparent;font-size:13px}
+#sprouts-message-flow.mg-prospects-page .pm-edit-tools .pm-format .btn:hover{background:var(--surface)}
+#sprouts-message-flow .pm-sequence-message .pm-save-actions{padding:12px 0 0;border:0}
+@media(prefers-reduced-motion:reduce){#sprouts-message-flow .pm-edit-pencil{transition:none}}
+#sprouts-message-flow.mg-prospects-page .pm-sequence-message .pm-message-title{font-size:20px;line-height:28px;letter-spacing:0;font-weight:600;margin-bottom:16px}
+#sprouts-message-flow .pm-sequence-message .pm-letter-recipient{margin-bottom:16px}
+#sprouts-message-flow .pm-sequence-message .pm-message-bottom{margin-top:12px;padding:0;border:0}
+#sprouts-message-flow .pm-sequence-message .pm-context-note{margin-top:12px}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-message .pm-reader-tools{align-items:center;min-height:38px;margin-bottom:16px}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-step{display:flex;align-items:center;min-width:0;flex:1;color:var(--ink)}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-step strong{display:block;font-size:12.75px;font-weight:700;line-height:19px}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-step small{display:block;margin-top:3px;font-size:11px;font-weight:500;line-height:16px;color:var(--text3)}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-channel{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:9px;background:var(--sel);color:var(--accent);border:1px solid var(--accent-line)}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-channel[data-channel=linkedin]{background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:var(--accent-ink)}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-channel[data-channel=call]{background:color-mix(in srgb,var(--pos) 9%,var(--surface));color:var(--pos);border-color:color-mix(in srgb,var(--pos) 20%,var(--border))}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-channel .ic{width:15px;height:15px}
+#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation .cp-draft-step-name{display:none}
+#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation button{min-width:44px;justify-content:center;flex:none}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-end{position:relative;display:flex;align-items:center;min-height:32px;max-width:760px;margin:0 auto;padding-left:48px;color:var(--text3);font-size:11px}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-end-mark{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--pos);background:color-mix(in srgb,var(--pos) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--pos) 20%,var(--border))}
+:is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-end .ic{width:13px;color:var(--pos)}
+@media(max-width:620px){#sprouts-message-flow .cp-mail-reader{height:calc(100dvh - 112px);min-height:620px}#sprouts-message-flow .pm-inbox-shell .pm-sequence-scroll{overflow:auto;min-height:0;flex:1}#sprouts-message-flow .pm-sequence-message .pm-reader-tools{gap:8px}#sprouts-message-flow .pm-sequence-step{gap:7px}#sprouts-message-flow .pm-sequence-step strong{font-size:11px}#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation{padding-left:16px;padding-right:16px;gap:4px}#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation button{min-width:38px;padding:5px 6px;gap:4px}}
+
+@media(max-width:620px){#sprouts-message-flow .pm-sequence-message{padding-left:40px;padding-bottom:28px}#sprouts-message-flow .pm-sequence-end{padding-left:40px}#sprouts-message-flow .pm-sequence-message .pm-editor:not(.is-editing) .pm-reader-copy{padding:14px}#sprouts-message-flow.mg-prospects-page .pm-sequence-message .pm-message-title{font-size:18px;line-height:26px}}
+
+/* Channel anchors summarize this recipient's sequence without hiding its messages. */
+#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation [data-channel]{padding:5px 10px;gap:7px;min-width:0}
+#sprouts-message-flow .pm-channel-name{font-size:11.5px;font-weight:700}
+#sprouts-message-flow .pm-channel-count{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:4px;background:var(--soft);color:var(--text2);font-size:10px;font-weight:700;font-variant-numeric:tabular-nums}
+#sprouts-message-flow .cp-draft-navigation .on .pm-channel-count{background:var(--accent-soft);color:var(--accent-ink)}
+@media(max-width:620px){#sprouts-message-flow .pm-inbox-shell .cp-draft-navigation [data-channel]{padding:5px 7px;gap:5px}}
+#sprouts-message-flow .pm-review-channels>div{align-items:flex-start}
+#sprouts-message-flow .pm-review-channels>div>.ic{margin-top:2px;flex:none}
+#sprouts-message-flow .pm-review-channels>div>span{display:grid;gap:8px;min-width:0}
+#sprouts-message-flow .pm-review-channels small{font-size:11px;line-height:20px;color:var(--text3)}
+#sprouts-message-flow .mg-action-picker{width:280px}
+#sprouts-message-flow .mg-action-picker .mg-picker-title{font-size:11.5px;color:var(--text3);font-weight:700}
+#sprouts-message-flow .mg-action-picker .mg-picker-row{min-height:60px;padding:12px;align-items:flex-start}
+#sprouts-message-flow .mg-action-picker .mg-picker-row>span{display:grid;gap:4px;font-size:12.5px;font-weight:600}
+#sprouts-message-flow .mg-action-picker .mg-picker-row small{font-size:11.5px;color:var(--text3);font-weight:500;line-height:17px}
+
+/* Review, generation, and result share the approved Global Search modal anatomy. */
+#sprouts-message-flow .pm-review-scrim{z-index:25;animation:pm-review-scrim-in 220ms cubic-bezier(.4,0,.2,1)}
+#sprouts-message-flow .pm-review-dialog{width:min(480px,100%);padding:0;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-float);font:500 13px/1.5 Manrope,sans-serif;animation:pm-review-dialog-in 360ms cubic-bezier(.16,1,.3,1)}
+#sprouts-message-flow .pm-review-modal-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--hair)}
+#sprouts-message-flow .pm-review-modal-head>div{flex:1;min-width:0}
+#sprouts-message-flow .pm-review-modal-head h2{font-size:15.5px;line-height:22px;letter-spacing:-.01em;font-weight:800}
+#sprouts-message-flow .pm-review-modal-head p{margin:3px 0 0;font-size:11.5px;line-height:18px;color:var(--text2);font-weight:500}
+#sprouts-message-flow .pm-review-modal-head .pm-review-mark.ag-colored-glyph{width:36px;height:36px;border-radius:10px}
+#sprouts-message-flow .pm-review-modal-head .pm-review-mark .ic{width:20px;height:20px}
+#sprouts-message-flow .pm-review-modal-head .mg-icon-btn{align-self:flex-start;width:30px;height:30px}
+#sprouts-message-flow .pm-review-modal-body{padding:4px 20px 18px;overflow:auto;min-height:0}
+#sprouts-message-flow .pm-review-channels{gap:0;padding:0;border:0}
+#sprouts-message-flow .pm-review-channels>div{align-items:center;min-height:62px;padding:10px 2px;gap:12px;border-bottom:1px solid var(--hair);font-size:12.5px;font-weight:650;color:var(--ink)}
+#sprouts-message-flow .pm-review-channels>div>.ic{margin:0;width:16px;height:16px;color:var(--text2)}
+#sprouts-message-flow .pm-review-channels>div>span{gap:2px}
+#sprouts-message-flow .pm-review-channels small{margin:0;font-size:11px;line-height:17px;font-weight:500;color:var(--text3)}
+#sprouts-message-flow .pm-review-channels strong{min-width:23px;height:23px;display:grid;place-items:center;border-radius:6px;background:var(--sel);color:var(--accent-ink);font-size:11px;font-weight:700}
+#sprouts-message-flow .pm-review-modal-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:66px;padding:14px 20px;border-top:1px solid var(--hair);background:var(--surface)}
+#sprouts-message-flow .pm-review-modal-foot>span{margin-right:auto;color:var(--text2);font-size:11.5px;font-weight:650}
+#sprouts-message-flow .pm-review-modal-foot .pm-review-credit{display:inline-flex;align-items:center;gap:6px}
+#sprouts-message-flow .pm-review-credit .pm-credit-icon{width:16px;height:16px;color:var(--text2)}
+#sprouts-message-flow .pm-review-progress-body{display:flex;align-items:center;gap:12px;min-height:90px;padding:20px;color:var(--text2);font-size:12px}
+#sprouts-message-flow .pm-review-progress-body .mg-spinner{width:21px;height:21px}
+#sprouts-message-flow .pm-review-complete .pm-review-modal-body{padding-top:20px;padding-bottom:22px;color:var(--text2);font-size:12px}
+@keyframes pm-review-scrim-in{from{opacity:0}to{opacity:1}}
+@keyframes pm-review-dialog-in{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#sprouts-message-flow .pm-review-scrim,#sprouts-message-flow .pm-review-dialog{animation:none}}
+#sprouts-message-flow input[data-enrichment-channel][data-mixed]{background:var(--accent);border-color:var(--accent)}
+#sprouts-message-flow input[data-enrichment-channel][data-mixed]:after{content:"";display:block;width:8px;height:2px;border-radius:1px;background:white}
+
+/* Prospects: keep saved messages visible beside the pinned contact identity. */
+#pgrid:has(.pm-messages-col) .col-company{box-sizing:border-box;width:228px;min-width:228px;max-width:228px}
+#pgrid:has(.pm-messages-col) .col-company .co-cell{overflow:hidden}
+#pgrid:has(.pm-messages-col) .col-company .co-nm,#pgrid:has(.pm-messages-col) .col-company .co-dm{display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+#pgrid .pm-messages-col{position:sticky;left:368px;box-sizing:border-box;width:172px;min-width:172px;max-width:172px;z-index:3;padding:0 16px;border-right:1px solid var(--hair)}
+#pgrid thead .pm-messages-col{z-index:5}
+#pgrid .pm-messages-col .hwrap{gap:6px;padding:2px 0;margin:0;cursor:default}
+#pgrid .pm-contact-actions-col{position:sticky;left:260px;box-sizing:border-box;width:108px;min-width:108px;max-width:108px;z-index:3;background:var(--surface)}
+#pgrid thead .pm-contact-actions-col{z-index:5}
+#pgrid tbody tr:hover .pm-contact-actions-col{background:var(--softer)}
+#pgrid tbody tr.sel .pm-contact-actions-col{background:var(--sel)}
+#pgrid .pm-contact-actions-col .act-cell{gap:6px}
+#pgrid .pm-contact-actions-col .act-ic{width:26px;height:26px;color:var(--text2)}
+#pgrid .pm-contact-actions-col .act-ic:focus-visible,#pgrid .ownchip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#pgrid,#campaigns) .pm-view-messages{height:28px;min-height:28px;padding:0 7px;gap:5px;border-radius:8px;color:var(--accent-ink);font-size:11px;line-height:16px;font-weight:650}
+:is(#pgrid,#campaigns) .pm-view-messages .ic{width:14px;height:14px;color:inherit}
+:is(#pgrid,#campaigns) .pm-view-count{display:grid;place-items:center;min-width:17px;height:17px;padding:0 3px;border-radius:5px;background:var(--sel);color:var(--accent-ink);font-size:10px;font-weight:700}
+:is(#pgrid,#campaigns) .pm-view-messages:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Saved drafts use the approved Add to Segment dialog shell and channel groups. */
+.s04-modal.s04-wide.pm-saved-modal .card{width:min(840px,calc(100vw - 48px));max-height:calc(100dvh - 72px);display:flex;flex-direction:column;overflow:hidden}
+.s04-modal.pm-saved-modal .mo-head{flex:none;padding:18px 20px 16px;border-bottom:1px solid var(--hair)}
+.s04-modal.pm-saved-modal .mo-body{display:block;flex:1;min-height:0;max-height:none;overflow:auto;padding:0 24px;scrollbar-gutter:stable}
+.s04-modal.pm-saved-modal .mo-foot{flex:none;padding:12px 20px 16px}
+.s04-modal.pm-saved-modal .pm-saved-avatar,.s04-modal.pm-saved-modal .pm-saved-avatar .co-ava{width:36px;height:36px;min-width:36px;flex:none}
+.s04-modal.pm-saved-modal .pm-saved-avatar .co-ava{display:grid;place-items:center;overflow:hidden;border-radius:50%}
+.s04-modal.pm-saved-modal .pm-saved-avatar .co-ava img{width:100%;height:100%;object-fit:cover}
+.s04-modal.pm-saved-modal .mo-lead{display:flex;align-items:center;gap:6px}
+.s04-modal.pm-saved-modal .pm-saved-company{display:inline-flex;align-items:center;gap:5px}
+.s04-modal.pm-saved-modal .pm-saved-company .co-ava{display:grid;place-items:center;width:20px;height:20px;min-width:20px;overflow:hidden;border:1px solid var(--hair);border-radius:4px;background:#fff;font-size:8px;line-height:1}
+.s04-modal.pm-saved-modal .pm-saved-company .co-ava img{width:100%;height:100%;object-fit:contain}
+.pm-saved-anchors{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:20px;min-height:49px;border-bottom:1px solid var(--hair);background:var(--surface)}
+.pm-saved-anchors a{display:inline-flex;align-items:center;gap:6px;height:48px;border-bottom:2px solid transparent;color:var(--text2);font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.pm-saved-anchors a:hover,.pm-saved-anchors a:focus-visible{color:var(--accent-ink);border-bottom-color:var(--accent)}
+.pm-saved-anchors a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pm-saved-anchors a .ic{width:14px;height:14px}
+.pm-saved-anchors a span{display:grid;place-items:center;min-width:18px;height:18px;border-radius:5px;background:var(--soft);color:var(--text2);font-size:10px}
+.pm-saved-timeline{padding:28px 0 32px}
+.s04-modal.pm-saved-modal .pm-saved-message{scroll-margin-top:72px}
+.s04-modal.pm-saved-modal .pm-channel-divider{scroll-margin-top:64px}
+.s04-modal.pm-saved-modal .pm-saved-message .pm-reader-tools{display:flex;justify-content:space-between;color:var(--text3);font-size:11px}
+.s04-modal.pm-saved-modal .pm-saved-message .pm-message-title{margin:0 0 16px;color:var(--ink);font-size:20px;line-height:28px;font-weight:600;letter-spacing:0;overflow-wrap:anywhere}
+.s04-modal.pm-saved-modal .pm-saved-message .pm-reader-copy{cursor:default}
+.s04-modal.pm-saved-modal .pm-saved-message .mg-copy{margin:0;color:var(--ink);font-size:13px;line-height:24px;font-weight:500;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:650px){
+  .s04-modal.s04-wide.pm-saved-modal .card{width:calc(100vw - 32px);max-height:calc(100dvh - 32px)}
+  .s04-modal.pm-saved-modal .mo-body{overflow-x:hidden;padding-inline:16px}
+  .s04-modal.pm-saved-modal .pm-saved-anchors{gap:12px;overflow-x:auto;scrollbar-width:none}
+  .s04-modal.pm-saved-modal .pm-saved-anchors::-webkit-scrollbar{display:none}
+  :is(#sprouts-message-flow,.s04-modal.pm-saved-modal) .pm-sequence-message{padding-left:40px}
+}

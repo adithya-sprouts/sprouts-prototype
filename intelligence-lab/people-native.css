@@ -1,0 +1,18 @@
+.native-people { position:relative; min-width:0; }
+.native-people iframe { display:block; width:100%; height:320px; min-height:0; border:0; background:#f6f7fb; opacity:0; visibility:hidden; pointer-events:none; }
+.native-people iframe.ready { opacity:1; visibility:visible; pointer-events:auto; }
+.native-people-loading { position:absolute; inset:24px auto auto 0; color:#596a87; }
+/* Embedded account workspaces keep a page-shaped placeholder until their iframe is ready.
+   The existing status text remains available to assistive technology; retry errors stay visible. */
+.native-people-loading:not(:has(button)) { inset:0; width:100%; min-height:320px; margin:0; padding:20px; border:1px solid var(--border); border-radius:var(--r-card); background:var(--surface); color:transparent; font-size:0; overflow:hidden; }
+.native-people-loading:not(:has(button))::before { content:""; display:block; width:36%; max-width:220px; height:22px; margin-bottom:24px; border-radius:7px; background:linear-gradient(90deg,var(--soft),var(--hair),var(--soft)); background-size:200% 100%; animation:nativePeopleSkeleton 1.6s ease-in-out infinite; }
+.native-people-loading:not(:has(button))::after { content:""; display:block; width:100%; height:238px; border-radius:8px; background:repeating-linear-gradient(to bottom,var(--soft) 0,var(--soft) 12px,transparent 12px,transparent 42px); opacity:.85; }
+@keyframes nativePeopleSkeleton { to { background-position-x:-200%; } }
+@media(prefers-reduced-motion:reduce) { .native-people-loading:not(:has(button))::before { animation:none; background:var(--soft); } }
+.intelligence-loading { display:block; min-height:320px; margin:0; padding:22px; border:1px solid var(--border); border-radius:var(--r-card); background:var(--surface); color:transparent; font-size:0; }
+.intelligence-loading::before { content:""; display:block; width:190px; max-width:55%; height:22px; margin-bottom:24px; border-radius:7px; background:linear-gradient(90deg,var(--soft),var(--hair),var(--soft)); background-size:200% 100%; animation:nativePeopleSkeleton 1.6s ease-in-out infinite; }
+.intelligence-loading::after { content:""; display:block; width:100%; height:230px; border-radius:8px; background:repeating-linear-gradient(to bottom,var(--soft) 0,var(--soft) 12px,transparent 12px,transparent 44px); opacity:.85; }
+@media(prefers-reduced-motion:reduce) { .intelligence-loading::before { animation:none; background:var(--soft); } }
+.native-people .people-backdrop-copy { opacity:1; visibility:visible; pointer-events:none; }
+.ai02-message-workflow > .section-head { display:none; }
+.native-people iframe.viewport-overlay { position:fixed; inset:0; z-index:10000; width:100vw; height:100dvh; background:transparent; }

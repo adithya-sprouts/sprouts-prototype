@@ -1,0 +1,13 @@
+.account-source-note{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 16px;max-width:100%}
+.account-facts{display:flex;flex-wrap:wrap;gap:24px;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:20px}
+.account-facts>div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:140px}
+.account-facts strong{font-size:20px;letter-spacing:-.4px}
+.account-workspace-disclosure{margin:24px 0;min-width:0}
+.account-workspace-disclosure>summary{font-size:17px;font-weight:700;letter-spacing:-.4px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.account-workspace-disclosure .native-people{margin:0}
+.account-workspace-disclosure iframe[data-src]{display:none}
+.ai02 .toolbar{flex-wrap:wrap}.ai02 .toolbar .tabs{max-width:100%;overflow-x:auto}
+.ai02 .ai02-primary{flex-wrap:wrap}
+.account-profile-sections{margin:20px 0;min-width:0}
+.account-profile-sections>.native-people{margin:0}
+.profile-disclosure>.account-source-note{padding:12px 20px;margin:0}

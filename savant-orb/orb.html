@@ -1,0 +1,849 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savant Orb</title>
+</head>
+<body>
+<title>Savant Orb</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000004; overflow: hidden; }
+  html[data-theme="light"], html[data-theme="light"] body { background: #F5F7FB; }
+  html.embed, html.embed body { background: transparent; }
+  html.embed .states { display: none; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  .states {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 2;
+  }
+  .states button {
+    font: 600 11px/1 system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: #8FA6D9; background: rgba(8, 14, 32, 0.55);
+    border: 1px solid rgba(90, 140, 255, 0.22); border-radius: 999px;
+    padding: 9px 18px; cursor: pointer;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: color 0.25s, border-color 0.25s, background 0.25s, box-shadow 0.25s;
+  }
+  .states button:hover { color: #C9DCFF; border-color: rgba(120, 170, 255, 0.45); }
+  .states button:focus-visible { outline: 1px solid #41B8FB; outline-offset: 2px; }
+  .states button[aria-pressed="true"] {
+    color: #DFF2FF; border-color: rgba(65, 184, 251, 0.75);
+    background: rgba(30, 80, 180, 0.28);
+    box-shadow: 0 0 18px rgba(65, 184, 251, 0.25);
+  }
+  .states .divider {
+    width: 1px; align-self: stretch; margin: 2px 4px;
+    background: rgba(90, 140, 255, 0.22);
+  }
+  .states select {
+    font: 600 11px/1 system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #8FA6D9; background: rgba(8, 14, 32, 0.55);
+    border: 1px solid rgba(90, 140, 255, 0.22); border-radius: 999px;
+    padding: 8px 14px; cursor: pointer;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    appearance: none; -webkit-appearance: none;
+  }
+  .states select:hover { color: #C9DCFF; border-color: rgba(120, 170, 255, 0.45); }
+  .states select:focus-visible { outline: 1px solid #41B8FB; outline-offset: 2px; }
+  html[data-theme="light"] .states button,
+  html[data-theme="light"] .states select {
+    color: #52627A; background: rgba(255,255,255,.78);
+    border-color: rgba(55,82,126,.18); box-shadow: 0 5px 18px rgba(32,55,89,.08);
+  }
+  html[data-theme="light"] .states button:hover,
+  html[data-theme="light"] .states select:hover { color:#17243B; border-color:rgba(37,95,230,.34); }
+  html[data-theme="light"] .states button[aria-pressed="true"] {
+    color:#123D9A; border-color:rgba(37,95,230,.38); background:rgba(231,240,255,.9);
+    box-shadow:0 0 18px rgba(37,95,230,.12);
+  }
+</style>
+<canvas id="gl"></canvas>
+<nav class="states" aria-label="Orb state">
+  <button data-state="idle" aria-pressed="true">Idle</button>
+  <button data-state="thinking" aria-pressed="false">Thinking</button>
+  <button data-state="speaking" aria-pressed="false">Listening / Speaking</button>
+  <span class="divider" aria-hidden="true"></span>
+  <select id="theme" aria-label="Orb theme">
+    <option value="light" selected>Light mode</option>
+    <option value="dark">Dark mode</option>
+  </select>
+  <select id="motion" aria-label="Motion style">
+    <option value="smooth" selected>Smooth glide</option>
+    <option value="reference">Reference</option>
+  </select>
+  <select id="waves" aria-label="Wave style">
+    <option value="radiant">Radiant</option>
+    <option value="aurora" selected>Aurora veil</option>
+    <option value="electric">Electric</option>
+  </select>
+</nav>
+<script>
+'use strict';
+
+const QS = new URLSearchParams(location.search);
+const EMBED = QS.get('embed') === '1';
+if (EMBED) document.documentElement.classList.add('embed');
+// Embedded canvases are deliberately oversized by the host. Keep the sphere
+// itself compact so bloom, rim light and the contact shadow have overscan.
+const EMBED_SCALE = EMBED ? 1.14 : 1.0;
+
+// ---------------------------------------------------------------------------
+// Savant orb — volumetric silk-ribbon sphere, WebGL2.
+// Loop period matches the reference capture exactly (5.042 s); every
+// time-dependent term is an integer harmonic of the loop, so it cycles
+// seamlessly.
+// ---------------------------------------------------------------------------
+
+const LOOP_T = 5.042;             // seconds per loop (reference video duration)
+const PHASE0 = 3*Math.PI/2;       // phase offset aligning loop start to reference t=0
+const RENDER_SCALE = 1.0;         // internal resolution vs css px (lower if slow)
+
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true });
+if (!gl) { document.body.innerHTML = '<p style="color:#89a">WebGL2 required.</p>'; throw new Error('no webgl2'); }
+const extCBF = gl.getExtension('EXT_color_buffer_float');
+const HDR_FMT = extCBF ? gl.RGBA16F : gl.RGBA8;
+const HDR_TYPE = extCBF ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
+
+// --------------------------------------------------------------- shaders ---
+
+const VS = `#version 300 es
+layout(location=0) in vec2 aPos;
+out vec2 vUV;
+void main(){ vUV = aPos*0.5+0.5; gl_Position = vec4(aPos,0.,1.); }`;
+
+// Scene: raymarched spherical shell of emissive "silk" sheets.
+const FS_SCENE = `#version 300 es
+precision highp float;
+in vec2 vUV;
+out vec4 o;
+
+uniform vec2  uRes;
+uniform float uPhase;        // 0..2pi through the loop
+uniform mat3  uM;            // tumbling frame rotation
+uniform vec3  uMorphA;       // looped noise-space offsets
+uniform vec3  uMorphB;
+uniform float uWarp;         // fold amplitude (breathes through loop)
+uniform float uThread;       // magenta thread visibility gate
+uniform float uFreq;         // base noise frequency
+uniform float uAniso;        // cross-axis frequency multiplier
+uniform vec3  uKs;           // ridge widths
+uniform float uFloor;        // sheet floor subtract
+uniform float uPow;          // sheet contrast exponent
+uniform float uGain;         // emission gain
+uniform vec2  uCover;        // coverage mask lo/hi
+uniform float uRim;          // constant rim strength
+uniform float uBack;         // far-hemisphere fade
+uniform float uBoostCap;     // max grazing boost
+uniform vec2  uInner;        // inner shell weights
+uniform float uDebug;        // 0 off; 1 sheet s; 2 s*cover; 3 raw f
+uniform float uSpotAng;      // hot zone travels around the limb once per loop
+uniform float uSpotAmp;
+uniform float uScale;        // orb scale pulse (speaking)
+uniform float uViolet;       // violet/lilac bias (thinking)
+uniform float uStyle;        // wave style: 0 electric hairlines, 1 aurora veils
+uniform float uLayers;       // stacked parallel-veil comb amplitude (radiant)
+uniform float uRimW;         // rim line width (gaussian falloff rate)
+uniform float uDense;        // lifts the coverage mask -> silk fills the sphere
+
+// -- noise ------------------------------------------------------------------
+vec3 hash3(vec3 p){
+  p = vec3(dot(p,vec3(127.1,311.7, 74.7)),
+           dot(p,vec3(269.5,183.3,246.1)),
+           dot(p,vec3(113.5,271.9,124.6)));
+  return -1.0 + 2.0*fract(sin(p)*43758.5453123);
+}
+float noise(vec3 p){
+  vec3 i = floor(p), f = fract(p);
+  vec3 u = f*f*(3.0-2.0*f);
+  return mix(mix(mix(dot(hash3(i+vec3(0,0,0)),f-vec3(0,0,0)),
+                     dot(hash3(i+vec3(1,0,0)),f-vec3(1,0,0)),u.x),
+                 mix(dot(hash3(i+vec3(0,1,0)),f-vec3(0,1,0)),
+                     dot(hash3(i+vec3(1,1,0)),f-vec3(1,1,0)),u.x),u.y),
+             mix(mix(dot(hash3(i+vec3(0,0,1)),f-vec3(0,0,1)),
+                     dot(hash3(i+vec3(1,0,1)),f-vec3(1,0,1)),u.x),
+                 mix(dot(hash3(i+vec3(0,1,1)),f-vec3(0,1,1)),
+                     dot(hash3(i+vec3(1,1,1)),f-vec3(1,1,1)),u.x),u.y),u.z);
+}
+float fbm4(vec3 p){
+  float a=0.55, s=0.0;
+  for(int i=0;i<4;i++){ s += a*noise(p); p = p*2.03 + vec3(11.7,7.3,5.1); a *= 0.5; }
+  return s;
+}
+float fbm3(vec3 p){
+  float a=0.55, s=0.0;
+  for(int i=0;i<3;i++){ s += a*noise(p); p = p*2.03 + vec3(11.7,7.3,5.1); a *= 0.5; }
+  return s;
+}
+
+// -- silk field -------------------------------------------------------------
+// Warped scalar field over the rotating sphere; bands of it become the silk.
+float rawField(vec3 dir, float r, out float sel, out float w1o){
+  vec3 q  = uM * dir;
+  // anisotropic: high frequency across the tumble axis, low along it -> bands
+  vec3 qa = vec3(q.x*0.80, q.y*uAniso, q.z*0.80) * uFreq;
+  qa += r * vec3(0.55, 0.22, 0.40);              // radial shear -> nested shells
+  float w1 = fbm3(qa*1.05 + uMorphA);
+  float w2 = fbm3(qa*1.05 + uMorphB);
+  vec3 qw = qa + uWarp * vec3(w1, 0.55*w2, -0.75*w1);
+  sel = w2; w1o = w1;
+  return fbm3(qw);
+}
+
+// Bands with soft fill (field-space width) + hairline edges (world-space width,
+// via gradient-normalized isoline distance) — layered silk with luminous rims.
+void sheetBands(float f, float g, float wscale,
+                out float fill, out float edge, out float mag){
+  const float ISO[3] = float[3](0.18, -0.08, -0.34);
+  const float AMP[3] = float[3](1.0, 0.60, 0.35);
+  fill = 0.0; edge = 0.0;
+  float gi = 1.0 / max(g, 0.12);
+  float ew = 0.016 * wscale;
+  float ea = inversesqrt(wscale);
+  for (int i=0; i<3; i++){
+    float wdt = (i==0) ? uKs.x : (i==1) ? uKs.y : uKs.z;
+    float d = abs(f - ISO[i]);
+    float wd = (d - wdt) * gi;                   // world-space distance to band edge
+    // electric: hard fill + wire-thin hairline at the band edge
+    float fEl = smoothstep(wdt, wdt*0.25, d);
+    float eEl = exp(-pow(wd/ew, 2.0));
+    // aurora: fully feathered fill + wide soft crest pooling at the edge
+    float fAu = smoothstep(wdt*1.5, 0.0, d);
+    // radiant widens the crest envelope and rides a low-frequency comb on it,
+    // so a few nested parallel veils hug each sheet edge (layered chiffon)
+    float crestW = ew * mix(6.0, 16.0, uLayers);
+    float comb = mix(1.0, 0.45 + 0.55*cos(wd*34.0), uLayers);
+    float eAu = exp(-abs(wd)/crestW) * comb;
+    fill += mix(fEl, fAu, uStyle) * AMP[i];
+    edge += mix(eEl, eAu, uStyle) * AMP[i] * ea;
+  }
+  // magenta thread hugging the outside of the main sheet's edge
+  float wm = (abs(f - 0.18) - uKs.x*1.6) / max(g, 0.12);
+  float mEl = exp(-pow(wm/(0.010*wscale), 2.0));
+  float mAu = exp(-abs(wm)/(0.030*wscale)) * 0.6;
+  mag = mix(mEl, mAu, uStyle) * ea;
+}
+
+void main(){
+  vec2 ndc = (gl_FragCoord.xy*2.0 - uRes) / uRes.y;
+
+  // long-lens camera on +z looking at origin
+  vec3 ro = vec3(0.0, 0.0, 5.0);
+  vec3 rd = normalize(vec3(ndc/uScale, -1.67));  // sphere R=1 -> ~1/3 frame height
+
+  // Analytic nested-shell intersections: no marching, no grain.
+  float b   = dot(ro, rd);              // t of closest approach = -b
+  float dCA = length(ro - rd*b);        // impact parameter
+
+  vec3 acc = vec3(0.0);
+
+const vec3 ROYAL    = vec3(0.025, 0.22, 0.48);
+const vec3 ELECTRIC = vec3(0.20,  0.72, 0.95);
+const vec3 CYAN     = vec3(0.44,  0.90, 1.00);
+  const vec3 VIOLET   = vec3(0.34,  0.28, 0.72);
+  const vec3 MAGENTA  = vec3(0.85,  0.10, 0.38);
+
+  const float RK[3] = float[3](1.0, 0.925, 0.85);
+  float WK[3] = float[3](1.0, uInner.x, uInner.y);
+  const float SK[3] = float[3](1.0, 0.72, 0.5);   // inner shells: softer sheets
+
+  for (int k=0; k<3; k++){
+    float rk = RK[k];
+    if (dCA >= rk) continue;
+    float h  = sqrt(rk*rk - dCA*dCA);
+    float mu = h / rk;                              // cos of incidence angle
+    float boost = min(1.0 / max(mu, 0.05), uBoostCap);  // grazing path-length boost
+
+    for (int j=0; j<2; j++){
+      float t = (j==0) ? (-b - h) : (-b + h);
+      vec3 p = ro + rd*t;
+      vec3 dir = p / rk;
+
+      float sel, w1, s0, s1;
+      float f0 = rawField(dir, rk, sel, w1);
+      // tangent-space gradient of the field (for world-width hairlines)
+      vec3 tX = normalize(cross(dir, vec3(0.0, 1.0, 0.13)));
+      vec3 tY = cross(dir, tX);
+      const float EPS = 0.02;
+      float fx = rawField(normalize(dir + tX*EPS), rk, s0, s1);
+      float fy = rawField(normalize(dir + tY*EPS), rk, s0, s1);
+      float g = length(vec2(fx - f0, fy - f0)) / EPS;
+
+      float fill, edge, mag;
+      float wscale = 1.0 + 2.5*(1.0 - mu);       // widen hairlines near the limb
+      sheetBands(f0, g, wscale, fill, edge, mag);
+      fill *= SK[k]; edge *= SK[k];
+      float cover = smoothstep(uCover.x, uCover.y, w1*0.5+0.5);
+      cover = mix(cover, 1.0, uDense);
+
+      // hero region: one hemisphere-scale zone blazes, the rest stays quiet
+      float hero = smoothstep(0.15, 0.65, sel);
+      // travelling hot zone: follows the reference's CCW sweep around the limb
+      float spot = 1.0 + uSpotAmp*pow(max(cos(atan(dir.y, dir.x) - uSpotAng), 0.0), 2.0);
+      float body = ( fill*uFloor*cover
+                   + edge*uPow*mix(0.35, 1.0, cover)*(0.4 + 2.2*hero)*spot
+                   ) * WK[k] * boost * uGain;
+      // far hemisphere seen through the dark glass
+      if (j==1) body *= uBack;
+
+      vec3 col = mix(ROYAL, ELECTRIC, smoothstep(0.05, 0.9, fill));
+      col = mix(col, CYAN, smoothstep(0.35, 1.3, edge*boost*0.4)*0.8);
+      col = mix(col, VIOLET, min(smoothstep(0.30, 0.62, sel)*0.45*uViolet, 0.85));
+
+      float th = (k==0 && j==0) ? mag*cover*uThread*smoothstep(0.05,0.35,sel)*boost*0.10 : 0.0;
+      acc += body*col + th*MAGENTA;
+    }
+  }
+
+  if (uDebug > 0.5 && dCA < 1.0){
+    float h0 = sqrt(1.0 - dCA*dCA);
+    vec3 p0 = ro + rd*(-b - h0);
+    float sel, w1, s0, s1;
+    float f0 = rawField(p0, 1.0, sel, w1);
+    vec3 tX = normalize(cross(p0, vec3(0.0, 1.0, 0.13)));
+    vec3 tY = cross(p0, tX);
+    float fx = rawField(normalize(p0 + tX*0.02), 1.0, s0, s1);
+    float fy = rawField(normalize(p0 + tY*0.02), 1.0, s0, s1);
+    float g = length(vec2(fx - f0, fy - f0)) / 0.02;
+    float fill, edge, mag;
+    sheetBands(f0, g, 1.0, fill, edge, mag);
+    float cover = smoothstep(uCover.x, uCover.y, w1*0.5+0.5);
+    if (uDebug < 1.5)      o = vec4(vec3(fill), 1.0);
+    else if (uDebug < 2.5) o = vec4(vec3(edge), 1.0);
+    else                   o = vec4(cover, 0.5+0.5*sel, mag, 1.0);
+    return;
+  }
+
+  // faint continuous rim line at the silhouette; brighter under the hot zone
+  float rimSpot = 1.0 + uSpotAmp*0.8*pow(max(cos(atan(ndc.y, ndc.x) - uSpotAng), 0.0), 2.0);
+  float rim = exp(-pow((dCA - 1.0)*uRimW, 2.0));
+  acc += rim * ELECTRIC * uRim * rimSpot;
+
+  // dark glass body occludes the background glow
+  float alpha = smoothstep(1.0, 0.985, dCA);
+  o = vec4(acc, alpha);
+}`;
+
+// Downsample + threshold (first bloom tap) or plain downsample.
+const FS_DOWN = `#version 300 es
+precision highp float;
+in vec2 vUV; out vec4 o;
+uniform sampler2D uTex;
+uniform float uThresh;
+void main(){
+  vec3 c = texture(uTex, vUV).rgb;
+  c = max(c - vec3(uThresh), vec3(0.0));
+  o = vec4(c, 1.0);
+}`;
+
+const FS_BLUR = `#version 300 es
+precision highp float;
+in vec2 vUV; out vec4 o;
+uniform sampler2D uTex;
+uniform vec2 uDir;   // (1/w,0) or (0,1/h)
+void main(){
+  vec3 c = texture(uTex, vUV).rgb * 0.2270270270;
+  c += texture(uTex, vUV + uDir*1.3846153846).rgb * 0.3162162162;
+  c += texture(uTex, vUV - uDir*1.3846153846).rgb * 0.3162162162;
+  c += texture(uTex, vUV + uDir*3.2307692308).rgb * 0.0702702703;
+  c += texture(uTex, vUV - uDir*3.2307692308).rgb * 0.0702702703;
+  o = vec4(c, 1.0);
+}`;
+
+const FS_COMP = `#version 300 es
+precision highp float;
+in vec2 vUV; out vec4 o;
+uniform sampler2D uScene;
+uniform sampler2D uB0;
+uniform sampler2D uB1;
+uniform sampler2D uB2;
+uniform sampler2D uB3;
+uniform vec2  uRes;
+uniform float uPhase;
+uniform float uExposure;
+uniform float uGlowAmp;
+uniform vec3  uBloomW;
+uniform float uBloomW3;
+uniform float uLight;
+uniform float uEmbed;
+void main(){
+  vec4 scn = texture(uScene, vUV);
+  vec3 bloom = texture(uB0, vUV).rgb*uBloomW.x
+             + texture(uB1, vUV).rgb*uBloomW.y
+             + texture(uB2, vUV).rgb*uBloomW.z
+             + texture(uB3, vUV).rgb*uBloomW3;
+
+  vec2 ndc = (vUV*2.0 - 1.0) * vec2(uRes.x/uRes.y, 1.0);
+
+  // Ambient field behind the material. The embed path remains transparent;
+  // the standalone path gets a theme-specific presentation canvas.
+  vec3 darkBg = vec3(0.000, 0.001, 0.006);
+  vec2 gp = ndc - vec2(0.55, 0.02);
+  float g = exp(-dot(gp*vec2(0.75,1.0), gp*vec2(0.75,1.0)) * 2.6);
+  float breathe = 0.85 + 0.15*sin(uPhase + 1.2);
+  darkBg += vec3(0.004, 0.030, 0.085) * g * breathe * uGlowAmp;
+
+  // orb body blocks the glow behind it; interior is near-black glass
+  darkBg = mix(darkBg, vec3(0.000, 0.006, 0.020), scn.a*0.94);
+
+  vec3 darkMaterial = scn.rgb + bloom;
+  vec3 darkCol = darkBg + darkMaterial;
+
+  // Light mode is a separate material model, not a colour inversion: a pale
+  // translucent body with indigo folds, restrained cyan caustics and a cool
+  // grounding shadow. It stays recognisably the same Savant object.
+  vec3 mapped = 1.0 - exp(-(scn.rgb + bloom*.42) * (uExposure*.78));
+  float energy = clamp(max(mapped.r,max(mapped.g,mapped.b)),0.0,1.0);
+  vec3 pearl = mix(vec3(.955,.988,1.0), vec3(.53,.84,.97), scn.a*.72);
+  vec3 blueInk = mix(vec3(.30,.78,.96), vec3(.025,.27,.50), smoothstep(.18,.92,energy));
+  float inkMask = smoothstep(.045,.74,energy);
+  vec3 lightMaterial = mix(pearl,blueInk,inkMask*.82);
+  lightMaterial += mapped*vec3(.04,.15,.18);
+  float contactShadow = exp(-dot((ndc-vec2(.02,-.73))*vec2(1.0,4.8),(ndc-vec2(.02,-.73))*vec2(1.0,4.8))*5.2);
+  vec3 lightBg = vec3(.965,.976,.995) - vec3(.055,.065,.08)*contactShadow*.34;
+  vec3 lightCol = mix(lightBg,lightMaterial,clamp(scn.a + inkMask*.24,0.0,1.0));
+
+  vec3 col = mix(darkCol,lightCol,uLight);
+
+  // vignette
+  float v = 1.0 - 0.32*dot(ndc*0.55, ndc*0.55);
+  col *= v;
+
+  // filmic-ish rolloff -> hot cores bleach to white
+  vec3 darkTone = pow(1.0 - exp(-col * uExposure),vec3(.96));
+  col = mix(darkTone,clamp(col,0.0,1.0),uLight);
+
+  // dither
+  float d = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)))*43758.5453);
+  col += (d - 0.5) / 255.0;
+
+  // The product embed is genuinely transparent and includes a soft bloom
+  // falloff beyond the body. This avoids the hard circular crop in small UI.
+  float bloomEnergy = max(bloom.r,max(bloom.g,bloom.b));
+  float overscanFade = 1.0-smoothstep(.76,.98,length(ndc));
+  float embedAlpha = clamp(scn.a + smoothstep(.006,.22,bloomEnergy)*.68,0.0,1.0)*overscanFade;
+  vec3 embedMaterial = mix(darkMaterial,lightMaterial,uLight);
+  embedMaterial = mix(embedMaterial,vec3(.32,.78,1.0),smoothstep(.015,.2,bloomEnergy)*.14);
+  vec3 outCol = mix(col,embedMaterial,uEmbed);
+  float outAlpha = mix(1.0,embedAlpha,uEmbed);
+  o = vec4(outCol*outAlpha,outAlpha);
+}`;
+
+// ------------------------------------------------------------ gl helpers ---
+
+function compile(type, src){
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+    throw new Error(gl.getShaderInfoLog(s) + '\n---\n' + src);
+  return s;
+}
+function program(fs){
+  const p = gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS))
+    throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+const progScene = program(FS_SCENE);
+const progDown  = program(FS_DOWN);
+const progBlur  = program(FS_BLUR);
+const progComp  = program(FS_COMP);
+
+const quad = gl.createVertexArray();
+gl.bindVertexArray(quad);
+const vb = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);
+gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+function makeTarget(w, h){
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, HDR_FMT, w, h);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const fb = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  return { tex, fb, w, h };
+}
+
+let W = 0, H = 0;
+let tScene, tB0a, tB0b, tB1a, tB1b, tB2a, tB2b, tB3a, tB3b;
+
+let qualityScale = 1.0;           // stepped down automatically if the GPU can't keep up
+let forceSize = null;             // explicit render size for headless capture
+
+function resize(){
+  const s = Math.min(window.devicePixelRatio || 1, 2) * RENDER_SCALE * qualityScale;
+  const cw = forceSize ? forceSize[0] : Math.max(2, Math.round(canvas.clientWidth  * s));
+  const ch = forceSize ? forceSize[1] : Math.max(2, Math.round(canvas.clientHeight * s));
+  if (cw === W && ch === H) return;
+  W = cw; H = ch;
+  canvas.width = W; canvas.height = H;
+  const mk = (s) => makeTarget(Math.max(2, W>>s), Math.max(2, H>>s));
+  tScene = mk(0);
+  tB0a = mk(1); tB0b = mk(1);
+  tB1a = mk(2); tB1b = mk(2);
+  tB2a = mk(3); tB2b = mk(3);
+  tB3a = mk(4); tB3b = mk(4);
+}
+window.addEventListener('resize', resize);
+
+// ----------------------------------------------------------- matrix util ---
+
+function rotX(a){ const c=Math.cos(a), s=Math.sin(a); return [1,0,0, 0,c,s, 0,-s,c]; }
+function rotY(a){ const c=Math.cos(a), s=Math.sin(a); return [c,0,-s, 0,1,0, s,0,c]; }
+function rotZ(a){ const c=Math.cos(a), s=Math.sin(a); return [c,s,0, -s,c,0, 0,0,1]; }
+function mul3(a, b){            // column-major 3x3 multiply a*b
+  const r = new Array(9);
+  for (let col=0; col<3; col++)
+    for (let row=0; row<3; row++){
+      let s = 0;
+      for (let k=0; k<3; k++) s += a[k*3+row] * b[col*3+k];
+      r[col*3+row] = s;
+    }
+  return r;
+}
+
+// ------------------------------------------------------------- rendering ---
+
+function draw(target, prog, setup){
+  gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.fb : null);
+  gl.viewport(0, 0, target ? target.w : W, target ? target.h : H);
+  gl.useProgram(prog);
+  setup();
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+function bindTex(unit, tex, prog, name){
+  gl.activeTexture(gl.TEXTURE0 + unit);
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.uniform1i(gl.getUniformLocation(prog, name), unit);
+}
+
+// Live-tunable look parameters (final values baked from reference match).
+const P = window.PARAMS = {
+  freq: 0.30, aniso: 2.0,
+  k1: 0.065, k2: 0.04, k3: 0.035,   // band half-widths in field units
+  floor: 1.3, pow: 8.0,             // floor = band fill weight, pow = edge-line weight
+  gain: 0.6, cover0: 0.35, cover1: 0.75,
+  rim: 0.10, back: 0.16, exposure: 2.6, glow: 1.4,
+  boostCap: 6.0, inner0: 0.45, inner1: 0.25, debug: 0,
+  warpBase: 0.85, warpAmp: 0.35, phase0: 0.0,
+  bloom0: 0.55, bloom1: 1.0, bloom2: 1.3, bloom3: 2.2, thresh: 0.4,
+  spotAmp: 1.4,
+};
+
+// ------------------------------------------------------------ states -------
+// Idle / Listening / Thinking / Speaking. Each state owns a subset of the
+// look; values crossfade over ~0.35s. spotSpeed stays an integer so every
+// state loops seamlessly at its own pace.
+const STATES = {
+  idle: {         // calm presence: slow tumble, bright rim, deep slow breath + shimmer
+    timeScale: 0.55, rim: 0.24,  gain: 0.68, exposure: 2.7,  glow: 1.75,
+    spotAmp: 0.8, spotSpeed: 1, warpBase: 0.75, warpAmp: 0.25, aniso: 2.0,
+    violet: 0.8, threadMul: 0.6, flareAmp: 0.4, bloom0: 0.65,
+    envMode: 1, envRim: 0.5, envGain: 0.18, envScale: 0.012, envGlow: 0.25, breath: 1,
+  },
+  thinking: {     // inward churn: fast folded swirl, orbiting hot zone, lilac + thread
+    timeScale: 1.9,  rim: 0.085, gain: 0.56, exposure: 2.5,  glow: 1.15,
+    spotAmp: 2.2, spotSpeed: 3, warpBase: 1.15, warpAmp: 0.30, aniso: 2.4,
+    violet: 2.4, threadMul: 2.2, flareAmp: 0.9, bloom0: 0.50,
+    envMode: 0, envRim: 0, envGain: 0, envScale: 0, envGlow: 0, breath: 0,
+  },
+  speaking: {     // listening/speaking: radiant voice pulse on gain, bloom, rim, scale
+    timeScale: 1.15, rim: 0.17,  gain: 0.78, exposure: 2.75, glow: 1.60,
+    spotAmp: 1.2, spotSpeed: 1, warpBase: 0.90, warpAmp: 0.30, aniso: 2.0,
+    violet: 1.0, threadMul: 1.0, flareAmp: 0.7, bloom0: 0.80,
+    envMode: 2, envRim: 0.9, envGain: 0.7, envScale: 0.028, envGlow: 0.35, breath: 0,
+  },
+};
+// old state names keep working for embedders
+const STATE_ALIASES = { listening: 'speaking' };
+
+// Motion profiles: how the silk travels, independent of state.
+// "reference" is the capture-matched churn; "smooth" keeps the same look but
+// shrinks morph travel so features persist and glide instead of re-forming.
+const MOTIONS = {
+  reference: { time: 1.0,  morph: 1.0,  warpAmp: 1.0,  flare: 1.0,  gainMod: 1.0, spotAmp: 1.0, envMul: 1.0 },
+  smooth:    { time: 0.55, morph: 0.35, warpAmp: 0.30, flare: 0.45, gainMod: 0.4, spotAmp: 0.7, envMul: 0.6 },
+};
+
+// Wave styles: how the silk bands render. "electric" = hard fill with
+// wire-thin neon hairlines; "aurora" = feathered veils whose light pools
+// softly at each fold's crest.
+const WAVES = {
+  electric: { style: 0.0, edgeW: 1.0, fillW: 1.0, bloomMul: 1.0,
+              layers: 0.0,  rimMul: 1.0, rimW: 55.0, dense: 0.0,  spotMul: 1.0,
+              freqMul: 1.0, violetMul: 1.0, warpMul: 1.0, anisoMul: 1.0 },
+  aurora:   { style: 1.0, edgeW: 0.5, fillW: 1.7, bloomMul: 1.4,
+              layers: 0.0,  rimMul: 1.0, rimW: 55.0, dense: 0.0,  spotMul: 1.0,
+              freqMul: 1.0, violetMul: 1.0, warpMul: 1.0, anisoMul: 1.0 },
+  // layered chiffon: big sweeping veils with crisp edges + nested crest
+  // lines, full bright ring, one blazing crescent, violet accents
+  radiant:  { style: 0.45, edgeW: 1.3, fillW: 0.9, bloomMul: 1.25,
+              layers: 1.0, rimMul: 3.0, rimW: 46.0, dense: 0.1, spotMul: 1.45,
+              freqMul: 0.72, violetMul: 1.5, warpMul: 0.35, anisoMul: 1.15 },
+};
+
+let activeState = 'idle';
+let activeMotion = 'smooth';                      // smooth glide is the default
+let activeWaves = 'aurora';                       // Aurora veil is the product default
+let activeTheme = (QS.get('theme') === 'dark') ? 'dark' : 'light';
+let themeMix = activeTheme === 'light' ? 1 : 0;
+document.documentElement.dataset.theme = activeTheme;
+const cur  = Object.assign({}, STATES.idle);      // lerped runtime values
+const curM = Object.assign({}, MOTIONS.smooth);
+const curW = Object.assign({}, WAVES.aurora);
+
+function setOrbWaves(name){
+  if (!WAVES[name] || name === activeWaves) return;
+  activeWaves = name;
+  const sel = document.getElementById('waves');
+  if (sel && sel.value !== name) sel.value = name;
+}
+window.setOrbWaves = setOrbWaves;
+document.getElementById('waves').addEventListener('change', (e) => setOrbWaves(e.target.value));
+
+function setOrbTheme(name){
+  if (name !== 'light' && name !== 'dark') return;
+  activeTheme = name;
+  document.documentElement.dataset.theme = name;
+  const sel = document.getElementById('theme');
+  if (sel && sel.value !== name) sel.value = name;
+}
+window.setOrbTheme = setOrbTheme;
+document.getElementById('theme').value = activeTheme;
+document.getElementById('theme').addEventListener('change', (e) => setOrbTheme(e.target.value));
+
+function setOrbMotion(name){
+  if (!MOTIONS[name] || name === activeMotion) return;
+  activeMotion = name;
+  const sel = document.getElementById('motion');
+  if (sel && sel.value !== name) sel.value = name;
+}
+window.setOrbMotion = setOrbMotion;
+document.getElementById('motion').addEventListener('change', (e) => setOrbMotion(e.target.value));
+
+function setOrbState(name){
+  name = STATE_ALIASES[name] || name;
+  if (!STATES[name] || name === activeState) return;
+  activeState = name;
+  document.querySelectorAll('.states button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.state === name)));
+}
+window.setOrbState = setOrbState;
+
+document.querySelectorAll('.states button').forEach(b =>
+  b.addEventListener('click', () => setOrbState(b.dataset.state)));
+const STATE_KEYS = { '1': 'idle', '2': 'thinking', '3': 'speaking' };
+window.addEventListener('keydown', (e) => {
+  if (STATE_KEYS[e.key]) setOrbState(STATE_KEYS[e.key]);
+});
+{
+  const qs = QS;
+  const q = qs.get('state');
+  if (q && STATES[q]) setOrbState(q);
+  const m = qs.get('motion');
+  if (m && MOTIONS[m]) setOrbMotion(m);
+  const w = qs.get('waves');
+  if (w && WAVES[w]) setOrbWaves(w);
+}
+
+const REDUCED = window.matchMedia &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function sstep(a, b, x){
+  x = Math.min(Math.max((x - a)/(b - a), 0), 1);
+  return x*x*(3 - 2*x);
+}
+// Pseudo-voice envelopes: deterministic sums of sines, no audio input needed.
+function envSignal(mode, t){
+  if (mode === 1){         // listening: gentle attentive shimmer, liquid not flickery
+    const s = 0.5 + 0.5*Math.sin(2*Math.PI*1.05*t + 0.9*Math.sin(2*Math.PI*0.27*t));
+    const f = 0.5 + 0.25*Math.sin(2*Math.PI*1.4*t + 2.1);
+    return Math.min(1, Math.max(0, s*f + 0.15));
+  }
+  if (mode === 2){         // speaking: syllable bursts grouped into phrases
+    const syll   = 0.5 + 0.5*Math.sin(2*Math.PI*3.4*t + 1.6*Math.sin(2*Math.PI*0.8*t + 0.7));
+    const phrase = sstep(0.25, 0.5, 0.5 + 0.5*Math.sin(2*Math.PI*0.35*t + 0.5));
+    return syll*(0.35 + 0.65*phrase);
+  }
+  return 0;
+}
+
+let externalPhase = null, externalPhaseAt = 0;
+window.addEventListener('message', (e) => {
+  if (e.data && typeof e.data.phase === 'number'){
+    externalPhase = e.data.phase; externalPhaseAt = performance.now();
+  }
+  if (e.data && typeof e.data.state === 'string') setOrbState(e.data.state);
+  if (e.data && typeof e.data.motion === 'string') setOrbMotion(e.data.motion);
+  if (e.data && typeof e.data.waves === 'string') setOrbWaves(e.data.waves);
+  if (e.data && typeof e.data.theme === 'string') setOrbTheme(e.data.theme);
+});
+
+let lastMs = 0, dtEma = 16, frameCount = 0;
+let phaseAcc = 0, spotAcc = 0, env = 0;
+
+function frame(nowMs){
+  renderOnce(nowMs);
+  requestAnimationFrame(frame);
+}
+
+// Render one frame on demand and return it as a JPEG data URL — lets tooling
+// verify the render headlessly, without relying on the pane compositing.
+window.captureFrame = (w, h) => {
+  forceSize = [w || 960, h || 600];
+  renderOnce(performance.now());
+  const c2 = document.createElement('canvas');
+  c2.width = canvas.width; c2.height = canvas.height;
+  c2.getContext('2d').drawImage(canvas, 0, 0);
+  forceSize = null;
+  return c2.toDataURL('image/jpeg', 0.85);
+};
+
+function renderOnce(nowMs){
+  // adaptive quality: hold 60fps by dropping internal resolution if needed
+  let dtSec = 0;
+  if (lastMs > 0){
+    const dt = nowMs - lastMs;
+    if (dt < 250){ dtEma = dtEma*0.95 + dt*0.05; dtSec = dt/1000; }
+  }
+  lastMs = nowMs;
+  if (++frameCount % 90 === 0 && dtEma > 22 && qualityScale > 0.55){
+    qualityScale *= 0.8;
+    W = H = 0;                     // force reallocation at the new scale
+  }
+  resize();
+
+  // crossfade the look toward the active state, motion, and wave profiles
+  const tgt = STATES[activeState];
+  const tgtM = MOTIONS[activeMotion];
+  const tgtW = WAVES[activeWaves];
+  const kk = 1 - Math.exp(-dtSec/0.35);
+  themeMix += ((activeTheme === 'light' ? 1 : 0) - themeMix) * kk;
+  for (const key in cur)  cur[key]  += (tgt[key]  - cur[key])  * kk;
+  for (const key in curM) curM[key] += (tgtM[key] - curM[key]) * kk;
+  for (const key in curW) curW[key] += (tgtW[key] - curW[key]) * kk;
+
+  const motionMul = REDUCED ? 0.5 : 1.0;
+  const ts = cur.timeScale * curM.time * motionMul;
+  phaseAcc = (phaseAcc + dtSec * ts * Math.PI*2/LOOP_T) % (Math.PI*2);
+  spotAcc  = (spotAcc  + dtSec * ts * tgt.spotSpeed * Math.PI*2/LOOP_T) % (Math.PI*2);
+  let base = phaseAcc;
+  if (externalPhase !== null && nowMs - externalPhaseAt < 500){
+    base = externalPhase; spotAcc = base;
+  }
+  const phase = base + PHASE0 + P.phase0;
+  const spotAng = spotAcc - 0.3;   // hot zone: CCW around the limb, from the right
+
+  // pseudo-voice envelope for listening/speaking, smoothed ~60ms
+  const envRaw = envSignal(tgt.envMode, nowMs/1000) * motionMul * curM.envMul;
+  env += (envRaw - env) * (1 - Math.exp(-dtSec/0.06));
+
+  // slow whole-orb breath (listening): one cycle ~4.2s, unaffected by motion
+  // profile — breathing is what keeps the orb alive when the silk glides slowly
+  const brSig = cur.breath * Math.sin(2*Math.PI*0.24*(nowMs/1000)) * motionMul;
+
+  const φ = phase;
+  // tumbling frame: one spin + one precession per loop (integer harmonics only)
+  const M = mul3(rotY(φ), mul3(rotX(0.55 + 0.15*Math.sin(φ) + 0.05*brSig), rotZ(0.8 + φ)));
+  const mA = 0.9*curM.morph, mB = 0.7*curM.morph;
+  const morphA = [mA*Math.cos(φ),      mA*Math.sin(φ),      0.6*curM.morph*Math.cos(2*φ+1.7)];
+  const morphB = [mB*Math.cos(φ+2.1),  mB*Math.sin(φ+2.1),  0.5*curM.morph*Math.cos(2*φ+0.4)];
+  const warp   = (cur.warpBase + cur.warpAmp*curM.warpAmp*Math.cos(φ)) * curW.warpMul;
+  const thread = Math.max(0.0, 0.25 + 0.75*Math.cos(φ - 2.9)) * cur.threadMul;
+  // the whole rim flares around one moment of the loop (ref t≈3.5)
+  const rimNow  = cur.rim  * curW.rimMul
+                           * (1.0 + cur.flareAmp*curM.flare*Math.max(0, Math.cos(φ - 2.76)))
+                           * (1.0 + cur.envRim*env) * (1.0 + 0.28*brSig);
+  const gainNow = cur.gain * (1.0 + 0.25*curM.gainMod*Math.cos(φ - 2.9))
+                           * (1.0 + cur.envGain*env) * (1.0 + 0.10*brSig);
+  const glowNow  = cur.glow * (1.0 + cur.envGlow*env) * (1.0 + 0.20*brSig);
+  const scaleNow = 1.0 + cur.envScale*env + 0.016*brSig;
+
+  // scene
+  draw(tScene, progScene, () => {
+    gl.uniform2f(gl.getUniformLocation(progScene, 'uRes'), W, H);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uPhase'), φ);
+    gl.uniformMatrix3fv(gl.getUniformLocation(progScene, 'uM'), false, M);
+    gl.uniform3fv(gl.getUniformLocation(progScene, 'uMorphA'), morphA);
+    gl.uniform3fv(gl.getUniformLocation(progScene, 'uMorphB'), morphB);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uWarp'), warp);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uThread'), thread);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uFreq'), P.freq*curW.freqMul);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uAniso'), cur.aniso*curW.anisoMul);
+    gl.uniform3f(gl.getUniformLocation(progScene, 'uKs'), P.k1, P.k2, P.k3);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uFloor'), P.floor*curW.fillW);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uPow'), P.pow*curW.edgeW);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uGain'), gainNow);
+    gl.uniform2f(gl.getUniformLocation(progScene, 'uCover'), P.cover0, P.cover1);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uRim'), rimNow);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uBack'), P.back);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uBoostCap'), P.boostCap);
+    gl.uniform2f(gl.getUniformLocation(progScene, 'uInner'), P.inner0, P.inner1);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uDebug'), P.debug);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uSpotAng'), spotAng);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uSpotAmp'), cur.spotAmp*curM.spotAmp*curW.spotMul);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uScale'), scaleNow*EMBED_SCALE);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uViolet'), cur.violet*curW.violetMul);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uStyle'), curW.style);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uLayers'), curW.layers);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uRimW'), curW.rimW);
+    gl.uniform1f(gl.getUniformLocation(progScene, 'uDense'), curW.dense);
+  });
+
+  // bloom chain
+  const chain = [
+    { a: tB0a, b: tB0b, src: tScene, thresh: P.thresh },
+    { a: tB1a, b: tB1b, src: tB0a,  thresh: 0.0  },
+    { a: tB2a, b: tB2b, src: tB1a,  thresh: 0.0  },
+    { a: tB3a, b: tB3b, src: tB2a,  thresh: 0.0  },
+  ];
+  for (const lvl of chain){
+    draw(lvl.a, progDown, () => {
+      bindTex(0, lvl.src.tex, progDown, 'uTex');
+      gl.uniform1f(gl.getUniformLocation(progDown, 'uThresh'), lvl.thresh);
+    });
+    draw(lvl.b, progBlur, () => {
+      bindTex(0, lvl.a.tex, progBlur, 'uTex');
+      gl.uniform2f(gl.getUniformLocation(progBlur, 'uDir'), 1/lvl.a.w, 0);
+    });
+    draw(lvl.a, progBlur, () => {
+      bindTex(0, lvl.b.tex, progBlur, 'uTex');
+      gl.uniform2f(gl.getUniformLocation(progBlur, 'uDir'), 0, 1/lvl.a.h);
+    });
+  }
+
+  // composite
+  draw(null, progComp, () => {
+    bindTex(0, tScene.tex, progComp, 'uScene');
+    bindTex(1, tB0a.tex, progComp, 'uB0');
+    bindTex(2, tB1a.tex, progComp, 'uB1');
+    bindTex(3, tB2a.tex, progComp, 'uB2');
+    bindTex(4, tB3a.tex, progComp, 'uB3');
+    gl.uniform2f(gl.getUniformLocation(progComp, 'uRes'), W, H);
+    gl.uniform1f(gl.getUniformLocation(progComp, 'uPhase'), φ);
+    gl.uniform1f(gl.getUniformLocation(progComp, 'uExposure'), cur.exposure);
+    gl.uniform1f(gl.getUniformLocation(progComp, 'uGlowAmp'), glowNow);
+    gl.uniform1f(gl.getUniformLocation(progComp, 'uLight'), themeMix);
+    gl.uniform1f(gl.getUniformLocation(progComp, 'uEmbed'), EMBED ? 1 : 0);
+    gl.uniform3f(gl.getUniformLocation(progComp, 'uBloomW'),
+      cur.bloom0*curW.bloomMul, P.bloom1*curW.bloomMul, P.bloom2*curW.bloomMul);
+    gl.uniform1f(gl.getUniformLocation(progComp, 'uBloomW3'), P.bloom3*curW.bloomMul);
+  });
+}
+requestAnimationFrame(frame);
+</script>
+
+</body></html>

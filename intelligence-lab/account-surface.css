@@ -1,0 +1,40 @@
+/* Composition only: existing Global Search / Intelligence atoms stay intact. */
+html[data-account-surface="search"] .owner-picker,
+html[data-account-surface="search"] .header-owner {display:none!important}
+html[data-account-surface="search"] .identity-fit {cursor:default}
+html[data-account-surface="search"] .identity-fit strong {font-size:22px}
+html[data-account-surface]:not([data-account-surface="full"]) #view>.two-columns {grid-template-columns:minmax(0,1fr)}
+html[data-account-surface]:not([data-account-surface="full"]) .account-crumb>.account-chip:not(#company-picker-trigger),
+html[data-account-surface]:not([data-account-surface="full"]) .account-crumb>.icon {display:none}
+html[data-account-surface]:not([data-account-surface="full"]) .ai02-primary {max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+html[data-account-surface]:not([data-account-surface="full"]) .ai02-primary>button {flex-shrink:0}
+html[data-account-surface]:not([data-account-surface="full"]) .financial-layout {grid-template-columns:minmax(0,1fr)}
+html[data-account-surface]:not([data-account-surface="full"]) .account-profile-sections {margin-top:20px}
+@media(max-width:600px){html[data-account-surface]:not([data-account-surface="full"]) .account-pager>span {display:none}}
+/* Existing large record content uses the Add-to-Segment modal anatomy when
+   its owner is already a company drawer. No second edge-attached drawer. */
+html.account-preview-runtime.people-overlay #overlays .drawer,
+html.account-preview-runtime #overlays .drawer.account-nested-modal {
+  position:fixed!important;inset:auto!important;top:50%!important;left:50%!important;
+  transform:translate(-50%,-50%)!important;width:min(780px,calc(100vw - 48px))!important;
+  height:auto!important;max-height:calc(100dvh - 48px)!important;min-height:0!important;
+  border:1px solid var(--border)!important;border-radius:16px!important;
+  background:var(--surface);box-shadow:var(--shadow-float);overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;animation:none!important;
+}
+html.account-preview-runtime #overlays .drawer>:is(header,footer) {flex-shrink:0}
+html.account-preview-runtime #overlays .drawer>:is(.pai-drawer-body,.pai-contact-sheet-body,.pai-signal-detail-body,.pai-activity-detail-body) {min-height:0;overflow-y:auto!important;flex:1}
+html.account-preview-runtime #overlays .drawer :is(.pai-drawer-head,.pai-signal-detail-head,.pai-activity-detail-head) {padding:20px!important}
+html.account-preview-runtime #overlays .drawer :is(.pai-drawer-head h2,.pai-signal-detail-title,.pai-activity-detail-head h2) {font-size:18px!important;line-height:26px!important;font-weight:700!important}
+html[data-account-surface]:not([data-account-surface="full"]) #detail.account-record-sheet[open] {
+  inset:0!important;margin:auto!important;width:min(720px,calc(100vw - 48px))!important;
+  height:fit-content!important;max-height:calc(100dvh - 48px)!important;border-radius:16px!important;
+  animation:none!important;
+}
+html[data-account-surface]:not([data-account-surface="full"]) #detail.similar-directory-sheet[open] {height:min(720px,calc(100dvh - 48px))!important}
+html.account-preview-runtime .account-tech-inline {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;margin:0}
+html.account-preview-runtime .account-tech-inline .pai-tech-drawer-evidence {flex:1;grid-template-columns:1fr;border:0;padding:0}
+@media(max-width:600px){
+  html.account-preview-runtime.people-overlay #overlays .drawer,
+  html.account-preview-runtime #overlays .drawer.account-nested-modal {width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important}
+}

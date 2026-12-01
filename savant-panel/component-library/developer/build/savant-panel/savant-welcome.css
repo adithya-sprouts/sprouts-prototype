@@ -1,0 +1,74 @@
+/* Welcome: a grounded Savant identity and three editable starting points.
+   Palette aliases preserve the current GS light/dark and compact geometry. */
+#topbar-component .studio-welcome{
+ --welcome-blue:var(--sv-accent,var(--accent));
+ --welcome-cyan:var(--cyan);
+ --welcome-surface:var(--sv-surface,var(--surface));
+ --welcome-line:color-mix(in srgb,var(--welcome-blue) 16%,var(--sv-border));
+ --welcome-wash:color-mix(in srgb,var(--welcome-blue) 7%,var(--welcome-surface));
+ --welcome-ease:cubic-bezier(.16,1,.3,1);
+ flex:none;width:100%;max-width:360px;margin:auto 0 0;padding:12px 0 8px;
+}
+.studio-welcome-hero{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 56px;align-items:center;gap:12px;
+ padding:20px 16px 16px;border:1px solid var(--welcome-line);border-radius:var(--sv-card-radius,14px);
+ background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--welcome-cyan) 15%,transparent),transparent 65%),linear-gradient(135deg,var(--welcome-wash),var(--welcome-surface) 72%);
+}
+#topbar-component .studio-welcome h2{margin:0;font:600 24px/30px var(--sv-font,var(--font));letter-spacing:-.6px;color:var(--sv-ink,var(--ink))}
+#topbar-component .studio-welcome p{grid-column:1/-1;margin:0;font:600 12px/18px var(--sv-font,var(--font));color:var(--sv-secondary,var(--text2))}
+#topbar-component .studio-welcome-orb{
+ position:relative;display:grid;place-items:center;isolation:isolate;width:56px;height:56px;margin:0;min-width:0;
+ border:1px solid color-mix(in srgb,var(--welcome-blue) 12%,var(--welcome-surface));border-radius:var(--sv-card-radius,14px);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--welcome-surface) 80%,transparent),color-mix(in srgb,var(--welcome-blue) 10%,var(--welcome-surface)));
+ box-shadow:inset 0 1px 0 var(--welcome-surface),0 4px 12px color-mix(in srgb,var(--welcome-blue) 10%,transparent);
+}
+#topbar-component .studio-welcome-orb::after{content:"";position:absolute;bottom:7px;left:16px;right:16px;height:4px;border-radius:50%;background:color-mix(in srgb,var(--welcome-blue) 18%,transparent);filter:blur(3px);z-index:-1}
+#topbar-component .studio-welcome-orb .topbar-orb{width:40px;height:40px;min-width:40px}
+.studio-welcome-actions{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+.studio-welcome-action{
+ width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 12px;
+ border:1px solid var(--sv-border,var(--border));border-radius:var(--sv-radius,9px);background:var(--welcome-surface);color:var(--sv-ink,var(--ink));text-align:left;font-family:var(--sv-font,var(--font));cursor:pointer;
+ transition:background 160ms ease,border-color 160ms ease,transform 160ms var(--welcome-ease),box-shadow 160ms ease;
+}
+.studio-welcome-action:first-child{border-color:var(--welcome-line);background:linear-gradient(110deg,var(--welcome-wash),var(--welcome-surface))}
+.studio-welcome-glyph{
+ display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid color-mix(in srgb,var(--welcome-blue) 15%,transparent);border-radius:var(--sv-radius,9px);
+ background:linear-gradient(150deg,var(--welcome-surface),color-mix(in srgb,var(--welcome-blue) 15%,var(--welcome-surface)));color:var(--welcome-blue);
+ box-shadow:inset 0 1px 0 var(--welcome-surface),0 2px 3px color-mix(in srgb,var(--welcome-blue) 6%,transparent);
+ transition:transform 240ms var(--welcome-ease),border-color 160ms ease;
+}
+.studio-welcome-action:nth-child(2) .studio-welcome-glyph{color:var(--welcome-cyan);border-color:color-mix(in srgb,var(--welcome-cyan) 18%,transparent);background:linear-gradient(150deg,var(--welcome-surface),color-mix(in srgb,var(--welcome-cyan) 13%,var(--welcome-surface)))}
+.studio-welcome-action:nth-child(3) .studio-welcome-glyph{background:linear-gradient(150deg,var(--welcome-surface),var(--welcome-wash))}
+.studio-welcome-glyph svg{width:18px;height:18px;stroke-width:1.8}
+.studio-welcome-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.studio-welcome-copy strong{font-size:12px;line-height:18px;font-weight:600}
+.studio-welcome-copy>span{font-size:11px;line-height:16px;font-weight:600;color:var(--sv-secondary,var(--text2))}
+.studio-welcome-arrow{display:grid;place-items:center;width:16px;height:16px;flex:none;color:var(--sv-muted,var(--text3));transition:color 160ms ease,transform 240ms var(--welcome-ease)}
+.studio-welcome-arrow svg{width:14px;height:14px}
+.studio-welcome-action:is(:hover,:focus-visible){background:var(--welcome-wash);border-color:color-mix(in srgb,var(--welcome-blue) 38%,var(--sv-border));box-shadow:0 3px 10px color-mix(in srgb,var(--welcome-blue) 6%,transparent)}
+.studio-welcome-action:is(:hover,:focus-visible) .studio-welcome-glyph{transform:translateY(-1px);border-color:color-mix(in srgb,var(--welcome-blue) 35%,transparent)}
+.studio-welcome-action:is(:hover,:focus-visible) .studio-welcome-arrow{color:var(--welcome-blue);transform:translateX(2px)}
+.studio-welcome-action:active{transform:scale(.985);box-shadow:none}
+.studio-welcome-action:focus-visible{outline:2px solid var(--welcome-blue);outline-offset:2px}
+/* Intro is opt-in for a new empty chat; ordinary renders retain the settled node. */
+.studio-welcome[data-intro=true] .studio-welcome-hero{animation:welcome-surface-in 560ms var(--welcome-ease) backwards}
+.studio-welcome[data-intro=true] .studio-welcome-title,.studio-welcome[data-intro=true] .studio-welcome-hero>p{animation:welcome-content-in 440ms var(--welcome-ease) 80ms backwards}
+.studio-welcome[data-intro=true] .studio-welcome-orb{animation:welcome-identity-in 640ms var(--welcome-ease) 60ms backwards}
+.studio-welcome[data-intro=true] .studio-welcome-action{animation:welcome-content-in 440ms var(--welcome-ease) backwards;animation-delay:calc(160ms + var(--welcome-order)*60ms)}
+@keyframes welcome-surface-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes welcome-content-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes welcome-identity-in{from{opacity:0;transform:translateY(4px) scale(.88)}to{opacity:1;transform:none}}
+.panel-preview .topbar-frame[data-empty=true] .topbar-conversation{overflow-y:auto;overflow-x:hidden;justify-content:flex-start;padding:20px 16px 4px;min-height:0}
+.panel-preview .input-suggestions{display:none}
+.panel-preview .topbar-frame[data-empty=true] #input-component{max-height:65%;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+/* Container sizing follows the panel, not the surrounding GS viewport. */
+#topbar-component .topbar-conversation{container-type:inline-size}
+@container (max-width:280px){
+ .studio-welcome-hero{padding:16px 12px;grid-template-columns:minmax(0,1fr) 48px;gap:8px}
+ #topbar-component .studio-welcome h2{font-size:20px;line-height:26px;letter-spacing:-.4px}
+ #topbar-component .studio-welcome-orb{width:48px;height:48px}
+ #topbar-component .studio-welcome-orb .topbar-orb{width:36px;height:36px;min-width:36px}
+ .studio-welcome-action{gap:8px;padding:8px;min-height:56px}
+ .studio-welcome-glyph{width:32px;height:32px}
+ .studio-welcome-copy strong{font-size:12px}
+}

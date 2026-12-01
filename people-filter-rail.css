@@ -1,0 +1,44 @@
+/* Layout only: Global Search owns filrail, fr-*, pop, pop-item and cbox. */
+.ph-filter-layout{min-width:0}
+.ph-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;min-height:32px}
+.ph-toolbar .pai-search{margin:0;width:264px}
+.ph-workspace{display:flex;align-items:flex-start;min-width:0;gap:16px}
+.ph-content{flex:1;min-width:0}
+.ph-rail.filrail{width:268px;margin:0;flex:0 0 268px;max-height:calc(100dvh - 60px);position:sticky;top:16px;box-shadow:none}
+.ph-rail .fr-body{min-height:0}
+.ph-rail .fr-count .big{font-size:13px}
+.ph-rail .fr-item .ic{color:inherit}
+.ph-rail .fr-item .plus{display:flex;align-items:center;gap:6px}
+.ph-applied-head{display:flex;align-items:center;justify-content:space-between}
+.ph-rail .fr-val{display:flex;align-items:center;gap:6px;text-align:left;max-width:100%;white-space:normal}
+.ph-rail .fr-val .ic{flex:none}
+.ph-filter-layout .pai2-contact-workspace{display:block!important}
+.ph-content .pai2-people-grid,.ph-content .pai-rel-grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.ph-view-settings{border-color:var(--border);background:var(--surface)}
+.ph-toolbar .sp{flex:1}
+.ph-rail button:focus-visible,.ph-filter-menu button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ph-content .pai-org-table-scroll{max-width:100%;overflow:auto}
+.ph-filter-menu{max-width:calc(100vw - 24px)}
+.ph-filter-menu .pop-head{display:flex;align-items:center;gap:8px}
+.ph-filter-menu .pop-head .ic{color:inherit}
+.ph-filter-menu .ph-options{max-height:260px;overflow:auto}
+.ph-filter-menu .ph-option-label{min-width:0;flex:1;white-space:normal}
+.ph-filter-menu .rt{display:flex;align-items:center;gap:10px;flex:none}
+.ph-filter-menu .pcheck .ic{color:var(--accent)}
+.ph-filter-menu .cbox .ic{color:inherit}
+.persistent-filter-menu .cbox .ic{color:inherit}
+.persistent-filter-menu .pop-item[hidden]{display:none}
+.ph-menu-footer{display:flex;align-items:center;justify-content:space-between;padding:2px 9px;gap:12px;font-size:11px;color:var(--text3)}
+.ph-hint{font-size:11px;line-height:1.5;color:var(--text3);margin:8px 9px}
+@media(max-width:760px){.ph-toolbar{flex-wrap:wrap}.ph-rail.filrail{width:240px;flex-basis:240px}.ph-workspace{gap:10px}.ph-open .ph-content{min-width:280px}.ph-filter-layout{overflow-x:auto}.ph-toolbar .pai-search{width:220px}}
+
+/* Contacts own their view controls and search within the card header. */
+.pai2-page .pai2-contact-toolbar.ph-contact-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ph-contact-heading,.ph-contact-actions{display:flex;align-items:center;gap:12px;min-width:0}
+.ph-contact-heading{flex-wrap:wrap}
+.ph-contact-actions{margin-left:auto;flex-wrap:wrap}
+.pai2-page .ph-contact-actions .pai-search{width:clamp(160px,20vw,240px);margin:0}
+.ph-contact-actions #ph-trigger{height:32px;min-height:32px;box-sizing:border-box;border:1px solid var(--border);border-radius:var(--r-control,8px);background:var(--surface);padding:0 12px;white-space:nowrap}
+.ph-contact-actions #ph-trigger.on{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent-ink)}
+.ph-contact-actions #ph-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){.ph-contact-actions{width:100%;margin-left:0}.pai2-page .ph-contact-actions .pai-search{flex:1;width:auto;min-width:120px}}

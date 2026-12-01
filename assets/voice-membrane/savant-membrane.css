@@ -1,0 +1,5 @@
+/* Preserve established product slots; 13% dashboard orb is approximately 32px. */
+.handoff-orb.membrane-ready>.savant-orb-motion{display:none!important}
+.savant-membrane-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;filter:none!important;animation:none!important}
+.handoff-orb.membrane-ready::after{content:"";position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(circle,transparent 58%,#4e80f080 72%,transparent 100%);opacity:var(--membrane-pulse,0);pointer-events:none;filter:blur(2px)}
+@media(prefers-reduced-motion:reduce){.handoff-orb.membrane-ready::after{opacity:0}}

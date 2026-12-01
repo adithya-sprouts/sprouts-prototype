@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sprouts navigation skeleton review</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font:14px/1.5 Manrope,system-ui,sans-serif;color:#16181d;background:#f6f7f9}
+    .review{display:grid;grid-template-columns:230px minmax(0,1fr);height:100dvh}
+    aside{padding:20px 14px;border-right:1px solid #e7eaf0;background:white;overflow:auto}
+    h1{font-size:17px;line-height:1.25;margin:0 6px 8px}p{color:#555c68;margin:0 6px 20px;font-size:12px}
+    .group{font-size:10px;font-weight:800;color:#8a919d;letter-spacing:.1em;margin:18px 6px 5px}
+    button{display:block;width:100%;padding:9px 10px;border:0;border-radius:8px;background:transparent;color:#555c68;text-align:left;font:inherit;cursor:pointer}
+    button:hover,button:focus-visible{background:#ebf1fe;color:#1d46a8;outline:0}button[aria-current=true]{background:#ebf1fe;color:#1d46a8;font-weight:700}
+    main{min-width:0;display:flex;flex-direction:column}header{padding:9px 16px;border-bottom:1px solid #e7eaf0;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    header strong{font-size:13px}header a{font-size:12px;color:#1d46a8}iframe{width:100%;flex:1;border:0;background:#f6f7f9}
+    @media(max-width:700px){.review{grid-template-columns:160px minmax(0,1fr)}aside{padding:12px 6px}h1{font-size:14px}header{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="review"><aside><h1>Loading states</h1><p>Choose a left navigation destination to review its held skeleton.</p><nav aria-label="Skeleton previews" id="routes"></nav></aside><main><header><strong id="title">Prospects</strong><a id="open" target="_blank" rel="noopener">Open full size ↗</a></header><iframe id="preview" title="Sprouts skeleton preview"></iframe></main></div>
+<script>
+const groups=[['START',['Daily Brief','home'],['Get started','get-started']],['DISCOVER',['Global Search','discover'],['Website Visitors','visitors']],['QUALIFY',['Prospects','prospects'],['Partners','partners']],['OUTREACH',['Campaigns','campaigns'],['Inbox','inbox'],['Dialer','dialer']],['CONVERSION',['Account Intelligence','intelligence'],['Opportunities','opportunities']],['ORCHESTRATOR',['Agents','agents'],['Personalization','personalization'],['Connectors','sources']]];
+const nav=document.getElementById('routes'),frame=document.getElementById('preview'),title=document.getElementById('title'),open=document.getElementById('open');
+nav.innerHTML=groups.map(([group,...items])=>`<div class="group">${group}</div>${items.map(([label,key])=>`<button type="button" data-route="${key}">${label}</button>`).join('')}`).join('');
+function select(key){const button=nav.querySelector(`[data-route="${key}"]`);if(!button)return;nav.querySelectorAll('button').forEach(node=>node.setAttribute('aria-current',String(node===button)));title.textContent=button.textContent;const url=`./?skipAuth=1&skeleton=${key}`;frame.src=url;open.href=url;history.replaceState(null,'',`#${key}`);}
+nav.addEventListener('click',event=>{const button=event.target.closest('[data-route]');if(button)select(button.dataset.route);});
+select(location.hash.slice(1)||'prospects');
+</script>
+</body>
+</html>

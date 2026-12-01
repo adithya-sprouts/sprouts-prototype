@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "updated": "2026-11-10",
+  "flows": [
+    {
+      "id": "send",
+      "title": "Send and reply",
+      "steps": [
+        "Compose text with optional files, skill and reply.",
+        "Submit once; keep the new user message in its conversation.",
+        "Show real activity and stream the answer.",
+        "Settle the result, then expose latest-response actions."
+      ],
+      "assertions": [
+        "No second chat renderer.",
+        "No copied hidden DOM.",
+        "No action row on older answers.",
+        "An attachment must be uploaded before its server ID is submitted."
+      ]
+    },
+    {
+      "id": "switch-page",
+      "title": "Switch pages during work",
+      "steps": [
+        "Start work in Global Search.",
+        "Switch manually to Prospects.",
+        "Show the Prospects conversation or its empty welcome.",
+        "Return to Global Search."
+      ],
+      "assertions": [
+        "The previous request is aborted.",
+        "Late events do not enter the destination chat.",
+        "The original conversation and draft remain available.",
+        "The iframe is not recreated on each route."
+      ]
+    },
+    {
+      "id": "assistant-navigation",
+      "title": "Navigate after an answer",
+      "steps": [
+        "Run a search or save a list.",
+        "Let the approved action update/open the workspace.",
+        "Keep the originating conversation visible."
+      ],
+      "assertions": [
+        "Do not create a new chat for assistant-owned navigation.",
+        "Do not add an unsolicited legacy context greeting.",
+        "Update the workspace before confirming the result."
+      ]
+    },
+    {
+      "id": "plan",
+      "title": "Review and approve a plan",
+      "steps": [
+        "Enable Plan mode and send a request.",
+        "Receive a plan with stable ID, revision and step IDs.",
+        "Edit a step, reorder, save, then approve.",
+        "Change the page or result scope before approving a second plan."
+      ],
+      "assertions": [
+        "No work runs before approval.",
+        "The backend receives the edited revision and order.",
+        "Changed scope rejects the old approval.",
+        "Double approval cannot execute twice."
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Voice with files and Type",
+      "steps": [
+        "Start voice and grant capture permission.",
+        "Attach a file, mute, switch to Type, then resume voice.",
+        "End the session or open a new chat."
+      ],
+      "assertions": [
+        "Mute disables capture.",
+        "Type preserves the session.",
+        "Plan is available beside Add in voice controls. Its banner stays visible while enabled; the spoken turn carries the selected Plan flag and waits for approval.",
+        "End/New chat release tracks and suppress late transcripts."
+      ]
+    },
+    {
+      "id": "save",
+      "title": "Save real records",
+      "steps": [
+        "Review a result set.",
+        "Choose Save, edit the name and confirm.",
+        "Read the actual saved count and exclusions.",
+        "Open the saved list."
+      ],
+      "assertions": [
+        "Save does not navigate.",
+        "The saved IDs match the approved scope after stated exclusions.",
+        "Open is a separate action in the same conversation.",
+        "A retry cannot create duplicate lists."
+      ]
+    },
+    {
+      "id": "computer-use",
+      "title": "Computer use and Stop",
+      "steps": [
+        "Resolve an authorized workspace target.",
+        "Move, swivel, press and display a ripple.",
+        "Open a record, then change viewport width.",
+        "Stop from the dock, composer or Escape."
+      ],
+      "assertions": [
+        "The overlay follows the real work surface and nested drawer.",
+        "Stop releases inert state and listeners.",
+        "No delayed click lands after cancellation.",
+        "Reduced motion retains status and controls without cursor travel."
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Failure and retry",
+      "steps": [
+        "Complete part of a task.",
+        "Fail the next operation.",
+        "Retry the failed scope or stop."
+      ],
+      "assertions": [
+        "Successful results remain.",
+        "Failure names the operation without inventing data.",
+        "A cancelled task cannot settle later."
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "Memory permissions and revisions",
+      "steps": [
+        "Open personal and shared memory.",
+        "Edit an item, import a file, pause or delete.",
+        "Attempt the same action without the needed role."
+      ],
+      "assertions": [
+        "Shared-memory authorization is checked by the backend.",
+        "Pause affects future requests only.",
+        "Conflicting edits return a revision conflict.",
+        "Delete does not rewrite old answers."
+      ]
+    },
+    {
+      "id": "accessibility",
+      "title": "Keyboard and reduced motion",
+      "steps": [
+        "Use each component without a pointer.",
+        "Reverse an opening overlay before its animation ends.",
+        "Enable reduced motion while a transition is running."
+      ],
+      "assertions": [
+        "Focus remains visible and returns to the trigger.",
+        "No hidden or transitioning control receives an accidental click.",
+        "Geometry stays within280px/384px rails and full-dialog surfaces.",
+        "Motion cancellation leaves the final state usable."
+      ]
+    },
+    {
+      "id": "segment-enrichment-approval",
+      "title": "Plan, segment and credit approval",
+      "steps": [
+        "Send “Open a plan card for me” in the local prototype, or load #work-plan/impact-plan in the library.",
+        "Review or edit the three-step plan and approve it.",
+        "Choose an existing segment or create one, then confirm adding 20 contacts.",
+        "Review the named segment, 20-contact scope and estimated 20-credit cost. Approve this credit step or skip enrichment."
+      ],
+      "assertions": [
+        "A plan alone does not add contacts or spend credits.",
+        "Adding contacts requires a chosen segment and a separate confirmation.",
+        "The credit checkpoint appears after the segment step and keeps the primary CTA on the right.",
+        "The approval is scoped to the current plan revision, segment ID, contact IDs, pricing quote and workspace; stale or repeated approval is rejected.",
+        "The local preview is illustrative and writes no production records or charges."
+      ]
+    }
+  ]
+}

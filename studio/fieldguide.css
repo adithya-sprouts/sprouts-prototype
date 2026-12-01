@@ -1,0 +1,46 @@
+.fg-brief,.fg-notes {min-width:0;align-self:start;padding:20px;color:var(--ink)}
+.fg-head,.fg-head h3,.fg-head label,.fg-tabs,.fg-paging,.fg-save,.fg-points-heading,.fg-cue header {display:flex;align-items:center}
+.fg-head {flex-wrap:wrap;justify-content:space-between;gap:12px}
+.fg-head h3,.fg-head label {margin:0;gap:8px;color:var(--ink);font:var(--call-title)}
+.fg-glyph {width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--accent);background:var(--tint)}
+.fg-note-glyph {color:var(--sprout-feedback-warning-foreground);background:var(--sprout-feedback-warning-surface)}
+.fg-tabs {gap:2px;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:var(--sprout-radius-8)}
+.fg-tabs button {min-height:28px;border:1px solid transparent;padding:3px 9px;border-radius:6px;white-space:nowrap;background:transparent;color:var(--muted);font:var(--call-choice);transition:color var(--quick),background var(--quick)}
+.fg-tabs button:hover {color:var(--ink)}
+.fg-tabs button[aria-selected=true] {color:var(--ink);background:var(--panel);border-color:var(--line);box-shadow:0 1px 2px rgb(0 0 0 / 5%)}
+.fg-brief [role=tabpanel] {margin-top:16px}
+.fg-brief [hidden] {display:none}
+.fg-cue {padding:16px;border:1px solid var(--line);background:var(--soft);border-radius:8px}
+.fg-cue header,.fg-points-heading {justify-content:space-between;gap:8px}
+.fg-cue h4,.fg-points-heading h4 {margin:0;color:var(--ink);font:var(--call-label)}
+.fg-position,.fg-save,.fg-notes #fg-notes-purpose,.fg-empty {color:var(--muted);font:var(--call-copy)}
+.fg-position {white-space:nowrap;font-variant-numeric:tabular-nums}
+.fg-track {margin:9px 0 12px;width:52px;height:3px;overflow:hidden;background:var(--line);border-radius:3px}
+.fg-track i {display:block;height:100%;background:var(--accent);transform:scaleX(var(--fraction));transform-origin:left;transition:transform .2s var(--settle)}
+.fg-script-copy {margin:7px 0 0;max-height:10em;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;overscroll-behavior:contain;scrollbar-width:thin;color:var(--ink);font:var(--call-body);line-height:1.58}
+.fg-script-copy:focus-visible,.fg-point:has(:focus-visible) {outline:2px solid var(--accent);outline-offset:2px}
+.fg-cue[data-turned] .fg-script-copy {animation:fg-turn var(--standard) var(--settle) both}
+.fg-paging {justify-content:space-between;gap:10px;margin-top:12px}
+.fg-point-list {max-height:16rem;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border:1px solid var(--line);border-radius:8px}
+.fg-coverage {width:100%;margin:8px 0 12px}
+.fg-point {display:flex;align-items:flex-start;min-height:44px;gap:10px;position:relative;padding:12px;cursor:pointer;font:var(--call-copy);line-height:1.55;overflow-wrap:anywhere}
+.fg-point+.fg-point {border-top:1px solid var(--line)}
+.fg-point:has(:checked) {background:var(--soft)}
+.fg-point input {position:absolute;width:1px;height:1px;clip-path:inset(50%);margin:0;padding:0;border:0}
+.fg-check {flex:none;display:grid;place-items:center;width:15px;height:15px;margin-top:2px;border:1px solid var(--muted);border-radius:var(--sprout-radius-4-5);background:var(--panel);transition:background var(--quick),border-color var(--quick)}
+.fg-check>.ic {opacity:0;transform:scale(.75);transition:transform var(--quick) var(--settle),opacity var(--quick)}
+.fg-point input:checked+.fg-check {border-color:var(--sprout-action-primary-background);background:var(--sprout-action-primary-background);color:var(--sprout-action-primary-foreground)}
+.fg-point input:checked+.fg-check>.ic {opacity:1;transform:scale(1)}
+.fg-point input:checked~span:last-child {color:var(--muted)}
+.fg-point:has(:focus-visible){outline-offset:-3px;border-radius:5px}
+.fg-save {gap:4px}
+.fg-save .ic {color:var(--good)}
+.fg-save[data-saved=false] {color:var(--sprout-feedback-negative-foreground)}
+.fg-notes textarea {margin:12px 0 4px;min-height:84px;max-height:176px;scroll-margin-block-end:90px;padding:12px;background:var(--soft)}
+.fg-notes textarea:focus {background:var(--panel)}
+.fg-notes #fg-notes-purpose {margin:4px 0 0}
+.fg-empty {padding:8px 0}
+.fg-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes fg-turn {from{opacity:.4;transform:translateX(4px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:720px){.fg-brief,.fg-notes{padding:16px}}
+@media(prefers-reduced-motion:reduce){.fg-cue[data-turned] .fg-script-copy{animation:none}.fg-track i,.fg-check,.fg-check>.ic{transition:none}}

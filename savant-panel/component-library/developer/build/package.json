@@ -1,0 +1,34 @@
+{
+  "name": "@sprouts/savant-handoff",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Approved Savant components, reference states and provider integration",
+  "exports": {
+    ".": {
+      "types": "./savant-panel/component-library/developer/sdk/index.d.ts",
+      "import": "./savant-panel/component-library/developer/sdk/index.js"
+    },
+    "./react": {
+      "types": "./savant-panel/component-library/developer/sdk/react.d.ts",
+      "import": "./savant-panel/component-library/developer/sdk/react.js"
+    },
+    "./computer-use": {
+      "types": "./savant-panel/component-library/developer/live/computer-use.d.ts",
+      "import": "./savant-panel/component-library/developer/live/computer-use.js"
+    }
+  },
+  "scripts": {
+    "verify": "node savant-panel/component-library/developer/tools/verify.mjs .",
+    "serve": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "test": "node --test savant-panel/component-library/developer/tests/*.test.*"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}

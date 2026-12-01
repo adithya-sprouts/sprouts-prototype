@@ -1,0 +1,178 @@
+/* Global Search component contract, measured against the live results screen.
+   One owner for outer research pages AND embedded workspaces. Domain-specific
+   layouts and event handlers stay in their source renderers. */
+.gs-ui.gs-ui {
+  --canvas:#F6F7F9;--surface:#fff;--soft:#F1F3F6;--softer:#F8F9FB;
+  --border:#E7EAF0;--border-strong:#D9DEE7;--hair:#EEF0F4;
+  --ink:#16181D;--text2:#555C68;--text3:#8A919D;--text4:#B4BAC5;
+  --accent:#2E63E7;--accent-hov:#2454CC;--accent-soft:#EBF1FE;--accent-line:#C9D9FB;--accent-ink:#1D46A8;
+  --pos:#17966A;--pos-soft:#E5F5EE;--pos-line:#BCE4D2;
+  --warn:#B97E14;--warn-soft:#FAF1DC;--warn-line:#EBD9A9;
+  --neg:#D5455F;--neg-soft:#FBE9ED;--neg-line:#F2C4CE;
+  --ink-btn:#1C1F26;--ink-btn-fg:#fff;--r-ctl:9px;--r-chip:7px;
+  --text:var(--ink);--muted:var(--text2);--line:var(--border);--tint:var(--accent-soft);
+  --positive:var(--pos);--negative:var(--neg);
+  --gs-font:Manrope,ui-sans-serif,system-ui,sans-serif;
+  --gs-control-font:700 11.5px/1.45 var(--gs-font);
+  --gs-cell-font:600 12.75px/1.45 var(--gs-font);
+  font:500 13px/1.45 var(--gs-font);color:var(--ink);color-scheme:light;
+}
+/* Exact semantic values from the live Global Search :root[data-theme="dark"].
+   Theme selection belongs to the host. Only opt-in Account Intelligence roots
+   consume these values; light appearance and component geometry stay intact. */
+:root.gs-ui.gs-ui[data-theme="dark"] {
+  --canvas:#0C0E12;--surface:#13161C;--soft:#181C23;--softer:#101318;
+  --border:#242A34;--border-strong:#303845;--hair:#1D222B;
+  --ink:#EAEDF2;--text2:#A3AAB7;--text3:#6E7684;--text4:#4A5260;
+  --accent:#6E96F5;--accent-hov:#84A6F7;--accent-soft:#1B2740;--accent-line:#2C4373;--accent-ink:#A9C2FA;
+  --pos:#3DBE8B;--pos-soft:#12291F;--pos-line:#1F4A36;
+  --warn:#D9A83E;--warn-soft:#2C2312;--warn-line:#514018;
+  --neg:#E76B82;--neg-soft:#331A20;--neg-line:#5C2733;
+  --ink-btn:#E9EDF4;--ink-btn-hov:#F7F9FC;--ink-btn-fg:#14171D;
+  --sel:#182236;--sel-line:#28395C;
+  --shadow-card:0 1px 2px rgba(0,0,0,.3),0 4px 16px -8px rgba(0,0,0,.4);
+  --shadow-pop:0 2px 6px rgba(0,0,0,.4),0 12px 32px -8px rgba(0,0,0,.55);
+  --shadow-float:0 6px 16px -4px rgba(0,0,0,.5),0 24px 56px -16px rgba(0,0,0,.6);
+  --overlay:rgba(4,6,10,.55);--toast-bg:#E9EDF4;--toast-fg:#14171D;
+  color-scheme:dark;
+}
+.gs-ui.gs-ui #app .pai2-page{--canvas:inherit;--surface:inherit;--ink:inherit;--text2:inherit;--border:inherit;--hair:inherit;--p-ink:var(--ink);--p-copy:var(--text2);--p-faint:var(--text3);--p-blue:var(--accent)}
+/* Segmented controls: the same geometry and selected anatomy in every lane. */
+.gs-ui.gs-ui :is(.ai02-primary,.ai02-research,.pai-ai-stacked-subnav,.pai-subnav,.pai-v4-priority-control,.pai-whats-v5-change-filters,.category-filters,.tabs,.seg){display:inline-flex!important;align-items:center;flex-wrap:nowrap!important;gap:0!important;width:fit-content!important;max-width:100%;height:auto!important;min-height:0!important;padding:2.5px!important;border:1px solid var(--hair)!important;border-radius:10px!important;background:var(--soft)!important;overflow-x:auto!important;box-sizing:border-box}
+.gs-ui.gs-ui :is(.ai02-primary,.ai02-research,.pai-ai-stacked-subnav,.pai-subnav,.pai-v4-priority-control,.pai-whats-v5-change-filters,.category-filters,.tabs,.seg)>button{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:none!important;margin:0!important;min-height:0!important;height:auto!important;padding:4px 11px!important;border:0!important;border-radius:8px!important;font:var(--gs-control-font)!important;letter-spacing:0!important;white-space:nowrap;color:var(--text2)!important;background:transparent!important;box-shadow:none!important}
+.gs-ui.gs-ui :is(.ai02-primary,.ai02-research,.pai-ai-stacked-subnav,.pai-subnav,.pai-v4-priority-control,.pai-whats-v5-change-filters,.category-filters,.tabs,.seg)>button:is(.on,.selected,[aria-current=page],[aria-pressed=true]){background:var(--surface)!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(22,24,29,.08)!important}
+.gs-ui.gs-ui :is(.ai02-primary,.ai02-research,.pai-ai-stacked-subnav,.pai-subnav,.pai-v4-priority-control,.pai-whats-v5-change-filters,.category-filters,.tabs,.seg)>button::after{display:none!important}
+.gs-ui.gs-ui .ai02-research{margin-bottom:20px}
+.gs-ui.gs-ui .pai-ai-stacked-subnav{margin:0 0 20px!important}
+/* CTAs: standard .btn and compact .btn.sm from Global Search. */
+.gs-ui.gs-ui :is(.btn,.outline,.pai-control,.pai-ai4-btn,.pai-potential-open){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:0!important;height:auto!important;padding:7px 13px!important;border:1px solid var(--border)!important;border-radius:var(--r-ctl)!important;font:700 12.5px/1.45 var(--gs-font)!important;letter-spacing:0!important;background:var(--surface);color:var(--ink);box-shadow:none!important}
+.gs-ui.gs-ui .btn.sm{padding:5px 10px!important;font:var(--gs-control-font)!important;border-radius:8px!important}
+.gs-ui.gs-ui .btn.primary{background:var(--ink-btn)!important;color:var(--ink-btn-fg)!important;border-color:transparent!important}
+.gs-ui.gs-ui :is(.btn,.outline,.pai-control):hover{background:var(--soft);border-color:var(--border-strong)!important}
+.gs-ui.gs-ui :is(.pai-icon-btn,.icon-button){display:inline-grid;place-items:center;width:28px!important;height:28px!important;min-height:0!important;padding:0!important;border-radius:8px!important}
+.gs-ui.gs-ui :is(.search,.pai-search){display:flex;align-items:center;gap:7px;padding:4.5px 9px!important;min-height:32px!important;height:32px!important;border:1px solid var(--border)!important;border-radius:9px!important;background:var(--surface)!important;box-shadow:none!important}
+.gs-ui.gs-ui :is(.search,.pai-search) input{width:100%;min-width:0;border:0!important;background:transparent!important;padding:1px 2px!important;font:600 11.5px/1.45 var(--gs-font)!important;color:var(--ink)!important;outline:none!important}
+.gs-ui.gs-ui :is(.search,.pai-search):focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.gs-ui.gs-ui :is(.textlink,.pai-link,.pai-context-link,.pai-signal-rich-open){font:var(--gs-control-font)!important;color:var(--accent-ink)!important}
+/* Table anatomy: actual Global Search row/header type and density. */
+.gs-ui.gs-ui .pai-control{padding:4.5px 9px!important;font:var(--gs-control-font)!important;border-radius:8px!important;color:var(--text2)!important}
+.gs-ui.gs-ui :is(.outline,.btn,.pai-control,.search,.pai-search)>:is(.ic,.icon){width:13px!important;height:13px!important;flex:none}
+.gs-ui.gs-ui .account-crumb button{font:700 12px/1.45 var(--gs-font);padding:3px 9px;border-radius:8px;color:var(--ink)}
+.gs-ui.gs-ui .account-crumb .account-entity{font:800 11.5px/1.45 var(--gs-font);padding:3px 8px;border-radius:7px;color:var(--accent-ink);background:var(--accent-soft)}
+/* Source records are inspectable sheets; task forms retain their modal owner. */
+.gs-ui #detail.account-record-sheet[open]{position:fixed;inset:0 0 0 auto;margin:0;width:min(640px,100vw);height:100dvh;max-height:none;max-width:100vw;display:flex;flex-direction:column;padding:0;border-radius:0;border:0;border-left:1px solid var(--border);background:var(--surface)}
+.gs-ui #detail.account-record-sheet .dialog-top{flex:none;align-items:flex-start;gap:16px;padding:20px;border-bottom:1px solid var(--border)}
+.gs-ui #detail.account-record-sheet h2{margin:0;font:600 20px/28px var(--gs-font);letter-spacing:0;overflow-wrap:anywhere}
+.gs-ui #detail.account-record-sheet #close-detail{flex:none;font-family:var(--gs-font);color:var(--text2);border:1px solid var(--border);background:var(--surface)}
+.gs-ui #detail.account-record-sheet #detail-body{flex:1;min-height:0;overflow:auto;padding:20px;overscroll-behavior:contain}
+.gs-ui #detail.account-record-sheet dl{grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:12px 16px}
+.gs-ui #detail.account-record-sheet p{font:400 12px/20px var(--gs-font);color:var(--text2)}
+.gs-ui #detail.account-record-sheet h3{font:600 14px/20px var(--gs-font)}
+.gs-ui.gs-ui :is(table,.pai-table,.pai-matrix){font:var(--gs-cell-font)!important}
+.gs-ui.gs-ui :is(th,.pai-table-head,.pai-matrix-head,.pai-ai-matrix-head,.pai-org-grid-head,.pai-crm-grid-head){height:34px!important;padding:0 14px!important;font:800 10.75px/1.45 var(--gs-font)!important;color:var(--text3)!important;background:var(--softer)!important}
+.gs-ui.gs-ui :is(td,.pai-table-row,.pai-matrix-row){height:44px!important;padding:8px 14px!important;font:var(--gs-cell-font)!important;border-color:var(--hair)!important}
+.gs-ui.gs-ui td strong{font-weight:700}
+.gs-ui.gs-ui :is(.logo-tile,.pai-comp-v7-logo,.pai-tech-unified-logo){width:28px!important;height:28px!important;border-radius:8px!important;border:1px solid var(--border);background:var(--surface)}
+.gs-ui.gs-ui :is(.logo-tile,.pai-comp-v7-logo,.pai-tech-unified-logo) img{width:20px;height:20px;object-fit:contain}
+.gs-ui.gs-ui :is(.cbox,input[type=checkbox]:not([role=switch])){width:15px!important;height:15px!important;min-width:15px;border-radius:4.5px!important;accent-color:var(--accent)}
+.gs-ui.gs-ui .sw:not(.chart-legend .sw){width:26px!important;height:15px!important}
+.gs-ui.gs-ui :is(.tag,.pai-badge,.pai-role,.pai-temp,.pai-verified){display:inline-flex;align-items:center;gap:4px;min-height:0!important;height:auto!important;padding:2px 9px!important;border:1px solid var(--hair)!important;border-radius:99px!important;font:800 10.5px/1.45 var(--gs-font)!important;letter-spacing:0!important;text-transform:none!important;background:var(--soft);color:var(--text2)}
+.gs-ui.gs-ui :is(.tag[data-tone=blue],.pai-badge.blue){background:var(--accent-soft)!important;color:var(--accent-ink)!important}
+.gs-ui.gs-ui :is(.tag[data-tone=teal],.pai-badge.green,.pai-verified){background:var(--pos-soft)!important;color:var(--pos)!important}
+.gs-ui.gs-ui :is(.tag[data-tone=amber],.tag.warning,.pai-badge.amber){background:var(--warn-soft)!important;color:var(--warn)!important}
+.gs-ui.gs-ui :is(.pai-badge.red){background:var(--neg-soft)!important;color:var(--neg)!important}
+.gs-ui.gs-ui :is(.tag[data-tone=blue],.pai-badge.blue,.pai-role.blue){border-color:var(--accent-line)!important}
+.gs-ui.gs-ui :is(.tag[data-tone=teal],.pai-badge.green,.pai-verified,.pai-role.green,.pai-temp.warm){background:var(--pos-soft)!important;color:var(--pos)!important;border-color:var(--pos-line)!important}
+.gs-ui.gs-ui :is(.tag[data-tone=amber],.tag.warning,.pai-badge.amber,.pai-temp.cool){background:var(--warn-soft)!important;color:var(--warn)!important;border-color:var(--warn-line)!important}
+.gs-ui.gs-ui :is(.pai-badge.red,.pai-role.red){background:var(--neg-soft)!important;color:var(--neg)!important;border-color:var(--neg-line)!important}
+.gs-ui.gs-ui :is(.profile-disclosure,.disclosure,.funding-disclosure,.account-recorded-context)>summary{padding:10px 14px!important;font:700 12px/1.45 var(--gs-font)!important;color:var(--ink)!important;background:var(--surface)!important}
+.gs-ui.gs-ui :is(.section-head h2,.pai-ai-stacked-intro h1,.pai-body-head h1,.pai-signals-unified-top h1,.pai-comp-summary h1){font:700 16px/24px var(--gs-font)!important;letter-spacing:0!important;color:var(--ink)!important}
+.gs-ui.gs-ui :is(.section-head p,.pai-ai-stacked-intro p,.pai-body-head p){font:500 12px/18px var(--gs-font)!important;color:var(--text2)!important}
+.gs-ui.gs-ui :is(.pai-contact-name button,.pai-signal-rich-heading h3,.product-card h3,.topic-card h3,.company-card h3){font:700 12.75px/1.45 var(--gs-font)!important;letter-spacing:0!important}
+.gs-ui.gs-ui :is(.pai-product-group-toggle,.pai-status-key){font:var(--gs-control-font)!important}
+.gs-ui.gs-ui .pai-product-group-toggle{padding:10px 14px!important;min-height:40px!important}
+.gs-ui.gs-ui .pai-product-group-toggle>span{font:inherit!important}
+.gs-ui.gs-ui :is(button,a,input,summary):focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px!important}
+.gs-ui.gs-ui :is(.search,.pai-search) input:focus-visible{outline:none!important}
+@media(max-width:560px){
+  .gs-ui.gs-ui .pai-signals-unified-toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end!important;gap:12px!important}
+  .gs-ui.gs-ui .pai-signal-filter-field{min-width:0!important;width:auto!important}
+  .gs-ui.gs-ui .pai-signals-unified-sort{grid-column:1/-1;min-width:0!important;width:100%!important;white-space:nowrap!important;justify-content:space-between}
+  .gs-ui.gs-ui .pai-signals-unified-total{grid-column:1/-1;margin:0!important;order:4}
+}
+@media(prefers-reduced-motion:reduce){.gs-ui *{transition:none!important;animation:none!important}}
+
+
+.gs-ui .pai-local-form{display:grid;gap:20px;padding:8px 0}.gs-ui .pai-local-form .field{display:grid;gap:8px}.gs-ui .pai-local-form .textinput{width:100%;min-width:0;box-sizing:border-box}
+.gs-ui[data-workspace=activities] #app .pai-engagement-score{background:var(--softer);padding:20px}.gs-ui[data-workspace=activities] #app .pai-engagement-score>strong{font:600 32px/40px var(--gs-font);font-variant-numeric:tabular-nums}.gs-ui[data-workspace=activities] #app .pai-engagement-score>p{font:500 12px/20px var(--gs-font)}.gs-ui[data-workspace=activities] #app .pai-engagement-channel-line{display:flex;flex-wrap:wrap;gap:8px}.gs-ui[data-workspace=activities] #app .pai-engagement-channel-line>span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:8px;padding:4px 8px;background:var(--surface);font:var(--gs-cell-font)}.gs-ui[data-workspace=activities] #app .pai-engagement-channel-line .ic{width:14px;height:14px;color:var(--text2)}
+
+/* Dark-only role corrections for the remaining literal light surfaces in the
+   source research renderer. Content images, data and interaction owners stay
+   unchanged. These are semantic colors, not an alternate component system. */
+:root.gs-ui.gs-ui[data-theme="dark"] :is(body,.native-people iframe:not(.viewport-overlay)){background:var(--canvas);color:var(--ink)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.masthead,.account-topbar,.account-chip,.account-pager button,.account-company-picker,.account-company-picker .company-search,.owner-trigger,.owner-popover,.account-ownership strong,.metric,.panel,.table-wrap,.empty,.ecosystem-map,.company-card,.product-card,.topic-card,.review,.featured-news .story,.source-stories,.feed,.event-list,.innovation-strip,.tag-records>div,.catalogue-card,.research-topics article,.section-head .textlink,dialog,.skip,.chart-tooltip){background:var(--surface)}
+:root.gs-ui.gs-ui[data-theme="dark"] .growth:not(.company-workspace .growth){background:var(--surface)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.fact-grid>div,.note,.logo-tile.fallback,.contact-avatar,.owner-avatar,.representation-bar){background:var(--soft);color:var(--text2)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.metric>span .icon,.story>.icon,.note>.icon,.capital-lanes .icon,.capital-metric>.icon,.product-card .icon,.topic-card>.icon,.feed article>.icon,.innovation-strip .icon,tbody td>.icon,.native-people-loading){color:var(--text2)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.story:hover,.company-card[data-relation]:hover,.capital-lanes button:hover,.funding-bars>div:hover,.section-head .textlink:hover,#owner-options [role=option]:hover){background:var(--softer)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.account-chip:hover,.owner-trigger:hover,.outline:hover,.catalogue-card:hover,.company-card[data-relation]:hover,.section-head .textlink:hover){border-color:var(--border-strong)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.owner-trigger[aria-expanded=true],#owner-options [aria-selected=true],.metric.icp-metric,.event-symbol,.chart-readout){background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-line)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.account-company-picker,.owner-popover,.chart-tooltip,.company-source-details[open]>.account-source-note){box-shadow:var(--shadow-pop)}
+:root.gs-ui.gs-ui[data-theme="dark"] dialog{color:var(--ink);box-shadow:var(--shadow-float)}
+:root.gs-ui.gs-ui[data-theme="dark"] dialog::backdrop{background:var(--overlay)}
+:root.gs-ui.gs-ui[data-theme="dark"] #toast{background:var(--toast-bg);color:var(--toast-fg)}
+:root.gs-ui.gs-ui[data-theme="dark"] .owner-trigger{box-shadow:none}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.tag[data-tone=neutral],.tag[data-tone=purple]){background:var(--soft);color:var(--text2);border-color:var(--border)}
+/* Category color denotes a product group, not positive/negative account status. */
+:root.gs-ui.gs-ui[data-theme="dark"] .catalogue-card{--category:var(--text2);--category-bg:var(--softer)}
+:root.gs-ui.gs-ui[data-theme="dark"] .review-stars{color:var(--border-strong)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.review-stars .filled,.responsibility-label .risk-value){color:var(--warn)}
+:root.gs-ui.gs-ui[data-theme="dark"] .risk-scale>i{background:var(--ink);box-shadow:0 0 0 2px var(--surface)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.bar-fill,.representation-bar>span,.event-dot){background:var(--accent)}
+:root.gs-ui.gs-ui[data-theme="dark"] .trendline{stroke:var(--accent)}
+:root.gs-ui.gs-ui[data-theme="dark"] .chart-point{fill:var(--surface);stroke:var(--accent)}
+:root.gs-ui.gs-ui[data-theme="dark"] .chart-point:is(:hover,:focus,.active){fill:var(--accent);stroke:var(--accent-ink)}
+:root.gs-ui.gs-ui[data-theme="dark"] .ecosystem-map .connector{border-color:var(--border-strong)}
+/* Native research lives in an isolated document. Both its --p-* aliases and
+   its remaining literal panels must use the same host semantic roles. */
+:root.gs-ui.gs-ui[data-theme="dark"] #app .pai2-page{
+  --p-canvas:var(--canvas);--p-surface:var(--surface);--p-muted:var(--soft);--p-soft:var(--soft);--p-subtle:var(--softer);
+  --p-border:var(--border);--p-hair:var(--hair);--p-ink:var(--ink);--p-copy:var(--text2);--p-faint:var(--text3);
+  --p-blue:var(--accent);--p-blue-soft:var(--accent-soft);--p-blue-line:var(--accent-line);
+  --p-green:var(--pos);--p-green-soft:var(--pos-soft);--p-amber:var(--warn);--p-amber-soft:var(--warn-soft);--p-red:var(--neg);--p-red-soft:var(--neg-soft);
+}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-contact-wrap,.pai2-open-pipeline,.pai2-story-feature,.pai-route-action,.pai-rel-filter-group,.pai2-brief,.pai-brief,.pai-brief-stats,.pai2-tech-card,.pai2-tech-mark,.pai2-plain-kpi,.pai-custom-empty-form,.pai-custom-suggestions button,.pai-deal-snapshot,.pai-custom-menu button,.pai-matrix-stack,.pai-channel-select,.pai-contact-sheet,.pai-contact-sheet-head,.pai-contact-hook,.pai-contact-opportunity,.pai-contact-path,.pai-contact-sheet-foot,.pai-contact-sheet-close .pai-icon-btn){background:var(--surface)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-story-hero,.pai-savant-synthesis-v4,.pai-ai4-results .pai-ai4-applied,.pai-next-step-card){background:var(--softer);border-color:var(--border)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai-savant-synthesis-v4 .eyebrow,.pai-next-step-meta,.pai2-stage-title,.pai2-contact .pai-contact-actions .pai-icon-btn,.pai2-tech-mark){color:var(--text2)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-next-step-card p{color:var(--ink)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-relationship-toolbar,.pai2-org-actions)>.btn{background:var(--ink-btn);color:var(--ink-btn-fg)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-company-brief .btn,.pai-contact-profile-actions .btn.primary,.pai-ai4-btn.primary){background:var(--ink-btn)!important;color:var(--ink-btn-fg)!important}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-office-segment button.on,.pai2-office-tip,.pai-ai4-applied .pai-ai4-enable-cta){background:var(--surface);color:var(--ink);border-color:var(--border)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai2-office-map{background:var(--softer)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai2-office-map::before{background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai2-office-map svg.world path{fill:var(--soft);stroke:var(--border-strong)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-office-tip,.pai-ai4-filterpanel,.pai-ai4-enable){box-shadow:var(--shadow-pop)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-ai4-drawer .scrim{background:var(--overlay)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-ai4-enable-row .pai-ai4-check.on{box-shadow:inset 0 0 0 4px var(--surface)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai-tab-controls,.pai-committee-section .pai-section-heading,.pai-expansion,.pai-expansion .pai-insight-card,.pai-competitive-card){background:var(--surface);border-color:var(--border);box-shadow:none}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai-tab-pref:hover,.pai-tab-pref.dragging,.pai-section-move button,.pai-required,.pai-custom-kpi,.pai-trap,.pai-insight-card,.pai-objections,.pai-custom-menu button:hover,.pai-activity.upcoming,.pai-person-cell .avatar){background:var(--soft);color:var(--text2)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai-activity.upcoming:hover,.pai-section-move button:hover){background:var(--softer)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai-role.gray,.pai-temp.unknown,.pai-activity.note .pai-activity-icon){background:var(--soft)!important;color:var(--text2)!important}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-stage-title .count,.pai2-deal-rich .deal-fields small,.pai-tab-grip){color:var(--text3)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-switch{background:var(--border-strong)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-tab-pop .pai-switch.on{background:var(--accent)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-contact .pai-contact-meta .score.good,.pai-icp-good,.pai-matrix-role-tag.champion,.pai-signal-tracking,.pai-deal-health,.pai-mini-chip,.pai-custom-actions .btn.copied){background:var(--pos-soft);color:var(--pos);border-color:var(--pos-line)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai-matrix-role-tag.influencer,.pai-mini-chip.budget){background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai-mini-chip.risk,.pai2-tech-card.competitor .pai2-tech-mark,.pai2-plain-kpi.lost){background:var(--neg-soft);color:var(--neg);border-color:var(--neg-line)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai-mini-chip.people,.pai-custom-tag,.pai2-plain-kpi.won,.pai-section-heading-copy i,.pai-next-step-label i,.pai-custom-refresh i){background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-line)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-plain-kpi.won strong,.pai-next-step-label,.pai-ai4-coverage-meter b){color:var(--accent-ink)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai2-plain-kpi.lost strong,.pai-custom-menu button.danger,.pai-competitive-cols small.red){color:var(--neg)}
+:root.gs-ui.gs-ui[data-theme="dark"] :is(.pai-custom-kpi .good,.pai-competitive-cols small,.pai-insight-card strong em){color:var(--pos)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-custom-kpi .warn{color:var(--warn)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-ai4-coverage-meter .pai-ai4-mini-progress{background:var(--accent-soft)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-ai4-coverage-meter .pai-ai4-mini-progress i{background:var(--accent)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-v4-kanban .pai-v3-kanban-col{background:var(--softer);border-color:var(--border)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-eco-canvas{box-shadow:none}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-warm-link.connection{--route-fill:var(--pos-soft)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-warm-link.education{--route-fill:var(--warn-soft)}
+:root.gs-ui.gs-ui[data-theme="dark"] .pai-warm-connector b{box-shadow:none}

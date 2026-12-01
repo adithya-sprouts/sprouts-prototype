@@ -1,0 +1,5 @@
+Publisher marks used in the evidence trail (retrieved 2026-10-26):
+Pennsylvania: https://www.pa.gov/etc.clientlibs/copapwp/clientlibs/clientlib-site/resources/images/apple-touch-icon.png
+MassDevice favicon: https://www.google.com/s2/favicons?domain=massdevice.com&sz=128
+AuntMinnie favicon: https://www.google.com/s2/favicons?domain=auntminnie.com&sz=128
+Philips: existing prototype asset philips.png

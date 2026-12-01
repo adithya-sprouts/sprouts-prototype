@@ -1,0 +1,31 @@
+{
+  "library": "lucide-react",
+  "version": "1.41.0",
+  "scope": "Agents category, untitled-agent, webhook, data-view, and canvas zoom and tidy icons",
+  "authorization": "User explicitly requested Lucide for pending replacements on 2026-10-07; user explicitly requested Lucide for the Tidy control on 2026-10-22",
+  "icons": [
+    "database",
+    "list-checks",
+    "factory",
+    "network",
+    "mouse-pointer-click",
+    "text-cursor-input",
+    "panels-top-left",
+    "sticky-note",
+    "list",
+    "radar",
+    "bot",
+    "webhook",
+    "maximize-2",
+    "minimize-2",
+    "minus",
+    "broom"
+  ],
+  "additionalSources": {
+    "bot": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/bot.svg",
+    "webhook": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/webhook.svg",
+    "maximize-2": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/maximize-2.svg",
+    "minimize-2": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/minimize-2.svg",
+    "minus": "https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/minus.svg"
+  }
+}

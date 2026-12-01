@@ -1,0 +1,45 @@
+/* Workspace Results uses the Overview heading, metrics and native table atoms. */
+#campaigns .cwr-results .cwr-heading{align-items:flex-start;gap:18px}
+#campaigns .cwr-heading h1{margin:0;font-size:20px;line-height:28px;font-weight:600;letter-spacing:0}
+#campaigns .cwr-controls{display:flex;align-items:center;justify-content:flex-end;flex:0 0 auto;flex-wrap:wrap;gap:8px;max-width:100%}
+#campaigns .cwr-controls>.cp-select-shell{width:auto;min-width:142px}
+#campaigns .cwr-controls :is(.tool,.btn){min-height:34px;gap:8px;white-space:nowrap}
+#campaigns .cwr-campaign-trigger{width:auto;min-width:150px;max-width:230px}
+#campaigns .cwr-campaign-trigger>span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#campaigns .cwr-channel-trigger{min-width:142px;max-width:210px}
+#campaigns .cwr-results .cpo-plot-row,#campaigns .cwr-results .cpo-plot-axis{grid-template-columns:140px minmax(0,1fr)48px}
+#campaigns .cwr-results .cpo-plot-track{display:flex;width:100%}
+#campaigns .cwr-results .cpo-metric-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+#campaigns .cwr-results .cpo-metric-summary[data-metric-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+#campaigns .cwr-table :is(th,td){vertical-align:middle}
+#campaigns .cwr-table thead th{white-space:nowrap}
+#campaigns .cwr-table tbody th{font-weight:500}
+#campaigns .cwr-table .cp-report-campaign{text-align:left;max-width:100%}
+#campaigns .cwr-table .cp-report-campaign>span{min-width:0;overflow-wrap:anywhere}
+#campaigns .cwr-table .cp-report-number{font-variant-numeric:tabular-nums;white-space:nowrap}
+#popRoot .cp-choice-menu.cwr-campaign-menu{display:flex;flex-direction:column;width:342px;max-width:calc(100vw - 20px);max-height:min(520px,calc(100dvh - 100px));overflow:hidden;box-sizing:border-box}
+#popRoot .cp-choice-menu.cwr-channel-menu{width:260px}
+.cwr-campaign-menu .list-switcher-mark{font-size:14px}
+.cwr-channel-menu .cp-type-channel{width:22px;height:22px;flex:0 0 22px}
+.cwr-channel-menu .cp-type-channel>.ic{width:14px;height:14px}
+.cwr-channel-menu .cp-linkedin-mark{display:inline-block;flex:none;width:14px;height:14px;background:currentColor;mask:url('./assets/technology-logos/linkedin.svg') center / contain no-repeat}
+.cwr-campaign-menu .cwr-campaign-search{margin:4px 6px 8px;padding:7px 9px;display:flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.cwr-campaign-search:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.cwr-campaign-search>input{min-width:0;width:100%;border:0;outline:0;background:transparent;font:inherit;color:var(--ink)}
+.cwr-campaign-search>.ic{width:14px;height:14px;color:var(--text3)}
+.cwr-all-option{border-bottom:1px solid var(--hair);border-radius:0;margin-bottom:4px}
+.cwr-campaign-options{min-height:0;max-height:min(300px,42dvh);overflow:auto;overscroll-behavior:contain}
+.cwr-campaign-menu>:not(.cwr-campaign-options){flex-shrink:0}
+.cwr-campaign-menu .cp-type-option[hidden]{display:none}
+.cwr-campaign-menu .cwr-campaign-name{min-width:0;overflow-wrap:anywhere;line-height:18px}
+.cwr-campaign-menu .cwr-no-match{padding:16px 8px;color:var(--text3);font-size:12px}
+.cwr-campaign-menu .cbox{position:relative;display:inline-grid;place-items:center;width:16px;height:16px;flex:0 0 16px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);transition:border-color 140ms,background 140ms,box-shadow 140ms}
+.cwr-campaign-menu .cbox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.cwr-campaign-menu .cbox svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none}
+.cwr-campaign-menu .cbox:has(input:checked),.cwr-campaign-menu .cbox:has(input:indeterminate){background:var(--accent);border-color:var(--accent);color:#fff}
+.cwr-campaign-menu .cbox:has(input:checked) svg{opacity:1}
+.cwr-campaign-menu .cbox:has(input:indeterminate)::after{content:'';position:absolute;left:50%;top:50%;translate:-50% -50%;height:2px;width:8px;background:#fff;border-radius:1px;pointer-events:none}
+.cwr-campaign-menu .cp-type-option:hover .cbox{box-shadow:0 0 0 3px var(--accent-soft);border-color:var(--accent-line)}
+.cwr-campaign-menu .cbox:has(input:focus-visible){outline:2px solid var(--accent-line);outline-offset:2px}
+@media(max-width:980px){#campaigns .cwr-controls{justify-content:flex-start}#campaigns .cwr-results .cpo-metric-summary,#campaigns .cwr-results .cpo-metric-summary[data-metric-count="5"]{grid-template-columns:repeat(2,minmax(0,1fr))}#campaigns .cwr-results .cpo-metric:nth-child(odd){border-left:0}#campaigns .cwr-results .cpo-metric:nth-child(n+3){border-top:1px solid var(--hair)}}
+@media(max-width:600px){#campaigns .cwr-results .cpo-plot-row,#campaigns .cwr-results .cpo-plot-axis{grid-template-columns:100px minmax(0,1fr)36px}#campaigns .cwr-controls{gap:6px}#campaigns .cwr-campaign-trigger{max-width:200px}}

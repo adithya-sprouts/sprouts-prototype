@@ -1,0 +1,112 @@
+/* Agents parity: agents.css1004–1050,1233–1287,1447–54. Campaign state/actions stay independent. */
+#campaigns .cp-canvas.cp-navigable{--ag-grid-point:color-mix(in srgb,var(--text3) 30%,transparent);--ag-canvas-light:color-mix(in srgb,var(--accent) 7%,transparent);--ag-canvas-edge:color-mix(in srgb,var(--ctx-cyan) 5%,transparent);isolation:isolate;background-color:var(--canvas);background-image:radial-gradient(ellipse at 52% 30%,var(--surface) 0%,transparent 70%);background-size:100% 100%}
+#campaigns .cp-canvas.cp-navigable:before{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(circle,var(--ag-grid-point) .85px,transparent 1.1px);background-size:var(--cp-grid-size,24px) var(--cp-grid-size,24px);background-position:var(--cp-grid-x,0px) var(--cp-grid-y,0px);mask-image:radial-gradient(ellipse at 52% 42%,#000 18%,transparent 85%)}
+#campaigns .cp-canvas.cp-navigable:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 5%,var(--ag-canvas-light),transparent 58%),radial-gradient(ellipse at 5% 95%,var(--ag-canvas-edge),transparent 58%);box-shadow:inset 0 1px var(--border),inset 0 32px 64px -48px var(--border-strong)}
+#campaigns .cp-grid-hover{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--ctx-violet) 72%,var(--ctx-cyan)) 1.15px,transparent 1.65px);background-size:var(--cp-grid-size,24px) var(--cp-grid-size,24px);background-position:var(--cp-grid-x,0px) var(--cp-grid-y,0px);mask-image:radial-gradient(circle 180px at var(--cp-hover-x,-200px) var(--cp-hover-y,-200px),#000 0%,transparent 100%);transition:opacity 240ms cubic-bezier(.4,0,.2,1)}
+#campaigns .cp-grid-hover.is-active{opacity:.75}
+#campaigns .cp-navigable .cp-canvas-nodes{width:424px;min-width:424px;padding:80px 32px 90px;z-index:1}
+#campaigns .cp-canvas-node,#campaigns .cp-lib-item{--cp-tone:var(--ctx-blue)}
+#campaigns [data-channel=LinkedIn]{--cp-tone:#0A66C2}
+#campaigns [data-channel=Call],#campaigns [data-channel=WhatsApp]{--cp-tone:var(--ag-enrichment-ink)}
+#campaigns [data-channel=SMS]{--cp-tone:var(--ctx-pink)}
+#campaigns [data-channel=Wait]{--cp-tone:var(--ctx-amber)}
+#campaigns [data-channel=Condition]{--cp-tone:var(--ctx-blue)}
+#campaigns [data-channel=Action]{--cp-tone:var(--ctx-violet)}
+#campaigns .cp-step.cp-canvas-node{width:360px;min-height:140px;padding:6px;display:flex;flex-direction:column;align-items:stretch;gap:4px;border:1px solid color-mix(in srgb,var(--cp-tone) 32%,var(--border));border-radius:14px;background:color-mix(in srgb,var(--cp-tone) 16%,var(--surface));background-image:linear-gradient(135deg,color-mix(in srgb,var(--surface) 32%,transparent),transparent 60%);box-shadow:0 8px 24px -12px color-mix(in srgb,var(--ink) 18%,transparent),0 2px 4px color-mix(in srgb,var(--ink) 5%,transparent),inset 0 1px color-mix(in srgb,var(--surface) 80%,transparent);transition:border-color 160ms ease,box-shadow 160ms ease;overflow:visible}
+#campaigns .cp-node-top{min-height:44px;padding:0 8px;gap:10px}
+#campaigns .cp-canvas.cp-navigable:is(.cp-pan-ready,.cp-panning,.cp-pan-focus):focus-visible{outline:0;box-shadow:none}
+#campaigns .cp-canvas-node[data-channel] .cp-step-index{width:32px;height:32px;border-radius:9px;background:var(--surface);color:color-mix(in srgb,var(--cp-tone) 88%,var(--ink));border-color:color-mix(in srgb,var(--cp-tone) 26%,var(--border));box-shadow:0 2px 4px color-mix(in srgb,var(--cp-tone) 12%,transparent),inset 0 1px var(--surface)}
+#campaigns .cp-canvas-node .cp-step-index img.cp-brand-li{display:block;width:18px;height:18px;min-width:18px;min-height:18px;max-width:18px;max-height:18px;object-fit:contain}
+#campaigns .cp-canvas-node .cp-step-copy{display:flex;flex-direction:column;flex:1;min-width:0;align-items:stretch}
+#campaigns .cp-canvas-node .cp-step-copy strong{order:0;margin:0;font-size:14px;line-height:20px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+#campaigns .cp-canvas-node .cp-step-copy small{order:1;font-size:11px;line-height:16px;color:var(--text2)}
+#campaigns .cp-node-summary{flex:1;min-height:78px;padding:7px 9px;justify-content:space-between;gap:4px;background:var(--surface);border:1px solid color-mix(in srgb,var(--cp-tone) 10%,var(--hair));border-radius:9px;box-shadow:0 1px 2px color-mix(in srgb,var(--cp-tone) 8%,transparent),inset 0 1px var(--surface);font-size:12px;line-height:16px;color:var(--text2);overflow-wrap:anywhere}
+#campaigns .cp-node-summary>span{font-size:11px;line-height:16px;font-weight:400;border-top:1px solid var(--hair);padding-top:8px}
+#campaigns .cp-condition-rule strong{font-weight:650;color:var(--ink)}
+#campaigns .cp-condition-rule:hover{background:var(--softer)}
+#campaigns .cp-condition-branches{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px;width:392px;margin-top:42px;flex:none}
+#campaigns .cp-branch-node{display:flex;flex-direction:column;gap:9px;min-width:0;padding:11px;border:1px solid var(--border-strong);border-radius:var(--r-card,12px);background:var(--surface);box-shadow:var(--shadow-card)}
+#campaigns .cp-branch-heading{display:flex;align-items:center;gap:8px;color:var(--text2);font-size:11px;line-height:18px}
+#campaigns .cp-branch-heading strong{padding:1px 7px;border-radius:6px;background:var(--soft);color:var(--text);font-weight:700}
+#campaigns .cp-branch-node[data-branch=yes]{border-color:color-mix(in srgb,var(--accent) 35%,var(--border))}
+#campaigns .cp-branch-node[data-branch=yes] .cp-branch-heading strong{background:var(--accent-soft);color:var(--accent-ink)}
+#campaigns .cp-branch-node .cp-field{gap:4px;margin:0;font-size:11px;line-height:16px}
+#campaigns .cp-branch-node .cp-select-trigger{min-width:0;min-height:34px;font-size:11px}
+#campaigns .cp-branch-node .cp-select-trigger>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#campaigns .cp-branch-action{display:flex;align-items:center;min-width:0;gap:4px}
+#campaigns .cp-branch-action>.btn{min-width:0;justify-content:flex-start;white-space:normal;text-align:left;overflow-wrap:anywhere}
+#campaigns .cp-branch-action>.cp-icon{flex:none}
+#campaigns .cp-branch-node>[data-cp=branch-add]{align-self:flex-start}
+#campaigns .cp-canvas-node:hover{border-color:color-mix(in srgb,var(--cp-tone) 60%,var(--border-strong));z-index:3}
+#campaigns .cp-canvas-node[aria-current=true],#campaigns .cp-canvas-node:focus-within{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow-card);z-index:3}
+#campaigns .cp-canvas-node[data-channel=LinkedIn][aria-current=true],#campaigns .cp-canvas-node[data-channel=LinkedIn]:focus-within{border-color:var(--cp-tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--cp-tone) 16%,transparent),var(--shadow-card)}
+#campaigns .cp-canvas-node .cp-step-actions{position:absolute;top:-40px;right:0;display:flex;width:max-content;gap:2px;padding:2px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-ctl);opacity:0;visibility:hidden;pointer-events:none}
+#campaigns .cp-canvas-node .cp-step-actions:after{content:'';position:absolute;left:0;right:0;top:100%;height:12px}
+#campaigns .cp-canvas-node:hover .cp-step-actions,#campaigns .cp-canvas-node:focus-within .cp-step-actions{opacity:1;visibility:visible;pointer-events:auto}
+#campaigns .cp-canvas-node [data-cp=remove-step]{color:var(--neg)}
+#campaigns .cp-canvas-node [data-cp=remove-step]:hover{background:var(--neg-soft)}
+#campaigns .cp-start-node{width:360px;border-radius:14px;padding:6px;overflow:visible;background:color-mix(in srgb,var(--ctx-violet) 12%,var(--surface));box-shadow:var(--shadow-card)}
+#campaigns .cp-start-node .cp-node-title{padding:4px 8px 8px;border:0;margin:0;font-size:14px;line-height:20px;font-weight:700}
+#campaigns .cp-start-node .cp-node-title>.cp-start-icon{box-sizing:border-box;display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;padding:0;overflow:visible;border:1px solid var(--accent-line);border-radius:8px;background:var(--accent-soft);color:var(--accent-ink)}
+#campaigns .cp-start-icon>.ic{display:block;width:16px;height:16px;flex:none;padding:0;overflow:visible}
+#campaigns .cp-start-node dl{padding:10px;background:var(--surface);border-radius:9px;font-size:12px;line-height:20px}
+#campaigns .cp-start-warning{margin-bottom:4px;border-radius:8px}
+#campaigns .cp-node-connector{height:72px}
+#campaigns .cp-node-connector>.cp-icon{width:20px;height:20px;left:-9.5px;top:26px;border-radius:50%;background:var(--surface)}
+#campaigns .cp-connector-wait{top:27px;background:var(--surface)}
+#campaigns .library-open .cp-step-library{width:312px;min-width:312px;padding:0;background:var(--surface);border-right:1px solid var(--border)}
+#campaigns .cp-step-library header{padding:24px 20px 16px;gap:12px}
+#campaigns .cp-step-library header h2{font-size:14px;line-height:20px;font-weight:700}
+#campaigns .cp-step-library .cp-search{margin:0 20px 12px;height:34px;background:var(--softer);border-radius:var(--r-ctl)}
+#campaigns .cp-lib-list{padding:0 10px 12px;overscroll-behavior:contain}
+#campaigns .cp-lib-item,#campaigns .cp-lib-common .cp-lib-item{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:5px 10px;padding:11px 9px;min-height:54px;border:1px solid transparent;border-radius:var(--r-ctl);background:transparent;margin:0;transition:background 160ms ease,border-color 160ms ease}
+#campaigns .cp-lib-item:hover,#campaigns .cp-lib-common .cp-lib-item:hover{background:var(--softer);border-color:var(--border)}
+#campaigns .cp-lib-item>.ic{box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:11px;background:color-mix(in srgb,var(--cp-tone) 21%,var(--surface));color:color-mix(in srgb,var(--cp-tone) 88%,var(--ink));border:1px solid color-mix(in srgb,var(--cp-tone) 24%,var(--border));box-shadow:inset 0 1px 0 var(--surface),0 2px 3px color-mix(in srgb,var(--cp-tone) 8%,transparent);transition:transform 160ms cubic-bezier(.16,1,.3,1)}
+#campaigns .cp-lib-item:hover>.ic{transform:translateY(-1px)}
+#campaigns .cp-lib-item:active>.ic{transform:scale(.94)}
+#campaigns .cp-lib-item strong{font-size:12px;line-height:18px;font-weight:700}
+#campaigns .cp-lib-item small{font-size:11.5px;line-height:17px;color:var(--text2);font-weight:500;margin-top:5px}
+#campaigns .cp-library-more{padding:4px 0;border-top:0;border-bottom:1px solid var(--hair)}
+#campaigns .cp-library-more>summary{padding:10px 8px;font-size:12px;line-height:20px;font-weight:700}
+#campaigns .cp-step-library>p{padding:12px 16px;margin:0;border-top:1px solid var(--border);font-size:11px;line-height:16px;color:var(--text2)}
+#campaigns .cp-zoom{bottom:8px;left:8px;gap:4px;padding:4px;border-radius:10px;z-index:4;background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--border-strong);box-shadow:var(--shadow-pop),inset 0 1px var(--surface)}
+#campaigns .cp-zoom .btn{height:30px;min-height:30px;padding:0 8px;font-size:11px}
+#campaigns .cp-zoom output{font-size:11px;min-width:40px;text-align:center}
+#campaigns .cp-layout-tools{position:absolute;top:8px;left:8px;display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-ctl);box-shadow:var(--shadow-card);z-index:4}
+#campaigns .cp-layout-tools button{font-size:11px;min-height:28px;padding:4px 8px;border-radius:6px;color:var(--text2)}
+#campaigns .cp-layout-tools button:hover:not(:disabled){background:var(--soft)}
+#campaigns .cp-layout-tools button:disabled{opacity:.4;cursor:default}
+#campaigns .cp-layout-links{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:-1}
+#campaigns .cp-layout-links path{fill:none;stroke:var(--border-strong);stroke-width:1.5}
+#campaigns .cp-layout-links path[data-branch=yes]{stroke:color-mix(in srgb,var(--accent) 55%,var(--border-strong))}
+#campaigns .cp-layout-links path[data-branch=no]{stroke:color-mix(in srgb,var(--text3) 65%,var(--border-strong));stroke-dasharray:5 4}
+#campaigns .cp-layout-enabled .cp-node-connector{background:transparent}
+#campaigns .cp-node-drag{position:absolute;top:-12px;left:calc(50% - 18px);width:36px;height:20px;display:grid;place-items:center;opacity:0;background:var(--surface);color:var(--text3);border:1px solid var(--border);border-radius:5px;z-index:4;cursor:grab;font-size:14px}
+#campaigns .cp-canvas-node:hover>.cp-node-drag,#campaigns .cp-canvas-node:focus-within>.cp-node-drag{opacity:1}
+#campaigns .cp-node-drag:active{cursor:grabbing}
+#campaigns .cp-layout-port{position:absolute;left:calc(50% - 5px);width:10px;height:10px;border:1px solid var(--border-strong);border-radius:50%;background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--surface) 80%,transparent);z-index:2}
+#campaigns .cp-layout-port.is-in{top:-6px;pointer-events:none}
+#campaigns .cp-layout-port.is-out{bottom:-6px;padding:0;cursor:pointer}
+#campaigns .cp-layout-port.is-out:hover{border-color:var(--accent);background:var(--accent-soft)}
+#campaigns .cp-minimap{position:absolute;right:16px;bottom:16px;width:196px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:10px;z-index:4;box-shadow:var(--shadow-card)}
+#campaigns .cp-minimap:has(.cp-minimap-body[hidden]){width:auto}
+#campaigns .cp-minimap-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:28px;padding:3px 8px;border:0;border-radius:7px;background:transparent;color:var(--text2);font-size:11px;font-weight:600;line-height:16px;text-align:left}
+#campaigns .cp-minimap-toggle[aria-expanded=true]>.ic{transform:rotate(180deg)}
+#campaigns .cp-minimap-body{position:relative;display:block;width:calc(100% - 8px);height:112px;margin:2px 4px 4px;padding:0;overflow:hidden;border:1px solid var(--border);border-radius:7px;background-color:var(--softer);background-image:radial-gradient(var(--border-strong) .5px,transparent .5px);background-size:10px 10px;cursor:crosshair;touch-action:none}
+#campaigns .cp-minimap-body[hidden]{display:none}
+#campaigns .cp-minimap-body>svg{display:block;width:100%;height:100%;pointer-events:none}
+#campaigns .cp-minimap rect[data-node]{fill:var(--soft);stroke:var(--border-strong);stroke-width:2}
+#campaigns .cp-minimap rect[data-selected=true]{fill:var(--accent-soft);stroke:var(--accent)}
+#campaigns .cp-minimap .cp-mini-viewport{fill:color-mix(in srgb,var(--accent) 6%,transparent);stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+#campaigns :is(.cp-node-drag,.cp-layout-port,.cp-layout-tools button,.cp-minimap-toggle,.cp-minimap-body,.cp-condition-rule,.cp-branch-node button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@container(max-width:1000px){#campaigns .library-open .cp-step-library{width:288px;min-width:288px}#campaigns .library-open.inspector-open .cp-step-library{width:200px;min-width:200px}#campaigns .cp-minimap{right:8px;bottom:8px;width:152px}#campaigns .cp-minimap-body{height:84px}}
+@container(max-width:850px){#campaigns .inspector-open>.cp-step-library{display:none}}
+@container(max-width:600px){#campaigns .library-open:not(.inspector-open) .cp-step-library{width:200px;min-width:200px}}
+@media(hover:none){#campaigns .cp-node-drag,#campaigns .cp-canvas-node .cp-step-actions{opacity:1;visibility:visible;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){#campaigns .cp-grid-hover,#campaigns .cp-canvas-node,#campaigns .cp-lib-item,#campaigns .cp-lib-item>.ic{transition:none}#campaigns .cp-lib-item:is(:hover,:active)>.ic{transform:none}}
+
+#campaigns .cp-minimap[hidden]{display:none}
+#campaigns .cp-layout-tools button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-ink)}
+/* Match the LinkedIn channel tone already used by the Prospects message sequence. */
+:root[data-theme="dark"] #campaigns [data-channel=LinkedIn]{--cp-tone:#8FC6FF}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #campaigns [data-channel=LinkedIn]{--cp-tone:#8FC6FF}}

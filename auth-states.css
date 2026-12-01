@@ -1,0 +1,24 @@
+.auth-field-error{display:block;color:var(--auth-error);font-size:12px;line-height:18px;font-weight:500;margin-top:4px}.auth-field-error:empty{display:none}
+.auth-field input[aria-invalid="true"]{border-color:var(--auth-error)}
+.auth-resend-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:12px;color:var(--auth-muted)}
+.auth-resend-row button:disabled{color:var(--auth-muted);cursor:default}
+#authCode{letter-spacing:.35em;font-variant-numeric:tabular-nums}
+.auth-delivery-help{margin-top:20px;padding:16px;border:1px solid var(--auth-border);border-radius:12px;text-align:left}.auth-delivery-help h2{font-size:14px;font-weight:600;margin:0 0 8px}.auth-delivery-help p{font-size:12px;line-height:20px;margin:0 0 12px;color:var(--auth-muted)}.auth-delivery-help>div{display:flex;gap:16px;flex-wrap:wrap}
+.auth-status-notice{padding:12px 16px;border:1px solid var(--auth-border);border-radius:12px;font-size:12px;line-height:20px;margin:0 0 20px;color:var(--auth-text)}
+.auth-code-group{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.auth-code-digit{width:100%;min-width:0;height:56px;text-align:center;border:1px solid var(--auth-border-strong);border-radius:8px;background:var(--auth-surface);color:var(--auth-text);font:500 24px/32px Manrope,sans-serif}.auth-code-digit:focus{outline:2px solid var(--auth-focus);outline-offset:2px}.auth-code-digit[aria-invalid="true"]{border-color:var(--auth-error)}.auth-glass-asset{display:block;width:112px;height:112px;object-fit:contain;margin:0 auto 24px}
+.auth-shell .auth-split-main.auth-state-main,.auth-shell .auth-state-main .auth-split-title,.auth-shell .auth-state-main .auth-split-sub,.auth-shell .wf-panel,.auth-shell .wf-panel .auth-title,.auth-shell .wf-panel .auth-subtitle{text-align:left}
+.auth-shell .auth-state-main .auth-glass-asset{margin:0 0 24px}.auth-shell .auth-state-main .auth-recovery-back{display:block;margin:16px 0 0;padding-left:0;text-align:left}.auth-shell .auth-state-main .auth-recovery-mark{margin-left:0;margin-right:0}.auth-shell .auth-state-main .auth-continue,.auth-shell .wf-panel .auth-continue{font-weight:600}.auth-shell .wf-panel .auth-subtitle{margin-left:0;margin-right:0;max-width:none}
+.auth-shell .auth-split-main{text-align:left}
+.auth-shell .auth-continue{height:44px;min-height:44px;border-radius:8px;font-size:14px;line-height:20px;font-weight:600}
+.auth-shell .auth-state-main .auth-split-title{margin:0 0 12px}.auth-shell .auth-state-main .auth-split-sub{margin:0;line-height:24px}
+.auth-shell .auth-state-main>.auth-continue{margin-top:32px}.auth-shell .auth-state-main .auth-recovery-form{margin-top:32px}.auth-shell .auth-state-main .auth-recovery-form>.auth-continue{margin-top:24px}
+.auth-email-inline{display:inline-flex;align-items:center;gap:4px;max-width:100%}.auth-email-inline strong{overflow-wrap:anywhere;font-weight:500}.auth-email-edit{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:6px;color:var(--auth-muted);vertical-align:middle}.auth-email-edit:hover{background:var(--auth-canvas);color:var(--auth-text)}.auth-email-edit:focus-visible{outline:2px solid var(--auth-focus);outline-offset:2px}
+.auth-resend-row #authResendStatus:empty{display:none}
+.auth-shell .auth-split-main>.auth-brand{margin-left:0;margin-right:0}
+.auth-shell .auth-state-main .auth-glass-asset,.auth-shell .wf-panel>.auth-glass-asset,.auth-shell .auth-inbox-state>.auth-glass-asset{width:96px;height:96px;margin:0 0 16px}
+.auth-shell .auth-inbox-state{text-align:left}
+.auth-shell .auth-inbox-state .auth-split-title{margin:0 0 12px;text-align:left}
+.auth-shell .auth-inbox-state .auth-split-sub{margin:0;line-height:24px;text-align:left}
+.auth-shell .auth-inbox-state .auth-recovery-email{margin:16px 0 8px;text-align:left;font-size:14px;line-height:20px;font-weight:500;overflow-wrap:anywhere}
+.auth-shell .auth-inbox-state .auth-recovery-note{margin:0;color:var(--auth-muted);text-align:left;font-size:12px;line-height:20px}
+.auth-shell .auth-inbox-state>.auth-continue,.auth-shell .auth-state-main>.auth-continue{margin-top:24px}

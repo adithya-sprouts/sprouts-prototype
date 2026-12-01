@@ -1,0 +1,60 @@
+/* Scoped reporting refinement. C20/C22 section rhythm and C34 tooltip composition.
+   Reference: intelligence-lab/refinements.css chart-tooltip anatomy, semantic tokens. */
+#campaigns .cpr-results{display:grid;gap:16px;min-width:0}
+#campaigns .cpr-results .cp-result-card{padding:16px;border-radius:12px}
+#campaigns .cpr-results .cp-result-card h2{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;font-weight:600}
+#campaigns .cpr-results .cp-result-heading{gap:12px;align-items:center;margin-bottom:12px}
+#campaigns .cpr-results .cp-chart-description{font-size:12px;line-height:20px;margin-top:8px}
+#campaigns .cpr-results .cpr-scope{margin:0;font-size:11px;color:var(--text3)}
+#campaigns .cpr-results .cp-result-grid{gap:16px;align-items:start}
+#campaigns .cpr-results .cp-report-footnote{padding-top:12px;border-top:1px solid var(--hair);margin-bottom:0}
+#campaigns .cpr-results .cp-report-number{font-variant-numeric:tabular-nums}
+#campaigns .cpo-plot-track.cpr-chart-trigger{position:relative;width:100%;padding:0;border-top:0;border-bottom:0;cursor:pointer;color:var(--ink);font:inherit;text-align:left;overflow:visible}
+#campaigns .cpr-chart-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+#campaigns .cpr-chart-trigger:hover>i,#campaigns .cpr-chart-trigger:focus-visible>i{filter:saturate(1.12) brightness(.96);transform:scaleY(1.18)}
+#campaigns .cpr-chart-tooltip{position:absolute;z-index:20;left:0;bottom:100%;width:max-content;max-width:min(320px,65vw);padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);box-shadow:var(--shadow-pop);color:var(--ink);font-size:12px;line-height:18px;cursor:default;pointer-events:none;visibility:hidden;opacity:0;transform:translate3d(0,5px,0) scale(.985);transform-origin:bottom left;transition:opacity 160ms cubic-bezier(.4,0,.2,1),transform 240ms cubic-bezier(.16,1,.3,1),visibility 0s linear 240ms}
+#campaigns .cpr-chart-tooltip>strong{display:flex;justify-content:space-between;gap:24px;font-size:12px;font-weight:600}
+#campaigns .cpr-chart-tooltip b{font-size:14px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}
+#campaigns .cpr-chart-tooltip>span{display:block;margin-top:4px;color:var(--text2);font-size:11px;line-height:16px}
+#campaigns .cpo-plot-track.cpr-chart-trigger>.cpr-chart-tooltip{left:clamp(80px,34%,160px)}
+#campaigns .cpr-chart-trigger:not([data-dismissed]):hover>.cpr-chart-tooltip,#campaigns .cpr-chart-trigger:not([data-dismissed]):focus>.cpr-chart-tooltip{visibility:visible;opacity:1;transform:translate3d(0,0,0) scale(1);transition:opacity 160ms cubic-bezier(.4,0,.2,1),transform 240ms cubic-bezier(.16,1,.3,1),visibility 0s}
+
+#campaigns .cpr-channel-icon{--cpr-channel:var(--ag-outreach-ink,var(--accent));display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--cpr-channel) 10%,var(--surface));color:var(--cpr-channel);border:1px solid color-mix(in srgb,var(--cpr-channel) 18%,var(--surface))}
+#campaigns .cpr-channel-icon[data-channel=LinkedIn]{--cpr-channel:var(--ag-discovery-ink,var(--accent))}
+#campaigns .cpr-channel-icon[data-channel=Call]{--cpr-channel:var(--ag-enrichment-ink,var(--pos))}
+#campaigns .cpr-channel-icon>.ic{width:14px;height:14px}
+
+/* Full-surface accordion headers; no inset hover gaps. */
+#campaigns .cpo-report-details,#campaigns .cpo-report-details[open]{padding:0}
+#campaigns .cpo-report-details>summary{padding:12px 16px;border-radius:12px;margin:0;box-sizing:border-box}
+#campaigns .cpo-report-details[open]>summary{margin:0;border-radius:12px 12px 0 0}
+#campaigns .cpo-report-details>:not(summary){margin:16px}
+#campaigns .cpo-report-details>.cpo-funnel,#campaigns .cpo-report-details>.cpo-sending{border:0;border-radius:0;margin:0;background:transparent;overflow:visible}
+#campaigns .cpr-mini-chart{display:block;position:relative;width:100%;height:24px;margin:0;padding:8px 0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:visible}
+#campaigns .cpr-mini-track{display:block;position:relative;height:5px;border-radius:3px;background:var(--soft)}
+#campaigns .cpr-mini-track>i{display:block;height:100%;border-radius:inherit;transform-origin:left center;transition:filter 160ms cubic-bezier(.4,0,.2,1),transform 240ms cubic-bezier(.16,1,.3,1)}
+#campaigns .cpr-mini-track>b{position:absolute;top:-3px;width:2px;height:11px;background:var(--text2);transform:translateX(-1px)}
+#campaigns .cpr-mini-chart:hover .cpr-mini-track>i,#campaigns .cpr-mini-chart:focus-visible .cpr-mini-track>i{filter:saturate(1.12) brightness(.96);transform:scaleY(1.4)}
+#campaigns .cpr-chart-trigger>i{transform-origin:left center;transition:filter 160ms cubic-bezier(.4,0,.2,1),transform 240ms cubic-bezier(.16,1,.3,1)}
+#campaigns .cpr-mini-chart .cpr-chart-tooltip{max-width:min(280px,70vw)}
+#campaigns .cpr-results>.cp-empty{margin:0;min-height:280px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+@media(prefers-reduced-motion:reduce){#campaigns .cpr-chart-trigger>i,#campaigns .cpr-mini-track>i,#campaigns .cpr-chart-tooltip{transition:none;transform:none}}
+
+/* Historical content owns one inset; generic full-width cp-results must not
+   acquire sibling margins that extend its width beyond the accordion. */
+#campaigns .cpo-report-details>.cpr-diagnostic-body{margin:0;padding:16px;min-width:0;box-sizing:border-box}
+#campaigns .cpr-diagnostic-body>.cpr-scope{margin:0 0 16px;padding:0;font-size:11px;line-height:18px}
+#campaigns .cpr-diagnostic-body>.cp-report-page{margin:0;width:100%;min-width:0;display:grid;gap:16px}
+#campaigns .cpr-diagnostic-body .cp-result-heading{padding:0;margin:0 0 12px;flex-wrap:wrap;gap:12px}
+#campaigns .cpr-diagnostic-body .cp-result-grid{margin:0;min-width:0;gap:16px}
+#campaigns .cpr-diagnostic-body .cp-result-card{min-width:0;margin:0;padding:16px}
+#campaigns .cpr-diagnostic-body .cp-result-card>h2{margin:0 0 8px}
+#campaigns .cpr-diagnostic-body .cp-result-card>.cp-chart-description{margin:0 0 16px}
+#campaigns .cpr-diagnostic-body .cp-result-card>.cp-report-footnote{margin:12px 0 0;padding-top:12px}
+#campaigns .cpr-diagnostic-body .cp-result-card>.cp-report-pipeline{margin:16px 0 0}
+
+/* Keep the tooltip readable while the pointer moves onto its content. */
+#campaigns .cpr-chart-trigger:not([data-dismissed]):hover>.cpr-chart-tooltip,#campaigns .cpr-chart-trigger:not([data-dismissed]):focus>.cpr-chart-tooltip{pointer-events:auto}
+/* Capacity tooltips must not be clipped by mailbox-group card geometry. */
+#campaigns .cpo-sending-group{overflow:visible}
+#campaigns .cpo-sending-group>header{border-radius:8px 8px 0 0}

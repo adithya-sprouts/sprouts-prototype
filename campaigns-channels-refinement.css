@@ -1,0 +1,181 @@
+/* Channel operational compositions: existing Sprouts surfaces, status colors,
+   icon wells, tables and native disclosures; scoped to Campaigns. */
+#campaigns .cp-channels-mailboxes{gap:20px}
+#campaigns .cp-mailbox-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:12px 0}
+#campaigns .cp-mailbox-summary>div{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:32px;padding:0 16px;border-right:1px solid var(--border);border-bottom:0;font-size:12px;font-weight:500;line-height:18px;color:var(--text2)}
+#campaigns .cp-mailbox-summary>div:last-child{border-right:0}
+#campaigns .cp-mailbox-summary strong{font-size:16px;line-height:24px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+#campaigns .cp-mailbox-summary-dot{width:6px;height:6px;flex:none;border-radius:50%;background:var(--text3)}
+#campaigns .cp-mailbox-summary [data-health=Healthy] .cp-mailbox-summary-dot{background:var(--pos)}
+#campaigns .cp-mailbox-summary [data-health=Warming] .cp-mailbox-summary-dot{background:var(--warn)}
+#campaigns .cp-mailbox-identity{display:flex;align-items:center;gap:12px}
+#campaigns .cp-mailbox-identity>span:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+#campaigns .cp-channels-mailboxes .cp-channel-table table{min-width:600px}
+#campaigns .cp-channels-mailboxes .cp-channel-table td .cp-sub{display:block}
+#campaigns .cp-channels-mailboxes .cp-channel-table td:nth-child(2){min-width:150px}
+#campaigns .cp-channels-mailboxes .cp-channel-table td:last-child,#campaigns .cp-channels-mailboxes .cp-channel-table th:last-child{text-align:right;white-space:nowrap}
+#campaigns .cp-channels-mailboxes .cp-cap{max-width:88px;font-variant-numeric:tabular-nums}
+#campaigns .cp-channel-caption{margin:-8px 0 0;font-size:11px}
+#campaigns .cp-channel-domains>h3{font-size:14px;line-height:20px;font-weight:650;margin:0 0 12px}
+#campaigns .cp-domain-row{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+#campaigns .cp-domain-row:last-child{border-bottom:0}
+#campaigns .cp-domain-details{display:grid;grid-template-columns:minmax(170px,.8fr) minmax(0,2fr);align-items:center;gap:12px;min-width:0}
+#campaigns .cp-domain-identity{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+#campaigns .cp-domain-identity>strong{font-size:12px;line-height:18px;font-weight:650;overflow-wrap:anywhere}
+#campaigns .cp-domain-identity>.cp-muted{font-size:11px;font-weight:500;line-height:16px}
+#campaigns .cp-domain-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;min-width:0}
+#campaigns .cp-domain-fact{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;min-width:0;min-height:36px;padding:2px 12px;border-left:1px solid var(--border)}
+#campaigns .cp-domain-fact>span{grid-column:1/-1;font-size:10px;font-weight:600;line-height:15px;color:var(--text3)}
+#campaigns .cp-domain-fact>strong{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:11px;font-weight:600;line-height:17px;overflow-wrap:anywhere}
+#campaigns .cp-domain-fact>strong:before{content:'';width:6px;height:6px;flex:none;border-radius:50%;background:var(--text3)}
+#campaigns .cp-domain-fact>.cp-domain-ok{color:var(--pos)}
+#campaigns .cp-domain-fact>.cp-domain-ok:before{background:var(--pos)}
+#campaigns .cp-domain-fact>.cp-domain-warning{color:var(--warn)}
+#campaigns .cp-domain-fact>.cp-domain-warning:before{background:var(--warn)}
+#campaigns .cp-domain-fact>.btn{grid-column:2;grid-row:2;min-height:26px;padding:4px 9px;font-size:10.5px;font-weight:650;white-space:nowrap}
+#campaigns .cp-domain-fact>.btn:hover{border-color:var(--accent-line);color:var(--accent-ink);background:var(--accent-soft)}
+#campaigns .cp-channel-protection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#campaigns .cp-channel-protection-checks{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;padding:4px 12px;border:1px solid var(--border);border-radius:10px;background:var(--soft)}
+#campaigns .cp-channel-protection-checks>.cp-check{min-height:35px;font-weight:500;line-height:18px}
+#campaigns .cp-channels-mailboxes .cp-inspector-disclosure{margin:0}
+@media(max-width:900px){#campaigns .cp-domain-details{grid-template-columns:1fr;gap:8px}#campaigns .cp-domain-fact:first-child{border-left:0;padding-left:0}}
+@media(max-width:760px){#campaigns .cp-mailbox-summary>div{gap:6px;padding:0 10px;font-size:11px}#campaigns .cp-channel-protection{grid-template-columns:1fr}}
+@media(max-width:420px){#campaigns .cp-mailbox-summary>div{gap:5px;padding:0 7px;font-size:10px}#campaigns .cp-mailbox-summary strong{font-size:14px}}
+@media(max-width:560px){#campaigns .cp-domain-row{grid-template-columns:28px minmax(0,1fr);padding:12px}#campaigns .cp-domain-facts{grid-template-columns:1fr}#campaigns .cp-domain-fact{border-left:0;padding:6px 0;border-top:1px solid var(--border)}#campaigns .cp-channel-protection-checks{grid-template-columns:1fr}}
+/* Keep identity anatomy independent of older generic channel span rules. */
+#campaigns .cp-channels-mailboxes .cp-mailbox-identity{flex-direction:row;align-items:center;justify-content:flex-start;text-align:left}
+#campaigns .cp-channels-mailboxes .cp-mailbox-identity>span:last-child{align-items:flex-start;text-align:left}
+#campaigns .cp-channels-mailboxes .cp-domain-identity{align-items:flex-start;text-align:left}
+/* Campaign content can narrow beside Savant without the viewport narrowing. */
+@container(max-width:700px){#campaigns .cp-domain-details{grid-template-columns:minmax(0,1fr);gap:8px}#campaigns .cp-domain-fact:first-child{border-left:0;padding-left:0}}
+@container(max-width:520px){#campaigns .cp-domain-facts{grid-template-columns:minmax(0,1fr)}#campaigns .cp-domain-fact{border-left:0;border-top:1px solid var(--border);padding:8px 0}#campaigns .cp-domain-fact>strong{overflow-wrap:normal}#campaigns .cp-channel-protection-checks{grid-template-columns:1fr}}
+
+/* Three provider choices use the existing selection-card dialog composition. */
+#campaigns .cp-provider-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#campaigns .cp-provider-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:160px;padding:20px 16px;border:1px solid var(--border);border-radius:var(--r-card,12px);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color 120ms ease,background 120ms ease,box-shadow 120ms ease}
+#campaigns .cp-provider-card:hover{border-color:var(--accent);background:var(--accent-soft)}
+#campaigns .cp-provider-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#campaigns .cp-provider-card:active{background:var(--hover)}
+#campaigns .cp-provider-card strong{font-size:13px;font-weight:600;line-height:20px}
+#campaigns .cp-provider-card>span:not(.cp-provider-logo):not(.cp-provider-arrow){font-size:12px;line-height:18px;color:var(--text3)}
+#campaigns .cp-provider-logo{width:40px;height:40px;display:grid;place-items:center;margin-bottom:8px;border-radius:10px;background:var(--softer)}
+#campaigns .cp-provider-logo img{width:30px;height:30px;object-fit:contain}
+#campaigns .cp-provider-logo>.ic{width:28px;height:28px;color:var(--accent)}
+#campaigns .cp-provider-arrow{position:absolute;right:12px;top:30px;color:var(--text3)}
+#campaigns .cp-dialog:has(.cp-provider-grid){width:min(680px,calc(100vw - 40px))}
+@media(max-width:540px){#campaigns .cp-provider-grid{grid-template-columns:1fr}#campaigns .cp-provider-card{min-height:94px;padding:16px 44px 16px 76px;justify-content:center;gap:4px}#campaigns .cp-provider-logo{position:absolute;left:16px;top:24px;margin:0}}
+@media(prefers-reduced-motion:reduce){#campaigns .cp-provider-card{transition:none}}
+
+/* Cohesive Channels disclosures across mailboxes, seats and calling rules. */
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-inspector-disclosure.cp-channel-disclosure{display:block;margin:0;padding:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:clip}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:11px 14px;list-style:none;cursor:pointer;border-radius:11px;transition:background 160ms ease}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary::-webkit-details-marker{display:none}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary:hover{background:var(--hover)}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary>.cp-channel-disclosure-icon{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;margin:0;padding:0;border-radius:8px}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary>.cp-channel-disclosure-icon>.ic{display:block;flex:none;width:15px;height:15px;margin:0}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary>.cp-disclosure-chevron{flex:none;width:16px;height:16px;margin-left:auto;color:var(--text3);transition:transform 160ms ease}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary>.cp-disclosure-label{padding:0;font-size:12px;font-weight:650;line-height:18px;color:var(--ink)}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary>.cp-disclosure-label>span{margin-top:1px;font-size:11px;font-weight:500;line-height:17px;color:var(--text2)}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure[open]>summary{border-bottom:1px solid var(--border);border-radius:11px 11px 0 0}
+#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>.cp-channel-disclosure-body{padding:10px 14px 12px;gap:10px}
+#campaigns .cp-channel-disclosure-body>.cp-panel{border:0;border-radius:0;background:transparent}
+#campaigns .cp-channel-disclosure-body>.cp-panel>.cp-line{min-height:38px;padding:8px 0;font-size:12px;font-weight:500;line-height:18px}
+#campaigns .cp-channel-disclosure-body>.cp-panel>.cp-line strong{font-weight:650}
+#campaigns .cp-channel-disclosure-body>.cp-panel>.cp-line .cp-sub,#campaigns .cp-channel-disclosure-body>.cp-panel>.cp-line .cp-muted{font-size:11px;font-weight:500;line-height:17px}
+#campaigns .cp-channel-disclosure-body>.cp-panel>.cp-line:last-child{border-bottom:0}
+#campaigns .cp-channel-disclosure-body>.cp-actions{margin-top:2px}
+#campaigns .cp-channel-disclosure-body>.cp-actions .btn{min-height:29px;font-weight:650}
+#campaigns .cp-channel-disclosure-body .cp-registry-identity{display:flex;align-items:center;gap:8px;min-width:0}
+#campaigns .cp-channel-disclosure-body .cp-registry-identity>span:last-child{display:grid;gap:1px;min-width:0}
+#campaigns .cp-channel-disclosure-body .cp-registry-identity strong{font-size:11px;line-height:16px}
+#campaigns .cp-channel-disclosure-body .cp-registry-identity .cp-sub{display:block;font-size:10px;line-height:15px}
+
+/* Compact double-line records keep 32px identity slots and a 60px row target. */
+#campaigns .cp-channel-table .grid tbody td{box-sizing:border-box;height:60px;padding:10px 12px;font-weight:500;line-height:18px;vertical-align:middle}
+#campaigns .cp-channel-table .grid tbody td .cp-sub{display:block;margin-top:2px;font-size:11px;line-height:16px}
+#campaigns .cp-channel-table .grid tbody td strong{font-size:12px;line-height:18px;font-weight:600}
+#campaigns .cp-channel-table .cp-mailbox-identity>span:last-child{gap:0}
+#campaigns .cp-channel-table .cp-channel-icon{width:32px;height:32px;border-radius:8px}
+#campaigns .cp-channel-table .cp-channel-icon>.ic{width:16px;height:16px}
+#campaigns .cp-channel-table .btn[data-channel-row-action]{display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:middle;white-space:nowrap}
+#campaigns .cp-channel-table .btn[data-channel-row-action]>.ic{display:block;flex:none;width:13px;height:13px;margin:0}
+#campaigns .cp-channel-table .btn[data-channel-row-action]+.btn[data-channel-row-action]{margin-left:6px}
+#campaigns .cp-channel-icon[data-tone=email]{--channel-ink:var(--accent)}
+#campaigns .cp-seat-avatar{--seat-ink:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover;overflow:hidden;font-size:11px;font-weight:650;line-height:1;letter-spacing:0;color:var(--seat-ink);background:color-mix(in srgb,var(--seat-ink) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--seat-ink) 18%,var(--surface))}
+#campaigns .cp-seat-avatar[data-tone=violet]{--seat-ink:var(--ag-ai-ink,var(--accent))}
+#campaigns .cp-seat-avatar[data-tone=teal]{--seat-ink:var(--ag-enrichment-ink,var(--accent))}
+#campaigns .cp-seat-avatar[data-tone=amber]{--seat-ink:var(--warn)}
+#campaigns .cp-channel-table .cp-channel-person{display:inline-flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;text-align:left}
+#campaigns .cp-channel-table .cp-channel-person>span:last-child{display:block;text-align:left}
+#campaigns .cp-phone-identity{display:flex;align-items:center;gap:10px}
+#campaigns .cp-phone-identity>span:last-child{display:flex;flex-direction:column;gap:0;min-width:0}
+#campaigns .cp-phone-assignment{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#campaigns .cp-phone-capabilities{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:16px;color:var(--text3)}
+#campaigns .cp-phone-capabilities>.ic{width:12px;height:12px;flex:none}
+#campaigns .cp-channel-table[data-channel-table="Phone numbers"] :is(th,td):nth-child(4){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#campaigns .cp-channel-table[data-channel-table="Phone numbers"] td:first-child{min-width:240px}
+#campaigns .cp-channel-table[data-channel-table="Phone numbers"] td:nth-child(2){min-width:220px}
+@media(max-width:760px){#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>summary,#campaigns :is(#cpChannelPanel,.cp-channels-mailboxes) .cp-channel-disclosure>.cp-channel-disclosure-body{padding:12px}}
+
+#campaigns .cp-mailbox-summary [data-health=attention] .cp-mailbox-summary-dot {background:var(--warn)}
+#campaigns .cp-mailbox-summary [data-health=ready] .cp-mailbox-summary-dot {background:var(--pos)}
+#campaigns .cp-mailbox-manager {container-type:inline-size;min-width:0}
+#campaigns .cp-mailbox-toolbar {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-block-end:12px;
+}
+#campaigns .cp-mailbox-toolbar .psearch {
+  order:0;
+  margin:0;
+  flex:1 1 200px;
+  min-width:0;
+  max-width:340px;
+  height:32px;
+}
+#campaigns .cp-mailbox-toolbar .cp-field {order:1;margin:0;min-width:0;font-size:0;gap:0}
+#campaigns .cp-mailbox-toolbar .cp-field .cp-select-trigger {font-size:12px}
+#campaigns .cp-mailbox-toolbar .cp-field-label {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+#campaigns .cp-mailbox-toolbar .cp-select-shell {min-width:144px}
+#campaigns .cp-mailbox-rate {font-variant-numeric:tabular-nums;white-space:nowrap}
+#campaigns .cp-mailbox-rate.is-high {color:var(--warn);font-weight:700}
+#campaigns .cp-mailbox-actions {display:inline-flex;align-items:center;gap:8px}
+#campaigns .cp-mailbox-pagination {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 12px;
+  color:var(--text2);
+  font-variant-numeric:tabular-nums;
+}
+#campaigns .cp-mailbox-pagination button {padding-inline:8px}
+#campaigns .cp-mailbox-dialog-identity {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  overflow-wrap:anywhere;
+}
+#campaigns .cp-mailbox-dialog-identity .cp-status {flex:none}
+#campaigns .cp-mailbox-dialog-identity .cp-sub {margin:2px 0 0}
+#campaigns .cp-mailbox-danger {border-top:1px solid var(--border);padding-top:10px}
+#campaigns .cp-mailbox-danger button {color:var(--neg)}
+#campaigns .cp-mailbox-removal-impact ul {margin:6px 0 0;padding-inline-start:20px;color:var(--text2)}
+#campaigns .cp-channels-mailboxes .cp-status.needs-attention,
+#campaigns .cp-mailbox-dialog-identity .cp-status.needs-attention {background:var(--warn-soft);color:var(--warn)}
+@container (max-width:530px) {
+  #campaigns .cp-mailbox-toolbar .psearch {flex-basis:100%;max-width:none}
+  #campaigns .cp-mailbox-toolbar .cp-field {flex:1 1 128px}
+  #campaigns .cp-mailbox-toolbar .cp-select-shell {min-width:0}
+}
+@media(prefers-reduced-motion:reduce){#campaigns .cp-channel-disclosure>summary,#campaigns .cp-channel-disclosure>summary>.cp-disclosure-chevron{transition:none}}

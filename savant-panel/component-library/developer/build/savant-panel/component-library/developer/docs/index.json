@@ -1,0 +1,67 @@
+[
+  {
+    "id": "start",
+    "title": "Start here",
+    "description": "What to reuse, what to wire, and where to begin.",
+    "file": "START-HERE.md"
+  },
+  {
+    "id": "components",
+    "title": "Component guide",
+    "description": "Find states, read contracts and keep shared source intact.",
+    "file": "COMPONENTS.md"
+  },
+  {
+    "id": "integration",
+    "title": "Connect QA",
+    "description": "Mount the panel and implement the provider boundary.",
+    "file": "INTEGRATION.md"
+  },
+  {
+    "id": "plan-approval",
+    "title": "Plan & credit approval",
+    "description": "The segment choice, credit checkpoint and QA integration contract.",
+    "file": "PLAN-APPROVAL.md"
+  },
+  {
+    "id": "ownership",
+    "title": "Ownership & lifecycle",
+    "description": "Keep conversations, workspace actions and late events in scope.",
+    "file": "OWNERSHIP.md"
+  },
+  {
+    "id": "motion",
+    "title": "Motion",
+    "description": "Approved timings, interruption and reduced motion.",
+    "file": "MOTION.md"
+  },
+  {
+    "id": "boundaries",
+    "title": "Prototype boundaries",
+    "description": "Separate live services from local demonstrations.",
+    "file": "BOUNDARIES.md"
+  },
+  {
+    "id": "release",
+    "title": "Release checklist",
+    "description": "Concrete checks for QA, staging and production.",
+    "file": "RELEASE-CHECKLIST.md"
+  },
+  {
+    "id": "agents",
+    "title": "For implementation agents",
+    "description": "Short instructions for coding agents working on the handoff.",
+    "file": "AGENTS.md"
+  },
+  {
+    "id": "verification",
+    "title": "Verification record",
+    "description": "Checks that ran and the remaining QA service work.",
+    "file": "VERIFICATION.md"
+  },
+  {
+    "id": "PUBLICATION",
+    "title": "Release & source branch",
+    "file": "PUBLICATION.md"
+  }
+]

@@ -1,0 +1,134 @@
+/* Faithful Competition reference foundations.
+   Source: ../domain-mismatch-2026-10-30/intelligence-lab/global-search-components.css
+   The component contract below is extracted verbatim through reduced-motion support.
+   Use <html class="gs-ui" data-theme="light|dark">. Host owns theme and interactions.
+   Latest user direction explicitly requests the current prototype's design language.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+/* Additional foundation values and base anatomy copied from the same prototype index.html.
+   Components remain opt-in through .op-dai-competition-tab; no data renderer is included. */
+.op-dai-competition-tab.op-dai-competition-tab {
+  --ink-btn-hov:#2A2E38;--sel:#F0F5FF;--sel-line:#D6E3FC;
+  --shadow-card:0 1px 2px rgba(22,24,29,.04),0 4px 16px -8px rgba(22,24,29,.06);
+  --shadow-pop:0 2px 6px rgba(22,24,29,.06),0 12px 32px -8px rgba(22,24,29,.14);
+  --shadow-float:0 6px 16px -4px rgba(22,24,29,.16),0 24px 56px -16px rgba(22,24,29,.22);
+  --overlay:rgba(22,24,29,.36);--toast-bg:#1C1F26;--toast-fg:#F4F5F7;
+  --r-card:14px;--nav-w:190px;--rail-w:56px;--pane-w:384px;--fil-w:264px;
+}
+.op-dai-competition-tab,.op-dai-competition-tab *{box-sizing:border-box;margin:0}
+
+.op-dai-competition-tab body{background:var(--canvas);color:var(--ink);font:500 13px/1.45 "Manrope",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.op-dai-competition-tab button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.op-dai-competition-tab :is(input,textarea,select){font:inherit;color:inherit}
+.op-dai-competition-tab ::placeholder{color:var(--text3)}
+.op-dai-competition-tab a{color:var(--accent);text-decoration:none}
+.op-dai-competition-tab .num{font-variant-numeric:tabular-nums}
+.op-dai-competition-tab .eyebrow{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)}
+.op-dai-competition-tab svg.ic{width:15px;height:15px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.op-dai-competition-tab svg.ic.sm{width:13px;height:13px}
+.op-dai-competition-tab svg.ic.xs{width:11px;height:11px}
+
+/* Global Search component contract, measured against the live results screen.
+   One owner for outer research pages AND embedded workspaces. Domain-specific
+   layouts and event handlers stay in their source renderers. */
+.op-dai-competition-tab.op-dai-competition-tab {
+  --canvas:#F6F7F9;--surface:#fff;--soft:#F1F3F6;--softer:#F8F9FB;
+  --border:#E7EAF0;--border-strong:#D9DEE7;--hair:#EEF0F4;
+  --ink:#16181D;--text2:#555C68;--text3:#8A919D;--text4:#B4BAC5;
+  --accent:#2E63E7;--accent-hov:#2454CC;--accent-soft:#EBF1FE;--accent-line:#C9D9FB;--accent-ink:#1D46A8;
+  --pos:#17966A;--pos-soft:#E5F5EE;--pos-line:#BCE4D2;
+  --warn:#B97E14;--warn-soft:#FAF1DC;--warn-line:#EBD9A9;
+  --neg:#D5455F;--neg-soft:#FBE9ED;--neg-line:#F2C4CE;
+  --ink-btn:#1C1F26;--ink-btn-fg:#fff;--r-ctl:9px;--r-chip:7px;
+  --text:var(--ink);--muted:var(--text2);--line:var(--border);--tint:var(--accent-soft);
+  --positive:var(--pos);--negative:var(--neg);
+  --gs-font:Manrope,ui-sans-serif,system-ui,sans-serif;
+  --gs-control-font:700 11.5px/1.45 var(--gs-font);
+  --gs-cell-font:600 12.75px/1.45 var(--gs-font);
+  font:500 13px/1.45 var(--gs-font);color:var(--ink);color-scheme:light;
+}
+/* Exact semantic values from the live Global Search :root[data-theme="dark"].
+   Theme selection belongs to the host. Only opt-in Account Intelligence roots
+   consume these values; light appearance and component geometry stay intact. */
+[data-theme="dark"] .op-dai-competition-tab {
+  --canvas:#0C0E12;--surface:#13161C;--soft:#181C23;--softer:#101318;
+  --border:#242A34;--border-strong:#303845;--hair:#1D222B;
+  --ink:#EAEDF2;--text2:#A3AAB7;--text3:#6E7684;--text4:#4A5260;
+  --accent:#6E96F5;--accent-hov:#84A6F7;--accent-soft:#1B2740;--accent-line:#2C4373;--accent-ink:#A9C2FA;
+  --pos:#3DBE8B;--pos-soft:#12291F;--pos-line:#1F4A36;
+  --warn:#D9A83E;--warn-soft:#2C2312;--warn-line:#514018;
+  --neg:#E76B82;--neg-soft:#331A20;--neg-line:#5C2733;
+  --ink-btn:#E9EDF4;--ink-btn-hov:#F7F9FC;--ink-btn-fg:#14171D;
+  --sel:#182236;--sel-line:#28395C;
+  --shadow-card:0 1px 2px rgba(0,0,0,.3),0 4px 16px -8px rgba(0,0,0,.4);
+  --shadow-pop:0 2px 6px rgba(0,0,0,.4),0 12px 32px -8px rgba(0,0,0,.55);
+  --shadow-float:0 6px 16px -4px rgba(0,0,0,.5),0 24px 56px -16px rgba(0,0,0,.6);
+  --overlay:rgba(4,6,10,.55);--toast-bg:#E9EDF4;--toast-fg:#14171D;
+  color-scheme:dark;
+}
+.op-dai-competition-tab.op-dai-competition-tab #app .pai2-page{--canvas:inherit;--surface:inherit;--ink:inherit;--text2:inherit;--border:inherit;--hair:inherit;--p-ink:var(--ink);--p-copy:var(--text2);--p-faint:var(--text3);--p-blue:var(--accent)}
+/* Segmented controls: the same geometry and selected anatomy in every lane. */
+.op-dai-competition-tab.op-dai-competition-tab :is(.ai02-primary,.ai02-research,.pai-ai-stacked-subnav,.pai-subnav,.pai-v4-priority-control,.pai-whats-v5-change-filters,.category-filters,.tabs,.seg){display:inline-flex!important;align-items:center;flex-wrap:nowrap!important;gap:0!important;width:fit-content!important;max-width:100%;height:auto!important;min-height:0!important;padding:2.5px!important;border:1px solid var(--hair)!important;border-radius:10px!important;background:var(--soft)!important;overflow-x:auto!important;box-sizing:border-box}
+.op-dai-competition-tab.op-dai-competition-tab :is(.ai02-primary,.ai02-research,.pai-ai-stacked-subnav,.pai-subnav,.pai-v4-priority-control,.pai-whats-v5-change-filters,.category-filters,.tabs,.seg)>button{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:none!important;margin:0!important;min-height:0!important;height:auto!important;padding:4px 11px!important;border:0!important;border-radius:8px!important;font:var(--gs-control-font)!important;letter-spacing:0!important;white-space:nowrap;color:var(--text2)!important;background:transparent!important;box-shadow:none!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.ai02-primary,.ai02-research,.pai-ai-stacked-subnav,.pai-subnav,.pai-v4-priority-control,.pai-whats-v5-change-filters,.category-filters,.tabs,.seg)>button:is(.on,.selected,[aria-current=page],[aria-pressed=true]){background:var(--surface)!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(22,24,29,.08)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.ai02-primary,.ai02-research,.pai-ai-stacked-subnav,.pai-subnav,.pai-v4-priority-control,.pai-whats-v5-change-filters,.category-filters,.tabs,.seg)>button::after{display:none!important}
+.op-dai-competition-tab.op-dai-competition-tab .ai02-research{margin-bottom:20px}
+.op-dai-competition-tab.op-dai-competition-tab .pai-ai-stacked-subnav{margin:0 0 20px!important}
+/* CTAs: standard .btn and compact .btn.sm from Global Search. */
+.op-dai-competition-tab.op-dai-competition-tab :is(.btn,.outline,.pai-control,.pai-ai4-btn,.pai-potential-open){display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:0!important;height:auto!important;padding:7px 13px!important;border:1px solid var(--border)!important;border-radius:var(--r-ctl)!important;font:700 12.5px/1.45 var(--gs-font)!important;letter-spacing:0!important;background:var(--surface);color:var(--ink);box-shadow:none!important}
+.op-dai-competition-tab.op-dai-competition-tab .btn.sm{padding:5px 10px!important;font:var(--gs-control-font)!important;border-radius:8px!important}
+.op-dai-competition-tab.op-dai-competition-tab .btn.primary{background:var(--ink-btn)!important;color:var(--ink-btn-fg)!important;border-color:transparent!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.btn,.outline,.pai-control):hover{background:var(--soft);border-color:var(--border-strong)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.pai-icon-btn,.icon-button){display:inline-grid;place-items:center;width:28px!important;height:28px!important;min-height:0!important;padding:0!important;border-radius:8px!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.search,.pai-search){display:flex;align-items:center;gap:7px;padding:4.5px 9px!important;min-height:32px!important;height:32px!important;border:1px solid var(--border)!important;border-radius:9px!important;background:var(--surface)!important;box-shadow:none!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.search,.pai-search) input{width:100%;min-width:0;border:0!important;background:transparent!important;padding:1px 2px!important;font:600 11.5px/1.45 var(--gs-font)!important;color:var(--ink)!important;outline:none!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.search,.pai-search):focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.op-dai-competition-tab.op-dai-competition-tab :is(.textlink,.pai-link,.pai-context-link,.pai-signal-rich-open){font:var(--gs-control-font)!important;color:var(--accent-ink)!important}
+/* Table anatomy: actual Global Search row/header type and density. */
+.op-dai-competition-tab.op-dai-competition-tab .pai-control{padding:4.5px 9px!important;font:var(--gs-control-font)!important;border-radius:8px!important;color:var(--text2)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.outline,.btn,.pai-control,.search,.pai-search)>:is(.ic,.icon){width:13px!important;height:13px!important;flex:none}
+.op-dai-competition-tab.op-dai-competition-tab .account-crumb button{font:700 12px/1.45 var(--gs-font);padding:3px 9px;border-radius:8px;color:var(--ink)}
+.op-dai-competition-tab.op-dai-competition-tab .account-crumb .account-entity{font:800 11.5px/1.45 var(--gs-font);padding:3px 8px;border-radius:7px;color:var(--accent-ink);background:var(--accent-soft)}
+/* Source records are inspectable sheets; task forms retain their modal owner. */
+.op-dai-competition-tab #detail.account-record-sheet[open]{position:fixed;inset:0 0 0 auto;margin:0;width:min(640px,100vw);height:100dvh;max-height:none;max-width:100vw;display:flex;flex-direction:column;padding:0;border-radius:0;border:0;border-left:1px solid var(--border);background:var(--surface)}
+.op-dai-competition-tab #detail.account-record-sheet .dialog-top{flex:none;align-items:flex-start;gap:16px;padding:20px;border-bottom:1px solid var(--border)}
+.op-dai-competition-tab #detail.account-record-sheet h2{margin:0;font:600 20px/28px var(--gs-font);letter-spacing:0;overflow-wrap:anywhere}
+.op-dai-competition-tab #detail.account-record-sheet #close-detail{flex:none;font-family:var(--gs-font);color:var(--text2);border:1px solid var(--border);background:var(--surface)}
+.op-dai-competition-tab #detail.account-record-sheet #detail-body{flex:1;min-height:0;overflow:auto;padding:20px;overscroll-behavior:contain}
+.op-dai-competition-tab #detail.account-record-sheet dl{grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:12px 16px}
+.op-dai-competition-tab #detail.account-record-sheet p{font:400 12px/20px var(--gs-font);color:var(--text2)}
+.op-dai-competition-tab #detail.account-record-sheet h3{font:600 14px/20px var(--gs-font)}
+.op-dai-competition-tab.op-dai-competition-tab :is(table,.pai-table,.pai-matrix){font:var(--gs-cell-font)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(th,.pai-table-head,.pai-matrix-head,.pai-ai-matrix-head,.pai-org-grid-head,.pai-crm-grid-head){height:34px!important;padding:0 14px!important;font:800 10.75px/1.45 var(--gs-font)!important;color:var(--text3)!important;background:var(--softer)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(td,.pai-table-row,.pai-matrix-row){height:44px!important;padding:8px 14px!important;font:var(--gs-cell-font)!important;border-color:var(--hair)!important}
+.op-dai-competition-tab.op-dai-competition-tab td strong{font-weight:700}
+.op-dai-competition-tab.op-dai-competition-tab :is(.logo-tile,.pai-comp-v7-logo,.pai-tech-unified-logo){width:28px!important;height:28px!important;border-radius:8px!important;border:1px solid var(--border);background:var(--surface)}
+.op-dai-competition-tab.op-dai-competition-tab :is(.logo-tile,.pai-comp-v7-logo,.pai-tech-unified-logo) img{width:20px;height:20px;object-fit:contain}
+.op-dai-competition-tab.op-dai-competition-tab :is(.cbox,input[type=checkbox]:not([role=switch])){width:15px!important;height:15px!important;min-width:15px;border-radius:4.5px!important;accent-color:var(--accent)}
+.op-dai-competition-tab.op-dai-competition-tab .sw:not(.chart-legend .sw){width:26px!important;height:15px!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.tag,.pai-badge,.pai-role,.pai-temp,.pai-verified){display:inline-flex;align-items:center;gap:4px;min-height:0!important;height:auto!important;padding:2px 9px!important;border:1px solid var(--hair)!important;border-radius:99px!important;font:800 10.5px/1.45 var(--gs-font)!important;letter-spacing:0!important;text-transform:none!important;background:var(--soft);color:var(--text2)}
+.op-dai-competition-tab.op-dai-competition-tab :is(.tag[data-tone=blue],.pai-badge.blue){background:var(--accent-soft)!important;color:var(--accent-ink)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.tag[data-tone=teal],.pai-badge.green,.pai-verified){background:var(--pos-soft)!important;color:var(--pos)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.tag[data-tone=amber],.tag.warning,.pai-badge.amber){background:var(--warn-soft)!important;color:var(--warn)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.pai-badge.red){background:var(--neg-soft)!important;color:var(--neg)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.tag[data-tone=blue],.pai-badge.blue,.pai-role.blue){border-color:var(--accent-line)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.tag[data-tone=teal],.pai-badge.green,.pai-verified,.pai-role.green,.pai-temp.warm){background:var(--pos-soft)!important;color:var(--pos)!important;border-color:var(--pos-line)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.tag[data-tone=amber],.tag.warning,.pai-badge.amber,.pai-temp.cool){background:var(--warn-soft)!important;color:var(--warn)!important;border-color:var(--warn-line)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.pai-badge.red,.pai-role.red){background:var(--neg-soft)!important;color:var(--neg)!important;border-color:var(--neg-line)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.profile-disclosure,.disclosure,.funding-disclosure,.account-recorded-context)>summary{padding:10px 14px!important;font:700 12px/1.45 var(--gs-font)!important;color:var(--ink)!important;background:var(--surface)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.section-head h2,.pai-ai-stacked-intro h1,.pai-body-head h1,.pai-signals-unified-top h1,.pai-comp-summary h1){font:700 16px/24px var(--gs-font)!important;letter-spacing:0!important;color:var(--ink)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.section-head p,.pai-ai-stacked-intro p,.pai-body-head p){font:500 12px/18px var(--gs-font)!important;color:var(--text2)!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.pai-contact-name button,.pai-signal-rich-heading h3,.product-card h3,.topic-card h3,.company-card h3){font:700 12.75px/1.45 var(--gs-font)!important;letter-spacing:0!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.pai-product-group-toggle,.pai-status-key){font:var(--gs-control-font)!important}
+.op-dai-competition-tab.op-dai-competition-tab .pai-product-group-toggle{padding:10px 14px!important;min-height:40px!important}
+.op-dai-competition-tab.op-dai-competition-tab .pai-product-group-toggle>span{font:inherit!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(button,a,input,summary):focus-visible{outline:2px solid var(--accent)!important;outline-offset:1px!important}
+.op-dai-competition-tab.op-dai-competition-tab :is(.search,.pai-search) input:focus-visible{outline:none!important}
+@media(max-width:560px){
+  .op-dai-competition-tab.op-dai-competition-tab .pai-signals-unified-toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end!important;gap:12px!important}
+  .op-dai-competition-tab.op-dai-competition-tab .pai-signal-filter-field{min-width:0!important;width:auto!important}
+  .op-dai-competition-tab.op-dai-competition-tab .pai-signals-unified-sort{grid-column:1/-1;min-width:0!important;width:100%!important;white-space:nowrap!important;justify-content:space-between}
+  .op-dai-competition-tab.op-dai-competition-tab .pai-signals-unified-total{grid-column:1/-1;margin:0!important;order:4}
+}
+@media(prefers-reduced-motion:reduce){.op-dai-competition-tab *{transition:none!important;animation:none!important}}

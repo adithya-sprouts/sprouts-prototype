@@ -1,0 +1,40 @@
+/* Workspace additions inherit the campaign table, dialog and button recipes. */
+#campaigns .cp-p1-create-dialog {width:min(432px,calc(100% - 28px));}
+#campaigns .cp-p1-create-dialog .cp-dialog-head {align-items:center;}
+#campaigns .cp-p1-create-title {display:flex;align-items:center;gap:10px;min-width:0;}
+#campaigns .cp-p1-create-title .cp-dash-icon {width:32px;height:32px;}
+#campaigns .cp-p1-create-dialog .cp-input:focus {outline:0;box-shadow:none;background:var(--soft);}
+#campaigns .cp-p1-create-dialog .cp-input[aria-invalid="true"] {border-color:var(--neg);}
+#campaigns .cp-p1-create-dialog .cp-error {margin:0;}
+#campaigns .cp-create-contact-strip {display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;border:1px solid var(--hair);border-radius:6px;background:var(--soft);color:var(--text2);font-size:11.5px;line-height:18px;}
+#campaigns .cp-create-contact-strip strong {color:var(--ink);font-weight:600;}
+#campaigns .cp-create-contact-avatars {display:flex;align-items:center;flex:none;padding-inline-end:2px;}
+#campaigns .cp-create-contact-avatar {display:grid;place-items:center;width:26px;height:26px;flex:none;overflow:hidden;border:2px solid var(--surface);border-radius:50%;background:var(--surface);}
+#campaigns .cp-create-contact-avatar+.cp-create-contact-avatar {margin-inline-start:-7px;}
+#campaigns .cp-create-contact-avatar>:first-child {width:100%;height:100%;border-radius:50%;font-size:9px;}
+#campaigns .cp-create-contact-extra {background:var(--border);color:var(--text2);font-size:9px;font-weight:600;}
+#campaigns .cp-workspace-head [aria-current="page"] {background:var(--soft);}
+#campaigns [data-cp="general-settings"]:focus-visible,
+#campaigns [data-cp="task-filter"]:focus-visible {outline:0;box-shadow:none;background:var(--hover);}
+#campaigns .cp-home-intro h1:focus {outline:none;}
+#campaigns .cp-step-library .cp-search:focus-within {outline:0;box-shadow:none;background:var(--surface);border-color:var(--border-strong);}
+#campaigns .cp-p1-draft-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+#campaigns .cp-empty:has(.cp-p1-draft-actions) {gap:10px;}
+#campaigns .cp-empty [data-cp="starter"] {color:var(--text2);border-color:transparent;}
+#campaigns .cp-p1-email-limit {
+  display:inline-flex;align-items:center;gap:6px;padding:4px 8px;min-height:26px;
+  border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text2);
+  white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums;
+}
+#campaigns .cp-p1-email-limit strong {color:var(--ink);font-weight:700;margin-inline-start:3px;}
+#campaigns .cp-p1-task-page {display:grid;gap:8px;}
+#campaigns .cp-p1-task-page .cp-toolbar {display:flex;flex-wrap:wrap;gap:8px;}
+#campaigns .cp-p1-task-page .seg button {gap:6px;}
+#campaigns .cp-p1-task-page .grid {min-width:760px;}
+#campaigns .cp-p1-task-page .tablecard {min-width:0;}
+#campaigns .cp-p1-task-name,#campaigns .cp-p1-task-person {display:flex;align-items:center;gap:8px;}
+#campaigns .cp-p1-task-name small {display:block;margin-top:2px;color:var(--text2);}
+#campaigns .cp-p1-task-instructions {white-space:pre-wrap;overflow-wrap:anywhere;margin:0;}
+@media(max-width:600px){
+  #campaigns .cp-p1-email-limit {font-size:10px;padding-inline:5px;gap:3px;}
+}

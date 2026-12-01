@@ -1,0 +1,9 @@
+/* Independent Stop control stays above the native record drawer during computer use. */
+.savant-takeover[data-native-takeover=true]{z-index:10020}
+.savant-takeover[data-native-takeover=true] .takeover-dock{z-index:1}
+/* A native record drawer becomes the current work surface while it is open. */
+.savant-takeover[data-native-takeover=true][data-native-drawer=true]{left:var(--native-left)!important;top:var(--native-top)!important;width:var(--native-width)!important;height:var(--native-height)!important}
+/* Keep the dock readable in the host theme without changing its approved geometry. */
+:root[data-theme=dark] .savant-takeover[data-native-takeover=true] .takeover-dock{background:color-mix(in srgb,var(--surface,#18202d) 90%,var(--accent,#315ff4));border-color:color-mix(in srgb,var(--accent,#315ff4) 42%,var(--border,#344155));box-shadow:0 12px 36px #0006,0 3px 10px #0003,0 0 0 3px #ffffff0a}
+:root[data-theme=dark] .savant-takeover[data-native-takeover=true] .takeover-phase{color:var(--text2,#aab4c4)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .savant-takeover[data-native-takeover=true] .takeover-dock{background:color-mix(in srgb,var(--surface,#18202d) 90%,var(--accent,#315ff4));border-color:var(--border,#344155);box-shadow:0 12px 36px #0006,0 3px 10px #0003,0 0 0 3px #ffffff0a}}

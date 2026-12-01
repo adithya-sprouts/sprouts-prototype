@@ -1,0 +1,328 @@
+{
+  "date": "2026-10-09",
+  "workingCopy": "three-flow-merge-2026-09-17",
+  "implemented": [
+    "Page/all/custom selection bounded at 10000",
+    "Missing-column menu",
+    "Search error recovery and empty-state recovery",
+    "Engagement states and band filtering",
+    "Persistent Recent List and Favourites",
+    "Discover email/export action removal",
+    "Account sourcing configuration and count/credit review",
+    "Campaign picker includes explicitly reviewed active campaigns",
+    "Partial results, failure reasons, credits and retry of failed records only",
+    "Add to Segment typography and colorful Agents header treatment"
+  ],
+  "visuallyVerified": [
+    "Selection dialog",
+    "Sourcing and credit review",
+    "Search error and empty results",
+    "Recent/Favourites drawer",
+    "Partial task results",
+    "Selection dialog at 1000px in dark theme"
+  ],
+  "functionallyVerified": [
+    "Custom account/contact selection and invalid count",
+    "Column restore",
+    "Engagement Not in Prospects filter",
+    "Empty-state filter reset",
+    "Search retry preserves results then skeleton",
+    "Favourites star/unstar",
+    "Campaign selection routes to conflict review",
+    "Partial task retry",
+    "Escape dismissal"
+  ],
+  "automatedChecks": {
+    "passed": 87,
+    "failed": 0,
+    "syntax": "Updated scripts and main inline scripts parse"
+  },
+  "userApproved": "Implementation authorized without incremental approval; final changed screens not yet reviewed by user",
+  "limitations": [
+    "Static local prototype; no enrichment provider, report-review service, billing or delivery backend connected",
+    "No deployment performed in this pass",
+    "No standalone lint/build configuration for this static working copy; runtime, syntax and focused tests used"
+  ],
+  "item5Review": {
+    "implemented": [
+      "Empty-state content anchored to the visible table viewport",
+      "Search failure restores filter context and account/contact selections",
+      "Stale error removed when search context changes",
+      "Loading table exposes aria-busy and correct account/contact heading",
+      "Inactive persona chip exposes Contacts-only explanation to keyboard and assistive technology"
+    ],
+    "verified": [
+      "Accounts and Contacts empty recovery",
+      "Empty state with Savant open and in light/dark themes",
+      "Failed search preserves 20 selected accounts",
+      "Retry renders skeleton then results",
+      "Filter change clears old error",
+      "Persona survives Accounts/Contacts switch",
+      "Focused search-state assertions and five sourcing checks passed"
+    ],
+    "userApproved": true,
+    "limitations": [
+      "Search errors are exercised using the local QA fixture; no live search backend is connected"
+    ],
+    "approvalNote": "User approved revised empty-state illustration with \u201clooks good, next.\u201d"
+  },
+  "item6Review": {
+    "implemented": [
+      "Hidden/missing fields only in Add Column menu",
+      "Global Search menu rows with relevant outline field icons",
+      "Arrow/Home/End navigation and Escape/restore focus return",
+      "Existing custom-column flow retained",
+      "Invalid and duplicate restore requests ignored",
+      "Custom column remains the final action, including during search",
+      "Searchable catalogue includes Sub Industry, Global Presence, NAICS Code, SIC Code and Company Keyword when absent from the table",
+      "Added columns disappear from the menu; no checked or disabled added states",
+      "Inline loader during field addition, duplicate-click guard, auto-scroll followed by existing two-pulse column reveal",
+      "Reduced-motion support inherited from column reveal and loader styles"
+    ],
+    "visuallyVerified": [
+      "Accounts in light and dark modes",
+      "Contacts with people icon for Department",
+      "Menu contained at 1000px viewport"
+    ],
+    "functionallyVerified": [
+      "Account hide/restore removes field from available menu and updates count",
+      "Contact restore isolated from account fields",
+      "Keyboard entry, Arrow Down, End, Escape and Enter",
+      "Focus returns to the new + trigger after table rerender",
+      "Create a custom column opens existing editor",
+      "NAICS search and account column insertion",
+      "No-match search retains Custom column action",
+      "Contact Company Keyword resolves the linked account keyword/subindustry data",
+      "SIC Code disappears immediately from reopened menu after insertion",
+      "No disabled/checked column rows remain",
+      "Accounts loader captured and scroll reached Company Keyword",
+      "Revenue reveal animated all 21 header/visible-row cells after scrolling",
+      "Contacts dark theme: aria-busy, scroll and 21-cell blink verified",
+      "Focused tests cover duplicate activation and switching entity during pending addition"
+    ],
+    "automatedChecks": {
+      "columnTestsPassed": 7,
+      "syntax": "discover-feedback.js and column-studio.js passed node --check"
+    },
+    "userApproved": true,
+    "limitations": [
+      "Static prototype has no standalone build/lint command; focused tests, syntax and browser checks run",
+      "No deployment performed",
+      "NAICS/SIC render a dash when no source value is available in prototype records"
+    ],
+    "approvalNote": "User approved loader, scroll and blink flow with \u201cnicee, next.\u201d"
+  },
+  "item7Review": {
+    "implemented": [
+      "Partial result dialog uses Add to Segment geometry and colorful Agents warning glyph",
+      "Compact completed/failed counts and theme-aware Central credit icon",
+      "Failure reasons paired with each contact",
+      "Retry action identifies failed count and returns to task progress",
+      "Dismissal returns focus to Tasks"
+    ],
+    "visuallyVerified": [
+      "Light and dark dialog at normal width",
+      "Dark review at 1000px",
+      "Credit glyph legible in both themes"
+    ],
+    "functionallyVerified": [
+      "18 successful + 2 failed review",
+      "Retry returns to In progress then Completed",
+      "Completed task opens exactly 20 contacts",
+      "Escape closes dialog and returns focus to Tasks"
+    ],
+    "automatedChecks": {
+      "backgroundTaskTestsPassed": 9,
+      "syntax": "background-tasks.js and discover-feedback.js passed"
+    },
+    "userApproved": true,
+    "limitations": [
+      "Local prototype task fixture; no live enrichment or billing service connected",
+      "No standalone build/lint configuration for this static working copy",
+      "No deployment performed"
+    ],
+    "approvalNote": "User proceeded with \u201cnext!!\u201d after the avatar and centered close-icon fixes."
+  },
+  "item8Review": {
+    "implemented": [
+      "Full search criteria snapshots retain entity, filters, persona, saved/net-new scope and selected-account contact scope",
+      "Reopening restores the saved criteria without reinterpreting the prompt",
+      "Recent entries ordered latest-first; identical criteria collapsed without deleting saved entries",
+      "Favourites and recent history persist locally; drawer dismissal returns focus"
+    ],
+    "visuallyVerified": [
+      "Existing Global Search history drawer in light and dark themes",
+      "1000px preview layout",
+      "Favourite search and no-match state"
+    ],
+    "functionallyVerified": [
+      "Saved fintech search restored after reload with Contacts, Finance transformation leaders, Industry FinTech and 20 saved contacts",
+      "Search filtering and Favourites tab",
+      "Arrow-key tab switching",
+      "Escape closes drawer and returns focus to Recent lists"
+    ],
+    "automatedChecks": {
+      "historyTestsPassed": 4,
+      "syntax": "discover-feedback.js passed node --check"
+    },
+    "userApproved": true,
+    "limitations": [
+      "History remains local to this browser prototype",
+      "No standalone lint/build configuration; focused tests, syntax and browser verification used",
+      "No deployment performed"
+    ],
+    "approvalNote": "User approved after spacing and filled-favourite star corrections."
+  },
+  "item9Review": {
+    "implemented": [
+      "Discover engagement sorting uses visible bands including No Activity and Not in Prospects",
+      "Declining trend hover copy matches the downward arrow",
+      "Low engagement detail has the correct heading",
+      "QA Engagement states button shows five representative states"
+    ],
+    "visuallyVerified": [
+      "Five states in light theme",
+      "Five states at 1000px in dark theme"
+    ],
+    "functionallyVerified": [
+      "Ascending and descending order",
+      "No Activity filter returns the matching account",
+      "Keyboard-open details for Low and Medium downward trend",
+      "Escape dismissal"
+    ],
+    "automatedChecks": {
+      "engagementTestsPassed": 3,
+      "syntax": "discover-feedback.js passed node --check"
+    },
+    "userApproved": true,
+    "limitations": [
+      "Local fixture data; live engagement service not connected",
+      "No standalone build/lint configuration",
+      "No deployment performed"
+    ]
+  },
+  "item10Review": {
+    "implemented": [
+      "Removed residual Export CSV entry from Discover header More menu"
+    ],
+    "visuallyVerified": [
+      "Accounts header menu and selected-row bulk bar",
+      "Contacts header menu and selected-row bulk bar"
+    ],
+    "functionallyVerified": [
+      "20-account selection retains Add to Segment, Source contacts and Clear selection",
+      "20-contact selection retains Add to Segment, Campaign and Clear selection",
+      "Both header menus show Import CSV and List SQL without Export"
+    ],
+    "automatedChecks": {
+      "syntax": "Main inline scripts parse successfully"
+    },
+    "userApproved": false,
+    "limitations": [
+      "No standalone build/lint configuration",
+      "No deployment performed"
+    ]
+  },
+  "item11Review": {
+    "implemented": "Existing email cleanup required no further code changes",
+    "visuallyVerified": [
+      "Contact table has no Email column",
+      "Contact rows have no email action",
+      "Columns and Add Column menus omit Email",
+      "Selected-contact bar omits Enrich emails"
+    ],
+    "functionallyVerified": [
+      "Selected 20 contacts; bulk actions are Add to Segment, Campaign and Clear selection"
+    ],
+    "userApproved": true,
+    "limitations": [
+      "Verification-only pass; no new tests or build needed",
+      "No deployment performed"
+    ]
+  },
+  "item12Review": {
+    "implemented": [
+      "Discover interim picker lists active campaigns only",
+      "Picker uses approved sourcing/segment geometry and colorful header icon",
+      "Audience review keeps destination visible",
+      "Campaign status revalidated at confirmation"
+    ],
+    "automatedChecks": {
+      "campaignTestsPassed": 3,
+      "syntax": "contact-sourcing-flow.js passes node --check"
+    },
+    "userApproved": false,
+    "limitations": [
+      "Interim picker per feedback document; Savant campaign conversation not implemented",
+      "Local prototype only; no live outreach sent",
+      "No deployment performed"
+    ],
+    "visuallyVerified": [
+      "Active campaign picker in light and dark themes",
+      "1000px dark preview",
+      "Review shows selected destination"
+    ],
+    "functionallyVerified": [
+      "Selected 20 contacts opens two running campaigns; drafts/paused omitted",
+      "Selecting campaign opens conflict review with Skip default",
+      "Confirming default Skip closes review and preserves selection",
+      "Status-change guard tested without committing"
+    ]
+  },
+  "item13Review": {
+    "implemented": [
+      "Existing selected-account sourcing flow retained",
+      "Centered close glyph in source configuration and credit review",
+      "Corrected singular selected-account menu label"
+    ],
+    "functionallyVerified": [
+      "Add to Segment menu exposes Source contacts",
+      "One account produces two contacts",
+      "Email and phone review shows maximum six credits",
+      "Missing phones retain data and charge two email credits only",
+      "Email-only run completes with two resulting contacts"
+    ],
+    "visuallyVerified": [
+      "Credit review and configuration",
+      "Close glyph measured at zero horizontal and vertical offset"
+    ],
+    "userApproved": false
+  },
+  "item14Review": {
+    "implemented": "Existing normalized Add to Segment labels retained",
+    "functionallyVerified": [
+      "Account bulk Add to Segment and Source contacts options",
+      "Contact bulk Add to Segment",
+      "Net-new contact row title and accessible label are Add to Segment"
+    ],
+    "limitations": [
+      "Final contact segment-picker inspection interrupted by browser tool timeout"
+    ],
+    "userApproved": false
+  },
+  "item15Review": {
+    "implemented": "Existing Search history drawer retained",
+    "verification": "Reuses item8 checks and subsequent rendered spacing/filled-star verification; no further history changes",
+    "functionallyVerified": [
+      "Search and Favourites filtering",
+      "Latest-first history",
+      "Reload restoration",
+      "Keyboard tabs and Escape focus return"
+    ],
+    "visuallyVerified": [
+      "Light/dark and 1000px layouts",
+      "Separator clearance and centered dates",
+      "Filled favourite stars"
+    ],
+    "limitations": [
+      "Fresh final browser recheck unavailable due repeated browser tool timeout"
+    ],
+    "userApproved": true
+  },
+  "finalPassChecks": {
+    "testsPassed": 12,
+    "syntax": "contact-sourcing-flow.js and discover-feedback.js passed",
+    "deployment": "Not performed",
+    "browserLimitation": "Two browser calls timed out; no further retries attempted"
+  }
+}

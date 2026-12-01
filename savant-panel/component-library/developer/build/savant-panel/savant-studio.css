@@ -1,0 +1,73 @@
+/* Savant studio: restrained composition around the approved component geometry. */
+body[data-component=panel] .workbench{padding:18px 22px}
+body[data-component=panel] .page-header{align-items:center}
+.studio-version{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);font:600 11px/18px var(--font)}
+.studio-version::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.panel-search-context{pointer-events:auto}
+.studio-welcome{margin:auto 0 20px;max-width:285px;padding:16px 0}
+.studio-welcome-orb{display:block;margin-bottom:18px}
+.studio-welcome-orb .topbar-orb{width:38px;height:38px}
+.studio-welcome h2{margin:0 0 8px;font:600 21px/29px var(--font);letter-spacing:-.55px}
+.studio-welcome p{color:var(--text2);font:600 13px/21px var(--font);margin:0}
+.panel-preview .topbar-frame[data-empty=true] .topbar-conversation{justify-content:flex-end}
+.panel-preview .topbar-frame[data-empty=true] .input-suggestions{padding-inline:2px}
+.studio-working{flex:none;display:flex;align-items:center;gap:8px;min-height:30px;color:var(--text2);font:600 12px/18px var(--font)}
+.studio-working-dot{width:7px;height:7px;flex:none;background:var(--accent);border-radius:50%;box-shadow:0 0 0 3px var(--accent-soft);animation:studio-think 1.5s ease-in-out infinite}
+.input-skill-context{display:flex;align-items:center;gap:4px;align-self:flex-start;max-width:100%;width:fit-content;margin:0 0 8px;padding:3px 5px 3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font:600 11px/18px var(--font)}
+.input-skill-context[hidden]{display:none}
+.input-skill-context-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.input-skill-context-remove{display:grid;place-items:center;width:20px;height:20px;flex:none;background:none;border:0;border-radius:4px;color:inherit}
+.input-skill-context-remove svg{width:12px;height:12px}
+.input-skill-context-remove:hover{background:#dce6fc}
+.panel-preview .topbar-message p{white-space:pre-line}
+.panel-preview .topbar-message[data-role=user]{border-radius:12px 12px 4px 12px;background:#f2f4f7}
+.studio-review{max-width:1280px;margin:12px auto 0;border-top:1px solid var(--border);color:var(--text2);font:600 11px/18px var(--font)}
+.studio-review summary{display:flex;align-items:center;gap:6px;cursor:pointer;padding:10px 0;list-style:none}
+.studio-review summary::-webkit-details-marker{display:none}
+.studio-review summary::before{content:'+';width:14px;text-align:center;color:var(--text3)}
+.studio-review[open] summary::before{content:'−'}
+.studio-review-body{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 0 10px}
+.studio-review-body>span{margin-right:3px}
+.studio-review-body button{border:1px solid var(--border);border-radius:6px;padding:4px 8px;background:var(--surface);color:var(--text2);font:600 11px/18px var(--font)}
+.studio-review-body button:hover{color:var(--accent-ink);border-color:var(--border-strong);background:var(--accent-soft)}
+.studio-preview-disclosure{margin:0 0 12px;max-width:800px;font:600 11px/18px var(--font);color:var(--text2)}
+.studio-preview-disclosure a{color:var(--accent-ink);text-decoration:none}
+.panel-scene .studio-destination{zoom:1}
+@keyframes studio-think{0%,100%{opacity:.55;box-shadow:0 0 0 3px var(--accent-soft)}50%{opacity:1;box-shadow:0 0 0 5px #ebf1fe80}}
+@media(max-width:600px){body[data-component=panel] .workbench{padding:16px 12px}.studio-version{display:none}}
+
+.studio-review .dictation-review{margin:4px 0 12px;padding:8px 0;border-top:1px solid var(--border)}
+@media(max-width:600px){.panel-scene{width:100%!important}.panel-search-context{display:none}#panel-mount{left:0!important;right:auto!important;width:100%!important}.panel-scene-space{width:100%!important}.panel-scene[data-dock=bottom] #panel-mount{height:100%}.panel-review-controls{justify-content:flex-start}.panel-review-controls>.motion-state-picker[aria-label="Combined panel preview state"]{margin-left:0}}
+body[data-component=panel] .subtitle{display:none}
+body[data-component=panel] .component-nav{margin-top:12px;font-size:11px}
+body[data-component=panel] .panel-preview{margin-top:12px}
+body[data-component=panel] .panel-review-controls{margin-bottom:10px;gap:8px}
+.studio-welcome{margin:auto 0 0;padding:12px 0;max-width:290px}
+.studio-welcome-orb{display:none}
+.studio-welcome h2{font-size:19px;line-height:26px}
+.panel-preview .topbar-frame[data-empty=true] .topbar-conversation{overflow:visible;flex:1 1 auto;padding-bottom:16px}
+.panel-preview .input-composer{border-color:#e1e7f1;box-shadow:0 1px 2px #16295304}
+.panel-preview .input-composer:focus-within{border-color:#a8bce8}
+/* Only the latest answer offers follow-ups; older decisions settle back into prose. */
+.topbar-message:has(~ .topbar-message[data-role=assistant]) .studio-followups{display:none}
+
+/* Dictation keeps staged context visible; its controls occupy the existing toolbar. */
+
+.panel-sent-text{width:100%;min-width:0;color:var(--text2);font:600 11px/17px var(--font)}
+.panel-sent-text summary{padding:5px 8px;border:1px solid var(--border);border-radius:6px;cursor:pointer;overflow-wrap:anywhere}
+.panel-sent-text summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel-sent-text pre{max-height:160px;overflow:auto;margin:8px 0 0;white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}
+#topbar-component .studio-completed-toggle,#topbar-component .studio-activity-source-label,#topbar-component .studio-activity-steps li,#topbar-component .studio-followup-label,#topbar-component .studio-widget-note{color:var(--text2)}
+
+.panel-sent-skill{display:inline-flex;align-items:center;gap:4px;padding:2px 5px;margin-bottom:6px;border:1px solid var(--border);border-radius:5px;color:var(--accent-ink);background:var(--surface);font:600 10px/16px var(--font)}
+.panel-sent-skill svg{width:12px;height:12px;flex:none}
+
+.panel-preview .topbar-message[data-role=assistant]{position:relative;padding-bottom:4px}
+.input-send.is-stop{background:var(--accent);border-color:var(--accent);box-shadow:0 1px 3px #173b8a16}
+.input-send.is-stop:hover{background:var(--accent-ink)}
+.input-send.is-stop svg{width:12px;height:12px;fill:currentColor;stroke-width:1.5}
+
+.panel-preview .mentions-author{display:none}
+.input-tool:disabled{opacity:.4;cursor:default}
+
+.studio-response-stopped{display:block;margin-top:6px;color:var(--text2);font:600 11px/16px var(--font)}

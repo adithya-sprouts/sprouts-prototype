@@ -1,0 +1,10 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');
+// Browser scripts expose a CommonJS model branch; the parent package is ESM.
+const model={exports:{}};new Function('module',require('node:fs').readFileSync(require('node:path').join(__dirname,'org-refinements.js'),'utf8'))(model);const {empty,matches,cellPeople}=model.exports;
+const rows=[{name:'Ada',title:'VP Sales',dept:'Sales',sen:'VP',country:'Netherlands',cSuiteAccess:true,employmentType:'Full Time'},{name:'Ben',title:'Manager',dept:'Revenue Operations',sen:'Manager',country:'United States',governance:'Advisor'},{name:'Cam',title:'VP Sales',dept:'Sales',sen:'VP',country:'United States'}];
+test('multiple choices OR within a filter and AND across filters',()=>{const f={...empty(),titles:['VP Sales','Manager'],locations:['United States']};assert.deepEqual(rows.filter(p=>matches(p,f)).map(p=>p.name),['Ben','Cam']);});
+test('excluded location is removed even when other filters match',()=>{const f={...empty(),titles:['VP Sales'],excluded:['United States']};assert.deepEqual(rows.filter(p=>matches(p,f)).map(p=>p.name),['Ada']);});
+test('matrix cell aggregation uses the exact matching contact set',()=>{const people=rows.filter(p=>matches(p,{...empty(),query:'Ben'}));assert.equal(cellPeople(people,'Revenue Ops','Manager').length,1);assert.equal(cellPeople(people,'Sales','VP').length,0);});
+test('unknown access and employment never count as a match',()=>{assert.deepEqual(rows.filter(p=>matches(p,{...empty(),access:'No'})),[]);assert.deepEqual(rows.filter(p=>matches(p,{...empty(),employment:['Full Time']})).map(p=>p.name),['Ada']);});
+test('clearing filters restores every available contact',()=>assert.equal(rows.filter(p=>matches(p,empty())).length,3));
+test('Director records match the Director / Head matrix lane and filter',()=>{const p={name:'Director',dept:'GTM Engineering',sen:'Director'};assert.equal(matches(p,{...empty(),seniority:['Director / Head']}),true);assert.equal(cellPeople([p],'Engineering','Director / Head').length,1);});

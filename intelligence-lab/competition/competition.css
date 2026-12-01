@@ -1,0 +1,335 @@
+/* Competition presentation over the original QA markup.
+   Shared controls, type and semantic roles come from reference.css.
+   Layout follows the existing Account Intelligence section-card anatomy.
+   This file contains no generated copy and does not hide content sections. */
+.op-dai-competition-tab {
+  min-width:0;display:flex;flex-direction:column;gap:20px;
+  font:500 13px/1.45 var(--gs-font);color:var(--ink);
+}
+.op-dai-competition-tab *, .op-dai-competition-tab *::before, .op-dai-competition-tab *::after {box-sizing:border-box}
+.op-dai-competition-tab [hidden] {display:none!important}
+.op-dai-competition-tab :is(p,li,dd,.op-claim-text) {overflow-wrap:anywhere}
+.op-dai-competition-tab :is(ul,ol) {margin:0;padding:0;list-style:none}
+.op-dai-competition-tab :is(h2,h3,h4,p,dl,dd) {margin:0}
+.op-dai-competition-tab .flex {display:flex}
+.op-dai-competition-tab .flex-col {flex-direction:column}
+.op-dai-competition-tab .flex-wrap {flex-wrap:wrap}
+.op-dai-competition-tab .items-center {align-items:center}
+.op-dai-competition-tab .items-start {align-items:flex-start}
+.op-dai-competition-tab .min-w-0 {min-width:0}
+.op-dai-competition-tab .flex-1 {flex:1;min-width:0}
+.op-dai-competition-tab .ml-auto {margin-left:auto}
+.op-dai-competition-tab .gap-1 {gap:4px}
+.op-dai-competition-tab .gap-1\.5 {gap:6px}
+.op-dai-competition-tab .gap-2 {gap:8px}
+.op-dai-competition-tab .gap-2\.5 {gap:10px}
+.op-dai-competition-tab .gap-3 {gap:12px}
+.op-dai-competition-tab .font-bold {font-weight:700}
+.op-dai-competition-tab .font-extrabold {font-weight:800}
+.op-dai-competition-tab .text-fg {color:var(--ink)}
+.op-dai-competition-tab .text-fg-muted {color:var(--text2)}
+.op-dai-competition-tab .text-fg-subtle {color:var(--text3)}
+.op-dai-competition-tab .text-danger {color:var(--neg)}
+.op-dai-competition-tab .text-success {color:var(--pos)}
+.op-dai-competition-tab .text-warning {color:var(--warn)}
+.op-dai-competition-tab .text-accent-deep {color:var(--accent-ink)}
+.op-dai-competition-tab .text-2xs {font:500 11px/16px var(--gs-font)}
+.op-dai-competition-tab .text-ctl {font:600 11.5px/1.45 var(--gs-font)}
+.op-dai-competition-tab .tabular-nums {font-variant-numeric:tabular-nums}
+.op-dai-competition-tab svg {width:16px;height:16px;flex:none;vertical-align:middle;stroke-width:2}
+.op-dai-competition-tab a {color:var(--accent-ink)}
+.op-dai-competition-tab a,.op-dai-competition-tab a:hover,.op-dai-competition-tab a:focus,.op-dai-competition-tab a:active {text-decoration:none!important}
+.op-dai-competition-tab button,.op-dai-competition-tab button:hover,.op-dai-competition-tab button:focus {text-decoration:none!important}
+.op-dai-competition-tab > header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.op-dai-competition-tab > header h2 {font:700 16px/24px var(--gs-font)}
+.op-dai-competition-tab > header p {margin-top:4px;font:500 12px/18px var(--gs-font);color:var(--text2)}
+.op-section-frame-competition {display:flex;flex-direction:column;gap:16px;min-width:0}
+.op-section-frame-competition > .op-section-frame-head {display:flex;justify-content:flex-end;min-height:16px;margin-top:-12px}
+.op-section-frame-freshness {font:500 11px/16px var(--gs-font);color:var(--text3)}
+.op-section-frame-competition > .grid {display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;gap:20px}
+
+/* Global Search button and segment geometry, applied to preserved QA classes. */
+.op-dai-competition-tab .op-button {display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;border:1px solid var(--border);border-radius:9px;padding:7px 13px;background:var(--surface);color:var(--ink);font:700 12.5px/1.45 var(--gs-font);text-align:left;cursor:pointer;transition:background 160ms cubic-bezier(.4,0,.2,1),border-color 160ms cubic-bezier(.4,0,.2,1)}
+.op-dai-competition-tab .op-button:hover {background:var(--soft);border-color:var(--border-strong);text-decoration:none}
+.op-dai-competition-tab .op-button:disabled {opacity:.5;cursor:not-allowed}
+.op-dai-competition-tab .op-button > svg {width:13px;height:13px}
+.op-dai-competition-tab :is(button,a,summary,[tabindex]):focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+.op-dai-competition-tab .op-segmented-tabs {display:inline-flex;align-items:center;flex-wrap:nowrap;gap:0;max-width:100%;width:fit-content;padding:2.5px;border:1px solid var(--hair);border-radius:10px;background:var(--soft);overflow-x:auto}
+.op-dai-competition-tab .op-segmented-tab {display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;margin:0;padding:4px 11px;border:0;border-radius:8px;font:var(--gs-control-font);white-space:nowrap;color:var(--text2);background:transparent}
+.op-dai-competition-tab .op-segmented-tab:is([aria-selected=true],[data-state=active]) {background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(22,24,29,.08)}
+.op-dai-competition-tab .op-segmented-tab:hover {color:var(--ink)}
+.op-dai-competition-tab [role=tabpanel][data-state=inactive] {display:none}
+
+/* Source status and citations retain their text and metadata. */
+.op-dai-competition-tab :is(.op-pill,.op-competitor-overlap) {display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 9px;border:1px solid var(--hair);border-radius:99px;background:var(--soft);color:var(--text2);font:800 10.5px/1.45 var(--gs-font);white-space:normal}
+.op-dai-threat-badge-likely .op-pill {color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}
+.op-dai-threat-badge-detected .op-pill,.op-dai-threat-badge-confirmed .op-pill {color:var(--neg);background:var(--neg-soft);border-color:var(--neg-line)}
+.op-dai-threat-badge-not_relevant .op-pill {background:transparent;color:var(--text3);border-color:var(--border)}
+.op-dai-competition-tab .op-competitor-overlap-competes {color:var(--neg);background:var(--neg-soft);border-color:var(--neg-line)}
+.op-dai-competition-tab :is(.op-claim-tag-inferred,.op-claim-tag-low,.op-claim-tag-own) {display:inline-flex;align-items:center;margin-left:4px;padding:1px 6px;border:1px solid var(--border);border-radius:7px;background:var(--soft);color:var(--text2);font:700 10px/14px var(--gs-font);vertical-align:baseline;white-space:nowrap}
+.op-dai-competition-tab .op-claim-tag-inferred {background:var(--soft);border-color:var(--hair);color:var(--text2)}
+.op-dai-competition-tab .op-claim-tag-low {background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn)}
+.op-dai-competition-tab .op-claim-tag-own {background:var(--pos-soft);border-color:var(--pos-line);color:var(--pos)}
+.op-dai-competition-tab .op-competitor-citations {display:inline-flex;align-items:baseline;gap:3px;margin-left:4px;vertical-align:baseline;white-space:nowrap}
+.op-dai-competition-tab .op-competitor-citations > :is(.op-button,.op-competitor-citation) {display:inline-flex;align-items:center;justify-content:center;width:16px;min-width:16px;height:16px;margin:0;padding:0;border:1px solid var(--hair);border-radius:99px;background:var(--soft);color:var(--text2);font:800 9px/14px var(--gs-font);font-variant-numeric:tabular-nums;text-decoration:none}
+.op-dai-competition-tab .op-competitor-citations > :is(.op-button,.op-competitor-citation):hover {border-color:var(--border-strong);background:var(--surface);color:var(--ink)}
+.op-claim-text {font:500 12px/20px var(--gs-font);color:var(--text2)}
+.op-claim-text.text-fg-subtle {color:var(--text2)}
+
+/* Stable 260px competitor navigation uses the current prototype's selected row. */
+.op-dai-competitor-rail {position:sticky;top:20px;display:flex;flex-direction:column;gap:8px;padding:12px 8px;border:1px solid var(--border);border-radius:12px;background:var(--surface);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
+.op-dai-competitor-rail section {min-width:0}
+.op-dai-competitor-rail h3 {display:flex;align-items:center;gap:6px;padding:8px 8px 6px;color:var(--text3);font:800 10px/16px var(--gs-font);letter-spacing:.08em;text-transform:uppercase}
+.op-dai-competitor-rail h3 > span {margin-left:auto;font-variant-numeric:tabular-nums}
+.op-dai-competitor-rail ul {display:flex;flex-direction:column;gap:2px}
+.op-dai-competition-tab .op-dai-competitor-choice {display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;justify-content:start;gap:8px;width:100%;padding:10px 8px;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;white-space:normal}
+.op-dai-competition-tab .op-dai-competitor-choice:hover {background:var(--softer);border-color:transparent}
+.op-dai-competition-tab .op-dai-competitor-choice[aria-current=true] {background:var(--accent-soft);border-color:var(--accent-line)}
+.op-dai-competitor-choice > span:last-child {display:flex;flex-direction:column;gap:2px;min-width:0}
+.op-dai-competitor-choice > span:last-child > span:first-child {font:700 12px/18px var(--gs-font);color:var(--ink)}
+.op-dai-competitor-choice > span:last-child > span:nth-child(2) {font:500 11px/16px var(--gs-font);color:var(--text3)}
+.op-dai-competitor-choice > span:last-child > span:last-child {margin-top:2px}
+.op-dai-competition-tab .op-competitor-logo {display:grid;place-items:center;flex:none;width:28px;height:28px;border:1px solid var(--border);border-radius:8px;background:var(--surface);overflow:hidden;color:var(--accent-ink);font:800 11px/1 var(--gs-font)}
+.op-dai-competition-tab .op-competitor-logo-image {display:block;width:20px;height:20px;object-fit:contain}
+.op-dai-competition-tab .op-dai-competitor-group-not-relevant > .op-button {justify-content:flex-start;gap:6px;width:100%;padding:10px 8px;border:0;background:transparent;font:700 11.5px/17px var(--gs-font);color:var(--text2)}
+.op-dai-competitor-add-another {display:flex;flex-direction:column;gap:8px;padding:8px 4px 0}
+.op-dai-competition-tab .op-dai-competitor-add-another .op-button {width:100%;font:var(--gs-control-font);padding:7px 10px}
+.op-dai-competitor-add-another p {font:500 11px/16px var(--gs-font);color:var(--text3)}
+
+/* The brief shell is open canvas. Each section owns one visible surface. */
+.op-dai-competitor-brief {display:flex;flex-direction:column;gap:16px;min-width:0;border:0;border-radius:0;background:transparent;overflow:visible}
+.op-dai-competitor-brief-header {display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.op-dai-competitor-brief-header > .op-competitor-logo {width:40px;height:40px;border-radius:10px}
+.op-dai-competitor-brief-header > .op-competitor-logo img {width:30px;height:30px}
+.op-dai-competitor-brief-header > div:nth-child(2) {flex:1;min-width:160px}
+.op-dai-competitor-brief-header > div:nth-child(2) > span {display:block;margin-bottom:4px;font:800 10px/14px var(--gs-font);letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.op-dai-competitor-brief-header > div:nth-child(2) > div {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.op-dai-competitor-brief-header h3 {font:700 20px/28px var(--gs-font);letter-spacing:0;color:var(--ink)}
+.op-dai-competitor-brief-header p {margin-top:4px;font:500 11px/16px var(--gs-font);color:var(--text2)}
+.op-dai-competitor-brief-header > div:last-child {display:flex;align-items:center;gap:8px;margin-left:auto}
+.op-dai-competition-tab .op-dai-competitor-brief-header .op-button {padding:5px 10px;border-radius:8px;font:var(--gs-control-font)}
+.op-dai-brief-body {display:flex;flex-direction:column;gap:20px;min-width:0}
+.op-dai-brief-section,.op-dai-brief-about {min-width:0;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);scroll-margin-top:20px}
+.op-dai-competition-tab .op-dai-brief-section > h3 {display:grid;grid-template-columns:28px minmax(0,1fr);align-items:start;column-gap:8px;margin:0 0 16px;color:var(--ink);font:700 14px/20px var(--gs-font)}
+.op-dai-brief-section > h3 > .section-heading-copy {display:flex;flex-direction:column;gap:4px;min-width:0;padding:4px 0 0;color:var(--ink)}
+.op-dai-brief-section > h3 .section-heading-title {display:block;color:var(--ink);font:700 14px/20px var(--gs-font)}
+.op-dai-brief-section > h3 .section-heading-subtitle {display:block;color:var(--text2);font:500 11px/16px var(--gs-font)}
+.op-dai-competition-tab :is(.section-icon,.comparison-icon,.swot-icon) {display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--text2)}
+.op-dai-competition-tab :is(.section-icon,.comparison-icon,.swot-icon) svg {width:16px;height:16px}
+.op-dai-competition-tab :is(.op-dai-brief-section-at-account,.op-dai-brief-section-talk-track,.op-dai-brief-section-sources) > h3 > .section-icon {background:var(--accent-soft);color:var(--accent-ink)}
+.op-dai-competition-tab .op-dai-brief-section-positioning > h3 > .section-icon {background:var(--warn-soft);color:var(--warn)}
+.op-dai-brief-card {min-width:0;padding:16px;border:1px solid var(--border);border-radius:9px;background:var(--softer)}
+.op-dai-brief-card > div:first-child {margin-bottom:10px;font:800 10px/16px var(--gs-font);letter-spacing:.06em;text-transform:uppercase;color:var(--text3)}
+/* Account context has opportunity cards, a threat status, and an evidence record. */
+.op-dai-brief-section-at-account > p:first-of-type {margin-bottom:12px;font:700 16px/24px var(--gs-font);color:var(--ink)}
+.op-dai-brief-section-at-account > p:nth-of-type(2) {margin-bottom:20px;font:500 12px/20px var(--gs-font)}
+.op-dai-brief-section-at-account > .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.op-dai-brief-section-at-account .brief-why {grid-column:1/-1;padding:0;border:0;background:transparent}
+.op-dai-brief-section-at-account .brief-why > div:first-child {margin-bottom:12px;color:var(--ink);font:700 13px/20px var(--gs-font);text-transform:none;letter-spacing:0}
+.op-dai-brief-section-at-account .brief-why > div:last-child {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+.op-dai-brief-section-at-account .brief-opportunity {min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.op-dai-competition-tab .brief-opportunity > .op-button {display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:var(--accent-soft);color:var(--accent-ink);font:700 12px/18px var(--gs-font);text-align:left}
+.op-dai-competition-tab .brief-opportunity > .op-button:hover {background:var(--accent-soft);color:var(--accent-ink);border-bottom-color:var(--accent-line)}
+.opportunity-icon {display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:7px;background:var(--surface);color:var(--accent-ink)}
+.opportunity-icon > svg {width:14px;height:14px}
+.brief-opportunity > .op-claim-text {display:block;padding:14px;font:500 12px/20px var(--gs-font)}
+.op-dai-brief-section-at-account :is(.brief-threat,.brief-installed) {padding:16px;background:var(--surface);border:1px solid var(--border)}
+.op-dai-brief-section-at-account :is(.brief-threat,.brief-installed) > div:first-child {display:flex;align-items:center;gap:8px;margin-bottom:12px;color:var(--ink);font:700 12.75px/20px var(--gs-font);letter-spacing:0;text-transform:none}
+.pillar-icon {display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--text2)}
+.brief-threat .pillar-icon {background:var(--warn-soft);color:var(--warn)}
+.brief-installed .pillar-icon {background:var(--accent-soft);color:var(--accent-ink)}
+.op-dai-brief-section-at-account .brief-threat p:first-child {margin-bottom:8px;font:700 12px/18px var(--gs-font);color:var(--ink)}
+.op-dai-brief-section-at-account .brief-installed > div:last-child {display:block;padding:0;border:0}
+.op-dai-brief-section-at-account .brief-installed > div:last-child > span {display:none}
+.op-dai-brief-section-at-account .brief-installed > div:last-child > div > div:first-child {margin-bottom:6px;color:var(--text3);font:700 10.5px/16px var(--gs-font)}
+
+/* Each stakeholder is one identity row with three comparable response lanes. */
+.op-dai-brief-section-deal > .grid {display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.op-dai-brief-role {min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.op-dai-brief-role .role-identity {display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--softer)}
+.role-icon {display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink)}
+.op-dai-brief-role-champion .role-icon {background:var(--pos-soft);color:var(--pos)}
+.op-dai-brief-role-economic_buyer .role-icon {background:var(--warn-soft);color:var(--warn)}
+.op-dai-brief-role-user_buyer .role-icon {background:var(--soft);color:var(--text2)}
+.op-dai-brief-role .role-identity > b {font:700 12.75px/20px var(--gs-font);color:var(--ink)}
+.op-dai-brief-role .role-identity > div {display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;max-width:100%}
+.op-dai-competition-tab .role-identity .op-button {display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:4px;padding:4px 6px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--ink);font:700 11px/16px var(--gs-font)}
+.role-identity .op-button > span:first-child {display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:99px;background:var(--soft);color:var(--text2);font:800 8px/1 var(--gs-font)}
+.role-identity .brief-contact-avatar {position:relative;overflow:hidden}
+.role-identity .brief-contact-avatar img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.role-identity .op-button > span:last-child {font:500 10.5px/15px var(--gs-font);color:var(--text2)}
+.op-dai-brief-role .role-comparison {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0}
+.op-dai-brief-role .role-comparison > div {min-width:0;padding:16px;border-left:1px solid var(--hair)}
+.op-dai-brief-role .role-comparison > div:first-child {border-left:0}
+.op-dai-brief-role .role-comparison > div > div:first-child {display:flex;align-items:flex-start;gap:6px;min-height:32px;margin-bottom:8px;color:var(--text2);font:800 10px/16px var(--gs-font);letter-spacing:.04em;text-transform:uppercase}
+.role-lane-icon {display:inline-grid;place-items:center;flex:none;width:18px;height:18px;color:inherit}
+.role-lane-icon > svg {width:13px;height:13px}
+.op-dai-brief-role .role-comparison > .role-counter > div:first-child {color:var(--accent-ink)}
+.op-dai-brief-role .role-comparison > .role-competitor > div:first-child {color:var(--text2)}
+
+/* A quotation is distinct from the compact play rows beneath the battlecard tabs. */
+.op-dai-competition-tab .op-dai-brief-opener {display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:start;gap:12px;padding:16px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--ink);font:600 13px/22px var(--gs-font)}
+.op-dai-brief-opener > .quote-icon {display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink)}
+.op-dai-brief-opener > .quote-icon svg {width:16px;height:16px}
+.op-dai-brief-opener > span:not(.quote-icon) {min-width:0;color:var(--ink)}
+.op-dai-brief-opener > span:not(.quote-icon) > .op-claim-text {color:var(--ink)}
+.op-dai-competition-tab .op-dai-brief-opener > .op-button {padding:5px 10px;border-radius:8px;font:var(--gs-control-font)}
+.op-dai-brief-section-talk-track > ol {display:flex;flex-direction:column;gap:0;margin-top:16px;padding:0;list-style:none;counter-reset:talk-step}
+.op-dai-brief-section-talk-track > ol > li {position:relative;counter-increment:talk-step;min-height:48px;padding:14px 0 14px 36px;border-top:1px solid var(--hair)}
+.op-dai-brief-section-talk-track > ol > li::before {content:counter(talk-step);position:absolute;top:13px;left:0;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--text2);font:700 11px/16px var(--gs-font)}
+.op-dai-brief-battlecard > [role=tabpanel],.op-dai-brief-battlecard > div:not(.op-segmented-tabs) {display:flex;flex-direction:column;gap:0;margin-top:16px}
+.op-dai-brief-battlecard > [role=tabpanel][hidden],.op-dai-brief-battlecard > [role=tabpanel][data-state=inactive] {display:none}
+.op-dai-brief-battlecard-item:not(dl) {display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px 12px;padding:16px 0;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:transparent}
+.op-dai-brief-battlecard-item:not(dl):last-child {border-bottom:0;padding-bottom:0}
+.battle-item-icon {grid-column:1;grid-row:1 / span 2;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--text2)}
+.battle-win .battle-item-icon {background:var(--pos-soft);color:var(--pos)}
+.battle-landmine .battle-item-icon {background:var(--warn-soft);color:var(--warn)}
+.op-dai-brief-battlecard-item:not(dl) > div:not(.battle-item-icon) {grid-column:2;margin:0;color:var(--ink);font:700 12.75px/20px var(--gs-font)}
+.op-dai-brief-battlecard-item:not(dl) > .op-claim-text {grid-column:2;font:500 12px/20px var(--gs-font)}
+.op-dai-brief-battlecard dl.op-dai-brief-battlecard-item {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0;margin-bottom:12px;padding:0;overflow:hidden;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.op-dai-brief-battlecard dl.op-dai-brief-battlecard-item > div {min-width:0;padding:16px}
+.op-dai-brief-battlecard .battle-objection-prompt {background:var(--softer)}
+.op-dai-brief-battlecard .battle-objection-response {border-left:1px solid var(--hair)}
+.op-dai-brief-battlecard dl.op-dai-brief-battlecard-item dt {margin-bottom:8px;color:var(--text2);font:800 10px/16px var(--gs-font);letter-spacing:.04em;text-transform:uppercase}
+.op-dai-brief-battlecard dl.op-dai-brief-battlecard-item .battle-objection-response dt {color:var(--accent-ink)}
+.op-dai-brief-battlecard dl.op-dai-brief-battlecard-item dd {min-width:0;font:500 12px/20px var(--gs-font);color:var(--text2)}
+.op-dai-brief-battlecard dl.op-dai-brief-battlecard-item dd.font-bold {font-weight:700;color:var(--ink)}
+
+/* The supplied not-generated and not-relevant states retain their original actions. */
+.op-dai-brief-state {display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px 24px;border:1px solid var(--border);border-radius:12px;background:var(--surface);text-align:center}
+.op-dai-brief-state > span:first-child {display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--text2)}
+.op-dai-brief-state > span:first-child > svg {width:18px;height:18px}
+.op-dai-brief-state h4 {max-width:560px;font:700 16px/24px var(--gs-font);color:var(--ink)}
+.op-dai-brief-state p {max-width:520px;font:500 12px/20px var(--gs-font);color:var(--text2)}
+.op-dai-brief-state > div {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:4px}
+.op-dai-competition-tab .op-dai-brief-not-generated .op-dai-competitor-generate {background:var(--ink-btn);border-color:transparent;color:var(--ink-btn-fg)}
+.op-dai-competition-tab .op-dai-brief-not-generated .op-dai-competitor-generate:hover {background:var(--ink-btn-hov)}
+.op-dai-competition-tab .op-dai-brief-not-relevant .op-dai-competitor-generate {background:transparent;border-color:transparent;color:var(--accent-ink)}
+.op-dai-competition-tab .op-dai-brief-not-relevant .op-dai-competitor-generate:hover {background:var(--accent-soft)}
+
+/* Comparison header bands carry the two positions; the claim bodies stay white. */
+.op-dai-brief-section-positioning > .grid {display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.op-dai-brief-section-positioning > .grid > .op-dai-brief-card {padding:0;border:0;border-radius:0;background:transparent}
+.op-dai-brief-section-positioning > .grid > .op-dai-brief-card > div:first-child {margin-bottom:12px;color:var(--ink);font:700 13px/20px var(--gs-font);letter-spacing:0;text-transform:none}
+.op-dai-brief-section-positioning .op-dai-brief-says {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.op-dai-brief-section-positioning .op-dai-brief-says > div {display:flex;flex-direction:column;gap:0;min-width:0;padding:0;overflow:hidden;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.op-dai-competition-tab .op-dai-brief-section-positioning dt {display:flex;align-items:center;gap:8px;min-height:52px;padding:12px 14px;border-bottom:1px solid var(--hair);background:var(--warn-soft);color:var(--warn);font:800 10.5px/16px var(--gs-font);letter-spacing:.06em;text-transform:uppercase}
+.op-dai-brief-section-positioning dt .comparison-icon {background:var(--surface);color:var(--warn)}
+.op-dai-brief-section-positioning .op-dai-brief-says > div:nth-child(2) dt {background:var(--accent-soft);color:var(--accent-ink)}
+.op-dai-brief-section-positioning .op-dai-brief-says > div:nth-child(2) dt .comparison-icon {background:var(--surface);color:var(--accent-ink)}
+.op-dai-brief-section-positioning dd {min-width:0;padding:14px;font:500 12px/20px var(--gs-font)}
+
+/* Own-side strengths and preparation sit together; the competitor remains a separate group. */
+.op-dai-brief-section-swot > .grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+.op-dai-brief-section-swot > .grid > .op-dai-brief-card {min-width:0;padding:0;overflow:hidden;border:1px solid var(--border);border-radius:9px;background:var(--surface)}
+.op-dai-brief-section-swot > .grid > .op-dai-brief-card > div:first-child {display:flex;align-items:center;gap:8px;min-height:52px;margin:0;padding:12px 16px;border-bottom:1px solid var(--hair);background:var(--softer);color:var(--ink);font:700 12.75px/20px var(--gs-font);letter-spacing:0;text-transform:none}
+.op-dai-brief-section-swot > .grid > .swot-own-strength > div:first-child {background:var(--pos-soft)}
+.op-dai-brief-section-swot > .grid > .swot-own-weakness > div:first-child {background:var(--warn-soft)}
+.op-dai-brief-section-swot .swot-own-strength .swot-icon {background:var(--surface);color:var(--pos)}
+.op-dai-brief-section-swot .swot-own-weakness .swot-icon {background:var(--surface);color:var(--warn)}
+.op-dai-brief-section-swot .swot-their-strength .swot-icon {background:var(--surface);color:var(--text2)}
+.op-dai-brief-section-swot .swot-their-weakness .swot-icon {background:var(--warn-soft);color:var(--warn)}
+.op-dai-brief-claim-list {display:flex;flex-direction:column;gap:12px;padding:16px!important}
+.op-dai-brief-claim-list > li {position:relative;padding-left:14px}
+.op-dai-brief-claim-list > li::before {content:"";position:absolute;top:8px;left:0;width:4px;height:4px;border-radius:50%;background:var(--text3)}
+.op-dai-brief-section-swot > .grid > .op-dai-brief-card:nth-child(3):last-child {grid-column:1/-1;display:grid;grid-template-columns:170px minmax(0,1fr)}
+.op-dai-brief-section-swot > .grid > .op-dai-brief-card:nth-child(3):last-child > div:first-child {align-items:flex-start;border-bottom:0;border-right:1px solid var(--hair);padding:16px}
+
+/* Research details and source ledger use the same compact record anatomy. */
+.op-dai-brief-about summary {display:flex;align-items:center;flex-wrap:wrap;gap:8px;cursor:pointer;list-style:none;color:var(--ink);font:700 13px/20px var(--gs-font)}
+.op-dai-brief-about summary::-webkit-details-marker {display:none}
+.op-dai-brief-about summary > span:not(.section-icon) {color:var(--text3);font:500 11px/16px var(--gs-font)}
+.op-dai-brief-about details[open] > summary {padding-bottom:16px;border-bottom:1px solid var(--hair)}
+.op-dai-brief-about details > div {margin-top:16px}
+.op-competitor-profile-digest {display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px 20px}
+.op-competitor-profile-digest > dt {font:700 11.5px/18px var(--gs-font);color:var(--text3)}
+.op-competitor-profile-digest > dd {font:500 12px/20px var(--gs-font);min-width:0}
+.op-competitor-profile-digest > dd > span {gap:8px}
+.op-dai-brief-section-unknowns > ul {display:flex;flex-direction:column}
+.op-dai-brief-section-unknowns > ul > li {display:flex;align-items:flex-start;gap:10px;padding:12px 8px;border-top:1px solid var(--hair);font:500 12px/20px var(--gs-font);color:var(--ink)}
+.op-dai-brief-section-unknowns > ul > li:hover {background:var(--softer)}
+.op-dai-brief-section-unknowns > ul > li.is-complete {background:var(--softer);color:var(--text2)}
+.op-dai-brief-section-unknowns > h3 .section-icon {background:var(--warn-soft);color:var(--warn)}
+.op-dai-brief-section-unknowns > ul > li:first-child {border-top:0;padding-top:0}
+.op-dai-brief-section-unknowns label {cursor:pointer}
+.op-dai-competition-tab .op-checkbox {display:grid;place-items:center;flex:none;width:15px;height:15px;margin-top:2px;padding:0;border:1.5px solid var(--border-strong);border-radius:4.5px;background:var(--surface);color:var(--surface)}
+.op-dai-competition-tab .op-checkbox[aria-checked=true],.op-dai-competition-tab .op-checkbox[data-state=checked] {background:var(--accent);border-color:var(--accent)}
+.op-dai-competition-tab .op-checkbox svg {width:11px;height:11px;stroke-width:2.5}
+.op-dai-competition-tab .op-dai-brief-section-sources > p {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr);align-items:start;gap:0;margin:0 0 20px;padding:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);font:500 11px/16px var(--gs-font);color:var(--text2)}
+.op-dai-brief-section-sources > p > span {display:block;min-width:0;padding:0 16px;border-left:1px solid var(--hair);overflow-wrap:anywhere}
+.op-dai-brief-section-sources > p > span:first-child {padding-left:0;border-left:0}
+.op-dai-brief-section-sources > p > span:last-child {padding-right:0}
+.op-dai-brief-section-sources > p b {display:grid;place-items:center;width:32px;height:28px;margin:0 0 8px;padding:0;border-radius:8px;background:var(--soft);color:var(--ink);font:700 14px/20px var(--gs-font);font-variant-numeric:tabular-nums;white-space:nowrap;overflow-wrap:normal}
+.op-dai-brief-section-sources > p > span:nth-child(1) b {background:var(--accent-soft);color:var(--accent-ink)}
+.op-dai-brief-section-sources > p > span:nth-child(2) b {background:var(--pos-soft);color:var(--pos)}
+.op-dai-brief-section-sources > p > span:nth-child(3) b {background:var(--warn-soft);color:var(--warn)}
+.op-competitor-source-list {display:flex;flex-direction:column}
+.op-competitor-source-list > .op-competitor-source:first-child{border-top:0}
+.op-competitor-source {display:grid;grid-template-columns:24px minmax(0,1fr) 146px;align-items:start;gap:12px;padding:14px 0;border-top:1px solid var(--hair);scroll-margin-top:24px}
+.op-competitor-source > span:first-child {color:var(--text2);font:700 11px/18px var(--gs-font);text-align:left;font-variant-numeric:tabular-nums}
+.op-competitor-source > span:nth-child(2) {display:flex;flex-direction:column;gap:4px;min-width:0}
+.op-dai-competition-tab .op-competitor-source > span:nth-child(2) a {display:inline-flex;align-items:flex-start;gap:8px;width:fit-content;max-width:100%;color:var(--ink);font:700 12px/18px var(--gs-font);overflow-wrap:anywhere;text-decoration:none!important}
+.op-competitor-source > span:nth-child(2) a > svg {flex:none;width:13px;height:13px;margin-top:2px;color:var(--text3)}
+.op-competitor-source > span:nth-child(2) > :not(a) {font:500 11px/17px var(--gs-font);color:var(--text3)}
+.op-competitor-source > span:nth-child(2) > :first-child {font:700 12px/18px var(--gs-font);color:var(--ink)}
+.op-competitor-source > span:last-child {display:inline-flex;align-items:center;justify-self:start;width:fit-content;max-width:146px;padding:2px 9px;border:1px solid var(--hair);border-radius:99px;background:var(--soft);color:var(--text2);font:700 10.5px/1.45 var(--gs-font)}
+.op-dai-competition-tab .op-competitor-source > [data-source-kind=own] {background:var(--pos-soft);border-color:var(--pos-line);color:var(--pos)}
+.op-dai-competition-tab .op-competitor-source > [data-source-kind=opportunity] {background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink)}
+.op-dai-competition-tab .op-competitor-source > [data-source-kind=account] {background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink)}
+.op-dai-competition-tab .op-competitor-source > [data-source-kind=competitor] {background:var(--soft);border-color:var(--border);color:var(--text2)}
+.op-competitor-source:target {background:var(--softer);outline:1px solid var(--border-strong);outline-offset:2px;border-radius:8px}
+
+@media (max-width:1200px) {
+  .op-section-frame-competition > .grid {grid-template-columns:240px minmax(0,1fr);gap:16px}
+  .op-dai-brief-section,.op-dai-brief-about {padding:20px}
+}
+@media (max-width:1000px) {
+  .op-section-frame-competition > .grid {grid-template-columns:minmax(0,1fr)}
+  .op-dai-competitor-rail {position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:2fr 1fr;gap:12px;padding:12px}
+  .op-dai-competitor-group-in-play ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+  .op-dai-competitor-group-not-relevant {grid-column:1/-1}
+  .op-dai-competitor-group-not-relevant ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .op-dai-competitor-add-another {grid-column:1/-1;display:flex;flex-direction:row;align-items:center;padding:4px}
+  .op-dai-competition-tab .op-dai-competitor-add-another .op-button {flex:none;width:auto}
+  .op-dai-competitor-add-another p {max-width:460px}
+}
+@media (max-width:640px) {
+  .op-dai-competition-tab {gap:16px}
+  .op-dai-competition-tab > header {align-items:flex-start;gap:12px}
+  .op-dai-competition-tab > header > div {flex-basis:100%}
+  .op-dai-competition-tab > header .op-button {padding:5px 10px;font:var(--gs-control-font)}
+  .op-section-frame-competition > .op-section-frame-head {margin-top:0}
+  .op-dai-competitor-rail {display:flex;gap:8px;padding:8px}
+  .op-dai-competitor-rail section > ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .op-dai-competitor-add-another {flex-direction:column;align-items:stretch}
+  .op-dai-competition-tab .op-dai-competitor-add-another .op-button {width:100%}
+  .op-dai-competitor-choice > span:last-child > span:nth-child(2) {font-size:10px}
+  .op-dai-competitor-brief-header,.op-dai-brief-section,.op-dai-brief-about {padding:16px}
+  .op-dai-brief-section-at-account > .grid,.op-dai-brief-section-at-account .brief-why > div:last-child,.op-dai-brief-section-deal > .grid,.op-dai-brief-section-positioning .op-dai-brief-says,.op-dai-brief-section-swot > .grid {grid-template-columns:minmax(0,1fr)}
+  .op-dai-brief-section-at-account .brief-why > div:last-child {gap:16px}
+  .op-dai-brief-section-swot > .grid > .op-dai-brief-card:nth-child(3):last-child {grid-column:auto;grid-template-columns:minmax(0,1fr)}
+  .op-dai-brief-section-swot > .grid > .op-dai-brief-card:nth-child(3):last-child > div:first-child {border-right:0;border-bottom:1px solid var(--hair)}
+  .op-dai-brief-role .role-comparison {grid-template-columns:minmax(0,1fr)}
+  .op-dai-brief-role .role-comparison > div {border-left:0;border-top:1px solid var(--hair)}
+  .op-dai-brief-role .role-comparison > div:first-child {border-top:0}
+  .op-dai-brief-role .role-identity > div {margin-left:0;flex-basis:100%}
+  .op-dai-competition-tab .op-dai-brief-opener {grid-template-columns:28px minmax(0,1fr);padding:12px}
+  .op-dai-brief-opener > .op-button {grid-column:2;justify-self:start}
+  .op-dai-brief-battlecard dl.op-dai-brief-battlecard-item {grid-template-columns:minmax(0,1fr)}
+  .op-dai-brief-battlecard .battle-objection-response {border-left:0;border-top:1px solid var(--hair)}
+  .op-dai-brief-section > h3 > .section-heading-copy {padding-left:0}
+  .op-dai-competition-tab .op-dai-brief-section-sources > p {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0}
+  .op-dai-brief-section-sources > p > span:nth-child(3) {padding-left:0;border-left:0}
+  .op-competitor-profile-digest {grid-template-columns:minmax(0,1fr);gap:8px}
+  .op-competitor-profile-digest > dd {padding-bottom:12px}
+  .op-competitor-source {grid-template-columns:24px minmax(0,1fr);gap:6px 8px}
+  .op-competitor-source > span:last-child {grid-column:2;width:fit-content;max-width:100%}
+}
+@media (max-width:380px) {
+  .op-dai-competition-tab .op-dai-brief-section-sources > p {grid-template-columns:minmax(0,1fr);gap:12px}
+  .op-dai-brief-section-sources > p > span {display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:10px;padding:0;border:0;overflow-wrap:normal}
+  .op-dai-brief-section-sources > p b {margin:0}
+}
+@media (prefers-reduced-motion:reduce) {
+  .op-dai-competition-tab *, .op-dai-competition-tab *::before,.op-dai-competition-tab *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

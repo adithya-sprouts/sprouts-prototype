@@ -1,0 +1,48 @@
+/* Reuse the final Oct 7 Agents .ag-colored-glyph treatment for drawer identities. */
+html body :is(.pai-drawer-head>.pai-social-icon,.pai-whats-record-icon){
+ --drawer-glyph:var(--ctx-blue);width:36px;height:36px;flex:none;display:grid;place-items:center;
+ border-radius:11px!important;background:color-mix(in srgb,var(--drawer-glyph) 21%,var(--surface))!important;
+ color:color-mix(in srgb,var(--drawer-glyph) 88%,var(--ink))!important;
+ border:1px solid color-mix(in srgb,var(--drawer-glyph) 24%,var(--border))!important;
+ box-shadow:inset 0 1px 0 var(--surface),0 2px 3px color-mix(in srgb,var(--drawer-glyph) 8%,transparent)!important;
+}
+html body .pai-drawer-head>[data-drawer-icon=users],html body .pai-drawer-head>[data-drawer-icon=user]{--drawer-glyph:var(--ctx-violet)}
+html body .pai-drawer-head>[data-drawer-icon=clock],html body .pai-drawer-head>[data-drawer-icon=cal]{--drawer-glyph:var(--ctx-amber)}
+html body .pai-drawer-head>[data-drawer-icon=building],html body .pai-drawer-head>[data-drawer-icon=link]{--drawer-glyph:var(--ctx-cyan)}
+html body :is(.pai-drawer-head>.pai-social-icon,.pai-whats-record-icon)>.ic{width:20px!important;height:20px!important;stroke-width:2!important;color:inherit!important}
+html body .pai-drawer .pai-drawer-head h2,html body .pai-company-record-drawer .pai-whats-record-head h2{font-family:inherit!important;font-size:18px!important;line-height:26px!important;font-weight:700!important;letter-spacing:0!important;margin:0!important}
+html body .pai-drawer .pai-drawer-kicker{display:block;font-family:inherit;font-size:10.75px!important;line-height:16px!important;font-weight:800!important;letter-spacing:.025em!important;text-transform:uppercase;color:var(--text3)!important;margin-bottom:4px}
+html body .pai-drawer .pai-drawer-head p{font-family:inherit!important;font-size:12px!important;line-height:18px!important;font-weight:500!important;letter-spacing:0!important;color:var(--text2)!important;margin-top:4px!important}
+[data-theme=dark] body :is(.pai-drawer-head>.pai-social-icon,.pai-whats-record-icon){color:color-mix(in srgb,var(--drawer-glyph) 52%,var(--ink))!important;border-color:color-mix(in srgb,var(--drawer-glyph) 35%,var(--border-strong))!important}
+
+/* What's new record sheets share Global Search's contact-drawer hierarchy.
+   Own the whole anatomy here: brief variants must not redefine type or spacing.
+   Company record sheets have their own contract and remain unchanged. */
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer){font-family:"Manrope",ui-sans-serif,system-ui,sans-serif;font-size:13px;line-height:20px;font-weight:500}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-head{display:grid;gap:16px;padding:24px;background:var(--surface);border-bottom:1px solid var(--border)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-top{display:grid;grid-template-columns:36px minmax(0,1fr) 32px;align-items:center;gap:12px}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-top-copy{min-width:0;display:grid;gap:2px}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-top-copy strong{font-size:14px;line-height:20px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-top-copy small{font-size:12px;line-height:18px;font-weight:500;color:var(--text2)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-head h2{margin:0;font:600 20px/28px "Manrope",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere;color:var(--ink)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-meta{margin:0;flex-wrap:wrap;font-size:12px;line-height:18px;font-weight:500;color:var(--text2)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-body{padding:24px;font-size:13px;line-height:20px;font-weight:500}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-label{font-size:14px;line-height:20px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) :is(.pai-whats-record-lead,.pai-whats-record-implication,.pai-whats-record-source)>p{margin:8px 0 0;font-size:13px;line-height:20px;font-weight:500;color:var(--text2)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-facts{margin:24px 0 0;padding:0;gap:0;background:var(--softer);border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-facts>div{min-width:0;padding:12px 16px}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-facts dt{margin:0 0 4px;font-size:12px;line-height:16px;font-weight:500;color:var(--text2)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-facts dd{margin:0;font-size:13px;line-height:20px;font-weight:600;overflow-wrap:anywhere;color:var(--ink)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-implication{padding:16px;background:var(--softer);border:1px solid var(--border)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .sd-prep-steps{margin:12px 0 0;gap:12px}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .sd-prep-steps p{font-size:13px;line-height:20px;font-weight:500;color:var(--text2)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .sd-talk-track blockquote{font-size:13px;line-height:20px;font-weight:500;margin:12px 0;padding:12px 16px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--softer)}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .sd-talk-track>p{font-size:12px;line-height:18px;font-weight:500}
+#overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-foot{padding:16px 24px;justify-content:flex-end;gap:8px}
+@media(max-width:520px){
+ #overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) :is(.pai-whats-record-head,.pai-whats-record-body){padding:20px}
+ #overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-facts{grid-template-columns:minmax(0,1fr)}
+ #overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-facts>div:nth-child(even){border-left:0}
+ #overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-facts>div+div{border-top:1px solid var(--border)}
+ #overlays .pai-whats-record-drawer:not(.pai-company-record-drawer) .pai-whats-record-foot{padding:16px 20px}
+}

@@ -1,0 +1,29 @@
+{
+  "description": "Exact approved visual source reused by the provider-driven host adapter. No demo executor is imported.",
+  "files": [
+    {
+      "source": "savant-panel/savant-takeover.js",
+      "sha256": "20c6284fad2f3411efd165e25840b6e84e09f17049faf9fabb34cd7abd4c8bb5"
+    },
+    {
+      "source": "savant-panel/savant-takeover.css",
+      "sha256": "0fd806f52b54fb6c32e631a877d912cad48214d4acc7fbd88af26f95293e90c0"
+    },
+    {
+      "source": "savant-workspace-takeover.css",
+      "sha256": "c33287880988ffdfbfb5f8f3d12fe70259eb0dbef929fb5b31e5617def866547"
+    },
+    {
+      "source": "savant-panel/assets/voice-membrane/savant-membrane.js",
+      "sha256": "fe496f861c7f1a6978f206af04a9f7b0287e01d18e581a9fb662cd47c45500c4"
+    }
+  ],
+  "runtimeDependencies": [
+    "savant-takeover.css",
+    "assets/voice-membrane/savant-membrane.css",
+    "assets/voice-membrane/ (whole directory)",
+    "assets/savant-orb-paused.png",
+    "component-library/developer/live/computer-use-markup.js",
+    "component-library/developer/live/computer-use-native.css"
+  ]
+}

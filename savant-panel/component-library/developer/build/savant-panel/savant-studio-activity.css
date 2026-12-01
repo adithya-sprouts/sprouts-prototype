@@ -1,0 +1,158 @@
+/* Activity is an inline trace, not a nested card. */
+.studio-working.studio-activity-work{display:block;min-width:0;min-height:28px;color:var(--text2);font:600 12px/18px var(--font)}
+.studio-activity-main{display:flex;align-items:center;gap:7px;min-height:28px;min-width:0}
+.studio-activity-label{flex:1;min-width:0;color:var(--text2);overflow-wrap:anywhere;font:600 12px/18px var(--font)}
+.studio-activity-phase-text,.studio-activity-step-copy{display:inline-block;max-width:100%}
+.studio-activity-work.is-active .studio-activity-phase-text,.studio-activity-work.is-active [data-step-state=active] .studio-activity-step-copy{background:linear-gradient(100deg,var(--text2) 0%,var(--text2) 34%,var(--accent) 49%,var(--text2) 64%,var(--text2) 100%);background-size:200% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:studio-activity-shimmer 2s linear infinite}
+.studio-activity-toggle{display:grid;place-items:center;width:24px;height:24px;flex:none;padding:0;border:0;border-radius:6px;background:transparent;color:var(--text3);cursor:pointer}
+.studio-activity-toggle svg{width:14px;height:14px;stroke-width:1.7;transition:transform 160ms ease}
+.studio-activity-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.studio-activity-toggle:hover{background:var(--soft);color:var(--text2)}
+.studio-activity-toggle:focus-visible,.studio-activity-source:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.studio-activity-main .studio-stop{width:26px;height:26px;margin-left:0;border-color:var(--border);background:var(--surface);flex:none}
+.studio-activity-source-stack{display:flex;align-items:center;flex:none;padding-right:2px}
+.studio-activity-source-mark{position:relative;display:grid;place-items:center;flex:none;width:18px;height:18px;border:1px solid var(--border);border-radius:5px;background:var(--surface);color:var(--ink);overflow:hidden}
+.studio-activity-work.is-active .studio-activity-source-mark::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#7aaaff4d 49%,transparent 68%);background-size:220% 100%;animation:studio-activity-shimmer 2s linear infinite}
+.studio-activity-source-mark img{display:block;width:12px;height:12px;object-fit:contain}
+.studio-activity-source-mark>span{font:600 10px/14px var(--font)}
+.studio-activity-source-mark.is-stacked{width:19px;height:19px;box-shadow:0 0 0 1px var(--surface)}
+.studio-activity-source-mark.is-stacked+.studio-activity-source-mark.is-stacked{margin-left:-4px}
+.studio-activity-detail{padding:8px 0 2px 2px}
+.studio-activity-detail[hidden]{display:none}
+.studio-activity-steps{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;list-style:none}
+.studio-activity-steps li{display:flex;align-items:flex-start;gap:7px;min-height:18px;margin:0;padding:0;color:var(--text3);font:600 11px/18px var(--font)}
+.studio-activity-steps li[data-step-state=complete]{color:var(--text2)}
+.studio-activity-steps li[data-step-state=active]{color:var(--accent-ink)}
+.studio-activity-step-mark{display:grid;place-items:center;width:14px;height:18px;flex:none}
+.studio-activity-step-mark svg{width:12px;height:12px;stroke-width:1.7}
+.studio-activity-step-mark i{display:block;width:4px;height:4px;border-radius:50%;background:var(--border-strong)}
+.studio-activity-steps li[data-step-state=active] .studio-activity-step-mark i{background:var(--accent)}
+.studio-activity-work.is-active [data-step-state=active] .studio-activity-step-mark i{animation:studio-active-step 1.8s ease-in-out infinite}
+.studio-activity-sources{margin:12px 0 0 21px}
+.studio-activity-source-label{display:block;margin-bottom:5px;color:var(--text3);font:600 10px/16px var(--font)}
+.studio-activity-sources>div{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.studio-activity-source{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:2px 6px 2px 3px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text2);font:600 10px/16px var(--font);text-decoration:none}
+.studio-activity-source .studio-activity-source-mark{width:16px;height:16px;border:0;border-radius:3px}
+.studio-activity-source .studio-activity-source-mark img{width:12px;height:12px}
+a.studio-activity-source:hover{background:var(--soft);color:var(--ink);border-color:var(--border-strong)}
+.studio-activity-work.is-page-hidden .studio-activity-phase-text,.studio-activity-work.is-page-hidden .studio-activity-step-copy,.studio-activity-work.is-page-hidden .studio-activity-step-mark i,.studio-activity-work.is-page-hidden .studio-activity-source-mark::after{animation-play-state:paused!important}
+.topbar-conversation:has(.studio-message-streaming,.studio-message-settling){overflow-anchor:none;scroll-behavior:auto}
+.studio-stream-paragraph{overflow-anchor:none;overflow-wrap:anywhere}
+.studio-stream-word{display:inline-block;max-inline-size:100%;overflow-wrap:anywhere;vertical-align:baseline}
+.studio-stream-word.is-revealing,.studio-stream-fragment.is-revealing{background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* No letter movement, caret, blur or continuing shimmer on completed words. */
+.studio-message-settling{box-sizing:border-box;overflow:hidden;overflow-anchor:none;will-change:height}
+.studio-response-entering{opacity:var(--studio-reveal-opacity,0)!important;transform:translateY(var(--studio-reveal-y,0px));filter:blur(var(--studio-reveal-blur,0px))}
+.studio-response-entering[inert]{pointer-events:none}
+.studio-widget-part-entering{opacity:var(--studio-part-opacity,0);transform:translateY(var(--studio-part-y,0px));filter:blur(var(--studio-part-blur,0px))}
+.studio-message-settling>.panel-reply-action{visibility:hidden}
+.studio-completed-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.studio-completed-activity{margin:0 0 6px;font:600 11px/18px var(--font);color:var(--text2)}
+.studio-completed-toggle{display:inline-flex;align-items:center;gap:5px;min-height:22px;padding:1px 3px 1px 0;border:0;border-radius:4px;background:transparent;color:var(--text2);font:600 10px/16px var(--font);cursor:pointer}
+.studio-completed-toggle:hover{color:var(--ink)}
+.studio-completed-toggle>svg{width:12px;height:12px;stroke-width:1.7;transition:transform 160ms ease}
+.studio-completed-toggle[aria-expanded=true]>svg{transform:rotate(180deg)}
+.studio-completed-sources{display:inline-flex;align-items:center;margin-right:1px;opacity:.7}
+.studio-completed-sources .studio-activity-source-mark{width:16px;height:16px;border-radius:4px}
+.studio-completed-sources .studio-activity-source-mark img{width:10px;height:10px}
+.studio-completed-sources .studio-activity-source-mark>span{font-size:9px;line-height:12px}
+.studio-completed-activity>.studio-activity-detail{padding-top:5px;padding-bottom:7px}
+.studio-message-streaming>.panel-reply-action,.studio-message-streaming>[data-studio-widget]{display:none}
+.studio-activity-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@keyframes studio-activity-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes studio-active-step{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* Completed work keeps its existing compact disclosure. */
+#topbar-component .studio-completed-toggle{font:600 13px/20px var(--font);gap:5px;padding:0;min-height:24px}
+.studio-reasoning-done{color:var(--ink)}.studio-reasoning-done>span{color:var(--text2)}
+.studio-completed-activity>.studio-activity-detail{box-sizing:border-box}
+
+/* Thinking grows into a stable history of real task phases. */
+#topbar-component .studio-activity-task-mark{display:grid;place-items:center;flex:none;width:20px;height:20px;color:var(--sv-secondary,var(--text2))}
+#topbar-component .studio-activity-rail-work .studio-activity-main{height:28px;min-height:28px;gap:7px;flex-wrap:nowrap}
+#topbar-component .studio-activity-label{flex:0 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 13px/20px var(--font)}
+#topbar-component .studio-activity-phase-text{display:inline;max-width:none}
+#topbar-component .studio-activity-rail-work .studio-activity-main .studio-activity-phase-text,
+#topbar-component .studio-activity-work.is-active .studio-activity-step-copy{
+  color:var(--sv-secondary,var(--text2));background:none;background-image:none;background-clip:border-box;-webkit-background-clip:border-box;-webkit-text-fill-color:currentColor;animation:none;
+}
+#topbar-component .studio-activity-rail-work .studio-activity-toggle{opacity:1;color:var(--sv-muted,var(--text3))}
+#topbar-component .studio-activity-rail-work .studio-activity-toggle:hover{color:var(--sv-ink,var(--ink))}
+#topbar-component .studio-activity-steps>li[hidden]{display:none}
+#topbar-component .studio-activity-detail{padding-left:0}
+#topbar-component .studio-activity-steps{gap:8px}
+#topbar-component .studio-activity-steps>li{
+  position:relative;display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:8px;
+  min-height:20px;padding:0;margin:0;color:var(--sv-secondary,var(--text2));font:600 12px/20px var(--sv-font,var(--font));
+}
+#topbar-component .studio-activity-steps>li::before{
+  content:'';position:absolute;left:9.5px;top:19px;bottom:-7px;width:1px;background:var(--sv-border,var(--border));pointer-events:none;
+}
+#topbar-component .studio-activity-steps>li:last-child::before,
+#topbar-component .studio-activity-live-steps>li.is-last-visible::before{display:none}
+#topbar-component .studio-activity-step-mark{display:grid;place-items:center;width:20px;height:20px;color:var(--sv-secondary,var(--text2))}
+#topbar-component .studio-activity-step-mark svg{width:14px;height:14px;stroke-width:1.75}
+#topbar-component .studio-activity-step-mark .studio-activity-active-arc{
+  display:block;box-sizing:border-box;width:14px;height:14px;background:none;border:1.5px solid var(--sv-accent-line,var(--border));border-top-color:var(--sv-accent,var(--accent));border-right-color:var(--sv-accent,var(--accent));border-radius:50%;
+}
+#topbar-component .studio-activity-work.is-active:not(.is-settling) .studio-activity-active-arc{animation:studio-activity-rail-turn 1s linear infinite}
+#topbar-component .studio-activity-step-mark .studio-activity-next-dot{width:4px;height:4px;background:var(--sv-border-strong,var(--border-strong));border-radius:50%;animation:none}
+#topbar-component .studio-activity-step-content{display:block;min-width:0}
+#topbar-component .studio-activity-step-copy{display:block;color:var(--sv-secondary,var(--text2));font:600 12px/20px var(--sv-font,var(--font));overflow-wrap:anywhere}
+#topbar-component .studio-activity-steps>[data-step-state=active] .studio-activity-step-copy{color:var(--sv-ink,var(--ink));font-weight:600}
+#topbar-component .studio-activity-steps>[data-step-state=upcoming] .studio-activity-step-copy{color:var(--sv-muted,var(--text3))}
+#topbar-component .studio-activity-step-detail{display:block;margin-top:2px;color:var(--sv-secondary,var(--text2));font:600 11px/16px var(--sv-font,var(--font));overflow-wrap:anywhere}
+#topbar-component .studio-activity-sources{margin:8px 0 0 28px}
+/* Completed source groups share the Worked-for receipt's left alignment. */
+#topbar-component .studio-completed-activity .studio-activity-sources{margin-left:0}
+#topbar-component .studio-activity-work.is-page-hidden .studio-activity-active-arc{animation-play-state:paused}
+@keyframes studio-activity-rail-turn{to{transform:rotate(360deg)}}
+
+/* The step rail reveals gently; source marks live inside each sentence. */
+#topbar-component .studio-activity-task-mark[hidden],
+#topbar-component .studio-activity-live-steps[hidden]{display:none}
+#topbar-component .studio-activity-task-mark svg{width:14px;height:14px;stroke-width:1.8}
+#topbar-component .studio-activity-header-loader{
+  display:grid;grid-template-columns:repeat(2,5px);gap:2px;width:12px;height:12px;box-sizing:border-box;border:0;border-radius:0;transform:rotate(-8deg);
+}
+#topbar-component .studio-activity-header-loader>b{display:block;width:5px;height:5px;border-radius:1.5px;background:var(--sv-secondary,var(--text2));opacity:.65;}
+#topbar-component .studio-activity-work.is-active:not(.is-settling) .studio-activity-header-loader>b{animation:studio-thinking-tiles 800ms cubic-bezier(.4,0,.2,1) infinite;}
+#topbar-component .studio-activity-header-loader>b:nth-child(2){animation-delay:-600ms!important}
+#topbar-component .studio-activity-header-loader>b:nth-child(3){animation-delay:-200ms!important}
+#topbar-component .studio-activity-header-loader>b:nth-child(4){animation-delay:-400ms!important}
+@keyframes studio-thinking-tiles{0%,100%{transform:scale(.72);opacity:.4}40%{transform:scale(1.08);opacity:1}65%{transform:scale(1);opacity:.85}}
+#topbar-component .studio-reasoning-body{height:0;overflow:hidden;opacity:1;transition:height 300ms cubic-bezier(.16,1,.3,1),opacity 240ms ease;overflow-anchor:none}
+#topbar-component .studio-activity-live-steps{padding:8px 0 4px}
+#topbar-component .studio-activity-live-steps>li:not([hidden]){animation:studio-activity-step-enter 280ms cubic-bezier(.16,1,.3,1) both}
+#topbar-component .studio-activity-work.is-folding .studio-reasoning-body{opacity:0}
+#topbar-component .studio-activity-step-copy .studio-activity-source-mark{
+  display:inline-grid;width:18px;height:18px;box-sizing:border-box;border:0;border-radius:5px;margin-inline:2px;vertical-align:-4px;
+  background:var(--sv-accent-soft,var(--accent-soft));color:var(--sv-accent,var(--accent));-webkit-text-fill-color:currentColor;
+}
+#topbar-component .studio-activity-step-copy .studio-activity-source-mark :is(svg,img){width:12px;height:12px;object-fit:contain;stroke-width:1.8}
+#topbar-component .studio-activity-step-copy .studio-activity-source-mark::after{content:none;animation:none}
+#topbar-component .studio-step-source-group{display:inline-flex;align-items:center;gap:1px;vertical-align:-4px}
+#topbar-component .studio-step-source-group .studio-activity-source-mark{vertical-align:initial;margin-inline:1px}
+/* Brand logos share a white tile in live steps and completed source lists. */
+#topbar-component .studio-activity-source-mark:not(.is-company):not(.is-contact){background:#fff;color:#353b47}
+#topbar-component .studio-activity-source-mark:not(.is-company):not(.is-contact)::after{content:none;animation:none}
+#topbar-component .studio-step-text{color:inherit;-webkit-text-fill-color:currentColor}
+#topbar-component .studio-activity-work.is-active:not(.is-settling) .studio-activity-steps>[data-step-state=active] .studio-step-text{
+  background:linear-gradient(100deg,var(--sv-secondary,var(--text2)) 0%,var(--sv-secondary,var(--text2)) 34%,var(--sv-accent,var(--accent)) 49%,var(--sv-secondary,var(--text2)) 64%,var(--sv-secondary,var(--text2)) 100%);
+  background-size:220% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:studio-activity-shimmer 2.4s ease-in-out infinite;
+}
+#topbar-component .studio-activity-work.is-settling .studio-activity-toggle{display:none}
+#topbar-component .studio-activity-work.is-page-hidden .studio-activity-header-loader,
+#topbar-component .studio-activity-work.is-page-hidden .studio-activity-header-loader>b,
+#topbar-component .studio-activity-work.is-page-hidden .studio-step-text,
+#topbar-component .studio-activity-work.is-page-hidden .studio-activity-live-steps>li{animation-play-state:paused!important}
+@keyframes studio-activity-step-enter{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  #topbar-component .studio-activity-header-loader,
+  #topbar-component .studio-activity-header-loader>b,
+  #topbar-component .studio-activity-active-arc,
+  #topbar-component .studio-activity-live-steps>li{animation:none!important}
+  #topbar-component .studio-activity-work .studio-step-text{animation:none!important;background:none!important;-webkit-text-fill-color:currentColor}
+  #topbar-component .studio-reasoning-body{transition:none}
+}

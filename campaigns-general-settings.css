@@ -1,0 +1,300 @@
+/* Shared settings rail, Channels table, and Global Search bulk bar. */
+#campaigns .cp-main:has(>.cp-general-settings)>:is(.cp-home-intro,.cp-general-settings){
+  width:100%;max-width:1256px;margin-inline:auto;
+}
+#campaigns .cp-settings-workspace.cp-settings-shell {
+  --st-line:var(--border);
+  --st-copy:var(--text2);
+  --st-faint:var(--text3);
+  --st-surface:var(--surface);
+  --st-soft:var(--softer);
+  grid-template-columns:238px minmax(0,1fr);
+  gap:12px;
+  padding:0;
+}
+#campaigns .cp-campaign-settings {max-width:1256px}
+#campaigns .cp-settings-shell .st-sidebar {align-self:start;position:sticky;top:0;padding:12px}
+#campaigns .cp-settings-shell .st-sidebar button:focus-visible {outline:none;background:var(--accent-soft)}
+#campaigns .cp-settings-shell .st-sidebar button:focus-visible b {text-decoration:underline;text-underline-offset:3px}
+#campaigns .cp-settings-shell .cp-settings-panels {min-width:0;min-height:0;padding:16px;overflow:visible}
+#campaigns .cp-settings-shell .st-nav-icon > .ic {display:block;flex:none}
+#campaigns .cp-campaign-settings .st-sidebar [data-value=senders] .st-nav-icon {--st-icon-bg:var(--st-icon-orange-bg);--st-icon-ink:var(--st-icon-orange-ink)}
+#campaigns .cp-campaign-settings .st-sidebar [data-value=delivery] .st-nav-icon {--st-icon-bg:var(--st-icon-amber-bg);--st-icon-ink:var(--st-icon-amber-ink)}
+#campaigns .cp-campaign-settings .st-sidebar [data-value=advanced] .st-nav-icon {--st-icon-bg:var(--st-icon-green-bg);--st-icon-ink:var(--st-icon-green-ink)}
+#campaigns .cp-campaign-settings .st-sidebar [data-value=voice] .st-nav-icon {--st-icon-bg:var(--st-icon-purple-bg);--st-icon-ink:var(--st-icon-purple-ink)}
+#campaigns .cp-settings-shell :is(.cp-setting-panel-head,.cp-account-head) h2 {
+  margin:0 0 3px;
+  font-size:18px;
+  line-height:26px;
+  font-weight:800;
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+}
+#campaigns .cp-settings-shell .cp-setting-panel-head {align-items:center;flex-wrap:wrap}
+#campaigns .cp-settings-shell .cp-setting-panel-head .cp-actions {flex-wrap:wrap}
+#campaigns .cp-settings-shell .cp-setting-panel-head .cp-settings-lock {margin:0 0 0 auto}
+#campaigns .cp-settings-shell .cp-account-group .st-group-title h3 {
+  margin:0;
+  color:var(--ink);
+  font:700 12.75px/18px Manrope,ui-sans-serif,system-ui,sans-serif;
+}
+#campaigns .cp-settings-shell .cp-account-group .st-group-title p {color:var(--text2)}
+#campaigns .cp-settings-shell .cp-account-group .st-group-title > .cp-channel-icon {
+  width:32px;
+  height:32px;
+  flex:none;
+  border-radius:9px;
+}
+#campaigns .cp-settings-shell .cp-account-group .st-setting-row {padding-block:9px}
+#campaigns .cp-settings-shell .cp-setting-row-label {min-width:0;overflow-wrap:anywhere}
+#campaigns .cp-settings-shell :is(.cp-setting-select,.cp-setting-row-control) {flex:0 1 235px}
+#campaigns .cp-settings-shell .cp-setting-row-control:has(textarea) {flex-basis:350px}
+#campaigns .cp-settings-shell :is(.cp-setting-select,.cp-setting-row-control) .cp-field {
+  gap:0;
+  font-size:0;
+  line-height:0;
+}
+#campaigns .cp-settings-shell :is(.cp-setting-select,.cp-setting-row-control) .cp-select-trigger {font:600 12px/18px Manrope,ui-sans-serif,system-ui,sans-serif}
+#campaigns .cp-settings-shell .cp-setting-toggle-row {min-height:44px}
+#campaigns .cp-settings-shell .cp-setting-toggle-row .cp-check {
+  flex:1;
+  flex-direction:row-reverse;
+  justify-content:space-between;
+  font-weight:650;
+}
+#campaigns .cp-settings-shell .cp-settings-section-body {
+  border-top:1px solid var(--border);
+  display:grid;
+  gap:12px;
+  padding-block:12px;
+}
+#campaigns .cp-settings-shell :is(.cp-setting-panel-head,.cp-account-head,.cp-setting-select,.cp-setting-row-control,.cp-account-footer) :focus-visible {
+  outline:none;
+  box-shadow:none;
+}
+#campaigns .cp-settings-shell :is(.cp-setting-select,.cp-setting-row-control) .cp-input:focus-visible {
+  border-color:var(--accent);
+}
+#campaigns .cp-settings-shell :is(.cp-setting-select,.cp-setting-row-control,.cp-account-footer,.cp-account-head) button:focus-visible {
+  border-color:var(--border-strong);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+#campaigns .cp-settings-shell .cp-account-head-actions > span {display:inline-flex;align-items:center}
+#campaigns .cp-settings-shell .cp-account-identity strong {overflow-wrap:anywhere}
+#campaigns .cp-general-settings .cp-channel-table .grid{min-width:688px}
+#campaigns .cp-general-settings .cp-channel-table .grid :is(td,th){white-space:nowrap}
+#campaigns .cp-general-settings .cp-channel-table .grid td:first-child,
+#campaigns .cp-general-settings .cp-channel-table .grid td:nth-child(2){white-space:normal}
+#campaigns .cp-general-settings .cp-channel-table .grid th[scope=col]{font-variant-numeric:tabular-nums}
+#campaigns .cp-general-settings .cp-channel-table .grid .cp-account-select-cell{width:1%;min-width:38px;padding-inline:12px 4px}
+#campaigns .cp-general-settings .cp-channel-table .grid td .cp-account-select{margin:0;gap:0}
+#campaigns .cp-general-settings .cp-channel-table .grid tr[data-selected] td{background:var(--accent-soft)}
+#campaigns .cp-general-settings .cp-account-identity {
+  display:inline-flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  border-radius:var(--r-ctl);
+  min-width:148px;
+  max-width:248px;
+}
+#campaigns .cp-general-settings .cp-account-identity>span:last-child{align-items:flex-start;text-align:start}
+#campaigns .cp-general-settings .cp-account-identity:is(:hover,:focus-visible) strong{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+#campaigns .cp-general-settings .cp-account-identity:focus-visible{outline:none;background:var(--accent-soft)}
+#campaigns .cp-general-settings .cp-account-identity .cp-sub{white-space:normal}
+#campaigns .cp-general-settings .cp-account-table-note{margin:0}
+#campaigns .cp-general-settings .cp-mailbox-toolbar .cp-select-trigger>span{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#campaigns .cp-general-settings .cp-status.needs-attention,
+#campaigns .cp-general-settings .cp-status.needs-connection{background:var(--warn-soft);color:var(--warn)}
+#campaigns:has(.cp-account-bulk){position:relative}
+#campaigns:has(.cp-account-bulk) .cp-mailbox-manager{padding-bottom:56px}
+#campaigns .cp-account-bulk {
+  max-width:calc(100% - 24px);
+  box-sizing:border-box;
+  z-index:5;
+}
+#campaigns .cp-account-detail {gap:0}
+#campaigns .cp-account-detail .cp-account-head {margin:0;display:flex;align-items:center;gap:10px}
+#campaigns .cp-account-detail .cp-account-heading-copy {min-width:0;flex:1}
+#campaigns .cp-account-detail .cp-account-head :is(.cp-channel-icon,.cp-seat-avatar) {flex:none}
+#campaigns .cp-account-detail .cp-account-head .cp-account-head-actions {display:flex;align-items:center;gap:10px}
+#campaigns .cp-account-detail-tabs {align-self:start;width:max-content;max-width:100%;overflow:auto;margin:12px 0 0}
+#campaigns .cp-account-detail-tabs button {white-space:nowrap}
+#campaigns .cp-account-signature {min-width:0;margin-top:12px}
+#campaigns .cp-settings-shell .cp-account-test :is(.cp-channel-icon,.btn) {flex:none}
+#campaigns .cp-settings-shell .cp-account-test .cp-channel-icon {width:30px;height:30px}
+#campaigns .cp-settings-shell .cp-account-test .cp-channel-icon .ic {width:15px;height:15px}
+#campaigns .cp-settings-shell .cp-account-test .btn {width:58px}
+#campaigns .cp-settings-shell .cp-account-test .btn[aria-disabled=true] {opacity:.45;cursor:default}
+#campaigns .cp-settings-shell .cp-account-test .btn:focus-visible {
+  outline:none;
+  box-shadow:none;
+  background:var(--soft);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+#campaigns .cp-settings-shell .cp-account-test .cp-account-check-status {display:block;line-height:16px;font-weight:600}
+#campaigns .cp-settings-shell .cp-account-test .cp-account-check-status[data-test-state=pass] {color:var(--pos)}
+#campaigns .cp-settings-shell .cp-account-test .cp-account-check-status[data-test-state=fail] {color:var(--neg)}
+#campaigns .cp-settings-shell .cp-account-test .cp-account-check-status[data-test-state=running] {color:var(--accent-ink)}
+#campaigns .cp-settings-shell .cp-account-switch:focus-visible {outline:0;box-shadow:none;filter:brightness(.9)}
+#campaigns .cp-settings-shell .cp-setting-row:has(.cp-account-switch:focus-visible) strong,
+#campaigns .cp-settings-shell .cp-account-head:has(.cp-account-switch:focus-visible) h2 {text-decoration:underline;text-underline-offset:3px}
+#campaigns .cp-settings-shell .cp-account-footer {
+  justify-content:flex-end;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+#campaigns .cp-settings-shell .cp-account-footer [data-cp=channel-mailbox-remove] {margin-inline-end:auto;color:var(--neg)}
+#campaigns .cp-settings-shell .cp-account-save-error:empty {display:none}
+#campaigns .cp-settings-shell .cp-account-save-error:not(:empty) {margin-top:12px}
+#campaigns .cp-settings-shell .cp-limit-input {
+  display:grid;
+  grid-template-columns:68px auto;
+  align-items:center;
+  gap:8px;
+  color:var(--text2);
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+}
+#campaigns .cp-settings-shell .cp-limit-input .cp-input {min-width:0;width:100%;text-align:start}
+#campaigns .cp-settings-shell .cp-limit-input .cp-input:focus-visible {outline:none;border-color:var(--accent)}
+#campaigns .cp-settings-shell .cp-account-campaign-link {
+  width:100%;
+  color:var(--ink);
+  text-align:start;
+  border-radius:0;
+}
+#campaigns .cp-settings-shell .cp-account-campaign-link:is(:hover,:focus-visible) {outline:0;background:var(--softer)}
+#campaigns .cp-settings-shell .cp-account-campaign-link:focus-visible strong {text-decoration:underline;text-underline-offset:3px}
+#campaigns .cp-settings-shell .cp-account-campaign-name {min-width:0;flex:1;display:grid;gap:2px;overflow-wrap:anywhere}
+#campaigns .cp-settings-shell .cp-account-campaign-name small,
+#campaigns .cp-settings-shell .cp-account-campaign-link > .ic {color:var(--text2)}
+#campaigns .cp-settings-shell .cp-account-campaign-link > .ic {flex:none}
+#campaigns .cp-settings-shell .cp-account-campaign-name small {font-size:11px;font-weight:600}
+#campaigns .cp-settings-shell .cp-linked-empty {
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  text-align:center;
+  padding:14px 10px 24px;
+  border-top:1px solid var(--border);
+}
+#campaigns .cp-settings-shell .cp-linked-empty img {display:block;object-fit:contain}
+#campaigns .cp-settings-shell .cp-linked-empty h4 {font-size:13px;font-weight:750;margin:0}
+#campaigns .cp-settings-shell .cp-linked-empty p {font-size:12px;color:var(--text2);margin:0}
+#campaigns .cp-dialog .cp-settings-modal-title {align-items:center}
+#campaigns .cp-dialog .cp-settings-modal-title > div {min-width:0}
+#campaigns .cp-dialog .cp-settings-modal-title p {margin:3px 0 0;color:var(--text2);font-size:12px;line-height:18px;font-weight:500}
+#campaigns .cp-dialog .cp-settings-modal-title h2 {font-weight:750}
+#campaigns .cp-dialog .cp-settings-modal-body {display:grid;gap:14px;min-width:0}
+#campaigns .cp-dialog .cp-settings-modal-body .cp-field {font-weight:650}
+#campaigns .cp-dialog .cp-settings-modal-body #cpChannelError:empty {display:none}
+#campaigns .cp-dialog .cp-settings-modal-body .cp-linkedin-setup-fields {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#campaigns .cp-dialog .cp-settings-modal-list {
+  min-width:0;
+  overflow:auto;
+  max-height:260px;
+  border:1px solid var(--border);
+  border-radius:var(--r-ctl);
+}
+#campaigns .cp-dialog .cp-mailbox-targets {border:0;padding:0;margin:0;min-width:0}
+#campaigns .cp-dialog .cp-mailbox-targets legend {padding:0;margin-bottom:7px;font-weight:700}
+#campaigns .cp-dialog :is(.cp-mailbox-target,.cp-settings-modal-row) {
+  min-height:46px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 11px;
+}
+#campaigns .cp-dialog :is(.cp-mailbox-target,.cp-settings-modal-row)+:is(.cp-mailbox-target,.cp-settings-modal-row) {border-top:1px solid var(--border)}
+#campaigns .cp-dialog :is(.cp-mailbox-target,.cp-settings-modal-row)>strong {min-width:0;flex:1;overflow-wrap:anywhere}
+#campaigns .cp-dialog .cp-mailbox-target {cursor:pointer}
+#campaigns .cp-dialog .cp-mailbox-target:hover {background:var(--softer)}
+#campaigns .cp-dialog .cp-mailbox-target:has(:checked) {background:var(--accent-soft)}
+#campaigns .cp-dialog .cp-mailbox-target:has(:focus-visible) {background:var(--accent-soft)}
+#campaigns .cp-dialog .cp-mailbox-target:has(:focus-visible) strong {text-decoration:underline;text-underline-offset:3px}
+#campaigns .cp-dialog .cp-mailbox-target input {accent-color:var(--accent);width:14px;height:14px;flex:none}
+#campaigns .cp-dialog .cp-settings-modal-row>div,#campaigns .cp-dialog .cp-settings-import-file>div {display:grid;gap:3px;flex:1;min-width:0;overflow-wrap:anywhere}
+#campaigns .cp-dialog :is(.cp-settings-modal-row,.cp-settings-import-file) small {color:var(--text2)}
+#campaigns .cp-dialog .cp-settings-modal-row .cp-status {flex:none}
+#campaigns .cp-dialog .cp-settings-modal-row .cp-status.needs-attention,
+#campaigns .cp-dialog .cp-settings-result-summary .needs-attention {color:var(--warn);background:var(--warn-soft)}
+#campaigns .cp-dialog .cp-settings-result-summary {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:10px 12px;
+  border-radius:var(--r-ctl);
+  background:var(--softer);
+}
+#campaigns .cp-dialog .cp-settings-import-file {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 11px;
+  border-radius:var(--r-ctl);
+  background:var(--softer);
+}
+#campaigns .cp-dialog .cp-settings-import-note {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#campaigns .cp-dialog .cp-settings-import-note .cp-sub {margin:0}
+#campaigns .cp-dialog .cp-account-upload {
+  box-sizing:border-box;
+  width:100%;
+  display:grid;
+  place-items:center;
+  gap:5px;
+  text-align:center;
+  min-height:124px;
+  padding:16px;
+  color:var(--ink);
+  border:1px dashed var(--border-strong);
+  border-radius:var(--r-card);
+  background:var(--softer);
+}
+#campaigns .cp-dialog .cp-account-upload p {margin:0;color:var(--text2);font-size:12px}
+#campaigns .cp-dialog .cp-account-upload .du-upload-mark {display:grid;place-items:center;width:32px;height:32px;border-radius:var(--r-ctl);color:var(--accent-ink);background:var(--accent-soft)}
+@container (max-width:700px) {
+  #campaigns .cp-settings-workspace.cp-settings-shell {grid-template-columns:minmax(0,1fr)}
+  #campaigns .cp-settings-shell .st-sidebar {position:static;padding:0 0 8px;margin:0}
+  #campaigns .cp-settings-shell .st-sidebar :is(nav,section) {display:block}
+  #campaigns .cp-settings-shell .st-sidebar section {display:flex;flex-wrap:wrap;gap:4px}
+  #app #campaigns .cp-settings-shell .st-sidebar nav button {width:auto!important;flex:0 1 auto;min-width:0;gap:5px;padding-inline:7px}
+  #campaigns .cp-settings-shell .st-sidebar nav button>.ic:last-child {display:none}
+}
+@container (max-width:435px) {
+  #campaigns .cp-settings-shell .cp-account-test .cp-account-check-status {min-height:32px}
+  #campaigns .cp-settings-shell .cp-settings-panels {padding:12px}
+  #campaigns .cp-settings-shell .cp-account-detail-tabs {width:max-content;max-width:100%}
+  #campaigns .cp-settings-shell .cp-account-detail-tabs button {min-width:0;padding-inline:8px;font-size:11px}
+  #campaigns .cp-settings-shell .cp-account-group {padding-inline:10px}
+  #campaigns .cp-settings-shell .cp-setting-row:has(.cp-setting-row-control,.cp-setting-select) {align-items:stretch;flex-direction:column;gap:6px}
+  #campaigns .cp-settings-shell :is(.cp-setting-select,.cp-setting-row-control) {flex:0 1 auto}
+  #campaigns .cp-settings-shell .cp-account-head {display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px 8px}
+  #campaigns .cp-settings-shell .cp-account-head .cp-account-head-actions {grid-column:3;justify-self:start;margin-left:0}
+  #campaigns .cp-settings-shell .cp-setting-panel-head .st-head-actions {margin-left:0}
+  #campaigns .cp-settings-shell .cp-account-campaign-link {gap:6px}
+  #campaigns .cp-settings-shell .cp-account-campaign-link .cp-status {max-width:88px;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:560px) {
+  #campaigns .cp-account-bulk{flex-wrap:wrap;justify-content:center}
+  #campaigns .cp-account-bulk .cnt{flex-basis:100%;text-align:center;margin:0}
+  #campaigns:has(.cp-account-bulk) .cp-mailbox-manager{padding-bottom:84px}
+  #campaigns .cp-dialog .cp-settings-modal-body .cp-linkedin-setup-fields {grid-template-columns:minmax(0,1fr)}
+}

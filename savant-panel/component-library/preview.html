@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Savant component preview</title></head><body><p>Loading the shared component runtime…</p><script>
+(async()=>{
+  try {
+    const response=await fetch('../savant-components.html',{cache:'no-store'});
+    if(!response.ok)throw Error('Component runtime is unavailable.');
+    let html=await response.text();
+    const base=new URL('../',location.href).href;
+    const reduced=new URLSearchParams(location.search).get('motion')==='reduce';
+    // This frame owns fixture storage. It cannot read or overwrite the application's sessions.
+    const isolated=`<base href="${base}"><script>(()=>{
+      const create=()=>{const data=new Map();return {getItem:key=>data.has(String(key))?data.get(String(key)):null,setItem:(key,value)=>data.set(String(key),String(value)),removeItem:key=>data.delete(String(key)),clear:()=>data.clear(),key:index=>[...data.keys()][index]||null,get length(){return data.size}}};
+      Object.defineProperty(window,'localStorage',{value:create()});Object.defineProperty(window,'sessionStorage',{value:create()});window.__SAVANT_LIBRARY__=true;
+      if(${reduced}){
+        const original=window.matchMedia.bind(window);
+        window.matchMedia=query=>{const native=original(query);if(!query.includes('prefers-reduced-motion'))return native;return {media:query,matches:!query.includes('no-preference'),onchange:null,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){},dispatchEvent(){return true}};};
+      }
+    })();<\/script>`;
+    // Local copies of the same Manrope font keep the handoff usable without a font CDN.
+    const fonts=`<style>${[500,600,700,800].map(weight=>`@font-face{font-family:Manrope;font-style:normal;font-weight:${weight};font-display:swap;src:url(component-library/foundations/fonts/Manrope-${weight}.ttf) format('truetype')}`).join('')}</style>`;
+    const motion=reduced?'<style>*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}</style>':'';
+    html=html.replace(/<link[^>]+(?:fonts\.googleapis\.com|fonts\.gstatic\.com)[^>]*>/g,'');
+    html=html.replace('<head>','<head>'+isolated).replace('</head>',fonts+motion+'</head>');
+    document.open();document.write(html);document.close();
+  } catch(error){document.body.textContent=error.message;}
+})();
+</script></body></html>

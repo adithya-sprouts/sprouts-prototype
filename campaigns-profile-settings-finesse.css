@@ -1,0 +1,410 @@
+/* Contact journey uses the Add to Segment dialog rhythm and the campaign's native dialog. */
+#campaigns .cp-contact-dialog{
+  width:min(480px,calc(100vw - 32px));
+  max-height:min(88dvh,calc(100dvh - 32px));
+  border-radius:16px;
+  overflow:hidden;
+}
+#campaigns .cp-contact-dialog .cp-dialog-inner{
+  max-height:min(calc(88dvh - 2px),calc(100dvh - 34px));
+}
+#campaigns .cp-contact-dialog .cp-dialog-head{
+  align-items:flex-start;
+  padding:16px 18px 0;
+  border-bottom:0;
+}
+#campaigns .cp-contact-dialog .cp-dialog-head h2{
+  margin:0;
+  font-size:15.5px;
+  line-height:22px;
+  font-weight:800;
+  letter-spacing:-.01em;
+  overflow-wrap:anywhere;
+}
+#campaigns .cp-contact-dialog .cp-dialog-body{padding:14px 18px}
+#campaigns .cp-contact-dialog .cp-dialog-foot{padding:12px 18px 16px}
+#campaigns .cp-profile-identity{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+}
+#campaigns .cp-profile-identity > :is(.ava,.cp-avatar){
+  width:36px;
+  height:36px;
+  flex:none;
+  border-radius:50%;
+}
+#campaigns .cp-profile-identity .ava img{width:100%;height:100%;object-fit:cover}
+#campaigns .cp-profile-identity-copy{min-width:0}
+#campaigns .cp-profile-identity-copy p{
+  margin:2px 0 0;
+  color:var(--text2);
+  font-size:12px;
+  line-height:17px;
+  overflow-wrap:anywhere;
+}
+#campaigns .cp-profile-contact{
+  display:grid;
+  margin:0 0 12px;
+  border:1px solid var(--hair);
+  border-radius:10px;
+}
+#campaigns .cp-profile-field{
+  display:grid;
+  grid-template-columns:113px minmax(0,1fr);
+  align-items:center;
+  gap:8px;
+  min-height:43px;
+  padding:6px 11px;
+}
+#campaigns .cp-profile-field + .cp-profile-field{border-top:1px solid var(--hair)}
+#campaigns .cp-profile-field dt{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--text2);
+  font-size:11px;
+  font-weight:650;
+}
+#campaigns .cp-profile-field dt > .ic{flex:none;width:14px;height:14px;color:var(--text3)}
+#campaigns .cp-profile-field dd{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:3px 6px;
+  min-width:0;
+  margin:0;
+  font-size:12px;
+  font-weight:600;
+}
+#campaigns .cp-profile-field dd .em-cell{min-width:0}
+#campaigns .cp-profile-field dd .em-mask{overflow-wrap:anywhere}
+#campaigns .cp-profile-field dd:has(.cp-field-copy){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  text-align:right;
+}
+#campaigns .cp-profile-field dd:has(.cp-field-copy) .em-cell{justify-content:flex-end}
+#campaigns .cp-profile-field dd .cp-field-copy{opacity:1}
+#campaigns .cp-profile-field dd:focus-visible{outline-offset:2px}
+#campaigns .cp-contact-journey{
+  border:1px solid var(--hair);
+  border-radius:10px;
+}
+#campaigns .cp-contact-journey > summary{
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr) auto 16px;
+  gap:9px;
+  align-items:center;
+  min-height:49px;
+  padding:8px 11px;
+  border-radius:9px;
+  list-style:none;
+  cursor:pointer;
+  transition:background-color 160ms cubic-bezier(.4,0,.2,1);
+}
+#campaigns .cp-contact-journey > summary::-webkit-details-marker{display:none}
+#campaigns .cp-contact-journey > summary:hover{background:var(--soft)}
+#campaigns .cp-contact-journey > summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#campaigns .cp-contact-journey > summary > .ic{color:var(--text2);justify-self:center}
+#campaigns .cp-contact-journey[open] > summary{border-radius:9px 9px 0 0}
+#campaigns .cp-journey-chevron{transition:transform 160ms cubic-bezier(.4,0,.2,1)}
+#campaigns .cp-contact-journey[open] .cp-journey-chevron{transform:rotate(180deg)}
+#campaigns .cp-journey-summary,#campaigns .cp-journey-step-copy{display:grid;min-width:0}
+#campaigns .cp-journey-summary strong,#campaigns .cp-journey-step-copy strong{
+  font-size:12px;
+  line-height:17px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+#campaigns .cp-journey-summary small,#campaigns .cp-journey-step-copy small{
+  color:var(--text2);
+  font-size:11px;
+  line-height:16px;
+  overflow-wrap:anywhere;
+}
+#campaigns .cp-journey-status{justify-self:end}
+#campaigns .cp-journey-body{padding:0 11px;border-top:1px solid var(--hair)}
+#campaigns .cp-journey-facts{margin:0;padding:5px 0}
+#campaigns .cp-journey-facts > div{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 12px;
+  padding:4px 0;
+  font-size:11px;
+}
+#campaigns .cp-journey-facts dt{flex:none;color:var(--text2)}
+#campaigns .cp-journey-facts dd{min-width:0;margin:0;text-align:right;font-weight:650;overflow-wrap:anywhere}
+#campaigns .cp-journey-steps{list-style:none;padding:0;margin:0}
+#campaigns .cp-journey-step{
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr) auto;
+  gap:8px;
+  align-items:center;
+  min-height:41px;
+  padding:5px 0;
+  border-top:1px solid var(--hair);
+}
+#campaigns .cp-journey-step-icon{
+  display:grid;
+  width:24px;
+  height:24px;
+  place-items:center;
+  border-radius:6px;
+  color:var(--accent-ink);
+  background:var(--accent-soft);
+}
+#campaigns .cp-journey-step-icon .ic{width:13px;height:13px}
+#campaigns .cp-journey-step[data-channel=LinkedIn] .cp-journey-step-icon{background:var(--ag-enrichment-bg,var(--accent-soft))}
+#campaigns .cp-journey-step[data-channel=Call] .cp-journey-step-icon{background:var(--pos-soft);color:var(--pos)}
+#campaigns .cp-journey-step-state{color:var(--text2);font-size:10px;font-weight:650;white-space:nowrap}
+#campaigns .cp-journey-activity{margin:0;padding:9px 0;border-top:1px solid var(--hair);font-size:11px;color:var(--text2)}
+@media(max-width:400px){
+  #campaigns .cp-profile-field{grid-template-columns:minmax(0,1fr);gap:0}
+  #campaigns .cp-profile-field dd{justify-content:flex-start;margin-left:22px;font-size:11px}
+  #campaigns .cp-profile-field dd:has(.cp-field-copy){text-align:left}
+  #campaigns .cp-profile-field dd:has(.cp-field-copy) .em-cell{justify-content:flex-start}
+  #campaigns .cp-contact-journey > summary{grid-template-columns:19px minmax(0,1fr) auto 14px;gap:5px}
+  #campaigns .cp-journey-status > .cp-status{white-space:normal;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  #campaigns .cp-contact-journey > summary,#campaigns .cp-journey-chevron{transition:none}
+}
+
+/* Campaign settings */
+#campaigns .cp-settings-workspace [data-settings-disclosure=voice] > summary{
+  transition:background 160ms cubic-bezier(.4,0,.2,1);
+}
+#campaigns .cp-settings-workspace [data-settings-disclosure=voice] > summary:hover{
+  background:var(--hover);
+}
+#campaigns .cp-settings-workspace [data-settings-disclosure=voice] > .cp-settings-disclosure-body{
+  padding:0;
+}
+#campaigns .cp-voice-settings{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+}
+#campaigns .cp-voice-row{
+  display:grid;
+  grid-template-columns:36px minmax(160px,260px) minmax(220px,520px);
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  padding:12px 16px;
+}
+#campaigns .cp-voice-row + .cp-voice-row{border-top:1px solid var(--border)}
+#campaigns .cp-signature-row{align-items:start}
+#campaigns .cp-voice-icon{
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border:1px solid var(--accent-line);
+  border-radius:9px;
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+}
+#campaigns .cp-voice-icon > .ic{width:16px;height:16px}
+#campaigns .cp-voice-copy{min-width:0}
+#campaigns .cp-voice-copy strong{
+  display:block;
+  font-size:12px;
+  line-height:18px;
+  font-weight:650;
+}
+#campaigns .cp-voice-copy p{
+  margin:2px 0 0;
+  font-size:10.5px;
+  line-height:16px;
+  font-weight:500;
+  color:var(--text2);
+}
+#campaigns .cp-voice-control{min-width:0}
+#campaigns .cp-settings-workspace .cp-voice-control > .cp-field,
+#campaigns .cp-settings-workspace .cp-signature-field{
+  display:block;
+  min-width:0;
+  font-size:0;
+  line-height:0;
+}
+#campaigns .cp-voice-control > .cp-field > :is(.cp-select-shell,.cp-input){width:100%}
+#campaigns .cp-voice-control .cp-select-trigger{min-height:34px;font-size:11px;font-weight:650}
+#campaigns .cp-settings-workspace .cp-signature-field textarea.cp-input{
+  width:100%;
+  min-height:64px;
+  max-height:160px;
+  resize:vertical;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:500;
+  line-height:18px;
+  box-sizing:border-box;
+}
+@container(max-width:700px){
+  #campaigns .cp-voice-row{grid-template-columns:36px minmax(0,1fr);gap:8px 12px}
+  #campaigns .cp-voice-control,#campaigns .cp-signature-field{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){
+  #campaigns .cp-settings-workspace [data-settings-disclosure=voice] > summary{
+    transition:none;
+  }
+}
+
+/* The mailbox route belongs with the sender explanation, not below the controls. */
+#campaigns .cp-senders-intro{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px 16px;
+  min-width:0;
+}
+#campaigns .cp-senders-intro > p{
+  flex:1;
+  min-width:0;
+}
+#campaigns .cp-senders-health-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex:none;
+  min-height:26px;
+  margin:-4px -6px;
+  padding:4px 6px;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:var(--accent-ink);
+  font:700 11px/16px var(--gs-font,Manrope,ui-sans-serif,system-ui,sans-serif);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background 160ms ease,color 160ms ease;
+}
+#campaigns .cp-senders-health-link:hover{background:var(--accent-soft)}
+#campaigns .cp-senders-health-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#campaigns .cp-senders-health-link .ic{width:13px;height:13px;flex:none}
+#campaigns .cp-senders-health-link .ic:last-child{width:11px;height:11px;transition:transform 160ms ease}
+#campaigns .cp-senders-health-link:hover .ic:last-child{transform:translateX(2px)}
+
+/* Compact account health preview. Icon wells use the same semantic tokens as channels. */
+#popRoot .pop:has(.cp-mailbox-pop){
+  width:min(340px,calc(100vw - 24px));
+  padding:0;
+  overflow:hidden;
+  border-radius:var(--r-card,11px);
+}
+#popRoot .cp-mailbox-pop{
+  color:var(--ink);
+  font:500 11px/16px var(--gs-font,Manrope,ui-sans-serif,system-ui,sans-serif);
+}
+#popRoot .cp-mailbox-pop-head{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:11px 12px 9px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+#popRoot .cp-mailbox-pop-symbol{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:28px;
+  height:28px;
+  flex:none;
+  border:1px solid var(--accent-line);
+  border-radius:8px;
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+}
+#popRoot .cp-mailbox-pop-symbol .ic{width:14px;height:14px}
+#popRoot .cp-mailbox-pop-head > div{display:flex;flex-direction:column;gap:1px;min-width:0}
+#popRoot .cp-mailbox-pop-head strong{font-size:12px;line-height:17px;font-weight:700}
+#popRoot .cp-mailbox-pop-head small{font-size:10px;line-height:14px;color:var(--text2);font-weight:500}
+#popRoot .cp-mailbox-pop-rows{max-height:min(310px,50vh);overflow-y:auto}
+#popRoot .cp-mailbox-pop-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-sizing:border-box;
+  min-height:45px;
+  padding:6px 12px;
+  border-bottom:1px solid var(--hair);
+}
+#popRoot .cp-mailbox-pop-row:last-child{border-bottom:0}
+#popRoot .cp-mailbox-pop-identity{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+#popRoot .cp-mailbox-pop-identity strong{
+  font-size:11px;
+  line-height:15px;
+  font-weight:700;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#popRoot .cp-mailbox-pop-identity small{font-size:10px;line-height:14px;font-weight:500;color:var(--text2)}
+#popRoot .cp-mailbox-pop-status{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  flex:none;
+  padding:3px 6px 3px 3px;
+  border-radius:7px;
+  font-size:10px;
+  line-height:14px;
+  font-weight:700;
+}
+#popRoot .cp-mailbox-pop-status .ic{
+  display:block;
+  width:15px;
+  height:15px;
+  padding:2px;
+  border-radius:5px;
+}
+#popRoot .cp-mailbox-pop-status[data-status=healthy]{color:var(--pos);background:var(--pos-soft)}
+#popRoot .cp-mailbox-pop-status[data-status=warming]{color:var(--warn);background:var(--warn-soft)}
+#popRoot .cp-mailbox-pop-status[data-status=paused]{color:var(--neg);background:var(--neg-soft)}
+#popRoot .cp-mailbox-pop-empty{margin:0;padding:16px 12px;color:var(--text2)}
+#popRoot .cp-mailbox-pop-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  width:100%;
+  min-height:36px;
+  padding:8px 12px;
+  border:0;
+  border-top:1px solid var(--border);
+  background:var(--surface);
+  color:var(--accent-ink);
+  font:700 11px/16px var(--gs-font,Manrope,ui-sans-serif,system-ui,sans-serif);
+  text-align:left;
+  cursor:pointer;
+  transition:background 160ms ease;
+}
+#popRoot .cp-mailbox-pop-footer:hover{background:var(--accent-soft)}
+#popRoot .cp-mailbox-pop-footer:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#popRoot .cp-mailbox-pop-footer .ic{width:13px;height:13px;flex:none}
+@media(max-width:700px){
+  #campaigns .cp-senders-intro{flex-wrap:wrap}
+  #campaigns .cp-senders-intro > p{flex-basis:100%}
+  #campaigns .cp-senders-health-link{margin:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #campaigns .cp-senders-health-link,
+  #campaigns .cp-senders-health-link .ic:last-child,
+  #popRoot .cp-mailbox-pop-footer{transition:none}
+}
+@container (max-width:700px){
+  #campaigns .cp-settings-workspace .cp-settings-section,
+  #campaigns .cp-settings-disclosure-body>.cp-settings-section{grid-template-columns:minmax(0,1fr);gap:12px}
+  #campaigns .cp-settings-workspace .cp-settings-heading{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+  #campaigns .cp-settings-workspace .cp-settings-fields,
+  #campaigns .cp-settings-workspace .cp-settings-checks{grid-template-columns:minmax(0,1fr)}
+  #campaigns .cp-senders-intro{flex-wrap:wrap}
+  #campaigns .cp-senders-intro>p{flex-basis:100%}
+  #campaigns .cp-senders-health-link{margin:0}
+}

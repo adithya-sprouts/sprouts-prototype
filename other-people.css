@@ -1,0 +1,54 @@
+.other-people-page { display:grid; gap:var(--sprout-space-16,16px); }
+.other-people-panel { overflow:hidden; }
+.other-people-panel .other-people-toolbar {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  flex-wrap:wrap; margin:0; padding:8px 16px; border-bottom:1px solid var(--hair);
+}
+.other-people-toolbar .pai-section-title { margin:0; }
+/* Empty art and recovery action sit directly on the owning surface. */
+.other-people-empty {
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  padding:8px 16px 12px; text-align:center;
+}
+.other-people-art { display:block; width:72px; height:54px; object-fit:contain; }
+.other-people-empty h3 { margin:0; font-size:var(--sprout-type-card-title-size,14px); font-weight:700; line-height:1.4; }
+.other-people-empty p { margin:2px 0 0; color:var(--text2); }
+.other-people-panel-empty .other-people-toolbar { padding:0 0 4px; border:0; background:transparent; }
+.pai-generic-page[data-company="Stripe"] .pai-body:has(.other-people-page) { padding-top:0!important; }
+.other-people-logo { display:inline-grid; place-items:center; flex:none; }
+.other-person-identity { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; }
+.other-people-browse { white-space:nowrap; }
+.other-person-row {
+  display:grid; grid-template-columns:32px minmax(0,1fr) auto; align-items:center;
+  gap:12px; padding:8px 16px; border-bottom:1px solid var(--hair);
+}
+.other-person-row:last-child { border-bottom:0; }
+.other-person-row .pai-avatar { width:32px; height:32px; border-radius:50%; object-fit:cover; }
+.other-person-row .pai-avatar[hidden] { display:none; }
+.other-person-initials { display:grid; place-items:center; background:var(--accent-soft); color:var(--accent-ink); }
+.other-person-row .pai-contact-copy { display:grid; gap:2px; min-width:0; overflow-wrap:anywhere; }
+.other-person-row .pai-contact-copy strong { color:var(--ink); }
+.other-person-row .pai-contact-title { margin:0; }
+.other-person-meta { display:flex; flex-wrap:wrap; gap:2px 12px; color:var(--text2); font-size:var(--sprout-type-body-compact-size,11px); }
+.other-person-meta span, .other-person-row .pai-badge { display:inline-flex; align-items:center; gap:4px; }
+.other-person-meta svg, .other-person-row .pai-badge svg { flex:none; }
+.other-person-row .btn { min-width:54px; }
+#overlays .other-people-drawer { width:min(640px,100vw); }
+.other-people-filters { display:flex; flex-wrap:wrap; gap:8px; }
+.other-people-filters .pai-control { display:inline-flex; align-items:center; gap:6px; }
+.other-people-filters [data-other-filter-count]:empty { display:none; }
+.other-people-filters .pai-control.on { border-color:var(--accent-line); color:var(--accent-ink); background:var(--accent-soft); }
+.other-people-summary { display:flex; align-items:center; justify-content:space-between; min-height:32px; color:var(--text3); padding:4px 0; }
+.other-people-summary [hidden] { display:none!important; }
+#overlays .other-people-drawer :is(.pai-drawer-head,.pai-drawer-body) { padding:16px 20px!important; }
+#overlays .other-people-drawer .pai-drawer-foot { padding:12px 20px!important; }
+.other-people-drawer .other-people-logo { margin-top:2px; }
+.other-people-menu .ph-options { max-height:min(230px,35dvh); }
+.other-people-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+:is(.other-people-panel,.other-people-drawer,.other-people-menu) button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media(max-width:520px) {
+  #overlays .other-people-drawer :is(.pai-drawer-head,.pai-drawer-body,.pai-drawer-foot) { padding:16px!important; }
+  .other-person-row { gap:8px; padding:8px 12px; }
+
+}
+.other-people-summary [data-other-count] { color:var(--text2); }

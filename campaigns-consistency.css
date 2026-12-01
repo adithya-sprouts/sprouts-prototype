@@ -1,0 +1,38 @@
+/* Campaign setup and document compositions. Existing Manrope/control tokens;
+   document geometry follows the Agents Text work surface. */
+#campaigns .cp-setup-progress{display:flex;align-items:center;gap:16px;padding:12px 18px;margin:14px 22px;border-radius:var(--r-card,12px);flex-wrap:wrap}
+#campaigns .cp-setup-summary{padding:0;gap:10px;flex:1 1 260px}
+#campaigns .cp-setup-summary strong{font-weight:600;font-size:13px}
+#campaigns .cp-setup-summary p{font-size:12px;margin:3px 0 0}
+#campaigns .cp-setup-symbol{width:30px;height:30px;flex-shrink:0}
+#campaigns .cp-setup-stages{padding:0;border:0;gap:6px;flex-wrap:wrap}
+#campaigns .cp-setup-stages button{font-weight:500!important;gap:7px;min-height:32px;padding:5px 8px}
+#campaigns .cp-stage-number{width:20px;height:20px}
+#campaigns .cp-document-workbench{display:flex;min-width:0}
+#campaigns .cp-document-workbench>.cp-step-library{display:flex}
+#campaigns .cp-document-studio{padding:0;display:flex;flex:1;min-width:0;flex-direction:column;overflow:hidden;background:var(--bg)}
+#campaigns .cp-document-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;border-bottom:1px solid var(--border);background:var(--surface);flex:none}
+#campaigns .cp-document-toolbar>span{display:flex;align-items:center;gap:10px;font-size:13px}
+#campaigns .cp-document-toolbar strong{font-weight:600}
+#campaigns .cp-document-scroll{overflow:auto;flex:1;min-height:0;padding:28px 32px 48px}
+#campaigns .cp-document-page{max-width:840px;min-height:560px;margin:0 auto;padding:40px 48px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card,12px);box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 3%,transparent)}
+#campaigns .cp-document-title{border-bottom:1px solid var(--border);padding-bottom:24px;margin-bottom:28px}
+#campaigns .cp-document-title .cp-eyebrow{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.06em}
+#campaigns .cp-document-title h2{font-size:26px;line-height:36px;font-weight:600;margin:10px 0 6px;letter-spacing:-.6px}
+#campaigns .cp-document-title p{font-size:13px;color:var(--text3);margin:0}
+#campaigns .cp-document-page h3,#campaigns .cp-document-field{font-size:14px;line-height:24px;font-weight:600}
+#campaigns .cp-document-page .cp-brief-preview{padding:0}
+#campaigns .cp-document-page .cp-brief-preview section{margin:0 0 28px}
+#campaigns .cp-document-page p,#campaigns .cp-document-page li{font-size:14px;line-height:26px}
+#campaigns .cp-document-page ol{padding-left:26px}
+#campaigns .cp-document-page li{padding-left:4px;margin:7px 0}
+#campaigns .cp-document-field{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+#campaigns .cp-document-field textarea{font-family:inherit;font-size:14px;line-height:26px;font-weight:400;resize:vertical;background:var(--surface);padding:12px 14px;min-height:100px}
+#campaigns .cp-document-field .cp-flow-text{min-height:240px}
+#campaigns .cp-document-hint{font-size:12px!important;line-height:20px!important}
+#campaigns .cp-document-rules{border-top:1px solid var(--border);padding-top:20px;margin-top:28px}
+#campaigns .cp-document-rules summary{cursor:pointer;font-weight:500;font-size:13px}
+#campaigns .cp-document-rules summary span{display:block;font-size:12px;color:var(--text3);font-weight:400;margin:6px 0 0 16px}
+#campaigns .cp-document-rules section{margin-top:24px}
+#campaigns .cp-document-footer{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;gap:16px;border-top:1px solid var(--border);background:var(--surface)}
+@container(max-width:760px){#campaigns .cp-document-scroll{padding:18px}#campaigns .cp-document-page{padding:28px 24px}#campaigns .cp-document-title h2{font-size:22px;line-height:30px}#campaigns .cp-document-toolbar{padding:12px 16px;flex-wrap:wrap}#campaigns .cp-setup-progress{margin:12px 16px}}

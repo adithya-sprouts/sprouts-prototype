@@ -1,0 +1,126 @@
+.savant-dock{
+  position:relative;
+  z-index:6;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  border-right:1px solid var(--color-border-subtle,var(--sh-border));
+  background:var(--color-surface,var(--sh-card));
+  color:var(--color-text-primary,var(--sh-fg));
+  transition:background-color .18s ease,border-color .18s ease;
+}
+.savant-dock--edge-center{justify-content:center}
+.savant-dock--edge-inset{padding-top:18px}
+.savant-dock__presence{
+  position:relative;
+  width:100%;
+  min-height:56px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  text-align:left;
+  cursor:pointer;
+}
+.savant-dock:not(.has-copy) .savant-dock__presence{justify-content:center}
+.savant-dock.has-copy .savant-dock__presence{padding:0 10px}
+.savant-dock__presence:hover{background:var(--color-interactive-hover,var(--sh-muted))}
+.savant-dock__presence:focus-visible,.savant-dock__action:focus-visible{outline:2px solid var(--color-focus-ring,var(--sh-primary));outline-offset:-3px}
+.savant-dock__orb{position:relative;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px}
+.savant-dock__copy{min-width:0;display:grid;gap:1px;animation:savant-dock-copy-in .18s ease-out both}
+.savant-dock__copy strong,.savant-dock__copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.savant-dock__copy strong{font-size:12.5px;line-height:17px;font-weight:600;letter-spacing:-.006em}
+.savant-dock__copy small{font-size:10.5px;line-height:14px;color:var(--color-text-tertiary,var(--sh-sub))}
+.savant-dock__identity{overflow:hidden;color:var(--color-text-primary,var(--sh-fg));font-size:12.5px;line-height:17px;font-weight:600;white-space:nowrap}
+.savant-dock__action{
+  min-height:32px;
+  margin:0 8px 8px;
+  padding:0 8px;
+  border:0;
+  border-radius:var(--radius-sm,6px);
+  background:var(--color-surface-sunken,var(--sh-muted));
+  color:var(--color-accent,var(--sh-primary));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font:inherit;
+  font-size:11.5px;
+  font-weight:600;
+  cursor:pointer;
+  animation:savant-dock-copy-in .18s .025s ease-out both;
+}
+.savant-dock__action:hover{background:var(--color-accent-soft,var(--sh-primary-soft))}
+.savant-dock__live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Top-docked experiment: the data workspace keeps its full width while the
+ * assistant presence remains anchored to the foreground panel's remembered
+ * top-left origin. The legacy edge dock remains available unchanged. */
+.savant-dock--top{
+  position:absolute;
+  top:8px;
+  left:8px;
+  z-index:24;
+  width:40px;
+  height:40px;
+  min-height:40px;
+  overflow:hidden;
+  flex-direction:row;
+  align-items:center;
+  border:1px solid var(--color-border-default,var(--sh-border));
+  border-radius:var(--radius-lg,10px);
+  background:var(--color-surface-overlay,var(--sh-card));
+  box-shadow:0 2px 7px rgba(15,23,42,.08),0 10px 26px rgba(15,23,42,.06);
+  transform-origin:left center;
+  transition:width var(--motion-normal,240ms) var(--ease-out,cubic-bezier(.16,1,.3,1)),background-color var(--motion-fast,160ms) var(--ease-standard,ease),border-color var(--motion-fast,160ms) var(--ease-standard,ease),box-shadow var(--motion-fast,160ms) var(--ease-standard,ease);
+}
+.savant-dock--top.savant-dock--mini-status:not(.has-copy){width:104px}
+.savant-dock--top.has-copy{width:min(292px,calc(100% - 16px))}
+.savant-dock--top .savant-dock__presence{width:auto;min-width:0;min-height:38px;flex:1;padding:0 5px;border-radius:inherit}
+.savant-dock--top:not(.has-copy) .savant-dock__presence{justify-content:center}
+.savant-dock--top.has-identity .savant-dock__presence{justify-content:flex-start;padding-right:10px}
+.savant-dock--top.has-copy .savant-dock__presence{padding:0 7px}
+.savant-dock--top .savant-dock__orb{flex-basis:28px;width:28px;height:28px}
+.savant-dock--top .savant-dock__copy{display:flex;align-items:center;gap:5px}
+.savant-dock--top .savant-dock__copy small{display:none}
+.savant-dock--top .savant-dock__action{height:28px;min-height:28px;margin:0 5px 0 0;padding:0 7px;border-radius:var(--radius-sm,6px);white-space:nowrap}
+.savant-dock--top.is-working:before{top:auto;right:auto;bottom:-1px;left:0;width:28%;height:2px;min-height:0;background:linear-gradient(90deg,transparent,#60d7ff 38%,var(--color-accent,var(--sh-primary)) 78%,transparent);animation:savant-dock-progress-top 2.4s linear infinite}
+:root[data-theme="dark"] .savant-dock--top{box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 3px 9px rgba(0,0,0,.36),0 14px 30px rgba(0,0,0,.2)}
+
+/* A restrained, one-shot acknowledgement rather than a persistent glow. */
+.savant-dock.is-attention .savant-dock__orb:after,.savant-dock.is-suggestion .savant-dock__orb:after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border:1px solid color-mix(in srgb,var(--color-accent,var(--sh-primary)) 62%,#63d8ff);
+  border-radius:999px;
+  opacity:0;
+  pointer-events:none;
+  animation:savant-dock-wake 1s cubic-bezier(.2,.72,.28,1) 1 both;
+}
+.savant-dock.is-working:before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:0;
+  right:-1px;
+  width:2px;
+  height:26%;
+  min-height:34px;
+  border-radius:999px;
+  background:linear-gradient(180deg,transparent,#60d7ff 35%,var(--color-accent,var(--sh-primary)) 76%,transparent);
+  animation:savant-dock-progress 2.6s linear infinite;
+}
+.savant-dock.is-approval{border-right-color:color-mix(in srgb,var(--color-accent,var(--sh-primary)) 58%,var(--color-border-subtle,var(--sh-border)))}
+.savant-dock.is-error .savant-dock__copy strong,.savant-dock.is-approval .savant-dock__copy strong{color:var(--color-text-primary,var(--sh-fg))}
+@keyframes savant-dock-wake{0%{opacity:0;transform:scale(.82)}24%{opacity:.86}72%{opacity:.32;transform:scale(1.13)}100%{opacity:0;transform:scale(1.18)}}
+@keyframes savant-dock-progress{0%{transform:translateY(-110%);opacity:0}12%,84%{opacity:.78}100%{transform:translateY(390%);opacity:0}}
+@keyframes savant-dock-progress-top{0%{transform:translateX(-110%);opacity:0}12%,84%{opacity:.78}100%{transform:translateX(460%);opacity:0}}
+@keyframes savant-dock-copy-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.savant-dock,.savant-dock *{animation:none!important;transition:none!important}.savant-dock.is-attention .savant-dock__orb:after,.savant-dock.is-suggestion .savant-dock__orb:after,.savant-dock.is-working:before{display:none}}

@@ -1,0 +1,11 @@
+/* Compact caret-anchored skill commands; colors and type inherit the GS tokens. */
+.input-slash-menu{position:fixed;z-index:35;width:296px;max-width:calc(100vw - 24px);padding:4px;border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:var(--shadow-pop);overflow:hidden}
+.input-slash-heading{padding:5px 8px;color:var(--text2);font:600 11px/16px var(--font)}
+.input-slash-list{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+.input-slash-option{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--ink);text-align:left;font:600 12px/18px var(--font);white-space:nowrap}
+.input-slash-option[aria-selected=true]{background:var(--soft)}
+.input-slash-option>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.input-slash-icon{display:grid;place-items:center;width:18px;height:18px;flex:none}
+.input-slash-icon svg{display:block;width:18px;height:18px}
+.input-slash-empty{margin:0;padding:8px;color:var(--text2);font:600 12px/18px var(--font)}
+.input-caret-mirror{position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:break-word;border:0;margin:0}

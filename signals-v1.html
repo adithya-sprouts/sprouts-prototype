@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Signal research · Sprouts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="signals-v1.css?v=2">
+  <script src="signals-v1.js?v=3" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="discover-prototype-v2.html?skipAuth=1&signalNav=intelligence"><span class="brand-mark" aria-hidden="true"><img src="assets/sprouts-logo.png" alt=""></span><strong>Sprouts.ai</strong></a>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=get-started"><span data-icon="sparkles"></span>Get started</a>
+      <p class="nav-section">DISCOVER</p>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=discover"><span data-icon="search"></span>Global Search</a>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=visitors"><span data-icon="globe"></span>Website Visitors</a>
+      <p class="nav-section">QUALIFY</p>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=prospects"><span data-icon="users"></span>Prospects</a>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=partners"><span data-icon="handshake"></span>Partners</a>
+      <p class="nav-section">OUTREACH</p>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=campaigns"><span data-icon="send"></span>Campaigns</a>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=inbox"><span data-icon="inbox"></span>Inbox</a>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=dialer"><span data-icon="phone"></span>Dialer</a>
+      <p class="nav-section">CONVERSION</p>
+      <a class="nav-link active" href="discover-prototype-v2.html?skipAuth=1&signalNav=intelligence"><span data-icon="activity"></span>Account Intelligence</a>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=opportunities"><span data-icon="briefcase"></span>Opportunities</a>
+      <p class="nav-section">ORCHESTRATOR</p>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=agents"><span data-icon="workflow"></span>Agents</a>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=personalization"><span data-icon="hexagon"></span>Personalization</a>
+      <a class="nav-link" href="discover-prototype-v2.html?skipAuth=1&signalNav=sources"><span data-icon="link"></span>Connectors</a>
+    </aside>
+    <main class="workspace">
+      <header class="workspace-head">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="discover-prototype-v2.html?skipAuth=1&signalNav=intelligence">Account Intelligence</a><span data-icon="chevronRight"></span><span>Signal research</span></nav>
+        <button class="icon-button" id="themeButton" type="button" aria-label="Switch color theme"><span data-icon="moon"></span></button>
+      </header>
+      <section class="intro">
+        <div><span class="eyebrow">ACCOUNT INTELLIGENCE</span><h1>Signals</h1><p>Research answers and evidence across accounts, in one place.</p></div>
+        <span class="summary-pill"><span data-icon="activity"></span><strong>2 accounts</strong><span>·</span><span>10 examples</span></span>
+      </section>
+      <section class="table-surface" aria-label="Signal research results">
+        <div class="table-toolbar"><div><h2>Losing ground to key competitors</h2><p>What competitive challenges are these accounts facing?</p></div><label class="search-field"><span data-icon="search"></span><input id="signalSearch" type="search" placeholder="Search accounts or answers" aria-label="Search accounts or answers"></label></div>
+        <div class="table-scroll"><table><thead><tr><th>Account</th><th>Response format</th><th>Signal</th><th>Evidence</th><th>Last checked</th><th aria-label="Open"></th></tr></thead><tbody id="signalRows"></tbody></table></div>
+        <footer class="table-footer"><span id="resultCount">10 examples</span><span>Use J and K inside a signal to move between examples</span></footer>
+      </section>
+    </main>
+  </div>
+  <div id="signalOverlay"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

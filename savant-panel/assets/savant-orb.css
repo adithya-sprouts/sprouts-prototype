@@ -1,0 +1,20 @@
+.savant-orb{position:relative;width:var(--savant-orb-size);height:var(--savant-orb-size);min-width:var(--savant-orb-size);display:inline-grid;place-items:center;border-radius:50%;overflow:visible;isolation:isolate;vertical-align:middle}
+.savant-orb-motion,.savant-orb-pulse,.savant-orb-visual,.savant-orb-glow{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;pointer-events:none;transform-origin:center}
+.savant-orb-motion{will-change:transform}
+.savant-orb-pulse{will-change:transform}
+.savant-orb-visual,.savant-orb-glow{inset:-4%}
+.savant-orb-visual{z-index:2;filter:brightness(var(--savant-orb-brightness));transition:filter 160ms cubic-bezier(.4,0,.2,1)}
+.savant-orb-glow{z-index:1;opacity:var(--savant-orb-glow-opacity);filter:blur(var(--savant-orb-glow-blur));transform:scale(1.025);transition:opacity 160ms cubic-bezier(.4,0,.2,1)}
+.savant-orb-visual img,.savant-orb-glow img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;pointer-events:none;user-select:none}
+.savant-orb[data-state="idle"] .savant-orb-motion{animation:savant-orb-rotate var(--savant-orb-rotation-duration) linear infinite}
+.savant-orb[data-state="thinking"] .savant-orb-motion{animation:savant-orb-rotate var(--savant-orb-rotation-duration) linear infinite}
+.savant-orb[data-state="thinking"] .savant-orb-pulse{animation:savant-orb-pulse var(--savant-orb-pulse-duration) cubic-bezier(.45,0,.55,1) infinite alternate}
+.savant-orb[data-state="thinking"] .savant-orb-glow{animation:savant-orb-glow-pulse var(--savant-orb-pulse-duration) cubic-bezier(.45,0,.55,1) infinite alternate}
+.savant-orb[data-state="speaking"] .savant-orb-motion{animation:savant-orb-rotate var(--savant-orb-rotation-duration) linear infinite}
+.savant-orb[data-state="speaking"] .savant-orb-pulse{animation:savant-orb-pulse var(--savant-orb-pulse-duration) cubic-bezier(.45,0,.55,1) infinite alternate}
+.savant-orb[data-state="speaking"] .savant-orb-glow{animation:savant-orb-glow-pulse var(--savant-orb-pulse-duration) cubic-bezier(.45,0,.55,1) infinite alternate}
+.savant-orb[data-state="success"] .savant-orb-pulse{animation:savant-orb-success 1.18s cubic-bezier(.16,1,.3,1) both}
+@keyframes savant-orb-rotate{to{transform:rotate(360deg)}}
+@keyframes savant-orb-pulse{0%{transform:scale(var(--savant-orb-pulse-low))}100%{transform:scale(var(--savant-orb-pulse-high))}}
+@keyframes savant-orb-glow-pulse{0%{opacity:var(--savant-orb-glow-opacity-low);transform:scale(1.01)}100%{opacity:var(--savant-orb-glow-opacity);transform:scale(1.065)}}
+@keyframes savant-orb-success{0%,100%{transform:scale(1)}35%{transform:scale(1.04)}}

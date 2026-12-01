@@ -1,0 +1,122 @@
+/* COMP-03. Competition-only deal brief; approved Global Search foundations. */
+.account-workspace.competition-checkpoint .comp-brief-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start;font-family:Manrope}
+.account-workspace.competition-checkpoint .comp-brief-main{display:grid;gap:20px;min-width:0}
+.account-workspace.competition-checkpoint .comp-brief-rail{padding:16px 0;background:var(--surface);border:1px solid var(--border);border-radius:12px;min-width:0}
+.account-workspace.competition-checkpoint .comp-rail-head{padding:0 16px 12px}
+.account-workspace.competition-checkpoint .comp-rail-head p{margin:4px 0 0;color:var(--text2);font:500 11px/16px Manrope}
+.account-workspace.competition-checkpoint .comp-brief-layout h2{font:600 14px/20px Manrope;margin:0;color:var(--ink)}
+.account-workspace.competition-checkpoint .comp-choices{display:grid;gap:4px;padding:0 8px}
+.account-workspace.competition-checkpoint .comp-choice{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;width:100%;text-align:left;padding:10px 8px;border:1px solid transparent;background:transparent;border-radius:8px;color:var(--ink);cursor:pointer}
+.account-workspace.competition-checkpoint .comp-choice[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent-line)}
+.account-workspace.competition-checkpoint .comp-choice:hover{background:var(--soft)}
+.account-workspace.competition-checkpoint .comp-choice[aria-pressed=true]:hover{background:var(--accent-soft)}
+.account-workspace.competition-checkpoint .comp-choice-logo{width:28px;height:28px;background:var(--surface);border:1px solid var(--border);border-radius:8px;display:grid;place-items:center;overflow:hidden}
+.account-workspace.competition-checkpoint .comp-choice-logo img{width:22px;height:22px;object-fit:contain}
+.account-workspace.competition-checkpoint .comp-choice-content{display:grid;gap:3px;min-width:0}
+.account-workspace.competition-checkpoint .comp-choice-primary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.account-workspace.competition-checkpoint .comp-choice strong{font:600 12px/18px Manrope}
+.account-workspace.competition-checkpoint .comp-choice small{font:500 11px/16px Manrope;color:var(--text2)}
+.account-workspace.competition-checkpoint .comp-choice .pai-badge{font:600 10px/16px Manrope;padding:1px 6px;white-space:nowrap}
+.account-workspace.competition-checkpoint .comp-choice .comp-choice-footprint{color:var(--text2);line-height:16px}
+.account-workspace.competition-checkpoint .comp-rail-pager{padding:12px 16px!important;margin:8px 0 0!important;border:0!important;background:transparent!important;font:500 11px/16px Manrope}
+html.account-workspace.competition-checkpoint body :is(#app#app,#overlays#overlays,#view#view) .comp-rail-pager nav{display:grid!important;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;width:100%;margin:0!important;gap:8px!important}
+.account-workspace.competition-checkpoint .comp-rail-pager nav>span{text-align:center}
+.account-workspace.competition-checkpoint .comp-add{margin:8px 16px 0;width:calc(100% - 32px);justify-content:center}
+.comp-sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.account-workspace.competition-checkpoint .comp-strategy{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+.account-workspace.competition-checkpoint .comp-eyebrow{font:600 10px/16px Manrope;letter-spacing:.6px;color:var(--text2);display:block;margin-bottom:16px}
+.account-workspace.competition-checkpoint .comp-identity{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;align-items:center;gap:12px;padding:0!important;border:0!important}
+.account-workspace.competition-checkpoint .comp-identity h1{font:600 20px/28px Manrope!important;margin:0}
+.account-workspace.competition-checkpoint .comp-identity>div>span{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.account-workspace.competition-checkpoint .comp-identity p{font:500 11px/16px Manrope!important;color:var(--text2);margin:4px 0 0}
+.account-workspace.competition-checkpoint .comp-identity .pai-v3-logo-tile{width:36px;height:36px}
+.account-workspace.competition-checkpoint .comp-identity .pai-comp-actions{display:flex;gap:8px;padding:0!important;border:0!important;grid-column:auto!important;flex-wrap:wrap;justify-content:flex-end}
+.account-workspace.competition-checkpoint .comp-identity .pai-comp-actions button{flex:0 0 auto!important;width:auto!important;min-width:0!important}
+.account-workspace.competition-checkpoint .comp-identity .pai-comp-actions .comp-icon-action{display:inline-flex;align-items:center;justify-content:center;width:32px!important;height:32px!important;min-height:32px!important;padding:0!important}
+.account-workspace.competition-checkpoint .comp-identity .pai-comp-actions .comp-icon-action .ic{width:14px;height:14px}
+.account-workspace.competition-checkpoint .comp-identity .pai-comp-actions button[aria-label="Export battlecard options"]{width:30px!important;padding:0!important}
+.account-workspace.competition-checkpoint .comp-recommendation{display:flex!important;align-items:center;gap:16px!important;margin:24px 0 0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important}
+.account-workspace.competition-checkpoint .comp-recommendation>span{display:none}
+.account-workspace.competition-checkpoint .comp-recommendation>div{flex:1;min-width:0;border-left:3px solid var(--accent);padding-left:16px}
+.account-workspace.competition-checkpoint .comp-recommendation small{display:block;font:500 11px/16px Manrope!important;color:var(--text2);margin-bottom:8px;text-transform:none!important;letter-spacing:0!important}
+.account-workspace.competition-checkpoint .comp-recommendation strong{display:block;font:500 20px/28px Manrope!important;color:var(--ink)}
+.account-workspace.competition-checkpoint .comp-context{border:0!important;background:transparent!important;padding:0!important;margin:16px 0 0!important;box-shadow:none!important}
+.account-workspace.competition-checkpoint .comp-context>p{font:500 12px/20px Manrope!important;color:var(--text2);padding:0!important;margin:0!important;background:transparent!important;border:0!important}
+.account-workspace.competition-checkpoint .comp-view-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.account-workspace.competition-checkpoint .comp-view-switch{display:inline-flex;padding:3px;gap:2px;background:var(--soft);border:1px solid var(--border);border-radius:10px;flex-shrink:0}
+.account-workspace.competition-checkpoint .comp-view-switch button{padding:5px 12px;font:700 11.5px/17px Manrope;color:var(--text2);background:transparent;border:0;border-radius:7px;cursor:pointer}
+.account-workspace.competition-checkpoint .comp-view-switch button[aria-selected=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #16181d12}
+.account-workspace.competition-checkpoint .comp-source-note{display:flex;align-items:center;gap:6px;font:500 11px/16px Manrope;color:var(--text2);background:none;border:0;padding:4px;cursor:pointer}
+.account-workspace.competition-checkpoint .comp-source-note svg{width:14px;height:14px}
+.account-workspace.competition-checkpoint .comp-brief-layout button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.account-workspace.competition-checkpoint .comp-panel{display:grid;gap:16px;min-width:0}
+.account-workspace.competition-checkpoint [data-comp-panel][hidden]{display:none!important}
+.account-workspace.competition-checkpoint .comp-prep-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.account-workspace.competition-checkpoint .comp-play-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;min-width:0}
+.account-workspace.competition-checkpoint .comp-section-head{display:flex;align-items:center;gap:8px;padding:20px 20px 8px}
+.account-workspace.competition-checkpoint .comp-section-icon,.account-workspace.competition-checkpoint .comp-quadrant-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--accent-soft);color:var(--accent);flex-shrink:0}
+.account-workspace.competition-checkpoint .comp-section-icon svg,.account-workspace.competition-checkpoint .comp-quadrant-icon svg{width:16px;height:16px}
+.account-workspace.competition-checkpoint .comp-tone-0{background:var(--pos-soft);color:var(--pos)}
+.account-workspace.competition-checkpoint .comp-tone-1{background:var(--warn-soft);color:var(--warn)}
+.account-workspace.competition-checkpoint .comp-play-items{padding:0 20px 8px}
+.account-workspace.competition-checkpoint .comp-shared-guidance{padding:4px 20px 0;margin:0;font:500 12px/18px Manrope;color:var(--text2)}
+.account-workspace.competition-checkpoint .comp-play-item{display:flex;gap:12px;padding:16px 0}
+.account-workspace.competition-checkpoint .comp-play-item+.comp-play-item{border-top:1px solid var(--hair)}
+.account-workspace.competition-checkpoint .comp-item-number{font:500 11px/20px Manrope;color:var(--text3);width:20px;flex-shrink:0}
+.account-workspace.competition-checkpoint .comp-play-item strong{display:block;font:600 12.75px/20px Manrope;color:var(--ink)}
+.account-workspace.competition-checkpoint .comp-play-item p{font:500 12px/18px Manrope;color:var(--text2);margin:6px 0 0}
+.account-workspace.competition-checkpoint .comp-play-2 .comp-play-item{display:grid;grid-template-columns:1fr 1.4fr;gap:24px}
+.account-workspace.competition-checkpoint .comp-play-2 small{font:500 11px/16px Manrope;color:var(--text2);display:block;margin-bottom:6px}
+.account-workspace.competition-checkpoint .comp-response{padding-left:16px;border-left:2px solid var(--accent-line)}
+.account-workspace.competition-checkpoint .comp-response p{margin:0}
+.account-workspace.competition-checkpoint .comp-commercial{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.account-workspace.competition-checkpoint .comp-commercial>article{border:1px solid var(--border)!important;border-radius:12px!important;background:var(--surface)!important;padding:20px!important;overflow:hidden}
+.account-workspace.competition-checkpoint .comp-commercial>article>header{display:flex;align-items:center;gap:8px;padding:0 0 16px!important;background:none!important;border:0!important}
+.account-workspace.competition-checkpoint .comp-commercial>article>header>span{background:var(--soft)!important;color:var(--text2)!important;border:0!important;width:28px;height:28px;border-radius:8px}
+.account-workspace.competition-checkpoint .comp-commercial>article>div{padding:0!important;margin:0 0 16px!important;background:none!important;border:0!important}
+.account-workspace.competition-checkpoint .comp-commercial>article>div:last-child{margin-bottom:0!important}
+.account-workspace.competition-checkpoint .comp-commercial small{font:500 11px/16px Manrope!important;color:var(--text2);text-transform:none!important}
+.account-workspace.competition-checkpoint .comp-commercial p{font:500 12px/18px Manrope!important;margin:6px 0 0!important}
+.account-workspace.competition-checkpoint .comp-matrix-head{padding:0 0 4px}
+.account-workspace.competition-checkpoint .comp-matrix-head p{font:500 12px/18px Manrope;color:var(--text2);margin:4px 0 0}
+.account-workspace.competition-checkpoint .comp-swot-matrix{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.account-workspace.competition-checkpoint .comp-quadrant{padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:12px;min-width:0}
+.account-workspace.competition-checkpoint .comp-matrix-context{font:500 10px/16px Manrope;letter-spacing:.5px;color:var(--text2);display:block;margin-bottom:12px}
+.account-workspace.competition-checkpoint .comp-quadrant>header{display:flex;align-items:center;gap:8px}
+.account-workspace.competition-checkpoint .comp-quadrant h3{font:600 14px/20px Manrope;margin:0}
+.account-workspace.competition-checkpoint .comp-quadrant header p{font:500 11px/16px Manrope;color:var(--text2);margin:4px 0 0}
+.account-workspace.competition-checkpoint .comp-quadrant-action{margin-left:auto;font:500 10px/16px Manrope;color:var(--text2);white-space:nowrap}
+.account-workspace.competition-checkpoint .comp-quadrant ul{list-style:none;margin:16px 0 0;padding:0}
+.account-workspace.competition-checkpoint .comp-quadrant li{display:flex;gap:8px;padding:8px 0;font:500 12px/18px Manrope;color:var(--ink)}
+.account-workspace.competition-checkpoint .comp-quadrant li:before{content:'•';color:var(--text3)}
+.account-workspace.competition-checkpoint .strength .comp-quadrant-icon{background:var(--pos-soft);color:var(--pos)}
+.account-workspace.competition-checkpoint .weakness .comp-quadrant-icon{background:var(--warn-soft);color:var(--warn)}
+.account-workspace.competition-checkpoint .threat .comp-quadrant-icon{background:var(--neg-soft);color:var(--neg)}
+.account-workspace.competition-checkpoint .pai-comp-v7-draft{padding:24px;border:0;border-radius:12px;background:var(--surface)}
+.account-workspace.competition-checkpoint .pai-comp-v7-draft-head{display:flex;align-items:center;gap:12px}
+.account-workspace.competition-checkpoint .pai-comp-v7-draft-logo{width:40px;height:40px;flex:none;display:grid;place-items:center;overflow:hidden;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.account-workspace.competition-checkpoint .pai-comp-v7-draft-logo img{width:30px;height:30px;object-fit:contain}
+.account-workspace.competition-checkpoint .pai-comp-v7-draft .eyebrow{display:block;margin:0 0 4px;color:var(--text2);font:600 11px/16px Manrope;letter-spacing:.04em;text-transform:uppercase}
+.account-workspace.competition-checkpoint .pai-comp-v7-draft h2{margin:0;font:600 16px/24px Manrope}
+.account-workspace.competition-checkpoint .pai-comp-v7-draft p{max-width:640px;margin:16px 0 0;color:var(--text2);font:500 13px/20px Manrope}
+.account-workspace.competition-checkpoint .pai-comp-v7-draft .btn{margin-top:20px}
+.account-workspace.competition-checkpoint .comp-pending-identity{display:flex;align-items:center;gap:12px}
+.account-workspace.competition-checkpoint .comp-pending-identity .pai-comp-v7-draft-logo{width:40px;height:40px;flex:none;display:grid;place-items:center;overflow:hidden;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.account-workspace.competition-checkpoint .comp-pending-identity .pai-comp-v7-draft-logo img{width:30px;height:30px;object-fit:contain}
+.account-workspace.competition-checkpoint .comp-pending-identity h1{margin:0;font:600 20px/28px Manrope;color:var(--ink)}
+.account-workspace.competition-checkpoint .comp-pending-status{display:block;margin-top:2px;color:var(--text2);font:600 11px/16px Manrope}
+.account-workspace.competition-checkpoint .comp-pending>p{margin:16px 0 0;color:var(--text2);font:500 12px/20px Manrope;max-width:680px}
+.account-workspace.competition-checkpoint .comp-pending-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--hair);padding-top:16px;gap:12px}
+.account-workspace.competition-checkpoint .comp-pending-facts small{display:block;color:var(--text2);font:500 11px/16px Manrope}
+.account-workspace.competition-checkpoint .comp-pending-facts strong{display:block;margin-top:4px;color:var(--ink);font:600 12px/18px Manrope}
+.account-workspace.competition-checkpoint .comp-pending-panel{display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+.account-workspace.competition-checkpoint .comp-pending-panel h2{font:600 14px/20px Manrope}
+.account-workspace.competition-checkpoint .comp-pending-panel p{color:var(--text2);font:500 12px/20px Manrope;margin:8px 0 0;max-width:640px}
+.account-workspace.competition-checkpoint .comp-pending-panel ul{margin:16px 0 0;padding-left:20px;color:var(--ink);font:500 12px/20px Manrope}
+.account-workspace.competition-checkpoint .comp-pending-panel li+li{margin-top:8px}
+.account-workspace.competition-checkpoint .comp-pending-panel .btn{margin-top:20px}
+.account-workspace.competition-checkpoint .pai-drawer-head h2{font:650 20px/28px Manrope!important}
+.account-workspace.competition-checkpoint .pai-field textarea{font:500 13px/20px Manrope!important;padding:10px 12px!important;border-radius:9px!important;min-height:88px}
+@media(max-width:1100px){.account-workspace.competition-checkpoint .comp-identity{grid-template-columns:36px minmax(0,1fr)!important}.account-workspace.competition-checkpoint .comp-identity .pai-comp-actions{grid-column:1/-1!important;justify-content:flex-start}.account-workspace.competition-checkpoint .comp-recommendation{align-items:flex-start;flex-direction:column}.account-workspace.competition-checkpoint .comp-recommendation>button{margin-left:19px}.account-workspace.competition-checkpoint .comp-quadrant-action{display:none}}
+@media(max-width:800px){.account-workspace.competition-checkpoint .comp-brief-layout{grid-template-columns:1fr;gap:16px}.account-workspace.competition-checkpoint .comp-choices{grid-template-columns:1fr 1fr}.account-workspace.competition-checkpoint .comp-view-bar{flex-wrap:wrap}.account-workspace.competition-checkpoint .comp-prep-grid,.account-workspace.competition-checkpoint .comp-swot-matrix,.account-workspace.competition-checkpoint .comp-commercial,.account-workspace.competition-checkpoint .comp-pending-facts{grid-template-columns:1fr!important}.account-workspace.competition-checkpoint .comp-play-2 .comp-play-item{grid-template-columns:1fr;gap:12px}.account-workspace.competition-checkpoint .comp-strategy{padding:20px}}
+@media(prefers-reduced-motion:no-preference){.account-workspace.competition-checkpoint .comp-choice{transition:background 160ms cubic-bezier(.4,0,.2,1),border-color 160ms cubic-bezier(.4,0,.2,1)}}

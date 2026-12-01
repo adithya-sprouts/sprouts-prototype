@@ -1,0 +1,171 @@
+/* Account Intelligence opportunity detail as an internal page. The October 26
+   opportunity renderer supplies all content and interactions. */
+@import url("opportunity-review.css?v=20261026-qa-layout-r49");
+@import url("opportunity-qa-detail.css?v=20261028-r16");
+#view>.native-people[hidden]{display:none!important}
+#view>.or-inline-page{position:relative;inset:auto;z-index:auto;isolation:auto;min-width:0;width:100%;background:var(--canvas);font:500 13px/1.45 var(--gs-font,Manrope,system-ui,sans-serif);color:var(--ink)}
+.or-inline-page .or-drawer{position:relative;inset:auto;width:100%;min-width:0;min-height:0;height:auto;display:block;border:0;box-shadow:none;background:var(--canvas);container-type:inline-size}
+.or-inline-page .or-inline-back-row{display:flex;align-items:center;padding:14px 24px 0;background:var(--canvas)}
+.or-inline-page .or-inline-back{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 8px;border:0;border-radius:8px;background:transparent;color:var(--text2);font:var(--gs-control-font,700 11.5px/1.45 Manrope,sans-serif);cursor:pointer}
+.or-inline-page .or-inline-back:hover{background:var(--soft);color:var(--ink)}
+.or-inline-page .or-inline-back .ic{width:15px;height:15px}
+.or-inline-page .or-drawer-head{padding:14px 32px 20px}
+.or-inline-page .or-drawer-tabs{padding:0 32px 16px}
+.or-inline-page .or-drawer-tabs .seg button{font:var(--gs-control-font,700 11.5px/1.45 Manrope,sans-serif)}
+.or-inline-page .or-drawer-scroll{height:auto;max-height:none;min-height:0;overflow:visible;padding:24px 32px 32px}
+.or-inline-page .or-drawer-foot{min-height:60px;padding:12px 32px}
+.or-inline-page .or-qa-map-layout{grid-template-columns:minmax(0,1fr)}
+.or-inline-page .or-qa-map-viewport{max-height:min(70vh,680px)}
+.or-inline-page *{font-family:var(--gs-font,Manrope,system-ui,sans-serif)!important}
+.or-inline-page :focus-visible,.or-contact-portal :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.or-contact-portal{position:fixed;inset:0;z-index:100600;pointer-events:none}
+.or-contact-portal .or-contact-layer,.or-contact-portal .or-qa-reach-layer{pointer-events:auto}
+.or-contact-portal *{font-family:var(--gs-font,Manrope,system-ui,sans-serif)!important}
+@media(max-width:760px){.or-inline-page .or-inline-back-row{padding:12px 12px 0}.or-inline-page .or-drawer-head{padding:14px 18px 18px}.or-inline-page .or-drawer-tabs{padding:0 18px 12px}.or-inline-page .or-drawer-scroll{padding:16px 12px 24px}.or-inline-page .or-drawer-foot{padding:12px 18px;flex-wrap:wrap}.or-inline-page .or-qa-map-viewport{min-height:360px;max-height:540px}}
+@media(prefers-reduced-motion:reduce){.or-inline-page *, .or-contact-portal *{animation:none!important;transition:none!important}}
+#view:has(>.or-inline-page){scroll-margin-top:60px}
+.or-contact-portal .or-contact-sheet.pai-contact-sheet{width:min(600px,100vw)!important;max-width:100vw!important;left:auto!important;right:0!important}
+.or-contact-portal .or-qa-contact-modal{width:min(600px,100vw)!important;max-width:100vw!important;left:auto!important;right:0!important}
+@media(max-width:680px){.or-contact-portal .or-contact-sheet.pai-contact-sheet,.or-contact-portal .or-qa-contact-modal{width:100vw!important}}
+
+#orContactPortal.or-contact-portal .or-contact-sheet.pai-prospect-contact-sheet{width:min(600px,100vw)!important;max-width:100vw!important;left:auto!important;right:0!important}
+#orContactPortal .pai-prospect-profile-grid{grid-template-columns:minmax(0,1fr)!important}
+#orContactPortal .pai-contact-detail-list{grid-template-columns:minmax(0,1fr)!important}
+#orContactPortal .pai-contact-sheet-tabs{overflow-x:auto!important;scrollbar-width:thin}
+#orContactPortal .pai-prospect-contact-tabgroup{width:max-content;max-width:none}
+#orContactPortal .pai-contact-sheet-section{min-width:0}
+#orContactPortal :is(.pai-brand-fallback,.pai-contact-history-logo,.ic,.ic *){font-weight:700!important}
+
+/* Reuse GS type roles; isolate layout from the account page's generic dl rules. */
+#view:has(>.or-inline-page){padding:0;max-width:none;width:100%}
+.or-inline-page .or-inline-back-row{padding:16px 24px}
+.or-inline-page .or-inline-back{border:1px solid var(--border);background:var(--surface);padding:6px 12px;min-height:30px;color:var(--ink);font:700 11.5px/1.45 "Manrope",ui-sans-serif,system-ui,sans-serif}
+.or-inline-page .or-drawer-head{padding:0 24px 20px}
+.or-inline-page .or-drawer-head h2{font:800 20px/27px "Manrope",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.025em}
+.or-inline-page .or-drawer-head>p{font:600 12.5px/1.65 "Manrope",ui-sans-serif,system-ui,sans-serif;max-width:none}
+.or-inline-page .or-drawer-tabs{padding:0 24px 16px}
+.or-inline-page .or-drawer-scroll{padding:0}
+.or-inline-page .or-qa-detail{padding:0 24px}
+.or-inline-page .or-qa-products{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.or-inline-page .or-qa-products>article{min-width:0}
+.or-inline-page .or-qa-products dl{display:block;width:auto;padding:4px 18px;margin:0}
+.or-inline-page .or-qa-products dl>div{display:block;min-width:0;width:auto;padding:14px 0}
+.or-inline-page .or-qa-products dt{display:block;width:auto;margin:0 0 6px;font-weight:800}
+.or-inline-page .or-qa-products dd{display:block;min-width:0;width:auto;max-width:none;margin:0;word-break:normal;overflow-wrap:break-word}
+#orContactPortal .pai-contact-sheet-tabs{overflow:visible!important;padding:12px 24px;height:auto;flex-shrink:0}
+#orContactPortal .pai-prospect-contact-tabgroup{display:flex;flex-wrap:wrap;gap:3px;width:fit-content;max-width:100%;padding:3px;background:var(--soft);border:1px solid var(--border);border-radius:10px}
+#orContactPortal .pai-prospect-contact-tabgroup button{flex:0 0 auto;white-space:nowrap;padding:7px 10px;border:0;border-radius:8px;font:700 11.5px/1.45 "Manrope",ui-sans-serif,system-ui,sans-serif}
+#orContactPortal .pai-prospect-contact-tabgroup button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #10182814}
+#orContactPortal .pai-contact-sheet-foot{gap:10px;flex-wrap:wrap}
+#orContactPortal .pai-contact-sheet-foot .or-contact-feedback{flex:1 1 100%;font:600 11px/15px "Manrope",ui-sans-serif,system-ui,sans-serif}
+#orContactPortal .pai-contact-sheet-foot .btn.primary{margin-right:auto}
+#orContactPortal .pai-contact-empty-section{min-height:0!important;height:auto!important;padding:20px!important}
+#orContactPortal .pai-contact-empty-section :is(.pai-empty-state,.pai-contact-empty){min-height:0!important;height:auto!important;padding:20px!important}
+#orContactPortal .pai-contact-empty-section img{width:80px!important;height:80px!important;object-fit:contain}
+#orContactPortal .or-contact-history-item{display:flex;align-items:flex-start;gap:12px;padding:16px 0;border-top:1px solid var(--border)}
+#orContactPortal .or-contact-history-item time{display:block;margin-top:6px;color:var(--text3);font:600 11px/15px "Manrope",ui-sans-serif,system-ui,sans-serif}
+#orContactPortal .pai-prospect-contact-avatar img{border-radius:50%}
+@media(max-width:760px){.or-inline-page .or-qa-products{grid-template-columns:1fr}.or-inline-page .or-qa-detail{padding:0 16px}.or-inline-page .or-drawer-head{padding:0 16px 16px}}
+#orContactPortal .pai-contact-empty-state{min-height:0!important;height:auto!important;padding:16px 0!important}
+#orContactPortal .pai-contact-sheet-avatar{border-radius:50%!important}
+
+/* The detail belongs to the account canvas; only content cards are surfaces. */
+#view:has(>.or-inline-page),
+#view>.or-inline-page,
+.or-inline-page .or-drawer,
+.or-inline-page .or-qa-drawer .or-drawer-head,
+.or-inline-page .or-qa-drawer .or-drawer-scroll,
+.or-inline-page .or-qa-drawer.is-committee .or-drawer-scroll,
+.or-inline-page .or-inline-back-row{background:var(--canvas)!important}
+
+/* Keep the existing five profile sections in one GS segmented control row. */
+#orContactPortal .pai-contact-sheet-tabs{overflow-x:auto!important;overflow-y:hidden!important;padding:12px 16px!important;scrollbar-width:thin}
+#orContactPortal .pai-prospect-contact-tabgroup{display:flex!important;flex-wrap:nowrap!important;gap:1px!important;width:max-content!important;max-width:none!important}
+#orContactPortal .pai-prospect-contact-tabgroup button{flex:none!important;white-space:nowrap!important;padding:7px 8px!important}
+
+/* Agents workflow uses a solid two-pixel connector; anchor it to card edges. */
+.or-inline-page .or-qa-map{position:relative}
+.or-inline-page .or-committee-connectors{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;fill:none;stroke:var(--border-strong,#b9c2d4);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.or-inline-page .or-qa-map-level{z-index:1}
+.or-inline-page .or-qa-map-level:not(:last-child):after,
+.or-inline-page .or-qa-map-level:not(:first-child) .or-qa-map-row:before,
+.or-inline-page .or-qa-node:before{display:none!important;content:none!important}
+.or-inline-page .or-qa-map-legend i{border-top:2px solid var(--border-strong,#b9c2d4)}
+
+/* Each detail section reads as its own surface on the open account canvas. */
+.or-inline-page .or-qa-detail>.or-qa-section:not(.or-qa-summary){
+  margin:16px 0;
+  padding:20px 22px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--surface);
+  box-shadow:0 1px 2px #10182808;
+}
+.or-inline-page .or-qa-detail>.or-qa-section:not(.or-qa-summary):last-child{margin-bottom:24px}
+.or-inline-page .or-qa-evidence{border:0;border-radius:0}
+.or-inline-page .or-qa-evidence>article{padding:16px 0}
+.or-inline-page .or-qa-evidence>article:first-child{padding-top:0}
+.or-inline-page .or-qa-evidence>article:last-child{padding-bottom:0}
+@media(max-width:760px){.or-inline-page .or-qa-detail>.or-qa-section:not(.or-qa-summary){padding:16px}}
+
+/* Account Intelligence header grammar: separate identity and tab rows. */
+.or-inline-page .or-qa-drawer .or-drawer-head{
+  background:var(--surface)!important;
+  padding:18px 24px 20px;
+  border-top:1px solid var(--border);
+}
+.or-inline-page .or-qa-drawer .or-drawer-tabs{
+  display:flex;
+  align-items:center;
+  min-height:54px;
+  padding:9px 24px;
+  background:var(--surface)!important;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+@media(max-width:760px){.or-inline-page .or-qa-drawer .or-drawer-head{padding:16px}.or-inline-page .or-qa-drawer .or-drawer-tabs{padding:8px 16px}}
+
+/* Let the three header bands reach the account canvas edges. */
+#main:has(#view>.or-inline-page){max-width:none!important;padding-inline:0!important;padding-bottom:0!important}
+#view:has(>.or-inline-page){margin-inline:0!important}
+.or-inline-page .or-inline-back-row{background:var(--surface)!important;padding:18px 24px 16px;border-top:1px solid var(--border)}
+.or-inline-page .or-qa-drawer .or-drawer-head{border-top:0}
+
+/* The sticky account header already owns the top edge of this inline view. */
+.ai02 .account-header-shell:has(+ #view>.or-inline-page){margin-bottom:0}
+
+/* Match the Global Search Accounts / Contacts segmented control exactly. */
+#orContactPortal .pai-prospect-contact-tabgroup.seg{
+  display:inline-flex!important;align-items:center;flex-wrap:nowrap!important;gap:0!important;
+  width:max-content!important;max-width:none!important;padding:2.5px!important;
+  border:1px solid var(--hair)!important;border-radius:10px!important;background:var(--soft)!important;
+}
+#orContactPortal .pai-prospect-contact-tabgroup.seg button{
+  flex:none!important;width:auto!important;height:auto!important;min-height:0!important;
+  padding:4px 11px!important;border:0!important;border-radius:8px!important;
+  background:transparent;color:var(--text2);font:700 11.5px/normal var(--gs-font,Manrope,system-ui,sans-serif)!important;
+  white-space:nowrap!important;box-shadow:none;
+}
+#orContactPortal .pai-prospect-contact-tabgroup.seg button.on{
+  background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(22,24,29,.08);
+}
+
+/* The inline account document does not inherit Global Search's checkbox rules. */
+.or-inline-page :is(.or-qa-map-toolbar,.or-qa-node) .cbox{
+  display:grid;place-items:center;flex:none;width:15px;height:15px;padding:0;
+  border:1.5px solid var(--border-strong);border-radius:4.5px;
+  background:var(--surface);color:transparent;box-shadow:none;
+}
+.or-inline-page :is(.or-qa-map-toolbar,.or-qa-node) .cbox:hover{border-color:var(--accent)}
+.or-inline-page :is(.or-qa-map-toolbar,.or-qa-node) .cbox:is(.on,.part){background:var(--accent);border-color:var(--accent);color:#fff}
+.or-inline-page :is(.or-qa-map-toolbar,.or-qa-node) .cbox svg.ic,
+.or-inline-page :is(.or-qa-map-toolbar,.or-qa-node) .cbox svg{width:9px;height:9px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* The action band should meet the account canvas edges even in an inset host. */
+.or-inline-page .or-drawer-foot{position:relative;box-shadow:0 0 0 100vmax var(--surface);clip-path:inset(0 -100vmax);border-radius:0}
+
+/* Keep the opportunity callouts legible against the account's dark canvas. */
+html[data-theme="dark"] .or-inline-page .or-qa-reason{
+  background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--ink)
+}
+html[data-theme="dark"] .or-inline-page .or-qa-reason p{color:var(--ink)}

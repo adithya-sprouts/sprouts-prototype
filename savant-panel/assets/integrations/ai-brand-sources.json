@@ -1,0 +1,20 @@
+{
+  "retrieved": "2026-10-07",
+  "openai": {
+    "source": "https://cdn.openai.com/brand/OpenAI-Logos-2025.zip",
+    "files": [
+      "openai-black.svg",
+      "openai-white.svg"
+    ],
+    "notes": "Unmodified official monoblossom SVGs."
+  },
+  "claude": {
+    "source": "https://claude.com/icon.png",
+    "file": "claude.png",
+    "notes": "Unmodified official Claude mark."
+  },
+  "savant": {
+    "file": "../savant-orb-paused.png",
+    "notes": "Existing Sprouts Savant orb artwork."
+  }
+}

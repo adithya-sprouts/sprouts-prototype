@@ -1,0 +1,59 @@
+/* Localized AI identity: neutral work surface, luminous blue/cyan perimeter. */
+.savant-takeover{--takeover-blue:var(--accent,#2f68ff);--takeover-cyan:#5ac6ff;--takeover-indigo:#1a2f9e;--takeover-text:var(--ink,#171a21);--takeover-muted:var(--text3,#626b7d);position:fixed;z-index:90;pointer-events:none;isolation:isolate;font-family:var(--font,Manrope,sans-serif);border-radius:0;overflow:hidden}
+.savant-takeover[hidden],.savant-takeover.is-concealed{display:none!important}
+/* The hue distribution stays fixed. Only light intensity changes. */
+.takeover-edge{position:absolute;inset:0;border-radius:0;overflow:hidden;--edge-fade:#000 0,rgba(0,0,0,.95) 1px,rgba(0,0,0,.55) 5px,rgba(0,0,0,.16) 13px,transparent 26px;mask:linear-gradient(to bottom,var(--edge-fade)),linear-gradient(to top,var(--edge-fade)),linear-gradient(to right,var(--edge-fade)),linear-gradient(to left,var(--edge-fade));mask-composite:add;-webkit-mask:linear-gradient(to bottom,var(--edge-fade)),linear-gradient(to top,var(--edge-fade)),linear-gradient(to right,var(--edge-fade)),linear-gradient(to left,var(--edge-fade));-webkit-mask-composite:source-over}
+.takeover-energy{position:absolute;inset:0;background:linear-gradient(135deg,#7caaff,#8bdcff 35%,#8aaff5 70%,#76b6ff);animation:takeover-edge-breathe 2s ease-in-out infinite!important;will-change:opacity}
+.takeover-aura{position:absolute;inset:0;border-radius:0;box-shadow:inset 0 0 32px color-mix(in srgb,var(--takeover-blue) 12%,transparent),inset 0 0 14px color-mix(in srgb,var(--takeover-cyan) 22%,transparent);animation:takeover-edge-breathe 2s ease-in-out infinite!important;will-change:opacity}
+.takeover-dock{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 40px);min-height:44px;box-sizing:border-box;padding:5px 8px;background:#f0f4ff;border:1px solid #b8c8e6;border-radius:14px;box-shadow:0 12px 36px #142c5c2e,0 3px 10px #142c5c1a,0 0 0 3px #ffffffb3;pointer-events:auto;animation:takeover-dock-in 360ms cubic-bezier(.16,1,.3,1) both!important}
+.takeover-dock-orb{position:relative;width:28px;height:28px;flex:none}.takeover-dock-orb img{width:100%;height:100%;object-fit:contain}
+.takeover-dock-copy{display:flex;align-items:center;min-width:0}.takeover-dock-copy strong{color:var(--takeover-text);font-size:12px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}/* Phase updates remain available to assistive technology without a second visual line. */
+.takeover-phase{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.takeover-dock-divider{height:24px;width:1px;background:var(--border,#dfe3ea);flex:none}
+.takeover-stop{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;min-height:32px;padding:0 12px;white-space:nowrap;border:1px solid var(--border,#dfe3ea);border-radius:9px;background:var(--surface,#fff);color:var(--takeover-text);font:600 12px/18px var(--font,Manrope,sans-serif);cursor:pointer;transition:background 160ms,transform 100ms,border-color 160ms!important}
+.takeover-stop:hover{background:var(--soft,#f2f4f7);border-color:var(--takeover-muted)}.takeover-stop:active{transform:scale(.97)}.takeover-stop:focus-visible{outline:2px solid var(--takeover-blue);outline-offset:3px}.takeover-stop-square{height:9px;width:9px;border-radius:2px;background:currentColor}
+.takeover-pointer{position:absolute;top:0;left:0;width:28px;height:32px;color:var(--takeover-blue);will-change:transform;pointer-events:none}
+.takeover-arrow{position:absolute;left:-3.125px;top:-2.344px;width:25px;height:28.125px;filter:drop-shadow(0 1px 1px #ffffffb3) drop-shadow(0 2px 5px #10121840);transform-origin:3.125px 2.344px;transform:rotate(var(--cursor-swivel,0deg));transition:none!important}
+.takeover-spot{position:absolute;left:-24px;top:-24px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--takeover-blue) 38%,transparent),color-mix(in srgb,var(--takeover-blue) 17%,transparent) 36%,transparent 70%);opacity:.85;transition:opacity 100ms!important}
+.takeover-pointer.is-moving .takeover-spot{opacity:1}
+.takeover-pulse{position:absolute;left:-32px;top:-32px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,transparent 32%,color-mix(in srgb,var(--takeover-cyan) 15%,transparent) 39%,color-mix(in srgb,var(--takeover-blue) 65%,transparent) 44%,color-mix(in srgb,var(--takeover-cyan) 20%,transparent) 49%,transparent 57%);opacity:0}
+.takeover-pointer.is-clicking .takeover-pulse{animation:takeover-click 620ms cubic-bezier(.16,1,.3,1) both!important}.takeover-pointer.is-clicking .takeover-arrow{animation:takeover-cursor-press 620ms cubic-bezier(.16,1,.3,1) both!important}
+.savant-takeover.is-compact .takeover-dock{max-width:calc(100% - 24px)}.savant-takeover.is-compact .takeover-dock-copy{max-width:160px}.savant-takeover.is-compact .takeover-dock-orb{display:none}
+.savant-takeover.is-paused *{animation-play-state:paused!important}
+@keyframes takeover-edge-breathe{0%,100%{opacity:.4}50%{opacity:.8}}
+@keyframes takeover-breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes takeover-click{0%{opacity:.4;transform:scale(.45)}16%{opacity:1;transform:scale(.7)}45%{opacity:.7;transform:scale(1.05)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes takeover-cursor-press{0%{transform:scale(1)}16%{transform:scale(.68)}45%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes takeover-dock-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.savant-takeover.is-reduced *{animation:none!important;transition:none!important}.savant-takeover.is-reduced .takeover-energy,.savant-takeover.is-reduced .takeover-aura{opacity:.65}
+@media(prefers-reduced-motion:reduce){.savant-takeover *{animation:none!important;transition:none!important}.savant-takeover .takeover-energy,.savant-takeover .takeover-aura{opacity:.65}}
+/* One active receipt; response actions belong to the settled result only. */
+#topbar-conversation:has([data-widget-state="takeover:running"])>.studio-working{display:none}
+.topbar-message:has([data-widget-state="takeover:running"]) .savant-response-actions{display:none}
+[data-widget-state="takeover:running"] .takeover-receipt{font-weight:600;color:var(--text2)}
+.savant-takeover.is-tight .takeover-dock{bottom:32px}
+.savant-takeover.is-tight .takeover-dock-divider{display:none}
+/* Active click selectors must also yield to reduced motion. */
+.savant-takeover.is-reduced .takeover-pointer.is-clicking .takeover-pulse,.savant-takeover.is-reduced .takeover-pointer.is-clicking .takeover-arrow{animation:none!important}
+@media(prefers-reduced-motion:reduce){.savant-takeover .takeover-pointer.is-clicking .takeover-pulse,.savant-takeover .takeover-pointer.is-clicking .takeover-arrow{animation:none!important}}
+
+/* Black body with a subtle graphite shift and a moving silver highlight. */
+.takeover-fill-start{stop-color:#090a0d;animation:takeover-fill-start 2.8s ease-in-out infinite!important}
+.takeover-fill-middle{stop-color:#24272d;animation:takeover-fill-middle 2.8s ease-in-out infinite!important}
+.takeover-fill-end{stop-color:#050607;animation:takeover-fill-end 2.8s ease-in-out infinite!important}
+@keyframes takeover-fill-start{0%,100%{stop-color:#090a0d}50%{stop-color:#24272d}}
+@keyframes takeover-fill-middle{0%,100%{stop-color:#24272d}50%{stop-color:#090a0d}}
+@keyframes takeover-fill-end{0%,100%{stop-color:#050607}50%{stop-color:#202329}}
+@media(prefers-reduced-motion:reduce){.savant-takeover .takeover-fill-start,.savant-takeover .takeover-fill-middle,.savant-takeover .takeover-fill-end{animation:none!important}}
+
+/* Keep the light moving inside the silhouette, not around the workspace. */
+.takeover-fill-sheen{animation:takeover-inner-light 1.4s linear infinite!important;opacity:.42;will-change:transform}
+@keyframes takeover-inner-light{from{transform:translateX(-34px)}to{transform:translateX(40px)}}
+.savant-takeover.is-reduced .takeover-fill-sheen{animation:none!important;opacity:.25}
+@media(prefers-reduced-motion:reduce){.savant-takeover .takeover-fill-sheen{animation:none!important;opacity:.25}}
+
+/* Idle rotation belongs to the inner arrow; the outer pointer owns travel. */
+@media(prefers-reduced-motion:no-preference){
+.savant-takeover:not([hidden]):not(.is-concealed):not(.is-paused):not(.is-reduced) .takeover-pointer.is-holding .takeover-arrow{animation:takeover-cursor-hold 1.4s ease-in-out infinite!important}
+}
+@keyframes takeover-cursor-hold{0%,50%,100%{transform:rotate(0deg)}25%{transform:rotate(10deg)}75%{transform:rotate(-10deg)}}

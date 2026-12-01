@@ -1,0 +1,90 @@
+/* Opportunity Contacts: share the My Contacts matrix anatomy, with deal-only states. */
+.pai-crm-v2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.pai-crm-v2 .pai-ai-matrix-root{min-width:0}
+.pai-crm-v2 .pai-ai-matrix-toolbar{margin:0 0 12px}
+.pai-crm-v2 .pai-ai-matrix-scroll{overflow-x:auto;max-width:100%}
+.pai-crm-v2 .pai-ai-matrix-grid{width:100%;min-width:calc(120px + var(--matrix-cols) * 181px);grid-template-columns:120px repeat(var(--matrix-cols),minmax(180px,1fr))}
+.pai-crm-v2 .pai-ai-matrix-grid>div{min-width:0}
+.pai-crm-v2 .pai-ai-matrix-legend{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.pai-crm-v2 .pai-ai-matrix-legend i{width:8px;height:8px;display:inline-block;margin-right:6px;border-radius:50%;background:var(--text3)}
+.pai-crm-v2 .pai-ai-matrix-legend .crm-linked i{background:var(--accent)}
+.pai-crm-v2 .pai-ai-matrix-legend .crm-recommended i{background:var(--surface);border:1px dashed var(--text3)}
+.pai-crm-v2 .pai-ai-matrix-legend .crm-local i{background:var(--text2)}
+.pai-crm-v2-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;color:var(--text2);font-size:12px;line-height:18px}
+.pai-crm-v2-summary strong{color:var(--ink);font-weight:700}
+.pai-crm-v2-note{padding:12px 16px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--softer);color:var(--text2);font-size:12px;line-height:18px}
+.pai-crm-v2-cell{display:flex;align-items:center}
+.pai-crm-v2-person-wrap{position:relative;display:block;min-width:0;width:100%}
+.pai-crm-v2-person-wrap.is-compact{flex:none;width:34px}
+.pai-crm-v2-person-wrap.is-compact+.is-compact{margin-left:-8px}
+.pai-crm-v2-person-wrap:hover,.pai-crm-v2-person-wrap:focus-within{z-index:3}
+.pai-crm-v2-person{color:var(--ink);transition:background var(--m-fast) var(--ease-std)}
+.pai-crm-v2-person.crm-linked{background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent-line)}
+.pai-crm-v2-person.crm-local{background:var(--soft);box-shadow:0 0 0 1px var(--border-strong)}
+.pai-crm-v2-person.crm-recommended{background:var(--softer);outline:1px dashed var(--border-strong);outline-offset:-1px}
+.pai-crm-v2-person .pai-crm-avatar{flex:none;width:24px;height:24px;margin:0;border-radius:50%;display:grid;place-items:center;background:var(--soft)}
+.pai-crm-v2-person.pai-ai-matrix-avatar .pai-crm-avatar{width:100%;height:100%}
+.pai-crm-v2-person .crm-state{color:var(--text2)}
+.pai-crm-v2-person.crm-linked .crm-state{color:var(--accent-ink)}
+.pai-crm-v2-person.crm-recommended .crm-state{padding-right:48px}
+.pai-crm-quick-add{position:absolute;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:4px;min-height:24px;padding:0 4px;border:1px solid var(--border);border-radius:var(--r-chip);background:var(--surface);color:var(--accent-ink);font:inherit;font-size:12px;line-height:16px;opacity:0;pointer-events:none;transition:opacity var(--m-fast) var(--ease-std)}
+.is-compact .pai-crm-quick-add{top:100%;bottom:auto;right:auto;left:0}
+.pai-crm-v2-person-wrap:hover .pai-crm-quick-add,.pai-crm-v2-person-wrap:focus-within .pai-crm-quick-add{opacity:1;pointer-events:auto}
+.pai-crm-quick-add:hover{background:var(--accent-soft);border-color:var(--accent-line)}
+.pai-crm-v2-person:focus-visible,.pai-crm-quick-add:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(hover:none),(pointer:coarse){.pai-crm-quick-add{opacity:1;pointer-events:auto}.is-compact .pai-crm-quick-add{left:8px;width:24px;min-height:24px}.is-compact .pai-crm-quick-add span{display:none}}
+@media(prefers-reduced-motion:reduce){.pai-crm-v2-person,.pai-crm-quick-add,.pai-crm-v2 .pai-ai-matrix-avatar-more{transition:none;transform:none}}
+.pai-crm-v2-empty{color:var(--text3);font-size:12px}
+.pai-crm-v2 .pai-ai-matrix-title small{max-width:620px}
+.pai-crm-context{margin:0 0 16px;padding:14px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--softer)}
+.pai-crm-context-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pai-crm-context-head strong{display:block;font-size:12px;line-height:16px}
+.pai-crm-context-head small{display:block;margin-top:3px;color:var(--text3);font-size:11px;line-height:16px}
+.pai-crm-context-role{display:grid;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--hair)}
+.pai-crm-context-role label{color:var(--text2);font-size:12px;font-weight:700}
+.pai-crm-context-role .pai-crm-role-trigger{width:100%;min-height:36px;justify-content:space-between}
+.pai-crm-context-role p{margin:0;color:var(--text3);font-size:11px;line-height:16px}
+.pai-crm-context-role .btn{width:max-content}
+.pai-crm-contact-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pai-crm-contact-actions .btn{min-height:32px}
+.pai-crm-field-settings{width:32px;height:32px;display:grid;place-items:center;margin-left:auto;border:1px solid var(--border);border-radius:var(--r-chip);background:var(--surface);color:var(--text2)}
+.pai-crm-field-settings:hover,.pai-crm-field-settings:focus-visible{border-color:var(--accent);color:var(--accent-ink)}
+.pai-crm-field-menu .pai-customize-row{gap:6px}
+.pai-crm-field-menu .pai-customize-row>button:last-child{width:24px;height:24px;display:grid;place-items:center;color:var(--text2)}
+.pai-crm-field-menu .pai-customize-row>button:last-child:hover{color:var(--accent-ink)}
+.pze-buyer-role-settings{max-width:760px}
+.pze-buyer-role-list{display:grid;gap:8px;padding:16px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface)}
+.pze-buyer-role-row{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border:1px solid var(--hair);border-radius:var(--r-ctl)}
+.pze-buyer-role-row strong{flex:1;font-size:12px}
+.pze-buyer-role-row button{width:28px;height:28px;display:grid;place-items:center;border-radius:var(--r-chip);color:var(--text2)}
+.pze-buyer-role-row button:hover{background:var(--softer);color:var(--ink)}
+.pze-buyer-role-add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pze-buyer-role-add input{flex:1;min-width:200px;min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink)}
+@media(max-width:700px){.pai-crm-v2 .pai-ai-matrix-toolbar{align-items:flex-start}.pai-crm-v2 .pai-ai-matrix-actions{width:100%}}
+
+/* Both opportunity types share one committee surface and one interaction model. */
+.pai-opportunity-committee-switch{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pai-opportunity-committee-switch h2{margin:0;font-size:14px;line-height:20px;font-weight:750;color:var(--ink)}
+.pai-opportunity-map-scroll{overflow:auto;max-width:100%;border:1px solid var(--border);border-radius:var(--r-card);background:var(--softer)}
+.pai-opportunity-map{display:flex;align-items:stretch;min-height:320px;width:max-content;min-width:100%;padding:16px;gap:16px}
+.pai-opportunity-map-lane{flex:1 0 224px;width:224px;min-width:0}
+.pai-opportunity-map-lane>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 12px;border-bottom:1px solid var(--hair)}
+.pai-opportunity-map-lane>header strong{font-size:12px;line-height:18px;font-weight:750;color:var(--text2)}
+.pai-opportunity-map-members{display:grid;align-content:start;gap:12px;padding-top:12px}
+.pai-opportunity-map-card{min-width:0;padding:12px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface)}
+.pai-opportunity-map-level{display:block;margin-bottom:8px;font-size:10.5px;line-height:16px;color:var(--text3);font-weight:700}
+.pai-opportunity-map-card .pai-ai-matrix-person{width:100%;padding:8px;white-space:normal;align-items:flex-start}
+.pai-opportunity-map-card .pai-ai-matrix-person strong,.pai-opportunity-map-card .pai-ai-matrix-person small{white-space:normal;overflow:visible;text-overflow:clip}
+.pai-opportunity-map-card .pai-crm-v2-person .pai-crm-avatar{width:32px;height:32px}
+.pai-opportunity-map-card .pai-crm-quick-add{right:4px;bottom:4px}
+.pai-opportunity-contact-hover{position:fixed;z-index:1100;pointer-events:auto;width:320px;max-width:calc(100vw - 24px)}
+.pai-opportunity-contact-hover .pai-crm-avatar{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;background:var(--soft);display:grid;place-items:center}
+.pai-opportunity-contact-hover .profile-why{font-size:12px;line-height:18px}
+.pai-opportunity-contact-hover .profile-section:last-child{padding-bottom:16px}
+.pai-crm-v2 .pai-ai-matrix-legend{margin-top:12px}
+.pai-crm-v2-person-wrap.is-compact.crm-linked{border-radius:50%;outline:2px solid var(--accent);outline-offset:1px}
+.pai-crm-v2-person-wrap.is-compact.crm-local{border-radius:50%;outline:2px solid var(--text2);outline-offset:1px}
+.pai-crm-v2-person-wrap.is-compact.crm-recommended{border-radius:50%;outline:2px dashed var(--border-strong);outline-offset:1px}
+.pai-crm-v2 .pai-ai-matrix-multi{gap:0}
+.pai-crm-v2 .pai-crm-v2-person-wrap.is-compact+.is-compact{margin-left:-8px}
+.pai-crm-v2 .pai-ai-matrix-avatar-more{flex:none}

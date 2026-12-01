@@ -1,0 +1,58 @@
+/* Philips-only composition using the current Account Intelligence surfaces and DS type. */
+.philips-signal-review.philips-signal-review{border-left:1px solid var(--border)!important}
+.philips-signal-review .signal-card-v2-impact{padding:4px 8px;border-radius:var(--r-chip,8px);background:var(--soft);font-weight:var(--sprout-type-weight-semibold,600)}
+.philips-signal-review[data-sentiment="positive"] .signal-card-v2-impact{background:var(--pos-soft);color:var(--pos)}
+.philips-signal-review[data-sentiment="negative"] .signal-card-v2-impact{background:var(--neg-soft);color:var(--neg)}
+.philips-signal-review[data-sentiment="neutral"] .signal-card-v2-impact{background:var(--accent-soft);color:var(--accent)}
+.philips-signal-review[data-sentiment="neutral"] .signal-card-v2-impact::before{background:var(--accent)}
+.philips-signal-review .signal-card-v2-category{display:inline-flex;align-items:center;gap:8px;font-weight:var(--sprout-type-weight-semibold,600)}
+.philips-signal-review .philips-signal-icon{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text2)}
+.philips-signal-review .philips-signal-icon svg{width:17px;height:17px;stroke-width:2}
+.philips-signal-review[data-sentiment="positive"] .philips-signal-icon{color:var(--pos)}
+.philips-signal-review[data-sentiment="negative"] .philips-signal-icon{color:var(--neg)}
+.philips-signal-review[data-sentiment="neutral"] .philips-signal-icon{color:var(--accent)}
+.philips-signal-review h3{font-family:var(--sprout-type-family,Manrope,system-ui,sans-serif);font-weight:var(--sprout-type-weight-bold,700)!important;line-height:1.35!important}
+.philips-signal-review .signal-card-v2-finding{display:grid;gap:5px}
+.philips-signal-review .philips-signal-finding-label{color:var(--text3);font-size:10px;font-weight:var(--sprout-type-weight-bold,700);letter-spacing:.07em;text-transform:uppercase}
+.philips-signal-review .signal-card-v2-finding strong{font-weight:var(--sprout-type-weight-bold,700)}
+.philips-signal-review .signal-card-v2-finding p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:var(--text2);font-weight:var(--sprout-type-weight-medium,500)}
+.philips-signal-review .philips-signal-source-peek{display:grid;gap:5px;margin-top:12px;padding:14px 0 10px;border-top:1px solid var(--hair)}
+.philips-signal-review .philips-signal-source-peek span{color:var(--text3);font-size:10px;line-height:14px;font-weight:var(--sprout-type-weight-bold,700);text-transform:uppercase;letter-spacing:.06em}
+.philips-signal-review .philips-signal-source-peek strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;color:var(--text2);font-size:11px;line-height:16px;font-weight:var(--sprout-type-weight-semibold,600)}
+.philips-signal-review .signal-card-v2-source-meta{flex-wrap:wrap}
+.philips-signal-review .signal-card-v2-source-meta strong{font-weight:var(--sprout-type-weight-semibold,600)}
+/* Three reviewable compositions share the same data, actions, and semantic colors. */
+html[data-ph-signal-design="quiet"] .philips-signal-review .signal-card-v2-finding{margin-top:16px;padding-top:14px}
+html[data-ph-signal-design="finding"] .philips-signal-review .signal-card-v2-finding{margin:14px 0 10px;padding:12px;border:1px solid var(--hair);border-radius:8px;background:var(--soft)}
+html[data-ph-signal-design="finding"] .philips-signal-review .signal-card-v2-finding strong{color:var(--ink)}
+html[data-ph-signal-design="header"] .philips-signal-review{padding-top:0}
+html[data-ph-signal-design="header"] .philips-signal-review .signal-card-v2-top{margin:0 -18px;padding:12px 48px 12px 18px;border-bottom:1px solid var(--hair);border-radius:11px 11px 0 0;background:var(--soft)}
+html[data-ph-signal-design="header"] .philips-signal-review[data-sentiment="positive"] .signal-card-v2-top{background:var(--pos-soft)}
+html[data-ph-signal-design="header"] .philips-signal-review[data-sentiment="negative"] .signal-card-v2-top{background:var(--neg-soft)}
+html[data-ph-signal-design="header"] .philips-signal-review[data-sentiment="neutral"] .signal-card-v2-top{background:var(--accent-soft)}
+html[data-ph-signal-design="header"] .philips-signal-review h3{margin-top:16px}
+.philips-signal-review-drawer .signal-v2-overview-stack{gap:14px!important}
+.philips-signal-review-drawer .philips-signal-sections{display:grid;gap:14px;font-family:var(--sprout-type-family,Manrope,system-ui,sans-serif)}
+.philips-signal-review-drawer .philips-signal-step{color:var(--accent);font-size:10px;font-weight:var(--sprout-type-weight-bold,700);line-height:16px;letter-spacing:.07em}
+.philips-signal-review-drawer .philips-signal-finding{padding:20px;border:1px solid var(--border);border-radius:var(--r-card,12px);background:var(--surface)}
+.philips-signal-review-drawer .philips-signal-finding h3{margin:8px 0 0;color:var(--ink);font-size:15px!important;line-height:1.45;font-weight:var(--sprout-type-weight-bold,700)}
+.philips-signal-review-drawer .philips-signal-finding p{margin:8px 0 0;color:var(--text2);font-size:13px;line-height:1.55;font-weight:var(--sprout-type-weight-medium,500)}
+.philips-signal-review-drawer .philips-signal-analysis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden;border:1px solid var(--border);border-radius:var(--r-card,12px);background:var(--surface)}
+.philips-signal-review-drawer .philips-signal-analysis-item{min-width:0;padding:18px}
+.philips-signal-review-drawer .philips-signal-analysis-item+section{border-left:1px solid var(--hair)}
+.philips-signal-review-drawer .philips-signal-analysis-item p{margin:8px 0 0;color:var(--text2);font-size:13px;line-height:1.55;font-weight:var(--sprout-type-weight-medium,500)}
+.philips-signal-review-drawer .philips-signal-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.philips-signal-review-drawer .philips-signal-evidence{overflow:hidden;border:1px solid var(--border);border-radius:var(--r-card,12px);background:var(--surface)}
+.philips-signal-review-drawer .philips-signal-evidence header{padding:16px 18px;border-bottom:1px solid var(--hair)}
+.philips-signal-review-drawer .philips-signal-evidence h3{font-weight:var(--sprout-type-weight-bold,700)!important}
+.philips-signal-review-drawer .philips-signal-more{border:1px solid var(--border);border-radius:var(--r-card,12px);background:var(--surface)}
+.philips-signal-review-drawer .philips-signal-more>summary{padding:14px 18px;cursor:pointer;color:var(--ink);font-size:13px;font-weight:var(--sprout-type-weight-bold,700)}
+.philips-signal-review-drawer .philips-signal-more[open]>summary{border-bottom:1px solid var(--hair)}
+.philips-signal-review-drawer .philips-signal-more>:not(summary){margin:12px 18px}
+.philips-signal-review-drawer .signal-v2-sources .signal-v2-record-icon svg{width:18px;height:18px;stroke-width:2}
+.philips-signal-review-drawer .philips-signal-source-summary{margin:4px 0 0;color:var(--text2);font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.philips-signal-review-drawer .signal-v2-impact.pai-badge{display:inline-flex;align-items:center;width:max-content;padding:3px 7px;border-radius:var(--r-chip);font-size:var(--sprout-type-text-xs-control-size,12px);font-weight:var(--sprout-type-weight-bold,700)}
+.philips-signal-review-drawer .signal-v2-impact.pai-badge.positive{color:var(--pos);background:var(--pos-soft)}
+.philips-signal-review-drawer .signal-v2-impact.pai-badge.negative{color:var(--neg);background:var(--neg-soft)}
+.philips-signal-review-drawer .signal-v2-impact.pai-badge.neutral{color:var(--accent);background:var(--accent-soft)}
+@media(max-width:680px){.philips-signal-review-drawer .philips-signal-analysis{grid-template-columns:1fr}.philips-signal-review-drawer .philips-signal-analysis-item+section{border-left:0;border-top:1px solid var(--hair)}}

@@ -1,0 +1,104 @@
+/* Quiet activity light, owned by the existing work/stream lifecycle. */
+/* Decorative wash cannot create a focus-scrollable outer frame.
+   Conversation and composer retain their own scrolling containers. */
+.panel-preview #topbar-frame { isolation: isolate; }
+#panel-scene #topbar-frame { overflow: clip; }
+/* Share the frame atmosphere through the composer gutter; an opaque footer
+   would slice the drifting light off at the conversation boundary. */
+.panel-preview #input-component.input-preview { background: transparent; }
+.panel-preview #topbar-frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  left: -25%; right: -25%; bottom: 28px;
+  height: 64%; max-height: 520px;
+  mask-image: linear-gradient(180deg, transparent, #000 28%, #000 66%, transparent);
+  background:
+    radial-gradient(ellipse at 25% 78%, color-mix(in srgb,var(--sv-ai-blue,var(--accent)) 18%,transparent), transparent 58%),
+    radial-gradient(ellipse at 74% 65%, color-mix(in srgb,var(--sv-ai-blue,var(--accent)) 11%,transparent), transparent 57%),
+    radial-gradient(ellipse at 52% 100%, color-mix(in srgb,var(--sv-ai-blue,var(--accent)) 14%,transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity 800ms ease;
+  animation: savant-response-drift 9.6s linear infinite paused;
+}
+.panel-preview #topbar-frame:is([data-work-state=working],[data-response-state=streaming])::before {
+  opacity: 1; animation-play-state: running;
+}
+/* A defined luminous ribbon with lightly feathered edges; no broad haze. */
+.panel-preview .savant-work-stroke {
+  top: 55px; height: 3px; left: 0; right: 0;
+  overflow: hidden;
+  background: transparent;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  transition: opacity 700ms ease;
+}
+.panel-preview .savant-work-stroke::before {
+  inset: 0 -15%; width: auto; height: auto;
+  background:
+    radial-gradient(ellipse at 30% 45%, color-mix(in srgb,var(--sv-ai-blue,var(--accent)) 86%,transparent), color-mix(in srgb,var(--sv-ai-blue,var(--accent)) 52%,transparent) 35%, transparent 68%),
+    radial-gradient(ellipse at 73% 48%, color-mix(in srgb,var(--sv-ai-blue,var(--accent)) 86%,transparent), color-mix(in srgb,var(--sv-ai-blue,var(--accent)) 46%,transparent) 36%, transparent 68%);
+  filter: blur(.45px);
+  animation: savant-response-breathe 3.8s ease-in-out infinite paused;
+}
+/* Match the existing active selector's specificity. */
+.panel-preview .topbar-frame:is([data-work-state=working],[data-response-state=streaming]) .savant-work-stroke::before { animation-play-state: running; }
+#panel-scene[data-savant-mode=floating] .savant-work-stroke {
+  position: absolute; inset: 37px 0 auto; height: 3px;
+}
+.panel-preview #topbar-frame[data-page-hidden=true]::before,
+.panel-preview #topbar-frame[data-page-hidden=true] .savant-work-stroke::before,
+.panel-preview #topbar-frame.studio-destination-open::before,
+.panel-preview #topbar-frame.studio-destination-open .savant-work-stroke::before,
+#panel-scene[data-savant-mode=minimized] #topbar-frame::before,
+#panel-scene[data-savant-mode=minimized] .savant-work-stroke::before { animation-play-state: paused !important; }
+.panel-preview #topbar-frame.studio-destination-open::before { opacity: 0; }
+/* A closed flowing path keeps moving through each turn instead of reversing to rest. */
+@keyframes savant-response-drift {
+  0% { transform: translate3d(-12.000%, -1.000%, 0) scale(1.0600); }
+  3.125% { transform: translate3d(-11.769%, 0.561%, 0) scale(1.0678); }
+  6.25% { transform: translate3d(-11.087%, 2.061%, 0) scale(1.0753); }
+  9.375% { transform: translate3d(-9.978%, 3.445%, 0) scale(1.0822); }
+  12.5% { transform: translate3d(-8.485%, 4.657%, 0) scale(1.0883); }
+  15.625% { transform: translate3d(-6.667%, 5.652%, 0) scale(1.0933); }
+  18.75% { transform: translate3d(-4.592%, 6.391%, 0) scale(1.0970); }
+  21.875% { transform: translate3d(-2.341%, 6.846%, 0) scale(1.0992); }
+  25% { transform: translate3d(-0.000%, 7.000%, 0) scale(1.1000); }
+  28.125% { transform: translate3d(2.341%, 6.846%, 0) scale(1.0992); }
+  31.25% { transform: translate3d(4.592%, 6.391%, 0) scale(1.0970); }
+  34.375% { transform: translate3d(6.667%, 5.652%, 0) scale(1.0933); }
+  37.5% { transform: translate3d(8.485%, 4.657%, 0) scale(1.0883); }
+  40.625% { transform: translate3d(9.978%, 3.445%, 0) scale(1.0822); }
+  43.75% { transform: translate3d(11.087%, 2.061%, 0) scale(1.0753); }
+  46.875% { transform: translate3d(11.769%, 0.561%, 0) scale(1.0678); }
+  50% { transform: translate3d(12.000%, -1.000%, 0) scale(1.0600); }
+  53.125% { transform: translate3d(11.769%, -2.561%, 0) scale(1.0522); }
+  56.25% { transform: translate3d(11.087%, -4.061%, 0) scale(1.0447); }
+  59.375% { transform: translate3d(9.978%, -5.445%, 0) scale(1.0378); }
+  62.5% { transform: translate3d(8.485%, -6.657%, 0) scale(1.0317); }
+  65.625% { transform: translate3d(6.667%, -7.652%, 0) scale(1.0267); }
+  68.75% { transform: translate3d(4.592%, -8.391%, 0) scale(1.0230); }
+  71.875% { transform: translate3d(2.341%, -8.846%, 0) scale(1.0208); }
+  75% { transform: translate3d(0.000%, -9.000%, 0) scale(1.0200); }
+  78.125% { transform: translate3d(-2.341%, -8.846%, 0) scale(1.0208); }
+  81.25% { transform: translate3d(-4.592%, -8.391%, 0) scale(1.0230); }
+  84.375% { transform: translate3d(-6.667%, -7.652%, 0) scale(1.0267); }
+  87.5% { transform: translate3d(-8.485%, -6.657%, 0) scale(1.0317); }
+  90.625% { transform: translate3d(-9.978%, -5.445%, 0) scale(1.0378); }
+  93.75% { transform: translate3d(-11.087%, -4.061%, 0) scale(1.0447); }
+  96.875% { transform: translate3d(-11.769%, -2.561%, 0) scale(1.0522); }
+  100% { transform: translate3d(-12.000%, -1.000%, 0) scale(1.0600); }
+}
+@keyframes savant-response-breathe {
+  0%, 100% { transform: translate3d(-3%, 0, 0) scaleY(.88); opacity: .75; }
+  50% { transform: translate3d(3%, 0, 0) scaleY(1); opacity: 1; }
+}
+
+/* The shared chat light carries voice presence outside the composer. */
+.panel-preview #topbar-frame::before {animation-duration:6.4s;}
+.panel-preview #topbar-frame[data-voice-active=true]::before {opacity:1;animation-play-state:running;animation-duration:5.6s;}
+.panel-preview #topbar-frame[data-voice-active=true][data-voice-phase=speaking]::before {animation-duration:4.8s;}
+.panel-preview #topbar-frame[data-voice-active=true][data-voice-phase=muted]::before {opacity:.35;animation-duration:12s;}
+.panel-preview #topbar-frame[data-page-hidden=true]::before,
+#panel-scene[data-savant-mode=minimized] #topbar-frame::before {animation-play-state:paused!important;}
+@media(prefers-reduced-motion:reduce){.panel-preview #topbar-frame::before {animation:none!important;}}

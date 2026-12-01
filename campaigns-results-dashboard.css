@@ -1,0 +1,93 @@
+/* Campaign Results uses the existing Sprouts card, icon well, control and dialog families. */
+#campaigns .cp-main:has(>.crd-results) {padding:16px;scrollbar-gutter:stable;}
+#campaigns .crd-results {container-type:inline-size;gap:16px;max-width:1440px;}
+#campaigns .crd-results [hidden] {display:none!important;}
+#campaigns .crd-toolbar {display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+#campaigns .crd-toolbar .btn {min-height:34px;gap:6px;}
+#campaigns .crd-grid {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;position:relative;align-items:stretch;}
+#campaigns .crd-grid:has(>.crd-ghost):not(:has(>[data-results-widget])) {margin-bottom:-16px;}
+#campaigns .crd-widget {display:flex;flex-direction:column;gap:16px;min-width:0;container-type:inline-size;grid-column:span 12;}
+#campaigns .crd-widget[data-size=medium] {grid-column:span 6;}
+#campaigns .crd-widget[data-size=small] {grid-column:span 4;}
+#campaigns .crd-widget-header {display:flex;align-items:center;gap:10px;}
+#campaigns .crd-widget-header h3 {font-size:14px;line-height:20px;font-weight:700;color:var(--ink);margin:0;}
+#campaigns .crd-provenance {margin:0;color:var(--text2);font-size:11px;line-height:16px;font-weight:600;}
+#campaigns .crd-widget-body {min-width:0;flex:1;}
+#campaigns .crd-widget.crd-metrics-widget {gap:12px;}
+#campaigns .crd-metrics-widget .cpo-provenance {margin:0;}
+#campaigns .crd-widget .cpo-outcome-chart {padding:0;border:0;border-radius:0;}
+#campaigns .crd-widget .cpo-outcome-chart .cpo-plot-row>span {white-space:nowrap;}
+#campaigns .crd-widget .cpo-outcome-chart .cpo-plot-track.cpr-chart-trigger>.cpr-chart-tooltip {left:0;}
+#campaigns .crd-widget .cp-result-stats {margin:0;gap:0;grid-template-columns:repeat(4,minmax(0,1fr));}
+#campaigns .crd-widget .cp-result-stat {padding:4px 12px;gap:2px;border-right:1px solid var(--hair);}
+#campaigns .crd-widget .cp-result-stat:first-child {padding-left:0;}
+#campaigns .crd-widget .cp-result-stat:last-child {border-right:0;}
+#campaigns .crd-widget .cp-result-stat .cp-stat-label {font-size:11px;line-height:18px;}
+#campaigns .crd-widget .cp-result-stat .cp-stat-label>.ic {display:none;}
+#campaigns .crd-widget .cp-result-funnel {gap:8px;}
+#campaigns .crd-widget .cp-funnel-label {margin-bottom:0;}
+#campaigns .crd-widget .cpr-mini-chart {height:20px;padding:7px 0;}
+#campaigns .crd-widget .cp-result-channels {gap:0;}
+#campaigns .crd-widget .cp-result-channel-row {padding:10px 0;grid-template-columns:minmax(90px,1.4fr) repeat(3,minmax(0,1fr));gap:8px;}
+#campaigns .crd-widget .cp-result-channel-row strong {font-size:14px;line-height:20px;}
+#campaigns .crd-widget .cp-result-channel-row small {font-size:11px;line-height:16px;text-transform:none;}
+#campaigns .crd-widget .cpr-channel-icon>img {width:14px;height:14px;object-fit:contain;}
+#campaigns .crd-widget .cp-drop-list {overflow-x:auto;min-width:0;padding-inline:1px;}
+#campaigns .crd-widget .cp-drop-list:focus-visible {outline-offset:-2px;}
+#campaigns .crd-widget .cp-drop-row {min-width:456px;padding:8px 0;grid-template-columns:18px 88px minmax(0,1fr) 50px 50px 54px;gap:10px;}
+#campaigns .crd-widget .cp-drop-columns {border:0;background:var(--soft);border-radius:8px;padding:8px;font-weight:650;}
+#campaigns .crd-widget .cp-drop-step {gap:0;}
+#campaigns .crd-widget .cp-drop-step>span:first-child {font-weight:600;}
+#campaigns .crd-widget .cp-drop-row .cp-result-channel {gap:6px;}
+#campaigns .crd-widget-tools {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--hair);padding-top:12px;}
+#campaigns .crd-widget-tools .seg {margin:0;}
+#campaigns .crd-widget-tools .seg button {min-height:26px;padding-inline:8px;transition:background-color var(--m-fast) var(--ease-std),color var(--m-fast) var(--ease-std);}
+#campaigns .crd-widget-tools .seg button[aria-checked=true] {background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(22,24,29,.08);}
+#campaigns .crd-widget-actions {display:flex;align-items:center;gap:4px;}
+#campaigns .crd-widget-actions .cp-icon {width:28px;height:28px;}
+#campaigns .crd-widget-actions .cp-icon:disabled {opacity:.35;}
+#campaigns .crd-widget-actions .cp-icon[data-results-action=remove]:hover {color:var(--neg);}
+#campaigns .crd-results[data-editing] .crd-widget:not(.crd-ghost) {border-color:var(--accent-line);}
+#campaigns .crd-results[data-editing] .crd-metrics-widget .cpo-metric-summary {border-color:var(--accent-line);}
+#campaigns .crd-ghost {position:absolute;pointer-events:none;z-index:4;margin:0;overflow:hidden;transform-origin:top left;}
+#campaigns .crd-no-widgets {display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:116px;}
+#campaigns .crd-no-widgets strong {font-size:13px;font-weight:650;}
+#campaigns .crd-gallery {width:min(540px,calc(100vw - 32px));}
+#campaigns .crd-gallery[open] {animation:crd-gallery-in 280ms cubic-bezier(.16,1,.3,1) both;}
+#campaigns .crd-gallery[open]::backdrop {animation:crd-scrim-in 160ms ease-out both;}
+#campaigns .crd-gallery .cp-dialog-head {align-items:center;}
+#campaigns .crd-gallery-list {list-style:none;margin:0;padding:0;display:grid;gap:0;}
+#campaigns .crd-gallery-item {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--hair);}
+#campaigns .crd-gallery-item:first-child {padding-top:0;}
+#campaigns .crd-gallery-item:last-child {border-bottom:0;padding-bottom:0;}
+#campaigns .crd-gallery-copy {display:grid;gap:2px;}
+#campaigns .crd-gallery-copy strong {font-size:13px;line-height:18px;color:var(--ink);font-weight:700;}
+#campaigns .crd-gallery-copy small {font-size:12px;line-height:17px;color:var(--text2);}
+#campaigns .crd-gallery-copy .crd-provenance {font-size:10px;line-height:14px;color:var(--text2);}
+#campaigns .crd-added {display:inline-flex;align-items:center;gap:4px;color:var(--pos);font-size:11px;font-weight:700;}
+@keyframes crd-gallery-in {from {opacity:0;transform:translateY(10px) scale(.98);} to {opacity:1;transform:none;}}
+@keyframes crd-scrim-in {from {opacity:0;} to {opacity:1;}}
+
+@container (max-width:740px) {
+  #campaigns .crd-widget[data-size=small] {grid-column:span 6;}
+  #campaigns .crd-widget[data-size=medium] {grid-column:span 12;gap:12px;}
+  #campaigns .crd-widget.cp-result-card[data-size=large] {padding:20px;}
+}
+@container (max-width:530px) {
+  #campaigns .crd-widget[data-size=small] {grid-column:span 12;gap:8px;}
+  #campaigns .crd-widget.cp-result-card[data-size=small] {padding:12px;}
+  #campaigns .crd-toolbar .btn {white-space:normal;}
+}
+@container (max-width:310px) {
+  #campaigns .crd-widget .cp-result-stats {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #campaigns .crd-widget .cp-result-stat {padding:4px 6px;border:0;}
+  #campaigns .crd-widget .cp-result-stat:first-child {padding-left:6px;}
+  #campaigns .crd-widget .cpo-plot-row,
+  #campaigns .crd-widget .cpo-plot-axis {grid-template-columns:54px minmax(0,1fr) 36px;gap:6px;font-size:11px;}
+  #campaigns .crd-widget .cpo-plot-axis>div>span:nth-child(even) {display:none;}
+  #campaigns .crd-widget .cpo-plot-track.cpr-chart-trigger>.cpr-chart-tooltip {left:auto;right:-12px;max-width:190px;}
+}
+@media (prefers-reduced-motion:reduce) {
+  #campaigns .crd-gallery[open],#campaigns .crd-gallery[open]::backdrop {animation:none;}
+  #campaigns .crd-widget-tools .seg button {transition:none;}
+}

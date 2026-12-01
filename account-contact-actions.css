@@ -1,0 +1,41 @@
+.aca-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;font-size:12px;color:var(--text2)}
+.aca-check{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;cursor:pointer;color:var(--text2)}
+.aca-check input{width:14px;height:14px;accent-color:var(--accent);margin:0}
+.pai2-contact>.aca-check,.pai-context-contact>.aca-check{grid-column:1/-1;margin-bottom:8px}
+.aca-modal .pai-modal-card{width:min(580px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+
+
+.aca-composer{gap:16px}.aca-composer .seg{align-self:flex-start}.aca-composer textarea{min-height:200px;font-size:12.5px;line-height:1.6;font-weight:600}.aca-composer .pai-muted{font-size:11.5px;line-height:1.5}
+html body #app :is(.pai2-contact,.pai-context-contact)>.aca-check{grid-row:1;grid-column:1/3;align-self:center;margin:0;width:fit-content}
+html body #app :is(.pai2-contact,.pai-context-contact)>:is(.pai-contact-actions,.pai-context-actions){grid-row:1;grid-column:3}
+
+/* Match the compact Global Search modal typography and Agents icon tile. */
+html body #overlays .aca-modal .pai-modal-title h2{font-size:15.5px;line-height:23px;font-weight:800}
+html body #overlays .aca-modal .pai-modal-title p{font-size:12px;line-height:18px;font-weight:600}
+html body #overlays .aca-modal .pai-field>span{font-size:12px;font-weight:700}
+html body #overlays .aca-modal :is(input,textarea){font-size:12.5px;font-weight:600;line-height:20px}
+html body #overlays .aca-modal .seg button{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;line-height:18px;font-weight:700!important;padding:5px 10px}
+html body #overlays .aca-modal .seg button .ic{width:14px;height:14px;flex-shrink:0}
+html body #overlays .aca-modal .mo-foot .btn{font-size:11.5px;font-weight:700}
+html body #overlays .aca-modal .aca-agent-mail{--ag-glyph:#2f68ff;width:36px;height:36px;border-radius:11px;flex-shrink:0;background:color-mix(in srgb,var(--ag-glyph) 21%,var(--surface));color:color-mix(in srgb,var(--ag-glyph) 88%,var(--ink));border:1px solid color-mix(in srgb,var(--ag-glyph) 24%,var(--border));box-shadow:inset 0 1px 0 var(--surface),0 2px 3px color-mix(in srgb,var(--ag-glyph) 8%,transparent)}
+html body #overlays .aca-modal .aca-agent-mail .ic{width:20px;height:20px;stroke-width:2}
+#acaMessageStatus:empty{display:none}
+
+html body #overlays .aca-modal .seg button .aca-slack-logo{stroke:none}
+
+/* Keep selection within the contact identity row, without an extra card header. */
+html body #app .pai2-contact:has(.aca-contact-identity){grid-template-columns:50px minmax(0,1fr) auto!important;min-height:0}
+.aca-contact-identity{display:flex;align-items:flex-start;gap:8px;grid-row:1;grid-column:1}
+.aca-contact-identity>.aca-check{height:28px;flex-shrink:0}
+.aca-contact-identity>.aca-check>span{display:none}
+html body #app .pai2-contact:has(.aca-contact-identity)>.pai-contact-copy{grid-row:1;grid-column:2}
+html body #app #paiContactsView:has(>.aca-toolbar){gap:8px!important}
+#paiContactsView>.aca-toolbar{padding:0;min-height:28px;gap:10px}
+#paiContactsView>.aca-toolbar .btn{min-height:28px}
+.aca-contact-identity input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+html body #app .pai2-contact:has(.aca-contact-identity)>.pai-contact-actions{align-self:start}
+
+.aca-bulk-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.aca-check .cbox{flex-shrink:0;padding:0}
+.aca-check .cbox:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

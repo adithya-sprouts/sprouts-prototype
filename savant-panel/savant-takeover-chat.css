@@ -1,0 +1,33 @@
+/* Chat-only takeover presentation. The workspace iframe keeps its own effects. */
+#topbar-component #topbar-frame[data-takeover-active=true]::before,
+#topbar-component #topbar-frame[data-takeover-active=true] .savant-work-stroke {
+  opacity:0;transition:none;
+}
+#topbar-component #topbar-frame[data-takeover-active=true]::before,
+#topbar-component #topbar-frame[data-takeover-active=true] .savant-work-stroke::before {animation-play-state:paused;}
+#topbar-component #topbar-frame[data-takeover-active=true] .topbar-header {border-bottom-color:var(--sv-border);}
+#topbar-component #topbar-frame[data-takeover-active=true] .topbar-title-text {color:var(--sv-ink);}
+#topbar-component .takeover-receipt[data-state=running] {
+  display:flex;align-items:flex-start;gap:9px;min-height:22px;color:var(--sv-secondary);
+  font:600 13px/22px var(--sv-font);animation:savant-takeover-copy-enter 180ms ease-out both;
+}
+#topbar-component .takeover-receipt-icon {position:relative;display:grid;place-items:center;flex:none;width:20px;height:22px;color:var(--sv-icon-color);}
+#topbar-component .takeover-receipt-icon>svg {width:16px;height:16px;stroke-width:2.25;}
+#topbar-component .takeover-receipt-bars {position:absolute;left:6px;top:6px;display:flex;align-items:flex-end;gap:1px;height:6px;}
+#topbar-component .takeover-receipt-bars>i {width:2px;height:5px;border-radius:1px;background:currentColor;transform-origin:bottom;animation:savant-takeover-signal 650ms ease-in-out infinite;}
+#topbar-component .takeover-receipt-bars>i:nth-child(2){animation-delay:-430ms}
+#topbar-component .takeover-receipt-bars>i:nth-child(3){animation-delay:-215ms}
+#topbar-component .takeover-receipt[data-state=running] .takeover-receipt-label {
+  background:linear-gradient(100deg,var(--sv-secondary) 25%,#a7b0bd 45%,var(--sv-secondary) 65%);background-size:240% 100%;
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:savant-takeover-text 1.4s linear infinite;
+}
+@keyframes savant-takeover-text {from{background-position:100% 0}to{background-position:0 0}}
+@keyframes savant-takeover-signal {0%,100%{transform:scaleY(.35);opacity:.55}50%{transform:scaleY(1);opacity:1}}
+@keyframes savant-takeover-copy-enter {from{opacity:.5;transform:translateY(2px)}to{opacity:1;transform:none}}
+#topbar-component #topbar-frame[data-page-hidden=true] .takeover-receipt *,
+#panel-scene[data-savant-mode=minimized] .takeover-receipt * {animation-play-state:paused!important;}
+@media(prefers-reduced-motion:reduce){
+  #topbar-component .takeover-receipt,#topbar-component .takeover-receipt * {animation:none!important;}
+  #topbar-component .takeover-receipt[data-state=running] .takeover-receipt-label {background:none;-webkit-text-fill-color:currentColor;}
+}

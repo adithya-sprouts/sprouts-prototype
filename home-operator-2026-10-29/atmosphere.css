@@ -1,0 +1,63 @@
+/* Time-of-day lighting. Kept separate from widget/status colors and app theme. */
+.op-root {
+ --op-day-edge:#b2c5e7;
+ --op-day-shadow:51 94 159;
+ --op-day-heading:#172d4b;
+}
+.op-root[data-period=noon] { --op-day-edge:#9ab9f6; --op-day-shadow:42 77 177; --op-day-heading:#172d57; }
+.op-root[data-period=night] { --op-day-edge:#b7afe4; --op-day-shadow:73 60 140; --op-day-heading:#29254b; }
+.op-hero-wrap { position:relative; isolation:isolate; background:var(--op-canvas); }
+.op-hero-wrap>.op-container { position:relative; z-index:1; }
+.op-atmosphere { position:absolute; z-index:0; inset:0 0 -32px; overflow:hidden; pointer-events:none; mask-image:linear-gradient(#000 0%,#000 32%,#000b 60%,transparent 100%); }
+.op-light-field { position:absolute; inset:0; opacity:0; transition:opacity 600ms cubic-bezier(.4,0,.2,1); }
+[data-period=morning] .op-light-field.morning,[data-period=noon] .op-light-field.noon,[data-period=night] .op-light-field.night { opacity:1; }
+.op-light-field.morning {
+ background:
+ radial-gradient(ellipse at 66% -18%,#f3fbff 0%,#f3fbff 13%,#f4fcff99 32%,transparent 62%),
+ radial-gradient(ellipse at 98% 2%,#8eb8f3 0%,#a8d0f3a0 32%,transparent 68%),
+ radial-gradient(ellipse at 8% 8%,#b9eaf7 0%,#cbe9fa80 45%,transparent 74%),
+ linear-gradient(145deg,#e2effe,#c8def9 60%,#e8eff9);
+}
+.op-light-field.noon {
+ background:
+ radial-gradient(ellipse at 14% -28%,#fff 0%,#ffffffcc 25%,transparent 55%),
+ radial-gradient(ellipse at 92% -35%,#3975ec 0%,#719af2 24%,#a5c8fc90 48%,transparent 70%),
+ radial-gradient(ellipse at 45% 30%,#c9e6ff 0%,transparent 60%),
+ linear-gradient(135deg,#d5eaff,#c0d8ff 70%,#e8efff);
+}
+.op-light-field.night {
+ background:
+ radial-gradient(ellipse at 93% -38%,#5364c7 0%,#8191d8 28%,#aaaee683 50%,transparent 74%),
+ radial-gradient(ellipse at 70% -25%,#bacaff 0%,#c4caff99 28%,transparent 58%),
+ radial-gradient(ellipse at 6% 30%,#e2e9ff 0%,transparent 62%),
+ linear-gradient(120deg,#d7e2f8,#b9b9e3 72%,#dddaf0);
+}
+/* A broad reflected highlight gives the field a light source without literal scenery. */
+.op-light-field::before { content:""; position:absolute; inset:-80% -10% 0; transform:rotate(-15deg); background:linear-gradient(135deg,transparent 30%,#ffffff00 40%,#ffffff6b 48%,#ffffff00 60%,transparent 75%); opacity:.55; }
+.op-light-field.noon::before { transform:rotate(-24deg) translateX(-12%); opacity:.7; }
+.op-light-field.night::before { transform:rotate(-9deg) translateX(15%); opacity:.28; }
+.op-atmosphere::after { content:""; position:absolute; inset:0; opacity:.035; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.5' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.op-topbar>div>.op-menu-trigger:first-child { background:#ffffff70; border:1px solid #ffffffa8; border-radius:8px; box-shadow:0 1px 3px rgb(var(--op-day-shadow)/.05),inset 0 1px 0 #fff8; padding-inline:10px; }
+.op-topbar>div>.op-menu-trigger:first-child:hover { background:#ffffffb8; }
+.op-composer { background:linear-gradient(#fffffff7,#fffffff7) padding-box,linear-gradient(145deg,#fff,var(--op-day-edge),#fff) border-box; border:1px solid transparent; box-shadow:0 2px 4px rgb(var(--op-day-shadow)/.04),0 12px 28px -12px rgb(var(--op-day-shadow)/.24),inset 0 1px 0 #fff; }
+.op-composer:focus-within { border-color:#6486ec; box-shadow:0 0 0 3px #406bef12,0 12px 28px -12px rgb(var(--op-day-shadow)/.2); }
+.op-composer .op-btn.primary { background:linear-gradient(#315fe3,#234acb); border-color:#3154ca; box-shadow:inset 0 1px 0 #ffffff24,0 1px 2px #223d8f18; }
+.op-composer .op-btn.primary:hover { background:linear-gradient(#3968ee,#2b52d1); }
+.op-card-foot { font-size:11px; }
+.op-signal-toolbar>span { font-size:11px; }
+
+/* Theme-specific lighting preserves contrast instead of tinting white-mode values. */
+[data-theme=dark] .op-root { --op-day-edge:#4d6e91; --op-day-shadow:3 10 26; --op-day-heading:#e2edff; }
+[data-theme=dark] .op-root[data-period=noon] { --op-day-edge:#4d70b0; --op-day-heading:#e4edff; }
+[data-theme=dark] .op-root[data-period=night] { --op-day-edge:#665e9b; --op-day-heading:#e9e5ff; }
+[data-theme=dark] .op-light-field.morning { background:radial-gradient(ellipse at 80% -20%,#ac92764d,transparent 48%),radial-gradient(ellipse at 12% -10%,#356d89b8,transparent 65%),linear-gradient(120deg,#172b40,#263b60); }
+[data-theme=dark] .op-light-field.noon { background:radial-gradient(ellipse at 14% -28%,#5d83bc77,transparent 55%),radial-gradient(ellipse at 92% -20%,#426bd8c2,transparent 70%),linear-gradient(135deg,#14223d,#253c70); }
+[data-theme=dark] .op-light-field.night { background:radial-gradient(ellipse at 90% -20%,#76528e8f,transparent 62%),radial-gradient(ellipse at 35% -20%,#4646a799,transparent 62%),linear-gradient(120deg,#171d36,#302a59); }
+[data-theme=dark] .op-light-field::before { opacity:.06; }
+[data-theme=dark] .op-light-field.noon::before { opacity:.1; }
+[data-theme=dark] .op-topbar>div>.op-menu-trigger:first-child { background:#ffffff0b; border-color:#ffffff17; box-shadow:inset 0 1px 0 #ffffff09; }
+[data-theme=dark] .op-topbar>div>.op-menu-trigger:first-child:hover { background:#ffffff15; }
+[data-theme=dark] .op-composer { background:linear-gradient(#1c2536f5,#1c2536f5) padding-box,linear-gradient(145deg,#50627b,var(--op-day-edge),#303b54) border-box; box-shadow:0 8px 24px -10px #0008,inset 0 1px 0 #ffffff06; }
+[data-theme=dark] .op-composer:focus-within { border-color:#7fa0ff; }
+[data-theme=dark] .op-composer .op-btn.primary { background:linear-gradient(#416de2,#3156c3); border-color:#6281d8; box-shadow:inset 0 1px 0 #ffffff20; }
+@media(prefers-reduced-motion:reduce) { .op-light-field { transition:none; } }

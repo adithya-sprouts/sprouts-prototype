@@ -1,0 +1,30 @@
+{
+  "source_deployment": "dpl_H1ahuRy1bxNNHgeGG3kBrdALbwsQ",
+  "baseline_files": 2454,
+  "unchanged_files": 2453,
+  "changed": [
+    "intelligence-lab/competition-workspace.js"
+  ],
+  "added": [
+    "intelligence-lab/competition/integrated/integration.css",
+    "intelligence-lab/competition/integrated/ds/typography.css",
+    "intelligence-lab/competition/integrated/ds/tokens.css",
+    "intelligence-lab/competition/integrated/ds/fonts.css",
+    "intelligence-lab/competition/integrated/ds/gs/icons.js",
+    "intelligence-lab/competition/integrated/ds/gs/filters.css",
+    "intelligence-lab/competition/integrated/ds/gs/tokens.css",
+    "intelligence-lab/competition/integrated/ds/gs/overlays.css",
+    "intelligence-lab/competition/integrated/ds/gs/controls.css",
+    "intelligence-lab/competition/integrated/ds/fonts/Manrope-500.ttf",
+    "intelligence-lab/competition/integrated/ds/fonts/Manrope-700.ttf",
+    "intelligence-lab/competition/integrated/ds/fonts/Manrope-600.ttf",
+    "intelligence-lab/competition/integrated/ds/fonts/Manrope-400.ttf",
+    "intelligence-lab/competition/integrated/ds/fonts/Manrope-800.ttf",
+    "intelligence-lab/competition/integrated/new/records.js",
+    "intelligence-lab/competition/integrated/new/curation.js",
+    "intelligence-lab/competition/integrated/new/curation.css"
+  ],
+  "removed": [],
+  "option_1_included": false,
+  "published": false
+}

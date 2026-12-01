@@ -1,0 +1,5 @@
+.ai02 .account-header-shell{position:sticky;z-index:30}
+.account-subtab-dock{position:fixed;z-index:29;box-sizing:border-box;padding:12px 0 16px;background:var(--canvas,#f6f7fb);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.account-subtab-dock[hidden]{display:none!important}
+.ai02 .account-subtab-dock .ai02-research{display:flex;align-items:center;gap:0;width:max-content;max-width:100%;margin:0;overflow-x:auto;white-space:nowrap}
+.account-subtab-dock button{flex:none}

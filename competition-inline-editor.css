@@ -1,0 +1,12 @@
+/* Competition editing stays within the selected competitor's main content. */
+.pai-comp-inline-editor{padding:0!important;overflow:hidden;border:1px solid var(--border)!important;background:var(--surface)!important;border-radius:12px!important;scroll-margin-top:20px}
+.pai-comp-inline-editor-head{display:flex;align-items:center;gap:12px;padding:20px;border-bottom:1px solid var(--border);background:var(--softer)}
+.pai-comp-inline-editor-head h2{font:700 16px/24px var(--gs-font,Manrope,sans-serif);margin:0}
+.pai-comp-inline-editor-head p{font:500 12px/18px var(--gs-font,Manrope,sans-serif);color:var(--text2);margin:4px 0 0}
+.pai-comp-inline-editor-body{padding:20px;min-height:260px}
+.pai-comp-inline-editor-body .pai-form{display:grid;gap:20px;max-width:800px}
+.pai-comp-inline-editor-body :is(select,textarea){width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);padding:10px 12px;font:500 12px/20px var(--gs-font,Manrope,sans-serif)}
+.pai-comp-inline-editor-body h3{font-size:13px;margin:0 0 8px}
+.pai-comp-inline-editor-body p{font-size:12px;line-height:20px;color:var(--text2);margin:0}
+.pai-comp-inline-editor>footer{display:flex;justify-content:flex-end;gap:8px;margin:0;padding:14px 20px;border-top:1px solid var(--border)}
+.pai-comp-inline-editor [hidden]{display:none!important}

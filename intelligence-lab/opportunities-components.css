@@ -1,0 +1,221 @@
+/* AI-O01. Global Search atoms + approved People results-panel composition.
+   One role rule shared by both opportunity renderers; no product-wide cascade. */
+.gs-ui.opportunities-checkpoint[data-workspace=opportunities] {
+  --opp-record-font:700 12.75px/1.45 var(--gs-font);
+  --opp-meta-font:600 11px/15px var(--gs-font);
+  --opp-section-font:700 14px/20px var(--gs-font);
+  --opp-card-padding:16px;
+  --opp-gap:12px;
+  --opp-radius:12px;
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-results-panel {
+  display:flex;flex-direction:column;gap:16px;min-width:0;
+  padding:20px;border:1px solid var(--border);border-radius:var(--opp-radius);
+  background:var(--surface);box-shadow:none;
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-board-summary {
+  display:flex;flex-direction:column;gap:20px;border:0;border-radius:0;background:transparent;overflow:visible;box-shadow:none;
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-workspace {padding:20px;gap:20px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-board-summary .pai-v3-title {
+  padding:0;margin:0;border:0;background:transparent;gap:12px;
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-panel-title {
+  font:var(--opp-section-font)!important;letter-spacing:0!important;
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-pipeline-kpis {
+  margin:0;gap:0;padding:0;border:1px solid var(--border);border-radius:8px;
+  background:var(--softer);overflow:hidden;
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-pipeline-kpis>span {padding:12px 16px;min-width:0;background:transparent}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-pipeline-kpis small {font:var(--opp-meta-font)!important;color:var(--text2)!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-pipeline-kpis strong {font:600 20px/28px var(--gs-font);margin-top:4px;white-space:nowrap}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-pipeline-kpis>.opp-metric {display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-content:center}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-metric>small,.gs-ui.gs-ui.opportunities-checkpoint #app .opp-metric>strong {grid-column:2}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-metric-icon {grid-column:1;grid-row:1 / 3;align-self:center;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-metric-icon svg {width:20px;height:20px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-metric-icon.won {background:var(--pos-soft);color:var(--pos)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-metric-icon.lost {background:var(--neg-soft);color:var(--neg)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-closed-note {margin:0;padding:12px 16px;background:var(--accent-soft);color:var(--accent-ink);border-radius:8px;font:var(--opp-meta-font)}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-v3-board-controls,.pai2-potential-toolbar,.pai-product-group-tools) {
+  margin:0;padding:0;gap:12px;min-height:0;flex-wrap:wrap;
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-board-controls>div {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v4-kanban {gap:12px;padding:0;grid-template-columns:repeat(4,minmax(230px,1fr))}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v4-kanban.history {grid-template-columns:repeat(2,minmax(280px,1fr))}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-kanban-col {
+  display:flex;flex-direction:column;gap:12px;padding:12px;border:0!important;border-radius:var(--opp-radius);
+  background:var(--softer)!important;box-shadow:none;
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-kanban-col>header {padding:0;margin:0;min-height:0;font:var(--gs-control-font);border:0!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-kanban-col>div {display:grid;gap:12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-record-card {
+  display:flex;flex-direction:column;gap:12px;margin:0;min-height:0;padding:var(--opp-card-padding);
+  border:1px solid var(--border)!important;border-radius:var(--opp-radius)!important;
+  background:var(--surface)!important;box-shadow:none!important;text-align:left;transform:none;
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-record-card:hover {border-color:var(--border-strong)!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-record-title {font:var(--opp-record-font)!important;letter-spacing:0!important;margin:0!important;min-height:0!important;color:var(--ink)!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-record-meta {font:var(--opp-meta-font)!important;color:var(--text2)!important;letter-spacing:0!important;margin:0!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal-value {font:600 20px/28px var(--gs-font);margin:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal-signal {font:var(--opp-meta-font);margin:0;padding:0;color:var(--text2);min-height:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal-owner {padding:0;border:0!important;gap:10px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal-owner img {width:28px;height:28px;object-fit:cover}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-add-deal {height:auto;padding:5px 10px;margin:0;border:0!important;border-radius:8px;font:var(--gs-control-font);background:transparent;box-shadow:none;color:var(--text2)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-add-deal:hover {background:var(--soft);color:var(--ink)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-kanban-col .pai-list-pagination {padding:0;border:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-list-pagination {margin:0;padding:12px 0;background:transparent;font:var(--opp-meta-font)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-list {border:0;border-radius:0;background:transparent;overflow:visible}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-list-toolbar {padding:0 0 16px;gap:8px;flex-wrap:wrap}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-list-scroll {border:1px solid var(--border);border-radius:8px;overflow:auto}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-list-foot {padding:12px 0 0;border:0;font:var(--opp-meta-font)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-content {display:grid;gap:12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-product-group-content {padding:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-portfolio-summary {padding:16px; background:var(--softer);border-radius:var(--opp-radius);color:var(--muted);font-size:12px;line-height:20px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-portfolio-summary strong {font-size:13px;font-weight:500;color:var(--text)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-portfolio-summary p {margin:4px 0;font-size:12px;line-height:20px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-portfolio-summary small {font-size:12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-product-group {margin:0;overflow:hidden;border:1px solid var(--border);border-radius:var(--opp-radius);background:var(--surface)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-product-group-toggle {background:var(--softer);padding:12px 16px!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-grid {gap:12px;padding:16px;margin:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential .pai-signal-head {gap:12px;align-items:flex-start}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential .pai-signal-head>span {display:flex;gap:4px;align-items:center;flex-shrink:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-insight {padding:0;margin:0;background:transparent;border:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-insight>small {font:var(--opp-meta-font)!important;text-transform:none;letter-spacing:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-insight>strong {font:var(--gs-cell-font);margin-top:4px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-insight p {font:500 12px/18px var(--gs-font)!important;margin-top:8px!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential .pai-chip-row {margin:0;gap:6px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-foot {margin-top:auto;padding-top:12px;gap:12px;flex-wrap:wrap}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-card-action {padding:4px 0!important;font:var(--gs-control-font)!important;border:0!important;background:transparent!important;color:var(--accent)!important;box-shadow:none!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential .pai-signal-head {flex-wrap:wrap}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-insight p b {display:block;margin-bottom:4px;color:var(--text2);font:var(--opp-meta-font)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-metrics {display:flex;flex-wrap:wrap;gap:4px 12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-metrics span {white-space:normal}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-foot {grid-template-columns:1fr}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-card-action {justify-self:end}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-metrics span:nth-child(even) {padding-left:0;border:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-product-group-name {display:flex;align-items:center;gap:10px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-group-icon {display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-group-icon svg {width:16px;height:16px}
+/* Keep page context accessible without duplicating the visible range. */
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-list-pagination nav>span {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Reserve room for sorting, reordering and column menus. */
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-list table {min-width:1120px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-list th:first-child {width:25%}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-list th:nth-child(3),
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-list th:nth-child(5) {width:12%}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential .pai-icon-btn {width:22px!important;height:22px!important;border:0;background:transparent;border-radius:6px!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-empty-product,.pai-v4-opportunity-empty,.pai-crm-list-empty) {padding:32px 16px!important}
+/* Opportunity toolbar and detail reuse the compact Global Search hierarchy. */
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai2-potential-toolbar :is(.pai-control,.pai-search) {height:30px!important;min-height:30px!important;box-sizing:border-box;padding:0 9px!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai2-potential-toolbar .pai-search input {height:100%!important;padding:0!important;font:var(--gs-control-font)!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-status-legend {margin-left:auto;gap:0!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-status-key i {display:none}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-product-group-tools {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai2-potential-toolbar [hidden] {display:none!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-detail {display:grid;gap:20px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-summary {display:grid;gap:16px;padding:20px;border:1px solid var(--border);border-radius:var(--opp-radius);background:var(--surface);min-width:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-context {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-page-heading {display:flex;align-items:center;gap:8px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-page-heading .pai-opp-detail-back {display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;margin:0;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text2)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-page-heading .pai-opp-detail-back:hover {background:var(--soft);color:var(--ink)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-context .pai-opp-detail-back {margin:0;padding:0;width:auto;font:var(--gs-control-font);color:var(--text2)}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-summary .pai-opp-detail-head {display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;margin:0;padding:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-summary .pai-opp-detail-mark {width:40px;height:40px;border-radius:8px;background:var(--accent-soft);border:0;align-self:start}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-summary .pai-opp-detail-title {min-width:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-summary .pai-opp-detail-title>span {display:block}
+.gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-summary h1 {overflow-wrap:anywhere}
+@media(max-width:800px){
+  .gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-summary {padding:16px}
+  .gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-summary .pai-opp-detail-head {grid-template-columns:40px minmax(0,1fr)}
+  .gs-ui.gs-ui.opportunities-checkpoint #app .opp-detail-summary .pai-opp-detail-head>button {grid-column:2;justify-self:start}
+}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-detail-tabs {margin:0;border-bottom:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-detail-tabs>button {border-bottom:0!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-opp-panel>header,.pai-bc-candidates>header) {padding:16px 20px;gap:12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-opp-panel>header h2,.pai-bc-candidates>header h2) {font:var(--opp-section-font)!important;letter-spacing:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-opp-panel>header p,.pai-bc-candidates>header p,.pai-opp-detail-title>p,.pai-opp-rationale p) {font:500 12px/18px var(--gs-font)!important;color:var(--text2)!important;margin-top:4px}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-opp-rationale,.pai-opp-scope) {padding:16px 20px;gap:12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-rationale article {padding:12px;gap:12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-opp-rationale small,.pai-opp-scope>div>small) {font:500 11px/16px var(--gs-font)!important;letter-spacing:0;text-transform:none;color:var(--text2)}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-opp-rationale strong,.pai-opp-intel-list strong,.pai-bc-org-card strong,.pai-bc-people-cards .pai-contact-name) {font:var(--gs-cell-font)!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-intel-list button {padding:12px 20px;gap:12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-opp-intel-list small,.pai-bc-org-card small,.pai-bc-org-card .title) {font:500 11px/16px var(--gs-font)!important;color:var(--text2)!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-committee-workspace {padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:12px;min-width:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-bc-candidates {margin-top:16px}
+.gs-ui.gs-ui.opportunities-checkpoint #app :is(.pai-opp-detail>*,.pai-opp-committee-workspace>*,.pai-bc-reused-matrix,.pai-ai-matrix-root) {min-width:0;max-width:100%;box-sizing:border-box}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-committee-workspace .pai-ai-matrix-scroll {min-width:0;max-width:100%;overflow-x:auto}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-committee-toolbar {flex-wrap:wrap;gap:12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-bc-people-cards {padding:16px 20px;gap:12px}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-signals-reuse .pai-signals-unified-top h1 {font:var(--opp-section-font)!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-opp-signals-reuse .pai-signals-unified-top p {font:500 12px/18px var(--gs-font)!important}
+/* Matches the measured Global Search focused-dialog anatomy; native fields/callbacks remain. */
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal {width:min(620px,calc(100vw - 40px))!important;border-radius:14px!important;max-height:calc(100dvh - 48px)!important;box-shadow:0 24px 64px rgb(16 22 36 / .2)!important}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .mo-head {padding:24px!important;border-bottom:1px solid var(--border)}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .pai-modal-title {align-items:flex-start;gap:24px}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal h2 {font:650 20px/28px var(--gs-font)!important;letter-spacing:-.3px}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .pai-modal-title p {font:500 13px/20px var(--gs-font)!important;margin-top:6px;color:var(--text2)}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .mo-body {padding:24px!important}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .pai-form {gap:16px}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .pai-field {gap:8px}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .pai-field>span {font:600 12px/18px var(--gs-font)!important}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal :is(input,select,textarea) {box-sizing:border-box;border:1px solid var(--border);border-radius:9px!important;padding:8px 12px!important;font:500 13px/19.5px var(--gs-font)!important;background:var(--surface)}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal :is(input,select) {height:36px!important;min-height:36px!important}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal textarea {min-height:96px!important}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .mo-foot {padding:16px 24px!important;gap:8px}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-modal-note {font:400 12px/18px var(--gs-font);color:var(--text3);margin-right:auto}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .mo-foot button {height:36px!important;margin:0!important;padding:0 12px!important;border-radius:9px!important;font:600 13px/19.5px var(--gs-font)!important}
+.gs-ui.gs-ui.opportunities-checkpoint .opp-activity-modal .pai-modal-title>.pai-icon-btn {width:32px!important;height:32px!important;border:0;background:transparent}
+/* Detail typography follows Global Search's larger, task-focused sheet variant. */
+.gs-ui.gs-ui.opportunities-checkpoint :is(.pai-drawer-head h2,.pai-whats-record-head h2,.pai-crm-detail-title h1,.pai-opp-detail-head h1) {font:600 20px/28px var(--gs-font)!important;letter-spacing:0!important}
+.gs-ui.gs-ui.opportunities-checkpoint #popRoot .pop-item {font:600 12px/1.45 var(--gs-font);padding:6px 9px;border-radius:7px}
+@media(max-width:680px) {
+  .gs-ui.gs-ui.opportunities-checkpoint #app .opp-results-panel {padding:12px}
+  .gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-workspace {padding:20px}
+  .gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-board-summary .pai-v3-title {padding:0;flex-wrap:wrap}
+  .gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-pipeline-kpis {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential-grid {grid-template-columns:minmax(0,1fr);padding:12px}
+  .gs-ui.gs-ui.opportunities-checkpoint #app .pai-potential .pai-signal-head {flex-wrap:wrap}
+  .gs-ui.gs-ui.opportunities-checkpoint #app .pai-product-group-tools {align-items:flex-start}
+}
+
+.opportunities-checkpoint .pai-v3-add-deal{display:flex!important;justify-content:center!important;align-items:center;gap:8px;min-height:32px!important;border:1px solid var(--border)!important;background:var(--surface)!important;border-radius:8px!important;font:var(--gs-control-font)!important;padding:8px 12px!important;width:100%;color:var(--accent-ink)!important}.pai-local-form{display:grid;gap:20px;padding:8px 0}.pai-local-form .field{display:grid;gap:8px}.pai-local-form .textinput{width:100%;min-width:0;box-sizing:border-box}
+
+.opportunities-checkpoint .pai-v3-kanban.pai-v4-kanban{display:flex!important;gap:12px;overflow-x:auto;padding-bottom:16px;align-items:flex-start}
+.opportunities-checkpoint .pai-v3-kanban-col{flex:0 0 260px;min-width:0}
+.opportunities-checkpoint .pai-v3-kanban-col.lane-collapsed{flex-basis:180px}
+.opportunities-checkpoint .lane-collapsed>div,.opportunities-checkpoint .lane-collapsed>.pai-v3-add-deal,.opportunities-checkpoint .lane-collapsed>.pai-list-pagination{display:none}
+.opportunities-checkpoint .pai-v3-kanban-col>header{flex-wrap:wrap;gap:8px}
+
+/* CRM lanes stay in place when collapsed; all controls share 32px geometry. */
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-board-controls :is(.seg,.pai-control){height:32px!important;min-height:32px!important;box-sizing:border-box}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-board-controls .seg>button{height:25px!important;box-sizing:border-box;padding-block:0!important}
+.opportunities-checkpoint #app .pai-v3-kanban-col.lane-collapsed{flex:0 0 52px!important;min-width:52px!important;max-width:52px!important;min-height:220px;padding:0!important;overflow:hidden}
+.opportunities-checkpoint #app .pai-crm-collapsed-toggle{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;min-height:220px;padding:14px 8px;border:0;border-radius:10px;background:transparent;color:var(--text2);cursor:pointer;font:var(--gs-control-font)}
+.opportunities-checkpoint #app .pai-crm-collapsed-toggle>span{writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap}
+.opportunities-checkpoint #app .pai-crm-collapsed-toggle>b{font-variant-numeric:tabular-nums}
+.opportunities-checkpoint #app .pai-crm-collapsed-toggle:hover{background:var(--accent-soft);color:var(--accent-ink)}
+.opportunities-checkpoint #app [data-crm-stage-toggle]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.opportunities-checkpoint #app .pai-crm-lane-cards{max-height:640px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:auto}
+.opportunities-checkpoint #app .pai-v3-kanban-col>header{flex-wrap:nowrap}
+.opportunities-checkpoint #app .pai-v3-kanban-col>header>span{flex:1;min-width:0}
+.opportunities-checkpoint #app .pai-crm-workspace .pai-list-pagination{flex-wrap:wrap;gap:8px}
+.opportunities-checkpoint #app .pai-crm-workspace .pai-list-pagination nav>span{display:inline!important}
+
+/* Stage counts trail their labels in a filled compact badge. */
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-kanban-col>header>span{flex:0 1 auto;min-width:0}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-kanban-col>header>b,.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-collapsed-toggle>b{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:20px;height:20px;padding:0 5px;margin:0;border-radius:5px;background:var(--border);color:var(--text2);font:var(--gs-control-font);font-variant-numeric:tabular-nums;box-sizing:border-box}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-kanban-col>header>[data-crm-stage-toggle]{margin-left:auto}
+
+/* One 20px gap below opportunity tabs; avoid stacking margin and section padding. */
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-ai-stacked-section.opportunities .pai-ai-stacked-subnav{margin-bottom:0!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-ai-stacked-section.opportunities{padding-bottom:20px!important}
+
+/* Separate deal identity, details and owner without changing shared type sizes. */
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-crm-lane-cards{gap:16px!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal.opp-record-card{padding:16px!important;gap:8px!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal .pai-v3-deal-top{margin:0 0 4px!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal .pai-v3-deal-value{margin:0!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal .pai-v3-deal-signal{margin:2px 0 0!important}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal .pai-v3-deal-owner{margin:4px 0 0!important;padding:12px 0 0!important;border-top:1px solid var(--border)!important;gap:8px!important;width:100%;box-sizing:border-box}
+.gs-ui.gs-ui.opportunities-checkpoint #app .pai-v3-deal .pai-v3-deal-owner img{width:24px!important;height:24px!important}

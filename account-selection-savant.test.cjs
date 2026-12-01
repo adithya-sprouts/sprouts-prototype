@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {escape,relevant}=require('./account-selection-savant.js');
+test('selected HTML and quoted instructions remain inert text',()=>assert.equal(escape('<script>"x" & \'y\'</script>'),'&lt;script&gt;&quot;x&quot; &amp; &#39;y&#39;&lt;/script&gt;'));
+test('retrieval prioritizes the question within the supplied passage only',()=>{const result=relevant('First sentence. Hiring grew rapidly. Another statement. Revenue was stable.','How did revenue change?');assert.ok(result.includes('Revenue was stable.'));assert.ok(!result.includes('Another statement.'))});
+test('unknown topics cannot create unsupported wording',()=>{const passage='No monthly history is supplied.';assert.equal(relevant(passage,'What was revenue?'),passage)});

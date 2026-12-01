@@ -1,0 +1,3 @@
+.signal-edit-actions{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.signal-edit-actions .pai-icon-btn{width:28px;height:28px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text2)}
+.signal-edit-actions .pai-icon-btn:hover{background:var(--soft);color:var(--ink)}

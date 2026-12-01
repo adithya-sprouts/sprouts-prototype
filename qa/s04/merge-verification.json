@@ -1,0 +1,30 @@
+{
+  "release": {
+    "tests": "935",
+    "pass": "922",
+    "fail": "13"
+  },
+  "friday": {
+    "tests": "878",
+    "pass": "864",
+    "fail": "14"
+  },
+  "newFailures": [],
+  "existingFailures": [
+    "People remains default and contact sourcing is scoped unless manually choosing Static members",
+    "People summary reports actual contact membership rather than implying every account contact belongs",
+    "account-selection-savant.test.cjs",
+    "activity-history.test.cjs",
+    "brief preserves evidence and merges engagement without v2 meeting or next-move widgets",
+    "category filters each retain four articles and do not filter social posts",
+    "contact Discovery call resolves to meeting, never first email",
+    "default news view contains 16 articles and 16 social posts",
+    "enrichment-icon-directions.test.mjs",
+    "financial totals preserve missing values and unit scales",
+    "overview-fields.test.cjs",
+    "record pagination replaces rows, clamps after search and handles empty results",
+    "segment detail navigation has stable geometry independent of compact filters"
+  ],
+  "targeted": "213/213 passed before focus assertion update; integration 3/3 passed",
+  "note": "Existing failures include archived-source assertions and missing standalone fixtures; unchanged runtime files retain Friday hashes."
+}

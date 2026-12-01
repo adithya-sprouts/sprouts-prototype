@@ -1,0 +1,7 @@
+/* Discover opts into the shared report action; the conversation uses native Savant prose. */
+#grid:has(.dr-report) .gs-actions{width:180px;min-width:180px}
+#grid .dr-report{flex-shrink:0}
+#grid .dr-report.is-reported{width:auto;min-width:26px;padding-inline:6px;gap:4px;display:inline-flex;align-items:center;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px}
+#grid .dr-report span{font-size:10px;line-height:16px;font-weight:600}
+.dr-conversation .sv-worked{display:none}
+.dr-conversation .body p{margin-top:10px}

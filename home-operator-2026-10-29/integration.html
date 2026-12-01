@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="../home-operator-2026-10-29/scene.css">
+<link rel="stylesheet" href="../home-operator-2026-10-29/app.css?v=14">
+<script src="../home-operator-2026-10-29/app.js?v=15"></script>
+<script>
+NAV_LUCIDE.cal="\n<path d=\"M4 5H20V20H4V5Z\" stroke=\"#171717\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M4 10H20\" stroke=\"#171717\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M8 5V3\" stroke=\"#171717\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M16 5V3\" stroke=\"#171717\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n";
+NAV.unshift(['','',[['cal','Daily Brief',null,'home']]]);
+const homeOriginalGo=goModule;
+goModule=function(m){if(m==='home'){window.SproutsSegments?.unmount();window.SproutsVisitors?.unmount();window.SproutsAgents?.destroy();window.SproutsOutreach?.destroy();window.SproutsSettings?.destroy();closePop();closeModal();S.module='home';openPane(false);document.body.classList.add('home-active');document.getElementById('content').innerHTML='<div id="homeRoot"></div>';SproutsHome.mount(document.getElementById('homeRoot'));renderNav();setCtx('Daily Brief');}else{SproutsHome.unmount();document.body.classList.remove('home-active');homeOriginalGo(m);}};
+SproutsHome.configure({icon:ic,search:q=>{goModule('discover');if(q)runQuery(q);},navigate:goModule,filters:()=>{goModule('discover');enterFilterMode();},attach:openUpload,voice:startListening,theme:t=>{document.documentElement.dataset.theme=t;},toast});
+document.addEventListener('click',event=>{if(S.module==='home'&&event.target.closest('#railOrbBtn')){event.preventDefault();event.stopImmediatePropagation();window.dispatchEvent(new Event('daily-brief-savant'));}},true);
+document.addEventListener('keydown',event=>{if(S.module==='home'&&(event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){event.preventDefault();event.stopImmediatePropagation();window.dispatchEvent(new Event('daily-brief-savant'));}},true);
+goModule('home');
+</script>
+<link rel="stylesheet" href="../home-operator-2026-10-29/craft.css?v=14"><link rel="stylesheet" href="../home-operator-2026-10-29/agent-sheets.css?v=14"><link rel="stylesheet" href="../home-operator-2026-10-29/atmosphere.css?v=14">

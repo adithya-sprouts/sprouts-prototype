@@ -1,0 +1,11 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const ctx={module:{exports:{}}};vm.runInNewContext(fs.readFileSync(__dirname+'/data-reports.js','utf8'),ctx);const {advance,category}=ctx.module.exports;
+const record={type:'account',id:1,name:'Ramp',domain:'ramp.com'};
+const draft=()=>({record,stage:'reason',reason:'',note:''});
+test('wrong domain asks only for missing information and needs explicit confirmation',()=>{let d=advance(draft(),'The domain is wrong');assert.equal(d.stage,'detail');d=advance(d,'not sure');assert.equal(d.stage,'review');assert.equal(d.record,record);assert.equal(advance(d,'report it').stage,'save');});
+test('complete report can go straight to review',()=>{const d=advance(draft(),'The website should be example.com');assert.equal(d.stage,'review');assert.equal(d.reason,'Wrong domain');});
+test('contact departure is scoped to contacts',()=>{assert.equal(category('She has left the company','contact'),'Contact left');assert.equal(category('The office is on the left','account'),'Other');const d=advance({...draft(),record:{...record,type:'contact'}},'He no longer works there');assert.equal(d.stage,'review');assert.equal(d.reason,'Contact left');});
+test('cancel never produces a saved report; edits remain reviewable',()=>{const d=advance(draft(),'Employee count is outdated');assert.equal(advance(d,'cancel').stage,'cancelled');assert.equal(advance(d,'no').stage,'detail');assert.equal(advance(d,'actually it is 250').stage,'review');assert.equal(advance(d,'please do not report this').stage,'review');});
+test('report record identity is retained independently of other rows',()=>{const d=advance(draft(),'Wrong domain');const next=advance(d,'example.com');assert.equal(next.record.id,1);assert.equal(record.domain,'ramp.com');assert.equal(d.note,'Wrong domain');});
+
+test('blank or outdated contact fields are not a departure',()=>{assert.equal(category('The phone number was left blank','contact'),'Other');assert.equal(category('This email is no longer correct','contact'),'Other');assert.equal(category('Contact left','contact'),'Contact left');assert.equal(category('They have left the company','contact'),'Contact left');});

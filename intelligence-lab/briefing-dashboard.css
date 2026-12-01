@@ -1,0 +1,155 @@
+/* What's New only. The requested lilac atmosphere belongs to Savant;
+   standard controls retain the approved Global Search geometry. */
+.savant-dashboard,.sd-brief-sheet{
+  --brief-ai:#6445b5;--brief-ai-ink:#30234c;--brief-ai-copy:#594e6d;
+  --brief-ai-surface:#f0eafb;--brief-ai-edge:#ded3f3;
+  --brief-ai-glow:#d5bef8;--brief-ai-cool:#dce5ff;
+  --brief-white:#fff;--brief-orbit-duration:24s;
+}
+#app .savant-dashboard{display:flex;flex-direction:column;gap:20px;color:var(--ink);padding-top:0}
+#app .savant-dashboard :is(h2,h3,p){margin:0}
+#app .savant-dashboard :is(h2,h3,strong){font-weight:600}
+#app .savant-dashboard button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#app .savant-dashboard .sd-kicker{font-size:12px;line-height:16px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--brief-ai)}
+#app .savant-dashboard .sd-brief{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--brief-ai-edge);border-radius:12px;background:linear-gradient(115deg,var(--brief-white),var(--brief-ai-surface) 65%,var(--brief-ai-cool));color:var(--brief-ai-ink)}
+.sd-aurora{position:absolute;z-index:-1;right:-12%;top:-65%;width:65%;aspect-ratio:1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 30% 35%,var(--brief-ai-glow),transparent 60%),radial-gradient(ellipse at 75% 70%,var(--brief-ai-cool),transparent 65%);opacity:.65;animation:brief-ambience var(--brief-orbit-duration) ease-in-out infinite alternate;transform-origin:45% 60%}
+@keyframes brief-ambience{from{transform:translate3d(-4%,0,0) rotate(-12deg)}to{transform:translate3d(12%,16%,0) rotate(24deg)}}
+.savant-dashboard[data-motion-paused=true] .sd-aurora{animation-play-state:paused}
+.sd-brief-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px 0}
+.sd-identity{display:flex;align-items:center;gap:12px}
+.sd-identity .pai2-orb{width:32px;height:32px;flex:none}
+.sd-identity>span{display:grid;gap:4px}
+#app .savant-dashboard .sd-identity strong{font-size:14px;line-height:20px;letter-spacing:0;text-transform:none}
+#app .savant-dashboard .sd-identity small{font-size:12px;line-height:16px;color:var(--brief-ai-copy)}
+.sd-motion{padding:6px 8px;border:0;border-radius:8px;background:transparent;color:var(--brief-ai-copy);font:500 12px/16px Manrope,system-ui;cursor:pointer}
+.sd-motion:hover{background:var(--brief-white)}
+.sd-brief-body{padding:16px 24px;max-width:850px;display:grid;gap:8px}
+#app .savant-dashboard .sd-brief-body h2{font-size:24px!important;line-height:32px!important;letter-spacing:-.6px!important;font-weight:500!important;color:var(--brief-ai-ink)!important}
+#app .savant-dashboard .sd-brief-body>p{font-size:13px!important;line-height:20px!important;max-width:640px;color:var(--brief-ai-copy)!important}
+.sd-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 24px 16px}
+.sd-evidence>button{display:grid;align-content:start;gap:4px;text-align:left;border:1px solid var(--brief-ai-edge);border-radius:8px;background:color-mix(in srgb,var(--brief-white) 45%,transparent);padding:8px 12px;cursor:pointer;min-width:0;color:var(--brief-ai-ink)}
+.sd-evidence>button:hover{background:color-mix(in srgb,var(--brief-white) 70%,transparent)}
+.sd-evidence>button>span{display:flex;align-items:center;gap:8px;font-size:12px;line-height:20px;color:var(--brief-ai-copy)}
+.sd-evidence .ic{color:var(--brief-ai);flex:none}
+#app .savant-dashboard .sd-evidence strong{font-size:16px;line-height:24px;letter-spacing:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:500}
+#app .savant-dashboard .sd-evidence strong small{font-size:12px!important;line-height:20px!important;color:var(--brief-ai-copy)!important;letter-spacing:0;font-weight:500}
+.sd-evidence em{display:flex;align-items:center;justify-content:space-between;gap:8px;font-style:normal;font-size:12px;line-height:20px;color:var(--brief-ai-copy)}
+.sd-evidence em .ic{vertical-align:middle;margin-left:4px}
+.sd-evidence>button:hover em{color:var(--brief-ai);text-decoration:underline;text-underline-offset:3px}
+.sd-brief-actions{display:flex;align-items:center;gap:16px}.sd-brief-actions .pai-link{color:var(--brief-ai);white-space:nowrap}
+.sd-brief-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;border-top:1px solid var(--brief-ai-edge)}
+.sd-brief-foot>span{display:flex;align-items:center;gap:8px;font-size:12px;line-height:20px;color:var(--brief-ai-copy)}
+#app .savant-dashboard .sd-brief-foot .pai-link{color:var(--brief-ai);white-space:nowrap}
+.sd-next{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 24px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.sd-next-icon,.sd-meeting-icon{width:32px;height:32px;display:grid;place-items:center;background:var(--brief-ai-surface);color:var(--brief-ai);border-radius:10px}
+#app .savant-dashboard .sd-next h3{font-size:14px;line-height:20px;margin-top:4px}
+#app .savant-dashboard .sd-next p{font-size:12px;line-height:20px;color:var(--text2);margin-top:4px;max-width:640px}
+#app .savant-dashboard .sd-next .btn{white-space:nowrap}
+#app .savant-dashboard .pai-whats-v5-section-head{margin:0;align-items:center}
+#app .savant-dashboard .pai-whats-v5-section-head h2{font-size:16px!important;line-height:24px!important;font-weight:600!important}
+#app .savant-dashboard .pai-whats-v5-change-filters{margin:0}
+#app .savant-dashboard .pai-whats-v5-feed{margin:0;overflow:hidden}
+#app .savant-dashboard .pai-whats-v5-update{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(160px,.36fr) 16px;gap:16px;padding:20px!important;align-items:start;background:var(--surface);width:100%;text-align:left}
+#app .savant-dashboard .pai-whats-v5-update[hidden],#app .savant-dashboard .pai-whats-filter-empty[hidden]{display:none!important}
+.sd-change-mark{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--hair);border-radius:10px;background:var(--soft);color:var(--accent)}
+.sd-change-mark.green{color:var(--pos);background:var(--pos-soft)}
+.sd-change-mark.amber{color:var(--warn);background:var(--warn-soft)}
+.sd-change-mark:has(img){background:var(--surface)}
+.sd-change-mark img{width:28px;height:28px;object-fit:contain;border-radius:4px}
+#app .savant-dashboard .pai-whats-v5-update h3{font-size:14px!important;line-height:20px!important;font-weight:600!important;margin-top:8px}
+#app .savant-dashboard .pai-whats-v5-update-copy>p{font-size:12px!important;line-height:20px!important;font-weight:600!important;margin-top:4px;color:var(--text2)}
+#app .savant-dashboard .pai-whats-v5-update-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;line-height:20px}
+#app .savant-dashboard .pai-whats-v5-update-impact{display:grid;gap:8px;border:0;border-left:1px solid var(--hair);padding:0 0 0 16px;grid-column:auto}
+#app .savant-dashboard .pai-whats-v5-update-impact small{font-size:12px!important;font-weight:600!important;text-transform:none;letter-spacing:0;color:var(--text2)!important}
+#app .savant-dashboard .pai-whats-v5-update-impact strong{font-size:12px;line-height:20px;font-weight:700}
+#app .savant-dashboard .pai-whats-v5-update>.ic{grid-column:auto;grid-row:auto;align-self:center}
+#app .savant-dashboard .sd-source-gap{display:block;margin-top:4px;font-size:12px!important;color:var(--text3)!important}
+#app .savant-dashboard .pai-whats-filter-empty{display:flex;justify-content:center;align-items:center;gap:24px;padding:32px 24px;text-align:left;min-height:208px}
+.pai-whats-filter-empty>img{width:112px;height:112px;object-fit:contain;flex:none}
+#app .savant-dashboard .pai-whats-filter-empty strong{font-size:16px;line-height:24px}
+#app .savant-dashboard .pai-whats-filter-empty p{font-size:12px!important;line-height:20px!important;color:var(--text2);max-width:400px;margin:8px 0 16px}
+.sd-lower{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:20px;align-items:start}
+.sd-engagement,.sd-meeting{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.sd-engagement>header{display:grid;gap:4px;padding:20px;border-bottom:1px solid var(--hair)}
+.sd-engagement>header strong{font-size:14px;line-height:20px}
+.sd-engagement>header>span{font-size:12px;line-height:16px;color:var(--text2)}
+.sd-engagement-row{display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;gap:12px;padding:20px;text-align:left;border:0;border-bottom:1px solid var(--hair);background:transparent;color:var(--ink);width:100%;cursor:pointer}
+.sd-engagement-row:hover{background:var(--soft)}
+.sd-engagement-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.sd-engagement-row.hiring .sd-engagement-mark{background:var(--warn-soft);color:var(--warn)}
+.sd-engagement-mark img{width:24px;height:24px;object-fit:contain}
+.sd-engagement-row>span:nth-child(2){display:grid;gap:4px}
+.sd-engagement-row small{font-size:12px;line-height:16px;color:var(--text2)}
+.sd-engagement-row strong{font-size:14px;line-height:20px}
+#app .savant-dashboard .sd-engagement-row p{font-size:12px;line-height:20px;color:var(--text2)}
+.sd-engagement>footer{padding:16px 20px;font-size:12px;line-height:20px;color:var(--text2)}
+.sd-engagement>footer span{display:flex;align-items:center;gap:8px}
+.sd-engagement>footer .ic{flex:none}
+.sd-meeting{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:24px;background:linear-gradient(160deg,var(--surface) 35%,var(--brief-ai-surface))}
+.sd-meeting>header{display:flex;align-items:center;gap:12px}
+#app .savant-dashboard .sd-meeting h3{font-size:16px;line-height:24px;font-weight:500}
+#app .savant-dashboard .sd-meeting>p{font-size:12px;line-height:20px;color:var(--text2)}
+.sd-meeting-event{display:grid;gap:4px;width:100%;padding:0;border:0;font-size:12px;line-height:20px;color:var(--text2)}
+.sd-meeting-event strong{font-size:14px;color:var(--ink)}
+.sd-meeting-event small{font-size:12px}
+.sd-meeting ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:12px;line-height:20px;color:var(--text2)}
+.sd-meeting li{display:flex;align-items:center;gap:8px}
+.sd-meeting li .ic{color:var(--brief-ai)}
+.sd-meeting .btn{margin-top:0}
+/* Record drawer anatomy is owned by account-drawer-headers.css, not this dashboard. */
+.sd-prep-steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:16px}
+.sd-prep-steps li{display:flex;gap:12px;align-items:flex-start}
+.sd-prep-steps li>span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:var(--brief-ai-surface);color:var(--brief-ai);font-size:12px}
+.sd-prep-steps p{font-size:14px;line-height:24px;margin:0}
+.sd-talk-track blockquote{font-size:16px;line-height:28px;margin:12px 0;border-left:2px solid var(--brief-ai);padding-left:16px}
+.sd-talk-track>p{font-size:12px;color:var(--text2)}
+@media(max-width:900px){
+  .sd-lower{grid-template-columns:minmax(0,1fr)}
+  #app .savant-dashboard .pai-whats-v5-update{grid-template-columns:40px minmax(0,1fr) 16px}
+  #app .savant-dashboard .pai-whats-v5-update-impact{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 8px;padding:0;border:0}
+  #app .savant-dashboard .pai-whats-v5-update>.ic{grid-column:3;grid-row:1}
+  .sd-next{grid-template-columns:36px minmax(0,1fr)}
+  .sd-next>.btn{grid-column:2;justify-self:start}
+}
+@media(max-width:650px){
+  .sd-brief-head{padding:20px 20px 0;align-items:flex-start;flex-wrap:wrap}.sd-brief-actions{flex-wrap:wrap;gap:8px 16px}
+  .sd-brief-body{padding:24px 20px}
+  #app .savant-dashboard .sd-brief-body h2{font-size:24px!important;line-height:32px!important}
+  .sd-wide-break{display:none}
+  .sd-evidence{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 20px 20px;gap:16px}
+  .sd-evidence>button{padding:8px 12px;gap:4px}
+  .sd-evidence>button:last-child{grid-column:1/-1}
+  .sd-brief-foot{align-items:flex-start;flex-direction:column;padding:16px 20px;gap:12px}
+  .sd-next{padding:20px;gap:12px}
+  .sd-motion{max-width:96px;text-align:right;padding-right:0}
+  #app .savant-dashboard .pai-whats-filter-empty{flex-direction:column;text-align:center;gap:12px}
+  .sd-meeting{padding:20px}
+}
+@media(max-width:440px){.sd-evidence{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.sd-aurora{animation:none!important}.savant-dashboard .sd-motion{display:none}}
+html[data-theme=dark] :is(.savant-dashboard,.sd-brief-sheet){--brief-ai:#c7b5ff;--brief-ai-ink:#f0eaff;--brief-ai-copy:#c3b8d6;--brief-ai-surface:#241d38;--brief-ai-edge:#453754;--brief-ai-glow:#583e80;--brief-ai-cool:#242b4e;--brief-white:#17141f}
+
+.sd-prep{width:100%;font:500 12px/20px Manrope,system-ui;color:var(--text2)}
+.sd-prep summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none}.sd-prep summary::-webkit-details-marker{display:none}.sd-prep ul{padding-top:12px}.sd-prep[open] summary .ic{transform:rotate(180deg)}
+
+/* Contact identity and calendar anatomy use the existing person-photo fallback. */
+#app .savant-dashboard .sd-anita-photo{width:24px;height:24px;object-fit:cover;border-radius:50%;flex:none;display:inline-grid;vertical-align:middle}
+#app .savant-dashboard .sd-next-icon .sd-anita-photo,#app .savant-dashboard .sd-engagement-mark .sd-anita-photo{width:32px;height:32px}
+#app .savant-dashboard .sd-next-icon:has(.sd-anita-photo),#app .savant-dashboard .sd-engagement-mark:has(.sd-anita-photo){background:transparent}
+#app .savant-dashboard .sd-brief-context{display:flex;align-items:center;gap:8px;max-width:none}
+.sd-brief-context>span{min-width:0}
+.sd-meeting-invite{display:flex;align-items:center;gap:12px;width:100%}
+.sd-date-block{width:48px;flex:none;display:grid;text-align:center;overflow:hidden;border:1px solid var(--brief-ai-edge);border-radius:8px;background:var(--surface)}
+.sd-date-block>span{background:var(--brief-ai-surface);color:var(--brief-ai);font-size:10px;line-height:18px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+#app .savant-dashboard .sd-date-block>strong{font-size:20px;line-height:30px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sd-meeting-attendees{display:flex;align-items:center;gap:8px;font-size:12px;line-height:20px;color:var(--ink)}
+.sd-meeting-attendees small{font-size:12px;color:var(--text2);margin-left:8px}
+
+/* Reuse the page header action and badge anatomy; categories stay segmented. */
+#app .savant-dashboard .pai-whats-changes{display:grid;gap:12px;min-width:0}
+#app .savant-dashboard .pai-whats-change-toolbar{min-width:0;display:flex}
+#app .savant-dashboard .pai-whats-v5-section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#app .savant-dashboard .pai-whats-v5-section-head h2{display:flex;align-items:center;gap:8px;font:700 14px/20px var(--gs-font)!important}
+#app .savant-dashboard .pai-whats-window{margin-left:auto;flex:none}
+
+#app .savant-dashboard .pai-whats-change-toolbar{align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

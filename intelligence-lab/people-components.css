@@ -1,0 +1,156 @@
+/* AI-P02, approved 2026-10-02. Global Search contact atoms, shared by all three
+   People card views, plus their toolbars and the workforce snapshot. Source records/renderers/handlers stay unchanged.
+   Scoped at the workspace boundary, including its portalled menus.
+   Explicit role rules prevent ancestor .pai-panel small styles leaking in. */
+.gs-ui[data-workspace=people], .or-bc-roster {
+  --people-name-font:700 12.75px/1.45 var(--gs-font);
+  --people-role-font:var(--gs-cell-font);
+  --people-meta-font:600 11px/15px var(--gs-font);
+  --people-avatar-size:28px;
+  --people-identity-gap:10px;
+  --people-card-padding:16px;
+  --people-group-gap:12px;
+  --people-section-gap:16px;
+  --people-control-height:32px;
+}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-contact-name button,.pai-context-identity>button) {
+  font:var(--people-name-font)!important;letter-spacing:0!important;color:var(--ink);
+}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-contact-title,.pai-context-identity>span) {
+  font:var(--gs-cell-font)!important;letter-spacing:0!important;color:var(--text2)!important;
+}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-contact-meta,.pai-last,.pai-context-identity>small,.pai-context-path-copy>small) {
+  font:var(--people-meta-font)!important;letter-spacing:0!important;color:var(--text3)!important;
+}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-context-path-copy>strong {
+  font:var(--gs-cell-font)!important;letter-spacing:0!important;color:var(--ink);
+}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai2-contact>.pai-avatar,.pai-context-avatar) {
+  width:var(--people-avatar-size)!important;height:var(--people-avatar-size)!important;object-fit:cover;
+}
+.gs-ui.gs-ui[data-workspace=people] #app .pai2-contact {
+  grid-template-columns:var(--people-avatar-size) minmax(0,1fr);
+  column-gap:var(--people-identity-gap);padding:var(--people-card-padding);
+}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-context-contact {
+  grid-template-columns:var(--people-avatar-size) minmax(0,1fr) auto;
+  gap:var(--people-group-gap) var(--people-identity-gap);padding:var(--people-card-padding);
+}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-contact-actions,.pai-context-actions) .pai-icon-btn {
+  width:22px!important;height:22px!important;min-width:0!important;min-height:0!important;
+  padding:0!important;border:0!important;border-radius:6px!important;
+  background:transparent;color:var(--text3);box-shadow:none!important;flex:none;
+}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-contact-actions,.pai-context-actions) .pai-icon-btn:hover {
+  background:var(--soft);color:var(--ink);
+}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-contact-actions,.pai-context-actions) .pai-icon-btn .ic {width:13px;height:13px}
+.gs-ui.gs-ui[data-workspace=people] #popRoot .pai-component-menu {
+  padding:5px;border-radius:11px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow-pop);
+}
+.gs-ui.gs-ui[data-workspace=people] #popRoot :is(.pai-component-menu,.pai-contact-menu) .pop-item {
+  min-height:0;padding:6px 9px;gap:8px;border-radius:7px;
+  font:600 12px/1.45 var(--gs-font);letter-spacing:0;
+}
+/* A single owner per gap; domain-specific card content remains intact. */
+.gs-ui.gs-ui[data-workspace=people] #app .people-results-panel {
+  padding:0;background:var(--surface)!important;border:1px solid var(--border);
+  border-radius:12px;box-shadow:none;min-width:0;
+}
+.gs-ui.gs-ui[data-workspace=people] #app .people-results-panel :is(.pai-rel-network-head,.pai-org-results-head) {padding:0!important}
+.gs-ui.gs-ui[data-workspace=people] #app .people-results-panel .pai-list-pagination {min-height:0;margin:0;padding:12px 0 0;border-top:0;background:transparent;font:var(--gs-control-font)}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-rel-network,.pai-org-results) {display:grid;gap:var(--people-section-gap);padding:16px}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-rel-network-head,.pai-rel-toolbar) {margin:0}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-rel-toolbar {min-height:0}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-org-people-grid,.pai-rel-cards) {gap:var(--people-group-gap);margin:0}
+
+/* Results own their vertical rhythm. The footer boundary starts after a full
+   section gap, never on the bottom edge of the last six-card row. */
+.gs-ui.gs-ui[data-workspace=people] #app :is(#paiOrgPeople,.pai-rel-results) {display:grid;min-width:0;gap:var(--people-section-gap)}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-filter-row {margin:0;flex-wrap:wrap}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-results-title {gap:4px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-results-title strong {font:var(--people-name-font)}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-org-results-title>span,.pai-org-heading>span,.pai-rel-network-title p) {font:500 12px/18px var(--gs-font);color:var(--text2)}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-org-heading h1,.pai-rel-network-title h2) {font:var(--people-name-font);letter-spacing:0}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-table-head {padding:16px;gap:12px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-heading {flex-wrap:wrap;gap:4px 8px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-heading>span {white-space:normal}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-tools {flex-wrap:wrap}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-table-scroll {padding:12px 16px 16px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-legend {padding-inline:16px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-grid-head {white-space:normal;height:auto!important;min-height:40px;padding:8px!important}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-org-row-label {padding:0 8px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-rel-toolbar-left {overflow:visible;padding:0}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-rel-filter-summary {flex-wrap:wrap}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-rel-toolbar .pai-control.saved {min-width:0;justify-content:center}
+/* Search and adjacent selectors use the same measured Global Search control
+   height; no viewport-dependent baseline shift between the three controls. */
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-org-tools,.pai-rel-toolbar,.pai2-contact-toolbar,.pai-ai-matrix-actions) :is(.pai-search,.pai-control) {
+  box-sizing:border-box;min-height:var(--people-control-height)!important;height:var(--people-control-height)!important;
+  padding:0 9px!important;white-space:nowrap;
+}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-org-tools,.pai-rel-toolbar,.pai2-contact-toolbar) .pai-search {min-width:0}
+.gs-ui.gs-ui[data-workspace=people] #app :is(.pai-org-tools,.pai-rel-toolbar,.pai2-contact-toolbar) .pai-search input {height:100%;box-sizing:border-box;padding:0!important}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-context-path {min-height:48px;grid-template-columns:56px minmax(0,1fr) 14px;padding:8px;gap:8px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-context-path-avatars img {width:24px;height:24px}
+/* Saved views retain their icons and metadata, but share Department/Seniority
+   row density, label style, selected surface and trailing alignment. */
+.gs-ui.gs-ui[data-workspace=people] #popRoot :is(.pai-rel-menu,.pai-org-menu) .pop-head {padding:8px 9px;font:600 11px/16px var(--gs-font);letter-spacing:0;color:var(--text3)}
+.gs-ui.gs-ui[data-workspace=people] #popRoot .pai-rel-menu .pop-item>.ic {width:13px;height:13px;flex:none;color:currentColor}
+.gs-ui.gs-ui[data-workspace=people] #popRoot .pai-rel-menu .pop-item .rt {font:500 11px/16px var(--gs-font);margin-left:auto;flex:none}
+/* Workforce is the original sample snapshot, presented with the same quiet
+   surfaces and typography as the other People views. No synthetic data. */
+.gs-ui.gs-ui[data-workspace=people] #app .people-workforce-checkpoint {display:grid!important;gap:16px}
+.gs-ui.gs-ui[data-workspace=people] #app .people-workforce-checkpoint .pai2-split-title {align-items:flex-start;flex-wrap:wrap;gap:12px;margin:0}
+.gs-ui.gs-ui[data-workspace=people] #app .people-workforce-checkpoint .pai2-split-title .eyebrow {font:600 11px/16px var(--gs-font);letter-spacing:0;color:var(--text2)}
+.gs-ui.gs-ui[data-workspace=people] #app .people-workforce-checkpoint .pai2-split-title h1 {font:700 16px/24px var(--gs-font);letter-spacing:0}
+.gs-ui.gs-ui[data-workspace=people] #app .people-workforce-checkpoint .pai2-split-title p {font:500 12px/18px var(--gs-font);color:var(--text2)}
+.gs-ui.gs-ui[data-workspace=people] #app .people-workforce-checkpoint .pai2-split-title>.pai-control:disabled {opacity:1;cursor:default;color:var(--text2)!important;background:var(--softer)}
+.gs-ui.gs-ui[data-workspace=people] #app .people-workforce-checkpoint .pai2-split-title>.pai-control:disabled>.ic {display:none}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-stats {grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-stats .pai-stat-card {min-width:0;padding:16px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-stats .pai-stat-card>span {font:500 12px/18px var(--gs-font);color:var(--text2)}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-stats .pai-stat-card>strong {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font:700 20px/28px var(--gs-font);font-variant-numeric:tabular-nums}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-stats .pai-stat-card>strong>small:empty {display:none}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart {display:grid;gap:16px;min-width:0;margin:0;padding:16px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart>.pai2-section-head {margin:0!important;gap:8px;flex-wrap:wrap}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart>.pai2-section-head h2 {font:var(--people-name-font)!important;letter-spacing:0!important}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart>.pai2-section-head>span {margin:0!important;font:var(--people-meta-font)!important}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart>p {margin:0;font:500 12px/18px var(--gs-font)!important;color:var(--text2)}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart .pai-bar-row {grid-template-columns:150px minmax(0,1fr) 48px;gap:12px;margin:0;min-width:0}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart .pai-bar-row :is(span,strong) {font:var(--gs-control-font)}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart .pai-bar-track {height:8px}
+.gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart .people-workforce-source {border-top:1px solid var(--hair);padding-top:12px;font:var(--people-meta-font)!important;color:var(--text3)}
+@media(max-width:760px) {
+  .gs-ui.gs-ui[data-workspace=people] #app .pai-org-results-actions {width:auto;margin:0;flex-wrap:wrap}
+  .gs-ui.gs-ui[data-workspace=people] #app .pai-org-tools .pai-search {flex-basis:100%;width:100%}
+  .gs-ui.gs-ui[data-workspace=people] #app .pai-list-pagination {flex-wrap:wrap;gap:8px}
+}
+@media(max-width:560px) {
+  .gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart .pai-bar-row {grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+  .gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart .pai-bar-row>span:first-child {grid-column:1;grid-row:1}
+  .gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart .pai-bar-row>strong {grid-column:2;grid-row:1}
+  .gs-ui.gs-ui[data-workspace=people] #app .pai-workforce-chart .pai-bar-track {grid-column:1/-1;grid-row:2}
+}
+
+@media(min-width:900px) {
+  .gs-ui.gs-ui[data-workspace=people] #app .pai2-contact {grid-template-columns:var(--people-avatar-size) minmax(0,1fr) auto}
+}
+
+.gs-ui.gs-ui[data-workspace=people] #app .ai-contacts-checkpoint .pai2-contact-wrap>.pai-section-title{padding:16px 16px 0;margin:0;border:0}.gs-ui.gs-ui[data-workspace=people] #app .pai2-contact-footer{border-top:0}.gs-ui.gs-ui[data-workspace=people] #app .pai-list-pagination{border-top:0!important}
+
+.gs-ui.gs-ui[data-workspace=people] #app .ai-contacts-checkpoint .pai2-contact-toolbar{padding:16px!important;border-bottom:0!important}.gs-ui.gs-ui[data-workspace=people] #app .ai-contacts-checkpoint .pai2-contact-main>.pai2-contact-footer{border:0!important}
+
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-readout{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-readout h2{font:600 16px/24px var(--gs-font)!important;margin:4px 0 8px}
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-readout p{max-width:720px;font:500 12px/20px var(--gs-font);color:var(--text2);margin:0}
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-readout>.btn{flex:none}
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-detail-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:16px}
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-coverage{padding:20px;display:grid;align-content:start;gap:16px;margin:0;min-width:0}
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-coverage h2{font:600 14px/20px var(--gs-font)!important;margin:0}
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-coverage dl{display:grid;gap:16px;margin:0;font:500 12px/20px var(--gs-font)}
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-coverage dt{color:var(--text2)}.gs-ui.gs-ui[data-workspace=people] #app .workforce-coverage dd{margin:4px 0 0;font-weight:600}
+.gs-ui.gs-ui[data-workspace=people] #app .workforce-coverage p{font:500 12px/20px var(--gs-font);color:var(--text2);margin:0}.gs-ui.gs-ui[data-workspace=people] #app .workforce-coverage .pai-link{justify-self:start}
+@media(max-width:900px){.gs-ui.gs-ui[data-workspace=people] #app .workforce-detail-grid{grid-template-columns:minmax(0,1fr)}.gs-ui.gs-ui[data-workspace=people] #app .workforce-readout{align-items:flex-start;flex-direction:column;gap:16px}}
+
+.gs-ui.gs-ui[data-workspace=people] #app .ai-contacts-checkpoint .pai2-contact-workspace{border-top:0!important}

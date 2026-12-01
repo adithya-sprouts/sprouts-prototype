@@ -1,0 +1,11 @@
+/* A body-level label can escape the compact rail's scroll container. */
+#cpRailLabel{
+  position:fixed;z-index:1700;max-width:min(240px,calc(100vw - 80px));
+  padding:7px 10px;border-radius:7px;background:#242833;color:#f8fafc;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 11.5px/1.2 Manrope,sans-serif;
+  white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;
+  transform:translate(-4px,-50%);
+  transition:opacity 120ms ease,transform 160ms cubic-bezier(.2,.7,.3,1),visibility 0s linear 160ms;
+}
+#cpRailLabel[data-visible="true"]{opacity:1;visibility:visible;transform:translate(0,-50%);transition-delay:120ms,120ms,0s}
+@media(prefers-reduced-motion:reduce){#cpRailLabel{transition:none;transform:translate(0,-50%)}}

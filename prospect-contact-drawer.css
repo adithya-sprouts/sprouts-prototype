@@ -1,0 +1,272 @@
+/* Prospects contact profiles use the same Account Intelligence sheet grammar as
+   the embedded Philips account drawer. Contact-specific data and views remain
+   owned by the existing contact renderer. */
+:is(#overlays,.or-contact-layer) .pai-contact-sheet.pai-prospect-contact-sheet{
+  width:min(1120px,calc(100vw - 64px))!important;
+  max-width:100vw;
+  font:500 13px/20px Manrope,ui-sans-serif,system-ui,sans-serif;
+  background:var(--surface);
+}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-head{
+  padding:0;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  height:48px;
+  padding:0 24px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-crumbs{flex:1;gap:7px;min-width:0;color:var(--text3);white-space:nowrap}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-crumbs>.ic{width:13px;height:13px;flex:none;color:var(--text3)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-crumbs .ent{min-height:26px;flex:none;font-size:11.5px;font-weight:800}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-crumbs .qchip{min-width:0;min-height:26px;max-width:220px;color:var(--ink);font-size:12px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-crumbs .qchip .qtxt{min-width:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-current .pai-contact-sheet-avatar{width:16px;height:16px;min-width:16px;margin:0;border:0;border-radius:4px;object-fit:cover;box-shadow:none;font-size:8px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-close{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text2)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-close:hover{background:var(--soft);color:var(--ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-close .ic{width:16px;height:16px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:112px;padding:20px 24px;background:var(--surface)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-identity{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 0}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-identity>.pai-contact-sheet-avatar{width:48px;height:48px;min-width:48px;margin:0;border:1px solid var(--border);border-radius:12px;object-fit:cover;box-shadow:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-title{min-width:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-name{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-name h2{min-width:0;margin:0;color:var(--ink);font-size:24px;line-height:30px;font-weight:700;letter-spacing:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-name .pai-prospect-contact-linkedin{width:26px;height:26px;flex:none;border-radius:8px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-name .pai-prospect-contact-linkedin:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-name .pai-badge{min-height:24px;padding:3px 8px;border:0;border-radius:6px;font-size:11px;line-height:16px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-title>p{margin:3px 0 0;color:var(--text2);font-size:12px;line-height:18px;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-title>p span{color:var(--text3)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-title>p strong{color:var(--ink);font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-meta{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-top:7px;color:var(--text2);font-size:12px;line-height:18px;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-meta>span{display:inline-flex;align-items:center;gap:5px;min-width:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-meta>span+span{margin-left:10px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-meta>span+span::before{content:'';width:1px;height:12px;margin-right:10px;background:var(--border)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-meta .ic{width:13px;height:13px;flex:none;color:var(--text2)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions{display:flex;align-items:center;gap:8px;flex:none;justify-content:flex-end}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;height:32px;padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12px;line-height:18px;font-weight:700;white-space:nowrap}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .btn:hover{background:var(--soft);border-color:var(--border-strong)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .btn.primary{border-color:transparent;background:var(--ink-btn);color:var(--ink-btn-fg)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .btn.primary:hover{background:var(--ink-btn-hov)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .btn .ic{width:14px;height:14px;color:inherit}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .pai-prospect-contact-more{width:32px;min-width:32px;padding:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .pai-prospect-contact-more .ic{width:17px;height:17px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .pai-contact-action-orb{display:inline-flex;flex:none;width:16px;height:16px;--savant-orb-size:16px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .pai-contact-action-orb :is(.savant-orb-motion,.savant-orb-pulse){animation:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs{
+  display:flex;align-items:center;justify-content:flex-start;width:100%;height:auto;min-width:0;margin:0;padding:7px 24px;
+  border:0;border-top:1px solid var(--border);border-radius:0;background:var(--surface);overflow:visible;box-sizing:border-box;
+}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-prospect-contact-tabgroup{
+  display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:3px;
+  border:1px solid var(--hair);border-radius:10px;background:var(--soft);box-sizing:border-box;
+}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs button{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:auto;min-width:0;height:30px;
+  padding:4px 11px;border:0;border-radius:8px;background:transparent;color:var(--text2);
+  font-size:12px;line-height:18px;font-weight:700;white-space:nowrap;box-shadow:none;
+}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(22,24,29,.08)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs button.is-locked.on{border-bottom:0;background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(22,24,29,.08)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs button.is-locked.on .ic:last-child{background:var(--text3);color:var(--surface)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs button::after{display:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs button:hover:not(.on){background:var(--softer);color:var(--ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs button:focus-visible{position:relative;z-index:1;outline:2px solid var(--accent);outline-offset:2px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs button>.ic{width:14px;height:14px;flex:none;color:inherit}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-body{padding:24px;background:var(--canvas);scrollbar-gutter:stable}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-body-head{display:flex;align-items:center;gap:10px;margin:0 0 20px;color:var(--ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-body-head>.ic{width:16px;height:16px;color:var(--accent-ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-body-head h3{margin:0;font-size:20px;line-height:28px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-content{display:grid;gap:16px;min-width:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-content>.pai-contact-sheet-section,
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-sheet-section{min-width:0;margin:0;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-content>.pai-contact-sheet-section+.pai-contact-sheet-section{margin:0;border-top:1px solid var(--border)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-content>.pai-contact-sheet-section>h3,
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-sheet-section>h3{margin:0 0 8px;font-size:14px;line-height:20px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;overflow:visible;border:0;border-radius:0;background:transparent}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row{display:flex;align-items:center;gap:8px;min-width:0;width:100%;min-height:40px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);box-sizing:border-box}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row+.pai-contact-detail-row{border:1px solid var(--border)}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row>.ic{flex:none;width:16px;height:16px}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row>small{flex:none;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row>strong{flex:1;min-width:0;font-size:12px;line-height:18px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row.is-unenriched>strong{color:var(--text3)}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-verified{flex:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-prospect-enrich-phone{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;width:104px;min-height:28px;padding:4px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12px;line-height:18px;font-weight:700;cursor:pointer;transition:background 160ms cubic-bezier(.4,0,.2,1),border-color 160ms cubic-bezier(.4,0,.2,1)}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-prospect-enrich-phone:hover{border-color:var(--border-strong);background:var(--softer)}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-prospect-enrich-phone:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-prospect-enrich-phone:disabled{cursor:progress;background:var(--softer);color:var(--text2)}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-prospect-enrich-spinner{width:12px;height:12px;flex:none;border:2px solid var(--border-strong);border-top-color:var(--accent);border-radius:50%;animation:pai-prospect-spin 700ms linear infinite}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-prospect-enriched-status{justify-content:center;width:104px;box-sizing:border-box}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row.is-revealing>strong{animation:pai-prospect-contact-reveal 360ms cubic-bezier(.16,1,.3,1) both}
+:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row.is-revealing>.pai-prospect-enriched-status{animation:pai-prospect-contact-reveal 360ms 80ms cubic-bezier(.16,1,.3,1) both}
+@keyframes pai-prospect-spin{to{transform:rotate(360deg)}}
+@keyframes pai-prospect-contact-reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-prospect-enrich-phone{transition:none}:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-prospect-enrich-spinner,:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row.is-revealing>strong,:is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-row.is-revealing>.pai-prospect-enriched-status{animation:none}}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.95fr);gap:16px;min-width:0;align-items:start}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-main{display:grid;gap:16px;min-width:0;align-content:start}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-aside{display:grid;gap:16px;min-width:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-memberships{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-prospect-membership-card{min-width:0;margin:0;padding:0;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-head{display:flex;align-items:center;gap:8px;min-height:52px;padding:12px 20px;border-bottom:1px solid var(--border)}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-head h3{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-size:14px;line-height:20px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-head h3>.ic{width:16px;height:16px;color:var(--accent-ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-head>span{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:auto;padding:0 5px;border-radius:6px;background:var(--soft);color:var(--text2);font-size:11px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-empty{margin:0;padding:16px 20px;color:var(--text2);font-size:12px;line-height:18px;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-list li{display:flex;align-items:center;gap:12px;min-width:0;min-height:64px;padding:10px 20px;border-top:1px solid var(--hair)}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-list li:first-child{border-top:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-list li[hidden]{display:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--accent-ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-icon>.ic{width:16px;height:16px}
+:is(#overlays,.or-contact-layer) .pai-prospect-segment-emoji{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:19px;line-height:24px}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-copy{display:grid;gap:2px;min-width:0;flex:1}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-list strong{overflow:hidden;color:var(--ink);font-size:12px;line-height:18px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-list small{color:var(--text2);font-size:11px;line-height:16px;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-status{flex:none;padding:3px 8px;border:1px solid var(--border);border-radius:6px;background:var(--softer);color:var(--text2);font-size:10px;line-height:16px;font-weight:700;white-space:nowrap}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-more{display:inline-flex;align-items:center;gap:6px;width:max-content;min-height:36px;margin:0 20px 12px;padding:0 8px;border-radius:7px;color:var(--accent-ink);font-size:12px;line-height:18px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-more:hover{background:var(--accent-soft)}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-more .ic{width:13px;height:13px;transition:transform .16s var(--ease-std)}
+:is(#overlays,.or-contact-layer) .pai-prospect-membership-more[aria-expanded="true"] .ic{transform:rotate(180deg)}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-item{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-item:first-child{padding-top:8px}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-item:last-child{padding-bottom:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-logo{width:40px;height:40px;border-radius:10px}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-copy{grid-template-columns:minmax(0,1fr) max-content;gap:0 16px}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-company{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;min-width:0;margin-top:2px;color:var(--text2)}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-company strong{color:var(--ink);font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-location{display:inline-flex;align-items:center;gap:8px;max-width:100%}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-location:before{content:'·';color:var(--text3)}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-meta{grid-column:2;grid-row:1/3;display:flex;align-items:center;align-self:center;justify-self:end;flex-flow:row nowrap;gap:8px;min-width:0;max-width:none;margin-top:0;text-align:right;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-dates{white-space:nowrap}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-prospect-experience-duration{padding-left:8px;border-left:1px solid var(--border);white-space:nowrap}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-summary{margin-top:6px}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-aside .pai-contact-education{margin:0;padding:12px 0;align-items:center}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-aside .pai-contact-history-logo{width:40px;height:40px;border-radius:10px}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-aside .pai-contact-education:first-of-type{padding-top:6px}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-aside .pai-contact-education+.pai-contact-education{border-top:1px solid var(--hair)}
+:is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-prospect-ai-widget{min-width:0;margin:0;padding:0;overflow:hidden;border-color:color-mix(in srgb,var(--ctx-violet) 20%,var(--border))}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-head{display:flex;align-items:center;gap:12px;min-height:76px;padding:16px 20px;border-bottom:1px solid color-mix(in srgb,var(--ctx-violet) 16%,var(--border));background:color-mix(in srgb,var(--ctx-violet) 8%,var(--surface))}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-head>div{min-width:0;flex:1}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-orb{display:block;flex:none;width:36px;height:36px;--savant-orb-size:36px}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-orb :is(.savant-orb-motion,.savant-orb-pulse){animation:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-head>div>span{display:block;color:var(--ctx-violet);font-size:11px;line-height:16px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-head h3{margin:0;color:var(--ink);font-size:16px;line-height:24px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-head p{margin:0;color:var(--text2);font-size:11px;line-height:16px;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-head .pai-badge{flex:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-list{display:grid;min-width:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-row{min-width:0;padding:16px 20px}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-row+.pai-prospect-ai-row{border-top:1px solid var(--hair)}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-row-head{display:flex;align-items:center;gap:8px;min-width:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-row-head strong{min-width:0;flex:1;color:var(--ink);font-size:13px;line-height:20px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-row-head .pai-badge{flex:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-row-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid var(--border);border-radius:8px;background:var(--softer);color:var(--text2)}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-row-icon .ic{width:14px;height:14px}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-context{padding:12px 0 0}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-context>span{display:block;color:var(--text3);font-size:10px;line-height:16px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-context p{margin:4px 0 0;color:var(--text2);font-size:12px;line-height:20px;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-next{margin-top:12px;padding:12px;border:1px solid color-mix(in srgb,var(--ctx-violet) 20%,var(--border));border-radius:8px;background:color-mix(in srgb,var(--ctx-violet) 8%,var(--surface))}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-next>span{display:flex;align-items:center;gap:6px;color:var(--ctx-violet);font-size:10px;line-height:16px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-next .ic{width:13px;height:13px}
+:is(#overlays,.or-contact-layer) .pai-prospect-ai-next p{margin:6px 0 0;color:var(--ink);font-size:12px;line-height:20px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-section>p,
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-experience-summary,
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-ai-insight p,
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-ai-insight small,
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-engagement-content>p,
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-warm-reason,
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-note p{font-weight:600;color:var(--text2)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet :is(.pai-contact-experience-copy h4,.pai-contact-education strong,.pai-contact-ai-insight-head strong,.pai-contact-engagement-content>strong,.pai-warm-person strong,.pai-contact-detail-row strong){font-weight:700;color:var(--ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet :is(.pai-contact-experience-company,.pai-contact-experience-meta,.pai-contact-education small,.pai-contact-tab-summary p,.pai-contact-engagement-meta time,.pai-warm-person small,.pai-warm-link>span,.pai-contact-note-meta time,.pai-contact-note-label){font-weight:600;color:var(--text2)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet :is(.pai-contact-sheet-section>h3,.pai-contact-tab-summary h3,.pai-contact-empty-state h3){font-weight:700;color:var(--ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-badge{font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-detail-row small{font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet :is(.pai-contact-savant-label,.pai-contact-tab-count,.pai-warm-select>span,.pai-contact-note-label,.pai-contact-note-actions button,.pai-warm-card-foot .btn,.pai-contact-note-compose .btn){font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet :is(.pai-contact-deal h3,.pai-contact-deal-owner,.pai-v3-deal-value){font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet :is(.pai-contact-deal>small,.pai-v3-deal-signal,.pai-v3-deal-owner>span:first-child){font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-notes textarea{font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-lucide{stroke-width:2}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-warm-controls{display:flex;align-items:flex-end;justify-content:flex-start;flex-wrap:wrap;gap:12px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-warm-select{position:relative;display:inline-grid;flex:none;width:max-content;max-width:100%}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-warm-select select{display:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-prospect-warm-trigger{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-width:136px;width:max-content;max-width:100%;min-height:36px;
+  padding:0 11px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--ink);
+  font:700 12px/18px Manrope,ui-sans-serif,system-ui,sans-serif;cursor:pointer;
+}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-prospect-warm-trigger:hover{border-color:var(--border-strong);background:var(--softer)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-prospect-warm-trigger .ic{width:14px;height:14px;color:var(--text2)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet :is(.pai-prospect-warm-trigger,.pai-prospect-contact-close,.pai-prospect-contact-more):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 24px;border-top:1px solid var(--border);background:var(--surface)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-foot .btn{min-height:32px;height:32px;padding:7px 13px;border-radius:8px;font-size:12px;line-height:18px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-foot .btn.ghost{order:-1;margin-right:auto;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-foot .btn.ghost:hover{background:var(--soft)}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-foot .btn.pai-prospect-sequence-action{order:2;margin-right:0}
+:is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-foot .btn.primary{border:1px solid transparent;background:var(--ink-btn);color:var(--ink-btn-fg)}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-modal{z-index:90}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-card{position:relative;z-index:1;display:flex;flex-direction:column;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;overflow:hidden;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-family:Manrope,ui-sans-serif,system-ui,sans-serif;box-shadow:var(--shadow-float)}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-head{display:flex;align-items:center;gap:12px;padding:20px;border-bottom:1px solid var(--border)}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--accent-line);border-radius:9px;background:var(--accent-soft);color:var(--accent-ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-icon .ic{width:17px;height:17px}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-head>div{min-width:0;flex:1}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-head h2{margin:0;color:var(--ink);font-size:16px;line-height:24px;font-weight:700}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-head p{margin:2px 0 0;color:var(--text2);font-size:12px;line-height:18px;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-close{display:grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid var(--border);border-radius:8px;color:var(--text2)}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-close:hover{background:var(--soft);color:var(--ink)}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content{min-height:0;overflow:auto;padding:20px}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content .pai-contact-notes{margin:0;padding:0;border:0;background:transparent}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content .pai-contact-notes>h3{display:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content .pai-contact-notes>p{margin:0 0 16px;color:var(--text2);font-size:12px;line-height:18px;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content .pai-contact-note-list{gap:0;margin:0 0 20px}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content .pai-contact-note{margin:0;padding:12px 0;border:0;border-bottom:1px solid var(--hair);border-radius:0;box-shadow:none}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content .pai-contact-notes textarea{min-height:88px;font-weight:600}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content .pai-contact-note-compose{justify-content:flex-end;gap:12px;margin-top:12px}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content .pai-contact-note-compose [role=alert]{margin-right:auto}
+:is(#overlays,.or-contact-layer) .pai-prospect-note-content .pai-contact-note-compose .btn{height:36px;min-height:36px;border-radius:8px;font-size:12px;font-weight:700}
+@media(max-width:900px){
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-hero{align-items:flex-start;flex-wrap:wrap;gap:12px}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-identity{flex-basis:100%}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-actions{width:100%;justify-content:flex-start}
+}
+@media(max-width:940px){
+  :is(#overlays,.or-contact-layer) .pai-prospect-profile-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  :is(#overlays,.or-contact-layer) .pai-contact-sheet.pai-prospect-contact-sheet{width:100vw!important}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-topbar{height:auto;min-height:48px;padding:8px 16px}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-hero{padding:16px}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-actions{justify-content:flex-start}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs{padding:7px 16px}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-body{padding:20px 16px}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-foot{padding:12px 16px}
+}
+@media(max-width:460px){
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-actions{flex-wrap:wrap}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-crumbs>.qchip:not(.pai-prospect-contact-current),:is(#overlays,.or-contact-layer) .pai-prospect-contact-crumbs>.ic:nth-of-type(2){display:none}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-meta{align-items:flex-start;flex-direction:column;gap:3px}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-meta>span+span{margin-left:0}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-meta>span+span::before{display:none}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-actions .btn{font-size:11px}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-content>.pai-contact-sheet-section{padding:16px}
+}
+@media(max-width:800px){
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs{padding:8px 16px}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-prospect-contact-tabgroup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%}
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-contact-sheet-tabs button{width:100%;min-height:32px;height:auto;border-radius:7px!important;white-space:normal;text-align:center}
+}
+@media(max-width:640px){
+  :is(#overlays,.or-contact-layer) .pai-prospect-about-section .pai-contact-detail-list{grid-template-columns:minmax(0,1fr)}
+  :is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-copy{grid-template-columns:minmax(0,1fr)}
+  :is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-meta{grid-column:1;grid-row:auto;justify-self:start;flex-wrap:wrap;margin-top:4px;text-align:left}
+}
+@media(max-width:520px){
+  :is(#overlays,.or-contact-layer) .pai-prospect-contact-sheet .pai-warm-controls{align-items:flex-start;flex-direction:column}
+  :is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-copy{grid-template-columns:minmax(0,1fr)}
+  :is(#overlays,.or-contact-layer) .pai-prospect-profile-grid .pai-contact-experience-meta{grid-column:1;grid-row:auto;max-width:none;align-items:flex-start;text-align:left;margin-top:4px}
+}

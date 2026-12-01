@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Savant blue orb · state review</title>
+  <link rel="stylesheet" href="assets/voice-membrane/savant-membrane.css?v=20261027-blue-orb">
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172039;background:#e9edf4}
+    *{box-sizing:border-box}
+    body{margin:0}
+    main{max-width:1240px;margin:auto;padding:clamp(24px,5vw,64px)}
+    h1{font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin:0 0 8px}
+    .intro{max-width:690px;line-height:1.55;color:#566278;margin:0 0 28px}
+    .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    .toolbar button{font:inherit;font-weight:650;border:1px solid #b9c7e1;background:#fff;color:#234da9;border-radius:9px;padding:9px 14px;cursor:pointer}
+    .toolbar button:hover,.toolbar button:focus-visible{border-color:#2e63e7;outline:2px solid #9bb9f9;outline-offset:2px}
+    .note{font-size:13px;color:#67748c}
+    .row-replay{font:inherit;font-size:12px;font-weight:650;color:#2453bd;background:transparent;border:0;padding:6px 0 0;cursor:pointer}
+    .row-replay:hover,.row-replay:focus-visible{text-decoration:underline;outline:2px solid #9bb9f9;outline-offset:2px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .theme{border:1px solid #d4dce9;border-radius:18px;background:#fff;overflow:hidden}
+    .theme.dark{background:#13161c;color:#f3f5fa;border-color:#303744}
+    .theme h2{font-size:15px;letter-spacing:.01em;margin:0;padding:19px 22px;border-bottom:1px solid #e4e9f1}
+    .theme.dark h2{border-color:#303744}
+    .orb-row{min-height:106px;display:flex;align-items:center;gap:24px;padding:12px 22px;border-bottom:1px solid #ecf0f5}
+    .orb-row:last-child{border-bottom:0}
+    .dark .orb-row{border-color:#242a35}
+    .orb-slot{width:76px;height:76px;display:grid;place-items:center;flex:none}
+    .savant-orb.handoff-orb{position:relative;display:block;width:72px;height:72px;border-radius:50%;overflow:visible}
+    .savant-orb-motion,.savant-orb-pulse,.savant-orb-visual{position:absolute;inset:0;display:block}
+    .savant-orb-visual img{display:block;width:100%;height:100%;border-radius:50%}
+    .savant-orb-glow{display:none}
+    .orb-label{font-size:14px;font-weight:700;margin-bottom:4px}
+    .orb-detail{font-size:12.5px;line-height:1.4;color:#64708a}
+    .dark .orb-detail{color:#929bac}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.orb-row{min-height:94px}.orb-slot{width:64px;height:64px}.savant-orb.handoff-orb{width:60px;height:60px}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Savant blue orb</h1>
+  <p class="intro">The same Voice Membrane component used in the prototype. Compare each lifecycle state in light and dark themes. These previews use a scripted voice signal; no microphone is requested.</p>
+  <div class="toolbar"><button type="button" id="replay">Replay completion glow</button><span class="note">Reduced motion follows your device preference; add <code>?savantMotion=reduce</code> to preview it.</span></div>
+  <div class="grid" id="states"></div>
+</main>
+<script>
+  const states=[
+    ['idle','Ready','Calm, ambient movement'],
+    ['listening','Listening','Wave responds to voice input'],
+    ['speaking','Speaking','A stronger voice response'],
+    ['thinking','Thinking','Faster traveling highlight'],
+    ['success','Complete','Short blue completion glow'],
+    ['paused','Paused','Motion holds on its last frame']
+  ];
+  document.getElementById('states').innerHTML=['light','dark'].map(theme=>`<section class="theme ${theme}" data-orb-theme="${theme}"><h2>${theme==='light'?'Light':'Dark'} theme</h2>${states.map(([state,label,detail])=>`<div class="orb-row"><div class="orb-slot"><span class="savant-orb handoff-orb" data-state="${state}" data-theme="${theme}" aria-hidden="true"><span class="savant-orb-motion"><span class="savant-orb-pulse"><span class="savant-orb-visual"><img src="assets/savant-orb-paused.png" alt=""></span></span></span></span></div><div><div class="orb-label">${label}</div><div class="orb-detail">${detail}</div>${state==='success'?`<button type="button" class="row-replay" aria-label="Replay completion glow in ${theme} theme">Replay glow</button>`:''}</div></div>`).join('')}</section>`).join('');
+  let replayCount=0;
+  document.getElementById('replay').addEventListener('click',()=>{for(const orb of document.querySelectorAll('.handoff-orb[data-state="success"]'))orb.dataset.replay=String(++replayCount)});
+  document.getElementById('states').addEventListener('click',event=>{const button=event.target.closest('.row-replay');if(button)button.closest('.orb-row').querySelector('.handoff-orb').dataset.replay=String(++replayCount)});
+</script>
+<script type="module" src="assets/voice-membrane/savant-membrane.js?v=20261027-blue-orb"></script>
+</body>
+</html>

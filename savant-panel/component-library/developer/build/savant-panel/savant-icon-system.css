@@ -1,0 +1,123 @@
+/* Savant action icons: one Lucide family and one interaction grammar.
+   User-approved local exception to the project Central icon preference.
+   Existing control geometry and semantic primary/selected states are retained. */
+:root {
+  --sv-icon-size:16px;
+  --sv-icon-stroke:2.25;
+  --sv-icon-color:color-mix(in srgb,var(--sv-secondary) 88%,var(--sv-surface));
+  --sv-icon-hover:var(--sv-secondary);
+  --sv-icon-hover-surface:color-mix(in srgb,var(--sv-ink) 6%,transparent);
+  --sv-icon-pressed-surface:color-mix(in srgb,var(--sv-ink) 10%,transparent);
+}
+:is(#input-component,#topbar-component) svg.lucide {
+  stroke-width:var(--sv-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+:is(#input-component,#topbar-component) :is(.input-tool,.input-send,.si-session-button,.si-session-typebar button,.dictation-button,.input-notice-dismiss,.input-reply-dismiss,.topbar-icon,.studio-spatial-icon,.savant-response-actions button) svg {
+  display:block;
+  width:var(--sv-icon-size);
+  height:var(--sv-icon-size);
+  flex:none;
+  stroke-width:var(--sv-icon-stroke);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+}
+:is(#input-component,#topbar-component) :is(.input-tool,.si-session-button,.si-session-typebar button,.dictation-button,.input-notice-dismiss,.input-reply-dismiss,.topbar-icon,.studio-spatial-icon,.savant-response-actions button) {
+  color:var(--sv-icon-color);
+  transition:background-color 160ms ease,color 160ms ease,transform 100ms ease;
+}
+:is(#input-component,#topbar-component) :is(.input-tool,.si-session-button,.si-session-typebar button,.dictation-button,.input-notice-dismiss,.input-reply-dismiss,.topbar-icon,.studio-spatial-icon,.savant-response-actions button):where(:not(:disabled):not([aria-disabled=true])):hover {
+  color:var(--sv-icon-hover);
+  background:var(--sv-icon-hover-surface);
+}
+:is(#input-component,#topbar-component) :is(.input-tool,.si-session-button,.si-session-typebar button,.dictation-button,.input-notice-dismiss,.input-reply-dismiss,.topbar-icon,.studio-spatial-icon,.savant-response-actions button):where(:not(:disabled):not([aria-disabled=true])):active {
+  background:var(--sv-icon-pressed-surface);
+  transform:scale(.97);
+}
+:is(#input-component,#topbar-component) :is(.input-tool,.topbar-icon,.studio-spatial-icon,.savant-response-actions button):is([aria-pressed=true],[aria-expanded=true]) {
+  color:var(--sv-accent);
+  background:var(--sv-accent-soft);
+}
+:is(#input-component,#topbar-component) :is(.input-tool,.topbar-icon,.studio-spatial-icon,.savant-response-actions button):is([aria-pressed=true],[aria-expanded=true]):where(:not(:disabled):not([aria-disabled=true])):hover {
+  color:var(--sv-accent);
+  background:color-mix(in srgb,var(--sv-accent) 12%,var(--sv-surface));
+}
+/* Muted voice keeps its explicit mic-off glyph and quiet selected surface. */
+#input-component .si-session-button[aria-pressed=true] {
+  color:var(--sv-icon-color);
+  background:var(--sv-icon-hover-surface);
+}
+/* Keep Plan's established light animation, without changing the glyph weight. */
+#input-component .input-plan[aria-pressed=true] {
+  color:var(--sv-accent);
+  background:transparent;
+}
+#input-component .input-plan[aria-pressed=true]:where(:not(:disabled):not([aria-disabled=true])):hover {
+  background:var(--sv-accent-soft);
+}
+#input-component .input-plan[aria-pressed=true] .input-plan-light svg path:first-child {
+  fill:none;
+}
+/* Voice, send and stop share the same blue primary treatment in every mode. */
+#input-component :is(.input-tool[data-input-mode="Voice mode"],#input-send,.si-session-end):not(:disabled) {
+  color:var(--sv-on-primary);
+  background:var(--sv-accent);
+  border-color:var(--sv-accent);
+}
+#input-component :is(.input-tool[data-input-mode="Voice mode"],#input-send,.si-session-end):not(:disabled):hover {
+  color:var(--sv-on-primary);
+  background:var(--sv-accent-hover);
+  border-color:var(--sv-accent-hover);
+}
+#input-component :is(.input-tool[data-input-mode="Voice mode"],#input-send,.si-session-end):not(:disabled):active {
+  color:var(--sv-on-primary);
+  background:var(--sv-accent-hover);
+}
+/* The filled stop square is the intentional semantic exception to outline icons. */
+#input-component :is(.si-session-end,.si-voice-stop,#input-send.is-stop) svg {
+  width:14px;
+  height:14px;
+  fill:currentColor;
+  stroke-width:0;
+}
+:is(#input-component,#topbar-component) :is(.input-tool,.si-session-button,.si-session-typebar button,.dictation-button,.input-notice-dismiss,.input-reply-dismiss,.topbar-icon,.studio-spatial-icon,.savant-response-actions button):is(:disabled,[aria-disabled=true]) {
+  opacity:.4;
+  cursor:default;
+  transform:none;
+  background:transparent;
+  color:var(--sv-icon-color);
+}
+#input-component .input-tool[data-input-mode="Voice mode"]:is(:disabled,[aria-disabled=true]) {
+  background:var(--sv-accent);
+  color:var(--sv-on-primary);
+}
+:is(#input-component,#topbar-component) :is(.input-tool,.si-session-button,.si-session-typebar button,.dictation-button,.input-notice-dismiss,.input-reply-dismiss,.topbar-icon,.studio-spatial-icon,.savant-response-actions button):focus-visible {
+  outline:2px solid var(--sv-accent);
+  outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(#input-component,#topbar-component) :is(.input-tool,.si-session-button,.si-session-typebar button,.dictation-button,.input-notice-dismiss,.input-reply-dismiss,.topbar-icon,.studio-spatial-icon,.savant-response-actions button) {transition:none;}
+  :is(#input-component,#topbar-component) :is(.input-tool,.si-session-button,.si-session-typebar button,.dictation-button,.input-notice-dismiss,.input-reply-dismiss,.topbar-icon,.studio-spatial-icon,.savant-response-actions button):active {transform:none;}
+}
+
+/* Small utility and inline actions use the same optical size as the composer.
+   Do not apply this to source logos, activity spinners or data visualizations. */
+:is(#input-component,#topbar-component) :is(.studio-followups button,.studio-decision-glyph,.input-reply-icon,.panel-reply-action,.topbar-popup button,.studio-computer-toggle,.studio-computer-retry) svg,
+.savant-selection-reply svg {
+  display:block;width:var(--sv-icon-size);height:var(--sv-icon-size);flex:none;
+  stroke-width:var(--sv-icon-stroke);stroke-linecap:round;stroke-linejoin:round;fill:none;
+}
+#topbar-component .topbar-header .topbar-icon svg,
+#topbar-component .topbar-popup svg {stroke-width:var(--sv-icon-stroke);}
+#topbar-component .studio-followups button,
+#input-component .input-reply-icon,
+.savant-selection-reply {color:var(--sv-icon-color);}
+#topbar-component .studio-followups button:hover,
+.savant-selection-reply:hover {color:var(--sv-icon-hover);background:var(--sv-icon-hover-surface);}
+#topbar-component .studio-followups button svg {color:inherit;}
+/* Use actual medium text in controls and supporting copy; headings keep their hierarchy. */
+:is(#input-component,#topbar-component) :is(input,textarea,.studio-plan-steps,.si-session-status,.input-placeholder) {font-weight:600;}
+.savant-selection-reply {transition:background-color 160ms ease,color 160ms ease;}
+@media(prefers-reduced-motion:reduce) {.savant-selection-reply {transition:none;}}

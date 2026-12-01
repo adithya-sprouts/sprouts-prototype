@@ -1,0 +1,11 @@
+html[data-native-host] #panel-mount,html[data-native-host] .panel-scene[data-savant-mode] #panel-mount{inset:0!important;width:100%!important;height:100%!important;transform:none!important;border-radius:0!important}
+html[data-native-host] #topbar-frame{width:100%!important;height:100%!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+/* The narrow host iframe is a desktop rail, not the showcase's mobile viewport. */
+html[data-native-host] #panel-scene:not([data-savant-mode=floating]) #input-component{padding:12px}
+html[data-native-host] .studio-spatial-orb,html[data-native-host] .studio-spatial-resizer{display:none!important}
+html[data-native-host] #panel-scene[data-savant-mode=floating] #panel-mount,html[data-native-host] #panel-scene[data-savant-mode=floating] #topbar-frame{height:auto!important;max-height:var(--native-max-height,680px)!important}
+html[data-native-host][data-native-portal=modal] #panel-component{visibility:hidden}
+html[data-native-host][data-native-portal=modal] dialog[open]{visibility:visible}
+html[data-native-host][data-native-portal]:not([data-native-portal=""]),html[data-native-host][data-native-portal]:not([data-native-portal=""]) :is(body,.workbench,#panel-component,.panel-scene-scroll,#panel-scene){background:transparent!important}
+html[data-native-host][data-native-portal=popup] #panel-scene #panel-mount{inset:auto!important;left:var(--native-anchor-x)!important;top:var(--native-anchor-y)!important;width:var(--native-anchor-width)!important;height:var(--native-anchor-height)!important}
+html[data-native-host][data-native-portal=popup] #topbar-frame{border:1px solid var(--border)!important;border-radius:18px!important;box-shadow:var(--shadow-float)!important}

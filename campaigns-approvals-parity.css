@@ -1,0 +1,43 @@
+/* Prospects sequence chapter composition, adapted to Campaign messages.
+   Source: message-generation-v2.css mg-sequence-path/chapter/message-body roles. */
+#campaigns .cpa-parity .cp-mail-scroll{background:var(--softer);padding:24px;overflow:auto;min-width:0}
+#campaigns .cpa-sequence-path{position:relative;max-width:800px;margin:0 auto;padding-left:40px;display:flex;flex-direction:column;gap:16px}
+#campaigns .cpa-sequence-path::before{content:'';position:absolute;left:15px;top:24px;bottom:20px;width:1px;background:var(--border)}
+#campaigns .cpa-sequence-chapter{--cpa-channel:var(--accent);position:relative;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0}
+#campaigns .cpa-sequence-chapter[data-channel=LinkedIn]{--cpa-channel:var(--ag-discovery-ink,var(--accent))}
+#campaigns .cpa-sequence-chapter[data-channel=Call]{--cpa-channel:var(--ag-enrichment-ink,var(--pos))}
+#campaigns .cpa-sequence-chapter[data-channel=SMS],#campaigns .cpa-sequence-chapter[data-channel=WhatsApp]{--cpa-channel:var(--ag-integration-ink,var(--accent))}
+#campaigns .cpa-chapter-heading{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 16px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#campaigns .cpa-chapter-heading:hover{background:var(--soft)}
+#campaigns .cpa-chapter-heading:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#campaigns .is-expanded>.cpa-chapter-heading{background:color-mix(in srgb,var(--cpa-channel) 8%,var(--surface));border-radius:12px 12px 0 0;border-bottom:1px solid var(--hair)}
+#campaigns .cpa-chapter-node{position:absolute;left:-41px;top:16px;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--softer);color:var(--text2);font-size:12px;line-height:20px;font-weight:500;font-variant-numeric:tabular-nums;box-shadow:0 0 0 4px var(--softer)}
+#campaigns .is-expanded .cpa-chapter-node{background:var(--cpa-channel);border-color:var(--cpa-channel);color:var(--surface)}
+#campaigns .cpa-channel-icon{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:color-mix(in srgb,var(--cpa-channel) 12%,var(--surface));color:var(--cpa-channel)}
+#campaigns .cpa-channel-icon>.ic{width:16px;height:16px}
+#campaigns .cpa-chapter-copy{display:grid;gap:2px;min-width:0;flex:1}
+#campaigns .cpa-chapter-copy strong{font-size:14px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
+#campaigns .cpa-chapter-copy small{font-size:11px;line-height:18px;color:var(--text2)}
+#campaigns .cpa-chapter-heading>.ic{flex:none;color:var(--text3)}
+#campaigns .cpa-chapter-body{padding:20px 24px;min-width:0}
+#campaigns .cpa-parity .cp-mail-envelope,#campaigns .cpa-parity .cp-review-tools,#campaigns .cpa-parity .cp-mail-message,#campaigns .cpa-parity .cp-mail-edit-tools{max-width:640px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box}
+#campaigns .cpa-parity .cp-mail-envelope{padding:0 0 16px;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:transparent}
+#campaigns .cpa-parity .cp-mail-from,#campaigns .cpa-parity .cp-mail-to{font-size:12px;line-height:20px;gap:8px;flex-wrap:wrap}
+#campaigns .cpa-parity .cp-mail-subject{margin-top:16px;padding-top:0}
+#campaigns .cpa-parity .cp-mail-subject input{font-size:18px;line-height:24px;font-weight:600}
+#campaigns .cpa-parity .cp-review-tools{margin-top:16px;margin-bottom:16px;padding:0}
+#campaigns .cpa-parity .cp-mail-message{display:block}
+#campaigns .cpa-parity .cp-mail-body{display:block;width:100%;font-size:13px;line-height:24px;font-weight:500;min-height:240px;padding:18px 20px;border:1px solid var(--hair);border-radius:10px;background:var(--softer);box-shadow:none;transition:background-color 160ms cubic-bezier(.4,0,.2,1),border-color 160ms cubic-bezier(.4,0,.2,1),box-shadow 160ms cubic-bezier(.4,0,.2,1)}
+#campaigns .cpa-parity .cp-mail-body:hover:not([readonly]){border-color:var(--border-strong)}
+#campaigns .cpa-parity .cp-mail-body:focus{outline:none;border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 9%,transparent)}
+#campaigns .cpa-parity .cp-mail-body[readonly]{cursor:default}
+#campaigns .cp-message-editor-hint{display:inline-flex;align-items:center;gap:6px;color:var(--text2);font-size:11px;line-height:18px;font-weight:600;white-space:nowrap}
+#campaigns .cp-message-editor-hint>.ic{width:14px;height:14px;color:var(--accent)}
+#campaigns .cpa-parity .cp-mail-edit-tools{padding:16px 0 0;margin-top:16px;border-top:1px solid var(--hair);font-size:11px;line-height:18px;flex-wrap:wrap}
+#campaigns .cpa-parity .cp-mail-actions{padding:12px 20px;gap:12px;flex-wrap:wrap}
+#campaigns .cpa-sequence-end{position:relative;padding:4px 0;color:var(--text2);font-size:12px;line-height:24px}
+#campaigns .cpa-sequence-end>span{position:absolute;left:-40px;top:0;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--softer);border:1px solid var(--border)}
+@container(max-width:760px){#campaigns .cpa-parity .cp-mail-scroll{padding:16px 12px}#campaigns .cpa-chapter-body{padding:16px}#campaigns .cpa-chapter-heading{gap:8px;padding:12px}#campaigns .cpa-parity .cp-mail-actions{padding:12px}}
+@media(prefers-reduced-motion:reduce){#campaigns .cpa-parity .cp-mail-body{transition:none}}
+
+#campaigns .cp-mail-preview-copy{white-space:pre-wrap;overflow-wrap:anywhere;height:auto;resize:none}

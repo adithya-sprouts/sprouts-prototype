@@ -1,0 +1,8 @@
+// Presentation-only helpers; source records and their detail indices stay intact.
+function productCatalogue(records) {
+  return `<div class="catalogue-grid">${records.map(record => `<article class="catalogue-card"><div class="catalogue-copy"><h3><span class="catalogue-product-icon" aria-hidden="true">${icon('registered')}</span><span>${esc(record.name)}</span></h3>${record.description ? record.description.length>120?`<details class="product-description"><summary><span class="product-description-preview">${esc(record.description)}</span><span class="product-description-toggle"><span class="product-more">Read more</span><span class="product-less">Show less</span>${icon('chevron')}</span></summary><p>${esc(record.description)}</p></details>`:`<p>${esc(record.description)}</p>` : ''}</div>${safeUrl(record.url)?`<footer>${external(record.url,'Source listing')}</footer>`:''}</article>`).join('')}</div>`;
+}
+function topicCatalogue(records) {
+  const available = value => value && !['—','N/A','Not supplied'].includes(value);
+  return `<div class="research-topics">${records.map(record => `<article><div class="research-topic-heading"><h3><span class="catalogue-product-icon" aria-hidden="true">${icon('registered')}</span><span>${esc(record.name)}</span></h3><button class="textlink" data-record="topic" data-index="${record._i}" aria-label="Explore ${esc(record.name)}">Explore ${icon('chevron')}</button></div><dl>${[['Magnitude',record.magnitude],['Maturity',record.maturity],['Topic growth',record.growth],['Market size'+(record.marketYear?' · '+record.marketYear:''),record.market]].filter(([,value])=>available(value)).map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></article>`).join('')}</div>`;
+}

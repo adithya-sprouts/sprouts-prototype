@@ -1,0 +1,98 @@
+/* Global Search segment-modal typography and Agents identity tile. */
+#overlays .discover-upload{font-family:Manrope,ui-sans-serif,system-ui,sans-serif;color:var(--ink);font-size:12px;line-height:1.6;font-weight:600}
+#overlays .discover-upload .card{width:min(568px,calc(100vw - 32px));max-height:88vh;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-float);overflow:hidden}
+.discover-upload :is(h3,p,ol){margin:0}
+#overlays .discover-upload .du-header{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 16px;flex-shrink:0}
+.discover-upload .du-header>div{flex:1;min-width:0}
+#overlays .discover-upload .du-header h3{font:800 15.5px/23.25px Manrope,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;margin:0}
+.discover-upload .du-header p{margin-top:4px;font-size:12px;line-height:19.2px;font-weight:600;color:var(--text2)}
+.discover-upload .ag-colored-glyph{width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center}
+.discover-upload .ag-colored-glyph>.ic{width:20px;height:20px;display:block;stroke-width:2}
+.discover-upload .du-icon-button{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:0 0 28px;border:1px solid var(--border);border-radius:8px;color:var(--text2);background:var(--surface)}
+.discover-upload .du-icon-button:hover{background:var(--softer);color:var(--ink)}
+.discover-upload .du-steps{display:flex;align-items:center;gap:16px;list-style:none;padding:0 20px 16px;border-bottom:1px solid var(--hair);flex-shrink:0}
+.discover-upload .du-steps li{display:flex;align-items:center;gap:8px;font-size:11.5px;line-height:20px;font-weight:600;color:var(--text3)}
+.discover-upload .du-steps li:not(:last-child)::after{content:'';width:24px;height:1px;background:var(--border);margin-left:8px}
+.discover-upload .du-steps li>span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--softer);border:1px solid var(--border);font-size:10px}
+.discover-upload .du-steps .current{color:var(--ink)}
+.discover-upload .du-steps .current>span{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent-line)}
+.discover-upload .du-steps .complete>span{color:var(--accent-ink)}
+.discover-upload .du-body{padding:20px;min-height:0;overflow:auto;flex:1}
+#overlays .discover-upload .du-footer{display:flex;gap:8px;align-items:center;padding:16px 20px;border-top:1px solid var(--hair);flex-shrink:0}
+.discover-upload .du-footer>span{flex:1}
+#overlays .discover-upload .btn{font:700 11.5px/17.25px Manrope,ui-sans-serif,system-ui,sans-serif;height:30px;min-height:30px;padding:0 12px;border-radius:8px}
+.discover-upload .du-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;border:1px dashed var(--border-strong);border-radius:12px;background:var(--softer);transition:background 160ms,border-color 160ms}
+.discover-upload .du-drop.is-over{background:var(--accent-soft);border-color:var(--accent)}
+.discover-upload .du-upload-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);box-shadow:inset 0 1px 0 var(--surface),0 2px 4px #00000008;margin-bottom:4px;color:var(--text2)}
+.discover-upload .du-upload-mark>.ic{width:22px;height:22px}
+.discover-upload .du-drop strong{font-size:13px;font-weight:700}
+.discover-upload .du-drop p{color:var(--text3);font-size:11.5px;font-weight:500}
+.discover-upload .du-drop .btn{margin-top:8px}
+.discover-upload .du-upload-guide{margin-top:20px}
+.discover-upload .du-upload-guide strong{font-size:12px;font-weight:700}
+.discover-upload .du-upload-guide p{margin-top:4px;color:var(--text2);font-weight:500}
+.discover-upload .du-template{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:12px;border-radius:10px;background:var(--softer);font-size:11.5px}
+.discover-upload .du-template>span,.discover-upload .du-link{display:inline-flex;align-items:center;gap:8px;color:var(--text2)}
+.discover-upload .du-link{color:var(--accent-ink);font-size:11.5px;font-weight:700}
+.discover-upload .du-file{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.discover-upload .du-file>div{flex:1;min-width:0}
+.discover-upload .du-file strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700}
+.discover-upload .du-file small{display:block;color:var(--text3);font-size:11px;font-weight:500;margin-top:2px}
+.discover-upload .du-file small>span{padding:0 4px}
+.discover-upload .du-ready{display:inline-flex;align-items:center;gap:4px;color:var(--pos);font-size:11px}
+.discover-upload .du-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 12px}
+.discover-upload .du-section-heading strong{font-size:12px;font-weight:700}
+.discover-upload .du-section-heading>span{font-size:11px;color:var(--text3);font-weight:500}
+.discover-upload .du-mappings{border:1px solid var(--border);border-radius:10px}
+.discover-upload .du-mapping-row{display:grid;grid-template-columns:176px minmax(0,1fr);align-items:start;gap:12px;padding:16px;border-bottom:1px solid var(--hair)}
+.discover-upload .du-mapping-row:last-child{border-bottom:0}
+.discover-upload .du-field-name{display:flex;align-items:center;gap:8px;min-height:32px;font-weight:600;font-size:12px}
+.discover-upload .du-field-name>.ic{flex:none;color:var(--text3)}
+.discover-upload .du-picker{display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px;padding:0 10px;width:100%;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:12px;font-weight:600;color:var(--ink);text-align:left}
+.discover-upload .du-picker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.discover-upload .du-picker>.ic{flex:none;color:var(--text3);width:12px;height:12px}
+.discover-upload .du-mapping-value{min-width:0}
+.discover-upload .du-mapping-value>small{display:block;margin-top:6px;font-size:10.5px;font-weight:500;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.discover-upload .du-menu{position:fixed;z-index:20000;max-height:224px;overflow:auto;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-float);font-family:Manrope,ui-sans-serif,system-ui,sans-serif}
+.discover-upload .du-menu button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px;border-radius:6px;text-align:left;font-size:12px;font-weight:600;color:var(--text2)}
+.discover-upload .du-menu button:hover,.discover-upload .du-menu button:focus-visible{background:var(--softer);outline:none;color:var(--ink)}
+.discover-upload .du-menu [aria-selected=true]{color:var(--accent-ink);background:var(--accent-soft)}
+.discover-upload .du-menu button span{overflow-wrap:anywhere;min-width:0}
+.discover-upload .du-menu button>.ic{flex:none}
+.discover-upload .du-review-summary>strong{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+.discover-upload .du-review-summary>p{font-size:11.5px;font-weight:500;color:var(--text3);margin-top:4px;overflow-wrap:anywhere}
+.discover-upload .du-review-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 12px}
+.discover-upload .du-review-toolbar .seg button{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600}
+.discover-upload .du-review-toolbar .seg button span{font-size:10.5px;color:var(--text3)}
+.discover-upload .du-review-toolbar .seg button.on span{color:var(--accent-ink)}
+.discover-upload .du-results{border:1px solid var(--border);border-radius:10px;max-height:260px;overflow:auto;min-height:0}
+.discover-upload .du-result-row{display:flex;align-items:center;gap:12px;padding:14px 12px;border-bottom:1px solid var(--hair)}
+.discover-upload .du-result-row:last-child{border-bottom:0}
+.discover-upload .du-result-avatar{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;background:var(--softer);border:1px solid var(--border);border-radius:8px;color:var(--text3);overflow:hidden}
+.discover-upload .du-result-avatar>*,.discover-upload .du-result-avatar img{max-width:28px;max-height:28px}
+.discover-upload .du-result-copy{flex:1;min-width:0}
+.discover-upload .du-result-copy strong{display:block;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.discover-upload .du-result-copy small{display:block;font-size:11px;font-weight:500;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.discover-upload .du-status{font-size:10.5px;font-weight:600;padding:2px 8px;white-space:nowrap;color:var(--text3);border-radius:99px;background:var(--softer)}
+.discover-upload .du-status.good{color:var(--pos);background:var(--pos-soft)}
+.discover-upload .du-help{font-size:11.5px;line-height:18px;font-weight:500;color:var(--text2);margin-top:14px}
+.discover-upload .du-empty{display:flex;align-items:center;justify-content:center;gap:8px;min-height:120px;padding:16px;font-size:12px;font-weight:500;color:var(--text2)}
+.discover-upload .du-error{font-size:12px;line-height:20px;color:var(--neg);margin-top:12px}
+.discover-upload .du-error:empty{display:none}
+.discover-upload button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.discover-upload :is(.du-results,.du-body,.du-menu){scrollbar-width:thin;scrollbar-color:transparent transparent}
+.discover-upload :is(.du-results,.du-body,.du-menu):hover{scrollbar-color:var(--border) transparent}
+@media(max-width:600px){.discover-upload .du-mapping-row{grid-template-columns:1fr;gap:8px}.discover-upload .du-steps{gap:8px}.discover-upload .du-steps li:not(:last-child)::after{width:12px;margin-left:0}.discover-upload .du-template{align-items:flex-start;flex-direction:column}.discover-upload .du-section-heading{align-items:flex-start;flex-direction:column}.discover-upload .du-review-toolbar{gap:8px}.discover-upload .du-review-toolbar .seg button{padding-inline:8px}}
+
+/* Keep the header anchored; result content grows down without reserved blank rows. */
+.discover-upload .du-review-body{display:flex;flex-direction:column}
+.discover-upload .du-review-body>:not(.du-results){flex-shrink:0}
+.discover-upload .du-review-body .du-results{flex:0 1 auto;min-height:0;max-height:260px;scrollbar-gutter:stable}
+.discover-upload .du-csv-icon{position:relative;display:inline-flex;width:24px;height:26px;flex:none;align-items:flex-start;justify-content:center}
+.discover-upload .du-csv-icon>.ic{width:22px;height:22px;stroke-width:2}
+.discover-upload .du-csv-icon>b{position:absolute;bottom:0;left:0;right:0;background:var(--surface);border-radius:2px;font:800 8px/11px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-align:center;color:inherit}
+.discover-upload .du-template .du-csv-icon{color:var(--text2)}
+.discover-upload .du-template .du-csv-icon>b{background:var(--softer)}
+
+#overlays .discover-upload{align-items:start;padding-top:clamp(24px,8dvh,80px)}
+#overlays .discover-upload .card{max-height:calc(100dvh - clamp(24px,8dvh,80px) - 24px)}

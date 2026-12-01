@@ -1,0 +1,40 @@
+/* Prospects uses the copied shell/table anatomy. Only bounded local routes are
+   enabled; the saved GS node remains intact behind the active workspace. */
+#content[hidden], #studio-prospects-content[hidden] { display: none !important; }
+#studio-prospects-content { flex: 1; min-width: 0; height: 100%; overflow: hidden; background: var(--canvas); }
+#studio-prospects-content .viewwrap { height: 100%; display: flex; flex-direction: column; }
+#studio-prospects-content .res-head { min-height: 45px; }
+#studio-prospects-content .crumb { gap: 8px; min-width: 0; }
+#studio-prospects-content .crumb h1 { margin: 0; font: 600 13px/20px var(--font); }
+#studio-prospects-content .lucide { width: 15px; height: 15px; flex: none; stroke-width: 1.75; }
+#studio-prospects-content .res-body { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: auto; padding: 12px 16px; gap: 12px; }
+#studio-prospects-content .res-tools { min-height: 46px; gap: 10px; }
+#studio-prospects-content .psearch { max-width: 220px; }
+#studio-prospects-content .psearch input { min-width: 0; }
+#studio-prospects-content .tablecard { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#studio-prospects-content .tscroll { flex: 1; min-height: 0; overflow: auto; }
+#studio-prospects-content .grid { min-width: 700px; }
+#studio-prospects-content .grid td { font-size: 12.5px; font-weight: 500; height: 48px; }
+#studio-prospects-content .grid th { font-size: 10.5px; height: 34px; }
+#studio-prospects-content .tfoot { display: flex; justify-content: space-between; color: var(--text2); min-height: 35px; padding: 8px 12px; font: 500 11px/18px var(--font); }
+.studio-workspace-return { white-space: nowrap; }
+.studio-prospect-empty { display: flex; flex: 1; align-items: center; justify-content: center; flex-direction: column; padding: 40px 20px; text-align: center; color: var(--text2); }
+.studio-prospect-empty > span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--soft); }
+.studio-prospect-empty h2 { margin: 14px 0 5px; color: var(--ink); font: 600 16px/24px var(--font); }
+.studio-prospect-empty p { margin: 0 0 18px; font: 500 13px/20px var(--font); }
+.studio-prospect-lists { max-width: 650px; width: 100%; align-self: flex-start; }
+.studio-prospect-lists h2 { margin: 0 0 8px; color: var(--text2); font: 500 12px/20px var(--font); }
+.studio-prospect-lists > button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); text-align: left; color: var(--ink); cursor: pointer; }
+.studio-prospect-lists > button:hover { background: var(--soft); }
+.studio-prospect-lists > button > span:nth-child(2) { flex: 1; min-width: 0; }
+.studio-prospect-lists strong { display: block; overflow-wrap: anywhere; font: 600 13px/20px var(--font); }
+.studio-prospect-lists small { display: block; color: var(--text2); font: 500 12px/18px var(--font); }
+.studio-prospect-list-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; color: var(--accent-ink); background: var(--accent-soft); }
+.studio-prospect-list-scope { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--ink); font: 500 12px/20px var(--font); }
+.studio-prospect-list-scope > button { display: inline-flex; gap: 4px; align-items: center; background: transparent; border: 0; color: var(--accent-ink); padding: 4px 0; font: inherit; cursor: pointer; }
+.studio-prospect-list-scope > span:last-child { color: var(--text2); margin-left: auto; }
+.studio-prospect-contact { display: flex; align-items: center; gap: 7px; color: var(--ink); white-space: nowrap; }
+.studio-prospect-no-match { text-align: center; color: var(--text2); }
+#studio-prospects-content :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#studio-prospects-title:focus { outline: none; }
+@media (max-width: 1050px) { #studio-prospects-content .res-head, #studio-prospects-content .res-tools, #studio-prospects-content .res-body { padding-left: 12px; padding-right: 12px; } }

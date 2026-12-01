@@ -1,0 +1,30 @@
+/* Host geometry only. Shared component appearance remains in savant-panel/. */
+#app>#savant[data-studio-mounted]{--savant-open-width:var(--studio-width,384px);--pane-w:var(--studio-width,384px)}
+#app>#savant[data-studio-mounted]:not(.open){width:0;border:0}
+#savant-studio-frame{display:block;width:100%;height:100%;border:0;background:var(--surface);flex:1;min-width:0}
+#savant:not(.open)>#savant-studio-frame{visibility:hidden;pointer-events:none}
+#app[data-studio-dock=right]>#savant{order:10;border-left:1px solid var(--border);border-right:0}
+#app[data-studio-mode=floating]>#savant.open{position:fixed!important;left:var(--studio-x)!important;top:var(--studio-y)!important;right:auto!important;bottom:auto!important;width:min(var(--studio-width),calc(100vw - 32px))!important;height:var(--studio-height,104px)!important;max-height:calc(100dvh - 32px);z-index:1800;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-float)}
+#app[data-studio-mode=full]>#savant.open{position:fixed!important;left:calc(var(--studio-nav-width,190px) + (100vw - var(--studio-nav-width,190px))/2)!important;top:16px!important;bottom:16px!important;right:auto!important;width:min(720px,calc(100vw - var(--studio-nav-width,190px) - 32px))!important;transform:translateX(-50%);z-index:1800;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-float)}
+#app[data-studio-dock=bottom][data-studio-mode=docked]>#savant.open{position:fixed!important;left:var(--studio-nav-width,190px)!important;right:0;bottom:0;top:auto!important;width:auto!important;height:min(440px,60dvh);z-index:1700;border-top:1px solid var(--border)}
+#app[data-studio-portal]:not([data-studio-portal=""])>#savant{z-index:10000!important;overflow:visible;transform:none;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+#app[data-studio-portal]:not([data-studio-portal=""])>#savant>#savant-studio-frame{position:fixed;inset:0;width:100vw;height:100dvh;z-index:10000;visibility:visible;pointer-events:auto;background:transparent}
+#app[data-studio-mode=floating] #svResize,#app[data-studio-mode=full] #svResize,#app[data-studio-dock=bottom] #svResize{display:none!important}
+#app[data-studio-dock=right] #svResize{left:-3px;right:auto}
+#savant.is-studio-resizing{transition:none!important;user-select:none}
+#svResize:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){#app>#savant[data-studio-mounted]{transition:none}}
+#app.account-page>#savant[data-studio-mounted]{display:flex}
+
+/* Keep the frame at its reading width while the host reveals it. */
+#app[data-studio-mode=docked]>#savant[data-studio-mounted]{visibility:visible;transition:width 340ms cubic-bezier(.22,1,.36,1),visibility 0s;will-change:width}
+#app[data-studio-mode=docked]>#savant[data-studio-mounted]:not(.open){visibility:hidden;transition:width 340ms cubic-bezier(.22,1,.36,1),visibility 0s 340ms}
+#app[data-studio-mode=docked]:not([data-studio-dock=bottom])>#savant>#savant-studio-frame{width:min(var(--studio-width,384px),calc(100dvw - var(--studio-nav-width,190px)));min-width:min(var(--studio-width,384px),calc(100dvw - var(--studio-nav-width,190px)));flex:none;opacity:1;transform:translateX(0);visibility:visible;transition:opacity 220ms ease,transform 340ms cubic-bezier(.22,1,.36,1),visibility 0s}
+#app[data-studio-mode=docked]:not([data-studio-dock=bottom])>#savant:not(.open)>#savant-studio-frame{opacity:0;transform:translateX(-12px);visibility:hidden;transition:opacity 180ms ease,transform 340ms cubic-bezier(.22,1,.36,1),visibility 0s 340ms}
+#nav .nv-savant{transition:background-color 220ms ease,color 220ms ease}
+#nav .nv-savant .orb{transition:transform 280ms cubic-bezier(.22,1,.36,1)}
+#nav .nv-savant[aria-expanded=false] .orb{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){#app[data-studio-mode=docked]>#savant[data-studio-mounted],#app[data-studio-mode=docked]>#savant>#savant-studio-frame,#nav .nv-savant,#nav .nv-savant .orb{transition:none!important}}
+
+/* Returning focus after a pointer collapse must not paint a keyboard ring. */
+#app[data-savant-modality=pointer] #railOrbBtn:focus{outline:none;box-shadow:none}

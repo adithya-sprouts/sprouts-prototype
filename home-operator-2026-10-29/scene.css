@@ -1,0 +1,35 @@
+.db-office-scene{position:absolute;inset:0;overflow:visible}
+.db-office-canvas{display:block;position:absolute;width:100%;height:auto;left:0;bottom:0;overflow:hidden}
+.db-office-art{opacity:1}
+.office-lamp-beam{opacity:.2;animation:office-light 5s ease-in-out infinite}
+.office-noon .office-lamp-beam{opacity:.06;animation:none}
+.office-night .office-lamp-beam{animation:office-night-light 5s ease-in-out infinite}
+.office-steam{stroke:#87AFE1;stroke-width:10;opacity:.9}
+.office-night .office-steam{stroke:#D8E4FF}
+.office-steam path{animation:office-steam-rise 3.6s ease-in-out infinite;transform-box:view-box;opacity:0}
+.office-steam-two{animation-delay:-1.2s!important}
+.office-steam-three{animation-delay:-2.4s!important}
+.office-data-card{animation:office-card-float 4.2s ease-in-out infinite;transform-box:view-box;transform-origin:430px 320px}
+.office-card-dot{animation:office-dot 1.8s ease-in-out infinite}.office-card-halo{transform-origin:539px 256px;animation:office-halo 1.8s ease-out infinite}
+.office-task-check{stroke-dasharray:20;stroke-dashoffset:0;animation:office-task 6s ease-in-out infinite;animation-delay:calc(var(--row)*.55s)}
+.office-chart-bar{transform-box:view-box;animation:office-chart 4.2s ease-in-out infinite;animation-delay:calc(var(--bar)*-.5s)}
+.office-chart-line{stroke-dasharray:230;stroke-dashoffset:230;animation:office-line 4.2s ease-in-out infinite}
+.office-night-check{stroke-dasharray:50;stroke-dashoffset:0;animation:office-complete 5.6s ease-in-out infinite}
+.office-wrap-progress{transform-origin:317px 370px;animation:office-wrap 5.6s ease-in-out infinite}
+.office-data-path{animation:office-data-flow 2.4s linear infinite}
+.office-laptop-sheen{animation:office-sheen 4.6s ease-in-out infinite}
+.db-office-scene[data-motion="paused"] *{animation-play-state:paused!important}
+@keyframes office-light{0%,100%{opacity:.1}50%{opacity:.28}}
+@keyframes office-night-light{0%,100%{opacity:.38}50%{opacity:.75}}
+@keyframes office-steam-rise{0%{opacity:0;transform:translateY(8px) translateX(0)}20%{opacity:.9}65%{opacity:.55}100%{opacity:0;transform:translateY(-70px) translateX(12px)}}
+@keyframes office-card-float{0%,100%{transform:translateY(0) scale(1.45)}50%{transform:translateY(-26px) scale(1.58)}}
+@keyframes office-dot{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes office-halo{0%{opacity:.75;transform:scale(.65)}75%,100%{opacity:0;transform:scale(1.65)}}
+@keyframes office-task{0%,12%{stroke-dashoffset:20;opacity:0}28%,72%{stroke-dashoffset:0;opacity:1}88%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes office-chart{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+@keyframes office-line{0%,12%{stroke-dashoffset:230;opacity:0}60%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes office-complete{0%,15%{stroke-dashoffset:50;opacity:0}35%,80%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes office-wrap{0%,15%{transform:scaleX(.3)}60%,100%{transform:scaleX(1)}}
+@keyframes office-data-flow{to{stroke-dashoffset:-56}}
+@media(prefers-reduced-motion:reduce){.db-office-scene *{animation:none!important}}
+@keyframes office-sheen{0%,30%{transform:translateX(0);opacity:0}40%{opacity:1}75%{transform:translateX(550px);opacity:0}100%{transform:translateX(550px);opacity:0}}

@@ -1,0 +1,35 @@
+/* Isolated local fixture; does not replace the product's SDK tool renderer. */
+.studio-computer-use{color:var(--text2);font:600 12px/18px var(--font);min-width:0}
+.studio-computer-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:28px;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.studio-computer-glyph{display:grid;place-items:center;width:16px;height:16px;flex:none;color:var(--accent)}
+.studio-computer-glyph svg{width:16px;height:16px;stroke-width:1.75}
+.studio-computer-label{min-width:0;overflow-wrap:anywhere}
+.studio-computer-chevron{display:grid;place-items:center;width:20px;height:24px;flex:none;margin-left:auto}
+.studio-computer-chevron svg{width:12px;height:12px;transition:transform 160ms cubic-bezier(.16,1,.3,1)}
+.studio-computer-toggle[aria-expanded=true] .studio-computer-chevron svg{transform:rotate(180deg)}
+.studio-computer-toggle:focus-visible,.studio-computer-sources a:focus-visible,.studio-computer-retry:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.studio-computer-line{height:2px;margin:4px 0 0 24px;border-radius:2px;background:var(--border);overflow:hidden}
+.studio-computer-use[data-status=running] .studio-computer-line{background:linear-gradient(100deg,var(--accent-soft) 15%,var(--accent) 45%,#82b7ff 52%,var(--accent-soft) 78%);background-size:220% 100%;animation:studio-computer-sweep 2s linear infinite}
+.studio-computer-use[data-status=running] .studio-computer-label{background:linear-gradient(100deg,var(--text2) 30%,var(--accent) 49%,var(--text2) 65%);background-size:200% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:studio-computer-sweep 2s linear infinite}
+.studio-computer-details{padding:12px 0 0 24px}
+.studio-computer-steps{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
+.studio-computer-steps li{display:flex;align-items:flex-start;gap:8px;font:600 11px/16px var(--font)}
+.studio-computer-step-mark{display:grid;place-items:center;flex:none;width:12px;height:16px;color:var(--text2)}
+.studio-computer-step-mark svg{width:12px;height:12px;stroke-width:1.75}
+.studio-computer-step-mark i{width:4px;height:4px;border-radius:50%;background:var(--border-strong)}
+.studio-computer-use[data-status=running] [data-state=active] .studio-computer-step-mark i{background:var(--accent);animation:studio-computer-pulse 1.8s ease-in-out infinite}
+.studio-computer-use [data-state=error] .studio-computer-step-mark i{background:var(--text2)}
+.studio-computer-source-heading{display:block;margin-top:12px;font:600 11px/16px var(--font);color:var(--text2)}
+.studio-computer-sources{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font:600 11px/16px var(--font)}
+.studio-computer-sources a{color:var(--accent-ink);text-decoration:none}
+.studio-computer-sources a:hover{text-decoration:underline}
+.studio-computer-error{margin:12px 0 0!important;font:600 11px/16px var(--font);color:var(--text2)}
+.studio-computer-retry{min-height:28px;margin-top:8px;padding:4px 8px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text2);font:600 11px/16px var(--font);cursor:pointer}
+.studio-computer-retry:hover{background:var(--soft);color:var(--ink)}
+.studio-computer-use [hidden]{display:none}
+.studio-computer-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The tool owns its progress region; retain only the global stroke and Stop. */
+.topbar-conversation:has(.studio-computer-use[data-status=running])>.studio-working{display:none}
+.studio-computer-use.is-page-hidden *{animation-play-state:paused!important}
+@keyframes studio-computer-sweep{from{background-position:100% 0}to{background-position:-100% 0}}
+@keyframes studio-computer-pulse{0%,100%{opacity:.55}50%{opacity:1}}

@@ -1,0 +1,3 @@
+export function validConfig(type){return {
+  socialQuery:'Revenue operations hiring',campaign:'Local review campaign',list:'Prospects',owners:'Agent owner',prompt:'Draft a sample introduction.',channel:type==='Generate personalized message'?'Email':'#sample',message:'Preview only',sheet:'https://docs.google.com/spreadsheets/d/sample',worksheet:'Sheet1',mapping:'{"Company":"{{ account.name }}"}',url:'https://example.com',credential:'Saved connection name (sample)',model:['AI step','Generate personalized message'].includes(type)?'Workspace default':'Sample model',rules:[{field:type==='Contact criteria'?'contact.department':'account.country',operator:'Equals',value:type==='Contact criteria'?'Sales':'United States'}]
+};}

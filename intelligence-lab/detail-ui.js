@@ -1,0 +1,48 @@
+'use strict';
+// One detail layer for every source record. Overview density stays unchanged.
+function fields(values){return `<dl>${Object.entries(values).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v||'Not supplied')}</dd>`).join('')}</dl>`}
+function tokens(items){return `<div class="industry-tags">${items.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`}
+function disclosure(title,body){return `<details class="detail-disclosure"><summary>${esc(title)}</summary><div>${body}</div></details>`}
+function profileSupplement(){return `<details class="profile-disclosure"><summary>Company story & market presence</summary><div class="profile-details"><section class="profile-field-group"><h3>Company story</h3><p>${esc(snapshot.description)}</p></section><section class="profile-field-group"><h3>Positioning</h3>${fields({'Slogan':'Better care for more people.','Value proposition':'Connected care from prevention and diagnosis to treatment and recovery, supported by a flow of data.'})}</section><section class="profile-field-group"><h3>Company identity</h3>${fields({'Address':'Amsterdam, North Holland, Netherlands','Stock label':'PHG','Listing status':'Public','Went public on':'Not supplied'})}</section></div></details>`}
+
+function reviewCards(rows){return `<div class="review-grid">${rows.map(r=>`<article class="review"><span class="tag">${esc(r.kind)} experience</span><div class="review-stars" role="img" aria-label="${r.rating} out of 5 stars">${Array.from({length:5},(_,i)=>`<span aria-hidden="true" class="${i<r.rating?'filled':''}">★</span>`).join('')}</div><h3>${esc(r.title)}</h3><p class="review-attribution"><span title="Original review publisher and URL were not supplied">Via Starfish</span>${r.date&&r.date!=='Date not supplied'?`<span>· ${esc(r.date)}</span>`:''}</p>${disclosure('Read review',`<p>${esc(r.body)}</p>`)}</article>`).join('')}</div>`}
+function recordDetail(kind,index){
+  if(kind==='patent'){
+    const r=snapshot.patents[index];
+    openDetail(r.title,`<span class="tag">${esc(r.status)} · source status</span><h3>Abstract</h3><p>${esc(r.abstract||'Not supplied')}</p>${fields({'Application ID':r.cells[0],'Application date':r.cells[1],'Issuer':r.cells[2],'Applicants':r.cells[3],'Relevance score':r.cells[4],'Publication date':r.publicationDate,'Granted date':r.grantedDate,'Family number':r.family,'Publication IDs':r.publications,'Classification codes':r.classifications,'Application type':r.applicationType})}<h3>Associated tags</h3>${tokens(r.tags)}${note('Grant status is copied from Starfish, not a current legal-status opinion. Publication records can belong to the same family.')}${external(r.url,'Open patent publication')}`);
+  }else if(kind==='topic'){
+    const r=snapshot.trends[index];
+    const metrics=[['Magnitude',r.magnitude],['Maturity',r.maturity],['Topic growth',r.growth],['Growth label',r.growthLabel],['Market size',r.market],['Market-size year',r.marketYear]];
+    const body=`<section class="topic-detail-overview"><h3>Overview</h3><p>${esc(r.description||'No topic description supplied.')}</p></section><section class="topic-detail-signals" aria-label="Trend signals"><h3>Trend signals</h3><dl>${metrics.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value&&value!=='—'?value:'Not supplied')}</dd></div>`).join('')}</dl></section>${r.similar?.length?`<section class="topic-detail-related"><h3>Related topics</h3>${tokens(r.similar)}</section>`:''}${r.taxonomy?`<section class="topic-detail-related">${taxonomyDetail(r.taxonomy)}</section>`:''}`;
+    openDetail(r.name,body,{topic:true});
+  }else if(kind==='product'){
+    const r=snapshot.products[index];openDetail(r.name,`<span class="tag">Source product record</span><p>${esc(r.description||'Description not supplied')}</p>${fields({'Product name':r.name,'Source-listed destination':r.url,'Current availability':'Not established','Official product URL':'Not verified'})}${r.url?external(r.url,'Open source-listed product'):''}${note('Includes licensed, historical and current products. No current availability or ownership is inferred.')}`);
+  }else if(kind==='article'){
+    const r=snapshot.news[index];
+    openDetail(r.title,`${publisherMeta(r)}${fields({'Author':r.author})}${r.summary?`<h3>In brief</h3><p>${esc(r.summary)}</p>`:'<p>The source provides no usable summary for this record. Open the publisher to read the article.</p>'}<h3>Source tags</h3>${tokens(r.tags)}${disclosure('Mentions detected in article text',mentionList(r.mentionsInText))}${disclosure('Companies detected through links',mentionList(r.mentionsByUrl))}${note('Mentions are provider-extracted strings, including possible namesakes and false positives. They are not verified company relationships.')}${external(r.url,'Read full article at publisher')}`);
+  }else if(kind==='funding'||kind==='grant'){
+    const funding=kind==='funding',r=(funding?snapshot.funding:snapshot.grants)[index];
+    const amount=r.Amount&&r.Amount!=='—'?r.Amount:'Not supplied';
+    const details=funding?[['Date',r.Date],['Investor',r.Investors]]:[['Date',r['Date Start']],['Funder',r['Funded By']]];
+    const body=`<div class="financial-record-amount"><span>Amount</span><strong>${esc(amount)}</strong></div><dl class="financial-record-facts">${details.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value&&value!=='—'?value:'Not supplied')}</dd></div>`).join('')}</dl><div class="financial-record-footer"><button type="button" class="btn sm" data-close-financial-detail>Close</button><a class="btn primary sm" href="sources/Philips_1.pdf#page=3" target="_blank" rel="noopener">Open source export</a></div>`;
+    openDetail(funding?r.Type:'Grant',body,{financial:true,subtitle:`Philips · ${funding?'Funding transaction':'Grant record'}`});
+    document.querySelector('[data-close-financial-detail]').addEventListener('click',()=>document.querySelector('#detail').close());
+  }
+}
+function mentionList(values){if(!values.length)return '<p>No mentions supplied.</p>';return `<p>${esc(values[0])} source-extracted mentions</p>${tokens(values.slice(1).map(s=>s.replace(/,$/,'')))}`}
+function taxonomyDetail(r){return `<h3>Topic taxonomy</h3><p>Parents</p>${tokens(r.parents||[])}<p>Sub-topics</p>${tokens(r.children||[])}`}
+function relationshipDetail(kind,index){
+  const r=companyRelationshipData()[kind].items[index];
+  const related=snapshot.investments.filter(t=>t['Invested In'].toLowerCase()===r.name.toLowerCase());
+  const profile=snapshot.similar.find(t=>t.name.toLowerCase()===r.name.toLowerCase());
+  const flagged=/miliarslot77gm|creditduet|dewandakwah/.test(r.url||'');
+  openDetail(r.name,`<div class="detail-identity">${mark(r.name,flagged?null:r.url)}<span>${esc(kind)} · source-reported</span></div>${fields({'Relationship to':'Philips','Relationship type':kind,'Record provenance':r.provenance||'Source export','Source-listed website':r.url,'Ownership share':'Not supplied','Effective date':'Not supplied','Current status':'Not independently verified'})}${profile?`<h3>Company context</h3><p>${esc(profile.description)}</p>${fields({'Industry':profile.industry,'Stage':profile.stage,'Location':profile.location,'Founded':profile.founded,'Employees':profile.employees})}`:''}${related.length?`<h3>${related.length} associated transaction records</h3>${tableMarkup(['Date','Type','Round amount'],related.map(t=>[esc(t.Date),esc(t.Type),esc(t.Amount)]))}`:''}${flagged?note('The provider-listed destination appears unrelated. It is shown for provenance but is not enabled as a link.'):external(r.url,'Source-listed website')}`);
+}
+function supplementalList(){
+  if(state.tab==='Contacts')return {rows:window.companyAccountContacts||[],make:rs=>`<div class="company-record-contacts">${rs.map((person,index)=>{const initials=person.name.split(/\s+/).map(s=>s[0]).slice(0,2).join(''),tone=person.role==='Champion'?'positive':person.role==='Economic Buyer'?'warning':'';return `<button class="company-record-person" data-account-person="${esc(person.name)}"><span class="company-person-avatar"><span>${esc(initials)}</span>${person.photo&&!['Procurement','Program Owner'].includes(person.role)?`<img src="${esc(person.photo)}" alt="" onerror="this.remove()">`:''}</span><span class="company-person-copy"><strong>${esc(person.name)}</strong><small>${esc(person.title)}</small></span><span class="tag ${tone}">${esc(person.role)}</span>${icon('chevron')}</button>`;}).join('')}</div>`,extra:''};
+  if(state.tab==='Social profiles')return {rows:Object.entries(snapshot.socials).flatMap(([kind,urls])=>urls.map(url=>({kind,url}))),make:rs=>tableMarkup(['Network','Source-listed profile'],rs.map(r=>[esc(r.kind),external(r.url,new URL(r.url).pathname)])),extra:note('29 provider-listed social links, including regional accounts, licensees and lighting entities. Links are preserved without assuming common ownership.')};
+  if(state.tab==='Tags')return {rows:[...snapshot.tags.map(value=>({kind:'Company tag',value})),...snapshot.topTerms.map(value=>({kind:'Top term',value}))],make:rs=>`<div class="tag-records">${rs.map(r=>`<span class="company-record-tag" title="${esc(r.kind)}">${esc(r.value)}</span>`).join('')}</div>`,extra:note('Provider labels and extracted terms are preserved verbatim. A term is not a verified product, capability or customer relationship.')};
+  return null;
+}
+
+document.addEventListener('click',event=>{const button=event.target.closest('[data-account-person]');if(!button)return;const frame=document.querySelector('#view iframe[data-company-section="profile"]');if(frame?.contentWindow?.openPaperPersonDrawer)frame.contentWindow.openPaperPersonDrawer(button.dataset.accountPerson);});

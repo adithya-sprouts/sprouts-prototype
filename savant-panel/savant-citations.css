@@ -1,0 +1,23 @@
+.savant-citation{display:inline-flex;align-items:center;gap:4px;vertical-align:baseline;position:relative;top:-1px;max-width:180px;height:18px;margin-inline:4px 1px;padding:0 6px;border:0;border-radius:20px;background:#f0f1f2;color:#737780;font:600 10px/18px Manrope,sans-serif;white-space:nowrap;cursor:pointer;transition:background 140ms,color 140ms}
+.savant-citation:hover,.savant-citation[aria-expanded="true"]{background:#18191c;color:white}
+/* The same neutral tile keeps logos and letter fallbacks readable on every chip. */
+.savant-source-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:18px;height:18px;border:1px solid var(--sv-border,#e1e5ec);border-radius:4px;background:#fff;color:#353b47;line-height:1}
+.savant-source-mark img{display:block;width:12px;height:12px;object-fit:contain;border-radius:0;background:transparent}
+.savant-source-brand .savant-source-mark{width:22px;height:22px;border-radius:5px}
+.savant-source-card,.savant-source-card :where(button,a,p,span){font-weight:600}
+.savant-citation:focus-visible,.savant-source-card button:focus-visible,.savant-source-card a:focus-visible{outline:2px solid #315ff4;outline-offset:3px}
+.savant-source-card{position:fixed;z-index:10020;box-sizing:border-box;width:300px;max-width:calc(100vw - 24px);padding:12px;border:1px solid #e1e3e7;border-radius:14px;background:#fff;box-shadow:0 2px 3px #1418240a,0 7px 16px #1418240b;color:#202126;font:600 12px/18px Manrope,sans-serif;transform-origin:top left;overflow:hidden;transition:height 220ms cubic-bezier(.22,1,.36,1)}
+.savant-source-nav{display:flex;align-items:center;gap:2px;height:24px;margin:-3px -3px 6px;color:#82858b}
+.savant-source-nav button{display:grid;place-items:center;width:26px;height:24px;padding:0;border:0;border-radius:7px;background:transparent;color:#666a72;cursor:pointer;transition:background 120ms}
+.savant-source-nav button:hover:not(:disabled){background:#f2f3f5;color:#202126}
+.savant-source-nav button:disabled{opacity:.3;cursor:default}
+.savant-source-nav svg{width:14px;height:14px;stroke-width:1.7}
+.savant-source-count{margin-left:auto;padding-right:3px;font-size:11px;font-variant-numeric:tabular-nums}
+.savant-source-brand{display:flex;align-items:center;gap:7px;color:#80838a;font-size:11px;line-height:16px;margin-bottom:5px}
+.savant-source-card a{display:block;color:#202126;text-decoration:none;font-weight:600;line-height:19px}
+.savant-source-card a:hover{color:#2453c7}
+.savant-source-card p{margin:5px 0 0;color:#7b7e85;font-size:11px;line-height:17px}
+.savant-source-meta{display:block;margin-top:7px;color:#999ca3;font-size:10px;line-height:15px}
+
+.savant-source-nav [data-citation-prev] svg{transform:rotate(-90deg)}
+.savant-source-nav [data-citation-next] svg{transform:rotate(90deg)}

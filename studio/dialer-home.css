@@ -1,0 +1,177 @@
+#dialer-home {width:100%;min-height:100%;background:var(--canvas);color:var(--ink)}
+.dh-head .dh-menu {display:none}
+.dh-head .dh-fill {flex:1}
+.dh-head>small {font-size:11px;color:var(--text2)}
+.dh-nav {padding:8px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
+#dh-content {padding:20px clamp(16px,2vw,28px) 32px;max-width:1440px;margin:auto;container:dh-content / inline-size}
+#dh-content h1 {font-size:20px;font-weight:700;line-height:28px;letter-spacing:0;margin:0 0 16px}
+.dh-section {background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);margin-bottom:16px;overflow:hidden}
+.dh-section h2 {padding:12px 16px;font-size:14px;font-weight:700;line-height:20px;margin:0;border-bottom:1px solid var(--hair)}
+.dh-section ul {list-style:none;margin:0;padding:0}
+.dh-section li+li {border-top:1px solid var(--hair)}
+.dh-row {display:grid;grid-template-columns:30px minmax(150px,1fr) minmax(90px,auto) auto;align-items:center;gap:12px;padding:12px 16px}
+.dh-row-icon {display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--softer);color:var(--text2)}
+.dh-row-icon::before {content:'';width:16px;height:16px;background:currentColor;mask:url(icons/phone.svg) center / contain no-repeat}
+.dh-row-icon[data-glyph="bot"] {background:var(--accent-soft);color:var(--accent-ink)}
+.dh-row-icon[data-glyph="bot"]::before {mask-image:url(icons/bot.svg)}
+.dh-row-icon[data-glyph="history"]::before {mask-image:url(icons/history.svg)}
+.dh-row-copy {min-width:0}.dh-row-copy>* {display:block;overflow-wrap:anywhere}
+.dh-row-copy strong {font-size:13px;line-height:20px;font-weight:700}.dh-row-copy small,.dh-value {color:var(--text2);font-size:12px}
+.dh-empty {min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 12px 30px}
+.dh-empty img {width:130px;height:96px;object-fit:contain;margin:0 0 8px}
+.dh-empty h2 {margin:0 0 6px;font-size:18px;font-weight:700;line-height:26px}
+.dh-empty p {margin:0 auto;max-width:46ch;color:var(--text2);font-size:13px;line-height:20px}
+.dh-actions {display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+@media(max-width:760px){
+ #app:has(#dialer-home) {min-width:0;width:100%}
+ .dh-row {grid-template-columns:26px minmax(0,1fr) auto;gap:4px 8px;padding:12px}
+ .dh-row-icon {grid-column:1;grid-row:1 / 3;width:26px;height:26px}
+ .dh-value {grid-column:2}.dh-row-action {grid-column:3;grid-row:1 / 3}
+ .dh-head>small {display:none}
+}
+@media(max-width:760px){
+ .dh-head .dh-menu {display:inline-flex}
+ #app:has(#dialer-home)>#nav {display:none!important}
+ #app.dialer-nav-open:has(#dialer-home)>#nav {display:flex!important;position:fixed;inset:0 auto 0 0;z-index:1001}
+}
+#dialer-home .dh-table-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:16px}
+#dialer-home .dh-table-heading h2 {border-bottom:0}
+#dialer-home .dh-sort-toggle {display:none;align-items:center;gap:5px}
+#dialer-home .dh-sort-toggle::before {content:"";width:13px;height:13px;background:currentColor;mask:url(icons/sliders-horizontal.svg) center/contain no-repeat}
+#dialer-home .dh-sort-toggle[aria-expanded=true] {background:var(--accent-soft);color:var(--accent-ink)}
+.dh-active h2,.dh-queue-table h2 {display:flex;align-items:center;gap:7px}
+.dh-table-count {padding:0 5px;border-radius:5px;background:var(--soft);color:var(--text2);font-size:11px;font-weight:600}
+.dh-queue-table th:nth-child(4),.dh-queue-table th:last-child {width:1%}
+.dh-queue-table td strong,.dh-queue-table td small {display:block}
+.dh-queue-table td:last-child {text-align:right}
+.dh-contact {display:flex;align-items:center;gap:8px;min-width:0}
+.dh-portrait {width:28px;height:28px;display:inline-grid;place-items:center;position:relative;flex:none;border-radius:50%;overflow:hidden;background:var(--soft);border:1px solid var(--hair);color:var(--text2);font-size:11px;font-weight:700}
+.dh-portrait img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dh-session {display:grid;grid-template-columns:minmax(150px,1fr) minmax(115px,.8fr) minmax(135px,.8fr) 125px;align-items:center;gap:16px;padding:15px 16px}
+.dh-session-action {justify-self:end}
+.dh-person {min-width:0;display:flex;align-items:center;gap:10px}
+.dh-person .dh-portrait {width:36px;height:36px;font-size:13px}
+.dh-person strong,.dh-person small,.dh-session-campaign>* {display:block}
+.dh-person strong {font-size:14px;line-height:20px;font-weight:700}
+.dh-session small {font-size:11.5px;line-height:17px;color:var(--text2)}
+.dh-person>div,.dh-session-campaign,.dh-session-state {min-width:0;overflow-wrap:anywhere}
+.dh-session-campaign span {font-size:12px;line-height:18px;font-weight:600}
+.dh-status {display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:18px;font-weight:600}
+.dh-status i {display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink)}
+.dh-status i::before {content:'';width:13px;height:13px;background:currentColor;mask:url(icons/square-pen.svg) center / contain no-repeat}
+.dh-status[data-phase="call"] i {background:var(--pos-soft);color:var(--pos)}
+.dh-status[data-phase="call"] i::before {mask-image:url(icons/phone.svg)}
+.dh-session-state>small {display:block;margin-top:3px}
+.dh-due {font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.dh-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.saved-call {max-width:680px;overflow:hidden}
+.saved-call>header,.saved-call>dl,.saved-call>.saved-call-notes {padding:18px 22px}
+.saved-call-state {display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:12px;font-weight:600;margin-bottom:15px}
+.saved-call-state .ic {color:var(--good)}
+.saved-call-person {display:flex;align-items:center;gap:12px}
+.saved-call-person>.avatar {width:44px;height:44px}
+.saved-call-person h1 {margin:0;font-size:20px;font-weight:700;line-height:28px;letter-spacing:0}
+.saved-call-person p,.saved-call-notes p {margin:2px 0 0;font-size:13px;line-height:20px;color:var(--muted)}
+.saved-call>dl {margin:0;border-block:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr);gap:16px}
+.saved-call dt {font-size:11px;color:var(--muted);line-height:16px}
+.saved-call dd {margin:3px 0 0;font-size:13px;line-height:19px;font-weight:600;overflow-wrap:anywhere}
+.saved-call-notes h2 {margin:0;font-size:13px;font-weight:700}
+.saved-call-notes p {white-space:pre-line;overflow-wrap:anywhere}
+.saved-call footer {display:flex;gap:8px;padding:16px 22px}
+.saved-call-notes+footer {border-top:1px solid var(--line)}
+@media(max-width:460px){
+ .saved-call>header,.saved-call>dl,.saved-call>.saved-call-notes,.saved-call footer {padding:14px 16px}
+ .saved-call>dl {grid-template-columns:1fr 1fr;gap:12px}
+ .saved-call>dl>div:first-child {grid-column:1/-1}
+}
+@container dh-content (max-width:720px){
+  .dh-session {grid-template-columns:minmax(0,1fr) auto;gap:9px 12px}
+  .dh-session-campaign {grid-column:1;grid-row:2;margin-left:46px}
+  .dh-session-campaign small {display:none}
+  .dh-session-campaign span {font-size:11.5px;color:var(--text2);font-weight:500}
+  .dh-session-state {grid-column:2;grid-row:1;align-self:start;text-align:right}
+  .dh-session-action {grid-column:2;grid-row:2;justify-self:end}
+}
+@container dh-content (max-width:400px){
+  .dh-session {grid-template-columns:minmax(0,1fr) max-content;gap:5px 8px;padding:13px 12px}
+  .dh-person {grid-column:1 / -1}
+  .dh-session-campaign {grid-column:1 / -1;margin:0 0 6px 46px}
+  .dh-session-state {grid-column:1;grid-row:3;text-align:left;align-self:center}
+  .dh-session-action {grid-column:2;grid-row:3}
+}
+.dh-title-row {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+#dh-content .dh-title-row h1 {margin:0}
+.dh-title-row [data-dh=reset]::before,.dh-reset-mark::before {content:"";display:inline-block;width:14px;height:14px;background:currentColor;mask:url(icons/refresh-cw.svg) center/contain no-repeat}
+#dh-reset {margin:auto;padding:0;width:min(420px,calc(100vw - 32px));color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);font-family:inherit}
+#dh-reset::backdrop {background:rgb(20 26 40 / 38%)}
+.dh-reset-body {padding:22px 24px 18px}
+.dh-reset-mark {display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--accent-ink);background:var(--accent-soft);margin-bottom:12px}
+#dh-reset h2 {margin:0 0 8px;font-size:18px;line-height:24px;font-weight:700}
+#dh-reset p {margin:0;color:var(--text2);font-size:13px;line-height:20px}
+#dh-reset .dh-reset-error {margin-top:12px;color:var(--neg)}
+#dh-reset footer {display:flex;justify-content:flex-end;align-items:center;gap:8px;border-top:1px solid var(--border);padding:12px 20px}
+@media(prefers-reduced-motion:no-preference){
+ #dh-reset[open] {animation:dh-reset-appear 190ms cubic-bezier(.16,1,.3,1)}
+ #dh-reset[open]::backdrop {animation:dh-reset-backdrop 150ms ease-out}
+}
+@keyframes dh-reset-appear {from{opacity:0;transform:translateY(5px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes dh-reset-backdrop {from{opacity:0}to{opacity:1}}
+
+#dialer-home .dh-settings-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#dialer-home .dh-settings-actions>.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:33px;padding:6px 10px;font-size:11.5px;line-height:18px;white-space:nowrap}
+#dialer-home .dh-settings-actions .ic{width:14px;height:14px}
+#dialer-home .dh-title-row{gap:14px}
+#dialer-home .dh-viewer{display:flex;align-items:center;gap:8px;color:var(--text2);font-size:12px}
+#dialer-home .dh-viewer select{height:33px;padding:6px 26px 6px 10px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-family:inherit;font-size:11.5px;color:var(--ink)}
+#dialer-home .dh-assigned-team{display:flex;align-items:center;gap:4px;max-width:260px;flex-wrap:wrap}
+#dialer-home .dh-assigned-team>span{display:grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;background:var(--member);color:#fff;font-size:8px;font-weight:600}
+#dialer-home .dh-assigned-team>small{width:100%;margin-top:2px;font-size:11px;line-height:15px;color:var(--text3)}
+#dialer-home .dh-progress{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+#dialer-home .dh-progress>small{display:inline;color:var(--text2);font-size:11px;font-weight:400}
+@media(max-width:700px){#dialer-home .dh-head{flex-wrap:wrap}#dialer-home .dh-settings-actions{gap:5px}#dialer-home .dh-settings-actions>.btn{font-size:10.5px;padding:6px 8px}}
+
+.dialer-role-switch{position:fixed;right:18px;bottom:16px;z-index:70;display:flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--border);border-radius:8px;background:var(--surface);box-shadow:0 2px 8px rgb(20 28 44 / 8%)}
+.dialer-role-switch>button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:28px;padding:5px 10px;border:0;border-radius:5px;background:transparent;color:var(--text2);font-family:inherit;font-size:10.5px;font-weight:600;line-height:17px;cursor:pointer}
+.dialer-role-switch>button:hover{background:var(--soft)}
+.dialer-role-switch>button>.ic{width:12px;height:12px}
+.dialer-role-switch .dh-control-divider{height:16px;width:1px;background:var(--border);margin:0 2px}
+.dialer-role-switch>button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-ink)}
+.dialer-role-switch>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#dialer-home .dh-view-description{margin:6px 0 0;font-size:12px;line-height:19px;color:var(--text2)}
+#dialer-home .dh-view-description:empty{display:none}
+#dialer-home #dh-content{padding-bottom:80px}
+body[data-dialer-call-active=true] .dialer-role-switch{bottom:83px}
+@media(max-width:650px){.dialer-role-switch{right:10px;bottom:10px}.dialer-role-switch>button{padding-inline:8px;font-size:10px}}
+
+/* Shared platform grid owns list typography, surfaces, strokes and states. */
+#dialer-home .dh-queue-table{display:block;box-shadow:var(--shadow-card)}
+#dialer-home .dh-grid-scroll{overflow:auto;position:relative}
+#dialer-home .dh-grid{min-width:max(100%,880px)}
+#dialer-home .dh-grid .col-company{left:0;width:284px;min-width:250px}
+#dialer-home .dh-grid .co-nm{max-width:260px;display:block}
+#dialer-home .dh-grid .co-dm{display:block}
+#dialer-home .dh-grid :is(th,td){vertical-align:middle}
+#dialer-home .dh-grid tbody td{height:56px;padding-block:6px}
+#dialer-home .dh-grid td:last-child{width:150px;min-width:150px}
+#dialer-home .dh-grid .dh-contact .co-nm{max-width:190px}
+#dialer-home .dh-grid .hwrap>.ic{width:14px;height:14px}
+#dialer-home .dh-grid .dh-assigned-team{padding:3px 0;max-width:280px}
+
+#dialer-home .dh-campaign-link{padding:0;border:0;background:transparent;font-family:inherit;line-height:18px;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dialer-home .dh-campaign-link:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+#dialer-home .dh-campaign-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+body:has(iframe[title="Calling workspace"][data-brief-open]) .dialer-role-switch{visibility:hidden}
+
+/* Autopilot uses the same campaign table, with the assigned agent in place of BDRs. */
+.dh-voice-agent{display:flex;align-items:center;gap:9px;min-width:180px}
+.dh-voice-agent>.oa{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;background:var(--member);color:#fff;font-size:10px;font-weight:600;line-height:1}
+.dh-voice-agent strong{font-size:12px;line-height:18px;font-weight:500}
+
+/* Campaign states share the existing compact pill treatment. */
+#dialer-home .dh-grid .dh-campaign-status-cell{width:110px;min-width:110px}
+#dialer-home .dh-campaign-status{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:3px 7px;border-radius:5px;background:var(--soft);color:var(--text2);font-size:10.5px;font-weight:500;line-height:16px;white-space:nowrap}
+#dialer-home .dh-campaign-status.is-running{background:var(--accent-soft);color:var(--accent-ink)}
+#dialer-home .dh-running-dot{display:inline-block;flex:none;width:5px;height:5px;border-radius:50%;background:var(--accent);animation:dh-campaign-pulse 1.8s ease-out infinite}
+@keyframes dh-campaign-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 28%,transparent)}70%,100%{box-shadow:0 0 0 4px transparent}}
+@media(prefers-reduced-motion:reduce){#dialer-home .dh-running-dot{animation:none}}

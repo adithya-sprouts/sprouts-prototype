@@ -1,0 +1,205 @@
+/* Shared attachment cards and previews use the compact Sprouts surface tokens. */
+.sv-file-card{display:flex;align-items:center;gap:10px;min-width:0;width:100%;height:100%;padding:10px;text-align:left;border:0;border-radius:var(--sv-radius);background:var(--sv-surface);color:var(--sv-ink);font-family:var(--sv-font);cursor:pointer;transition:background 140ms,border-color 140ms,transform 160ms}
+.sv-file-card:hover{background:var(--sv-field)}
+.sv-file-card:active{transform:scale(.98)}
+.sv-file-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:36px;border:1px solid var(--sv-border);border-radius:var(--sv-chip-radius);color:var(--sv-secondary);background:var(--sv-field)}
+.sv-file-icon svg{width:18px;height:18px;stroke-width:1.7}
+.sv-file-icon[data-kind=pdf]{color:var(--sv-danger);background:var(--sv-danger-soft);border-color:transparent}
+.sv-file-icon[data-kind=sheet]{color:var(--sv-positive);background:var(--sv-positive-soft);border-color:transparent}
+.sv-file-icon:is([data-kind=document],[data-kind=text]){color:var(--sv-accent);background:var(--sv-accent-soft);border-color:transparent}
+.sv-file-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.sv-file-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12px/18px var(--sv-font)}
+.sv-file-meta{display:block;color:var(--sv-secondary);font:600 10px/14px var(--sv-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#input-component .input-attachment.sv-file-attachment,body[data-component=panel] .input-attachment-ghost.sv-file-attachment{flex:0 0 84px;width:84px;height:104px;padding:7px;border:1px solid var(--sv-border);border-radius:var(--sv-card-radius);background:var(--sv-surface);overflow:visible}
+#input-component .sv-file-attachment .sv-file-card,body[data-component=panel] .input-attachment-ghost .sv-file-card{flex-direction:column;align-items:stretch;gap:6px;padding:10px;border-radius:inherit}
+#input-component .sv-file-attachment .sv-file-icon,body[data-component=panel] .input-attachment-ghost .sv-file-icon{height:28px;width:28px;flex-basis:28px}
+#input-component .sv-file-attachment .sv-file-copy,body[data-component=panel] .input-attachment-ghost .sv-file-copy{flex:none;gap:2px}
+.sv-file-attachment .si-attachment-name{display:none!important}
+.sv-file-attachment .sv-file-card:focus-visible,.sv-file-sent:focus-visible{outline:2px solid var(--sv-accent);outline-offset:-2px}
+.panel-sent-attachments:has(.sv-file-sent){display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+.panel-sent-attachments .sv-file-sent{flex:1 1 200px;max-width:280px;width:100%;min-height:62px;height:auto;border:1px solid var(--sv-border);border-radius:var(--sv-radius);box-shadow:none}
+.sv-file-dialog{--pdf-canvas:var(--sv-hover);--pdf-toolbar:var(--sv-surface);--pdf-line:var(--sv-border);--pdf-ink:var(--sv-ink);--pdf-muted:var(--sv-secondary);--pdf-hover:var(--sv-hover);--pdf-scrollbar:var(--sv-border-strong);--pdf-type:var(--sv-danger);box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(1120px,calc(100vw - 96px));height:calc(100dvh - 96px);max-width:none;max-height:none;padding:0;overflow:hidden;border:1px solid var(--pdf-line);border-radius:14px;background:var(--pdf-canvas);color:var(--pdf-ink);font:600 13px/20px var(--sv-font);box-shadow:0 24px 80px #1118272e,0 4px 16px #1118270a}
+.sv-file-dialog[open]{display:flex;flex-direction:column;animation:sv-file-dialog-in 200ms cubic-bezier(.16,1,.3,1)}
+.sv-file-dialog::backdrop{background:#1c243a2e;backdrop-filter:none;animation:sv-file-scrim-in 160ms ease-out}
+.sv-file-header{display:flex;align-items:center;gap:10px;flex-shrink:0;min-height:72px;box-sizing:border-box;padding:14px 20px;border-bottom:1px solid var(--pdf-line);background:var(--pdf-toolbar)}
+.sv-file-heading{flex:1;min-width:0}
+.sv-file-heading h2{margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 14px/20px var(--sv-font)}
+.sv-file-heading p{margin:2px 0 0;color:var(--pdf-muted);font:600 11px/16px var(--sv-font)}
+.sv-file-control{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;padding:7px;border:1px solid var(--pdf-line);border-radius:var(--sv-radius);background:var(--pdf-toolbar);color:var(--pdf-ink);cursor:pointer;transition:background 120ms,color 120ms}
+.sv-file-control svg{width:16px;height:16px}
+.sv-file-control:hover{background:var(--pdf-hover);color:var(--pdf-ink)}
+.sv-file-control:focus-visible,.sv-file-tabs button:focus-visible{outline:2px solid var(--sv-accent);outline-offset:-2px}
+.sv-file-control:disabled{opacity:.3;cursor:default}
+.sv-file-control[hidden]{display:none}
+.sv-file-body{flex:1;min-height:0;overflow:auto;background:var(--pdf-canvas);position:relative}
+.sv-file-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-sizing:border-box;padding:6px 20px;border-top:1px solid var(--pdf-line);flex-shrink:0;background:var(--pdf-toolbar)}
+.sv-file-local{font:600 11px/16px var(--sv-font);color:var(--pdf-muted)}
+.sv-file-navigation{display:flex;align-items:center;gap:6px}
+.sv-file-count{min-width:40px;text-align:center;font:600 11px/16px var(--sv-font);font-variant-numeric:tabular-nums;color:var(--sv-secondary)}
+.sv-file-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--sv-secondary);font-weight:600}
+.sv-file-loading::before{content:'';width:16px;height:16px;border:2px solid var(--sv-border-strong);border-top-color:var(--sv-accent);border-radius:50%;animation:sv-file-spin 750ms linear infinite}
+.sv-file-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100%;box-sizing:border-box;padding:32px;gap:12px;max-width:480px;margin:auto}
+.sv-file-fallback .sv-file-icon{width:48px;height:52px;flex-basis:52px}
+.sv-file-fallback h3,.sv-file-media h3{margin:0;font:600 16px/24px var(--sv-font);overflow-wrap:anywhere}
+.sv-file-fallback p{margin:0;color:var(--sv-secondary)}
+.sv-file-muted,.sv-file-note{font:600 11px/18px var(--sv-font);color:var(--sv-secondary)}
+.sv-file-note{padding:10px 16px;margin:0;border-top:1px solid var(--sv-border);background:var(--sv-surface)}
+.sv-file-media{display:flex;min-height:100%;box-sizing:border-box;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px}
+.sv-file-media video{max-width:100%;width:100%;max-height:calc(100dvh - 240px);border-radius:var(--sv-radius);background:#111}
+.sv-file-media audio{width:min(420px,100%)}
+.sv-file-media>.sv-file-icon{width:64px;height:64px;flex-basis:64px;background:var(--sv-accent-soft);color:var(--sv-accent)}
+.sv-file-media>.sv-file-icon svg{width:28px;height:28px}
+.sv-file-workbook{display:flex;flex-direction:column;height:100%;overflow:hidden;background:var(--sv-surface)}
+.sv-file-sheet{flex:1;min-height:0;display:flex;flex-direction:column}
+.sv-file-table-scroll{flex:1;overflow:auto;min-height:0;outline-offset:-2px}
+.sv-file-table{border-collapse:separate;border-spacing:0;min-width:100%;font:600 12px/18px var(--sv-font);text-align:left}
+.sv-file-table th,.sv-file-table td{padding:9px 12px;border-right:1px solid var(--sv-border);border-bottom:1px solid var(--sv-border);max-width:320px;min-width:100px;overflow-wrap:anywhere;vertical-align:top}
+.sv-file-table th{background:var(--sv-field);color:var(--sv-secondary);font-weight:600}
+.sv-file-table thead th{position:sticky;top:0;z-index:1;text-align:center;font-size:11px}
+.sv-file-table tr>:first-child{position:sticky;left:0;min-width:36px;max-width:36px;text-align:center;font-size:11px}
+.sv-file-table thead th:first-child{z-index:2}
+.sv-file-table tbody tr:first-child td{font-weight:600;background:var(--sv-field)}
+.sv-file-table tbody tr:hover td{background:var(--sv-field)}
+.sv-file-tabs{display:flex;flex-shrink:0;gap:4px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--sv-border);background:var(--sv-field)}
+.sv-file-tabs button{flex-shrink:0;border:1px solid transparent;border-radius:var(--sv-chip-radius);background:transparent;color:var(--sv-secondary);padding:5px 10px;font:600 12px/18px var(--sv-font);cursor:pointer}
+.sv-file-tabs button[aria-selected=true]{color:var(--sv-ink);background:var(--sv-surface);border-color:var(--sv-border)}
+.sv-file-text{box-sizing:border-box;max-width:900px;min-height:calc(100% - 56px);margin:28px auto;padding:32px;border:1px solid var(--pdf-line);border-radius:8px;box-shadow:0 4px 18px #16181d08;white-space:pre-wrap;overflow-wrap:anywhere;font:600 12px/20px ui-monospace,monospace;background:var(--sv-surface)}
+.sv-file-document{max-width:900px;margin:28px auto;padding:40px;box-sizing:border-box;background:var(--sv-surface);border:1px solid var(--sv-border);border-radius:var(--sv-radius)}
+.sv-file-document .sv-file-note{padding:0;border:0;margin:0 0 24px}
+.sv-file-document h2{font:600 24px/32px var(--sv-font);margin:24px 0 16px}
+.sv-file-document h3{font:600 16px/24px var(--sv-font);margin:24px 0 12px}
+.sv-file-document p{white-space:pre-wrap;font:600 13px/22px var(--sv-font);margin:0 0 12px;overflow-wrap:anywhere}
+.sv-file-pdf{display:flex;flex-direction:column;height:100%}
+.sv-file-pagebar{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px;flex-shrink:0;border-bottom:1px solid var(--sv-border);background:var(--sv-surface);font:600 11px/16px var(--sv-font)}
+.sv-file-pages{overflow:auto;flex:1;padding:16px;text-align:center}
+.sv-file-pages canvas{display:block;max-width:100%;height:auto!important;margin:0 auto;box-shadow:0 2px 8px #11182714;background:white}
+.sv-file-pdf-text{text-align:left;max-width:660px;margin:12px auto;color:var(--sv-secondary);font:600 12px/20px var(--sv-font)}
+.sv-file-pdf-text summary{cursor:pointer}
+.sv-file-archive{padding:20px}
+.sv-file-archive ul{padding:0;margin:12px 0;list-style:none;background:var(--sv-surface);border:1px solid var(--sv-border);border-radius:var(--sv-radius);overflow:hidden}
+.sv-file-archive li{display:flex;justify-content:space-between;gap:16px;padding:10px 14px;border-bottom:1px solid var(--sv-border);font:600 12px/18px var(--sv-font)}
+.sv-file-archive li:last-child{border-bottom:0}
+.sv-file-archive li span:first-child{overflow-wrap:anywhere;min-width:0}
+.sv-file-archive li span:last-child{white-space:nowrap;color:var(--sv-secondary)}
+@keyframes sv-file-dialog-in{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes sv-file-scrim-in{from{opacity:0}to{opacity:1}}
+@keyframes sv-file-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.sv-file-dialog{width:calc(100vw - 16px);height:calc(100dvh - 24px)}.sv-file-header{padding:12px}.sv-file-footer{padding:8px 12px}.sv-file-local{display:none}.sv-file-footer{justify-content:flex-end}.sv-file-document{margin:12px;padding:20px}.sv-file-media{padding:16px}}
+/* PDF cards show the document itself; the footer carries only identity. */
+#input-component .input-attachment.sv-file-attachment,body[data-component=panel] .input-attachment-ghost.sv-file-attachment{width:84px;flex-basis:84px;height:104px;padding:7px;overflow:visible}
+#input-component .sv-file-attachment .sv-attachment-card,body[data-component=panel] .input-attachment-ghost .sv-attachment-card,.panel-sent-attachments .sv-attachment-card{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;overflow:hidden;border-radius:inherit}
+.panel-sent-attachments .sv-attachment-card{position:relative;flex:0 0 52px;width:52px;height:52px;min-height:52px;padding:0;border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 1px #e7eaf0,0 3px 6px #16181d12}
+.sv-attachment-cover{display:flex;position:relative;justify-content:center;align-items:center;flex:1;min-height:0;overflow:hidden;background:var(--sv-field)}
+.sv-attachment-cover[data-loading=true]::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,#ffffff9c 50%,transparent 75%);background-size:220% 100%;animation:studio-computer-sweep 1.5s linear infinite}
+.sv-attachment-cover .sv-file-icon{width:36px;height:40px;flex-basis:36px}
+.sv-pdf-thumbnail{position:absolute;top:0;left:0;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:top;animation:sv-file-scrim-in 180ms ease-out}
+.sv-attachment-caption{display:flex;align-items:center;flex:none;gap:6px;min-width:0;height:30px;padding:0 8px;border-top:1px solid var(--sv-border);background:var(--sv-surface)}
+#input-component .sv-attachment-caption .sv-file-icon,.sv-attachment-caption .sv-file-icon,body[data-component=panel] .input-attachment-ghost .sv-attachment-caption .sv-file-icon{width:14px;height:16px;flex:0 0 14px;border:0;background:transparent;border-radius:0}
+.sv-attachment-caption .sv-file-icon svg{width:14px;height:14px}
+.sv-attachment-caption .sv-file-name{font:600 11px/16px var(--sv-font);flex:1;min-width:0}
+/* Inset reader follows the product theme while document pages retain original colors. */
+.sv-file-dialog[data-kind=pdf] .sv-file-body{overflow:hidden}
+.sv-pdf-toolbar{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto}
+.sv-pdf-page-count{font:600 11px/16px var(--sv-font);font-variant-numeric:tabular-nums;min-width:70px;text-align:center;color:var(--pdf-muted);margin-right:8px}
+.sv-pdf-actual,.sv-pdf-fit{height:32px;border:1px solid var(--pdf-line);border-radius:var(--sv-radius);background:var(--pdf-toolbar);color:var(--pdf-ink);padding:0 10px;font:600 12px/18px var(--sv-font);cursor:pointer}
+.sv-pdf-actual{min-width:58px}
+.sv-pdf-fit[aria-pressed=true]{background:var(--pdf-hover)}
+.sv-pdf-toolbar button:focus-visible{outline:2px solid var(--sv-accent);outline-offset:2px}
+.sv-pdf-scroll{height:100%;overflow:auto;position:relative;scrollbar-color:var(--pdf-scrollbar) transparent;scrollbar-width:thin;outline-offset:-3px}
+.sv-pdf-document{display:flex;align-items:center;flex-direction:column;gap:28px;min-width:100%;width:max-content;box-sizing:border-box;padding:28px 32px 64px}
+.sv-pdf-page{flex:none;scroll-margin-top:28px;max-width:none}
+.sv-pdf-sheet{position:relative;display:flex;align-items:center;justify-content:center;background:#fff;color:#666;box-shadow:0 4px 24px #0003;overflow:hidden;max-width:none}
+.sv-pdf-sheet canvas{display:block;max-width:none;flex:none}
+.sv-pdf-page-placeholder{font:600 12px/18px var(--sv-font);color:#8a919d}
+.sv-pdf-sheet[aria-busy=true]::after{content:'';position:absolute;top:50%;left:50%;width:18px;height:18px;margin:-30px 0 0 -9px;border:2px solid #e7eaf0;border-top-color:#8a919d;border-radius:50%;animation:sv-file-spin 800ms linear infinite}
+.sv-pdf-page-caption{padding-top:10px;text-align:center;color:var(--pdf-muted);font:600 10px/16px var(--sv-font)}
+.sv-pdf-page-text{max-width:600px;margin:6px auto 0;color:var(--pdf-muted);font:600 11px/18px var(--sv-font)}
+.sv-pdf-page-text summary{cursor:pointer;text-align:center}
+.sv-pdf-page-text p{padding:16px;background:var(--pdf-toolbar);border-radius:var(--sv-radius);color:var(--pdf-ink)}
+.sv-pdf-page-error{max-width:320px;padding:24px;font:600 13px/20px var(--sv-font)}
+
+/* All attachment types share the image-card footprint and inset preview treatment. */
+#input-component .sv-file-attachment .sv-attachment-card,body[data-component=panel] .input-attachment-ghost .sv-attachment-card{overflow:visible;border-radius:0;background:transparent}
+#input-component .sv-file-attachment .sv-attachment-cover,body[data-component=panel] .input-attachment-ghost .sv-attachment-cover{flex:0 0 68px;width:68px;height:68px;border-radius:var(--sv-radius)}
+#input-component .sv-attachment-caption,body[data-component=panel] .input-attachment-ghost .sv-attachment-caption{height:13px;margin-top:6px;padding:0 3px;gap:4px;border:0;background:transparent}
+#input-component .sv-attachment-caption .sv-file-name,body[data-component=panel] .input-attachment-ghost .sv-attachment-caption .sv-file-name{font:600 10px/13px var(--sv-font);color:var(--sv-secondary)}
+#input-component .sv-attachment-caption .sv-file-icon,body[data-component=panel] .input-attachment-ghost .sv-attachment-caption .sv-file-icon{display:grid;width:12px;height:13px;flex:0 0 12px;color:inherit}
+.panel-sent-attachments .sv-attachment-cover{height:100%;flex:1}
+.panel-sent-attachments .sv-attachment-caption{position:absolute;bottom:2px;right:2px;height:16px;padding:1px 2px;border:0;border-radius:3px;background:var(--sv-surface)}
+.panel-sent-attachments .sv-attachment-caption .sv-file-name{display:none}
+
+#input-component .sv-attachment-caption .sv-file-icon svg,body[data-component=panel] .input-attachment-ghost .sv-attachment-caption .sv-file-icon svg{width:12px;height:12px}
+
+/* Semantic file colors are shared by the placeholder and leading filename glyph. */
+.sv-file-icon[data-kind=video]{color:#8A54C2;background:#F1EAF9;border-color:transparent}
+.sv-file-icon[data-kind=archive]{color:#B77B20;background:#FFF3D9;border-color:transparent}
+.sv-file-icon[data-kind=audio]{color:#C44E85;background:#FBEAF2;border-color:transparent}
+.sv-file-icon[data-kind=slides]{color:#CE7040;background:#FFF0E7;border-color:transparent}
+#input-component .sv-attachment-caption .sv-file-icon,body[data-component=panel] .input-attachment-ghost .sv-attachment-caption .sv-file-icon{color:inherit}
+.sv-attachment-card{--attachment-ink:var(--sv-secondary)}
+.sv-attachment-card[data-kind=pdf]{--attachment-ink:var(--sv-danger)}
+.sv-attachment-card[data-kind=sheet]{--attachment-ink:var(--sv-positive)}
+.sv-attachment-card:is([data-kind=document],[data-kind=text]){--attachment-ink:var(--sv-accent)}
+.sv-attachment-card[data-kind=video]{--attachment-ink:#8A54C2}
+.sv-attachment-card[data-kind=archive]{--attachment-ink:#B77B20}
+.sv-attachment-card[data-kind=audio]{--attachment-ink:#C44E85}
+.sv-attachment-card[data-kind=slides]{--attachment-ink:#CE7040}
+.sv-attachment-caption{color:var(--attachment-ink)}
+
+/* Persistent format labels remain legible after preview content loads. */
+.sv-attachment-card,.input-attachment-art{position:relative}
+.sv-attachment-type{position:absolute;z-index:2;top:3px;left:3px;max-width:calc(100% - 6px);box-sizing:border-box;padding:1px 4px;border:1px solid #e0e4eb;border-radius:4px;background:#fffffff5;color:var(--attachment-ink,#555c68);font:700 9px/12px var(--sv-font);letter-spacing:.15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;box-shadow:0 1px 2px #16181d08}
+.panel-sent-attachments .sv-attachment-caption{display:none}
+.panel-sent-attachments .sv-attachment-type{display:none}
+.sv-attachment-play{position:absolute;top:24px;left:24px;display:none;place-items:center;width:22px;height:22px;border-radius:50%;background:#15182099;color:#fff;pointer-events:none}
+.sv-attachment-play svg{width:12px;height:12px;fill:currentColor}
+.sv-attachment-card:has(.sv-attachment-cover[data-ready=true]) .sv-attachment-play{display:grid}
+.panel-sent-attachments .sv-attachment-play{top:18px;left:18px;width:18px;height:18px}
+.sv-attachment-cover[data-preview=excerpt] img{object-position:top left}
+[data-theme=dark] .sv-file-dialog{--pdf-canvas:#181a1e;--pdf-toolbar:#25282e;--pdf-line:#ffffff1c;--pdf-ink:#eef0f4;--pdf-muted:#aeb5c1;--pdf-hover:#343840;--pdf-scrollbar:#5c616b;--pdf-type:#ff8a93;color-scheme:dark}
+
+/* One preview shell for images, documents, tables, media and archives. */
+.sv-file-format{display:grid;place-items:center;flex:0 0 auto;min-width:40px;height:36px;padding:0 6px;box-sizing:border-box;border:1px solid var(--sv-border);border-radius:9px;background:var(--sv-field);color:var(--sv-secondary);font:700 10px/14px var(--sv-font);letter-spacing:.2px}
+.sv-file-format[data-kind=pdf]{background:var(--sv-danger-soft);border-color:transparent;color:var(--sv-danger)}
+.sv-file-format[data-kind=sheet]{background:var(--sv-positive-soft);border-color:transparent;color:var(--sv-positive)}
+.sv-file-format:is([data-kind=document],[data-kind=text],[data-kind=image]){background:var(--sv-accent-soft);border-color:transparent;color:var(--sv-accent)}
+.sv-file-format[data-kind=video]{background:#f1eaf9;border-color:transparent;color:#8a54c2}
+.sv-file-format[data-kind=archive]{background:#fff3d9;border-color:transparent;color:#b77b20}
+.sv-file-format[data-kind=audio]{background:#fbeaf2;border-color:transparent;color:#c44e85}
+.sv-file-format[data-kind=slides]{background:#fff0e7;border-color:transparent;color:#ce7040}
+.sv-file-heading h2{color:var(--pdf-ink)}
+.sv-file-footer .sv-file-control{border-color:transparent;background:transparent;width:28px;height:28px;padding:6px}
+.sv-file-footer .sv-file-control:hover{background:var(--pdf-hover)}
+.sv-file-heading{min-width:80px}
+.sv-pdf-toolbar{padding-right:10px;margin-right:2px;border-right:1px solid var(--pdf-line)}
+.sv-file-media{padding:28px;gap:16px}
+.sv-file-media video{width:auto;max-width:100%;max-height:calc(100dvh - 300px);border-radius:8px;box-shadow:0 4px 18px #16181d12}
+.sv-file-media .sv-file-muted{margin:0;font-weight:600}
+.sv-file-archive{padding:28px}
+.sv-file-archive>.sv-file-note{padding:0 0 14px;border:0;background:transparent;font-weight:600}
+.sv-file-archive ul{margin:0;border-radius:10px}
+.sv-file-archive li{padding:12px 16px}
+.sv-file-archive li span:first-child{font-weight:600}
+.sv-file-document,.sv-file-archive ul{box-shadow:0 3px 16px #16181d05}
+.input-image-viewer.sv-file-dialog[open]{display:flex;flex-direction:column;animation:sv-file-dialog-in 200ms cubic-bezier(.16,1,.3,1)}
+.input-image-viewer.sv-file-dialog::backdrop{background:#1c243a2e;animation:sv-file-scrim-in 160ms ease-out}
+.input-image-viewer.sv-file-dialog .input-viewer-close{position:static;inset:auto;transform:none}
+.input-image-viewer.sv-file-dialog .sv-file-body{display:grid;place-items:center;overflow:hidden;padding:28px}
+.input-image-viewer.sv-file-dialog .input-viewer-stage{position:relative;inset:auto;width:100%;height:100%;display:grid;place-items:center;min-width:0;min-height:0;container-type:size}
+.input-image-viewer.sv-file-dialog .input-viewer-stage>img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 4px 20px #16181d14;border-radius:2px}
+.input-image-viewer.sv-file-dialog .input-viewer-state{font:600 12px/20px var(--sv-font);color:var(--pdf-muted)}
+@media(max-width:900px){.sv-file-dialog .sv-pdf-toolbar{order:4;flex-basis:100%;justify-content:center;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:8px 0 0;border:0;border-top:1px solid var(--pdf-line)}.sv-file-dialog .sv-file-header:has(.sv-pdf-toolbar){flex-wrap:wrap}.sv-file-dialog .sv-file-header:has(.sv-pdf-toolbar) .sv-file-heading{flex-basis:calc(100% - 160px)}}
+@media(max-width:700px){.sv-file-dialog{width:calc(100vw - 24px);height:calc(100dvh - 32px)}.sv-file-header{padding:10px 12px;gap:8px;min-height:64px}.sv-file-heading h2{font-size:13px}.sv-file-footer{padding:6px 12px}.sv-file-document,.sv-file-text{margin:16px;padding:20px}.sv-file-media,.sv-file-archive,.input-image-viewer.sv-file-dialog .sv-file-body{padding:16px}.sv-pdf-document{padding:16px 16px 40px}.sv-pdf-page-text{max-width:calc(100vw - 64px)}.sv-file-media video{max-height:calc(100dvh - 200px)}}
+
+/* Arrow shortcuts browse content; Tab still exposes the focused control. */
+:is(#input-image-viewer,#savant-file-preview)[data-arrow-navigation="true"] .sv-file-navigation .sv-file-control:focus{outline:none;box-shadow:none}
+
+/* Sent files belong to the message, but sit outside its text bubble. */
+.panel-preview .topbar-message[data-role=user].has-sent-attachments{display:flex;flex-direction:column;align-items:flex-end;gap:8px;width:88%;max-width:88%;padding:0;background:transparent;border:0;box-shadow:none}
+.panel-preview .has-sent-attachments>.panel-sent-attachments{display:grid;grid-template-columns:repeat(var(--sent-wide-columns),52px);align-self:flex-end;justify-content:start;gap:6px;margin:0;max-width:100%;padding:1px}
+.panel-preview .has-sent-attachments>.panel-sent-bubble{max-width:100%;padding:8px 12px;border-radius:var(--sv-radius,9px);background:var(--sv-hover,var(--soft));overflow-wrap:anywhere}
+.panel-preview .panel-sent-bubble>p{margin:0;white-space:pre-wrap}
+.panel-preview .has-sent-attachments .panel-sent-text{grid-column:1/-1}
+.panel-preview .has-sent-attachments>.panel-sent-attachments:has(.panel-sent-text){width:100%;grid-template-columns:repeat(var(--sent-wide-columns),minmax(0,1fr))}
+@container (max-width:326px){.panel-preview .has-sent-attachments>.panel-sent-attachments{grid-template-columns:repeat(var(--sent-mid-columns),52px)}}
+@container (max-width:260px){.panel-preview .has-sent-attachments>.panel-sent-attachments{grid-template-columns:repeat(var(--sent-narrow-columns),52px)}}

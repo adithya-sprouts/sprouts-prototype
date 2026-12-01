@@ -1,0 +1,1492 @@
+{
+  "title": "Savant component library",
+  "updated": "2026-11-10",
+  "componentCount": 31,
+  "stateCount": 170,
+  "runtime": "../savant-components.html",
+  "storage": "Ephemeral per preview frame",
+  "components": [
+    {
+      "id": "welcome",
+      "title": "Welcome & suggestions",
+      "group": "Shell",
+      "description": "The bottom-aligned starting point with three contextual actions.",
+      "glyph": "sparkles",
+      "sources": [
+        "savant-topbar-component.js",
+        "savant-product-language.css"
+      ],
+      "states": [
+        {
+          "id": "default",
+          "label": "New chat",
+          "description": "The approved welcome sits above the composer, with three usable suggestions."
+        },
+        {
+          "id": "suggestion",
+          "label": "Suggestion sent",
+          "description": "A welcome action submits immediately and starts the shared response flow."
+        }
+      ],
+      "surface": "panel",
+      "contract": [
+        "Welcome belongs to an empty chat. It disappears when a conversation begins.",
+        "The main prototype supplies module-specific suggestions; this isolated story uses Global Search."
+      ],
+      "owner": "SavantLibraryShell"
+    },
+    {
+      "id": "header",
+      "title": "Chat header",
+      "group": "Shell",
+      "description": "Compact chat identity, full-title disclosure, renaming and copyable Chat ID.",
+      "glyph": "panel-top",
+      "sources": [
+        "savant-topbar-component.js",
+        "savant-product-language.css"
+      ],
+      "states": [
+        {
+          "id": "default",
+          "label": "Default",
+          "description": "The quiet title and disclosure chevron."
+        },
+        {
+          "id": "details",
+          "label": "Details",
+          "description": "The full title and copyable Chat ID inside one compact popover."
+        },
+        {
+          "id": "long-title",
+          "label": "Long title",
+          "description": "The full title wraps while the header title truncates."
+        },
+        {
+          "id": "rename",
+          "label": "Rename",
+          "description": "Unboxed editing stays inside the details popover."
+        },
+        {
+          "id": "renamed",
+          "label": "Renamed",
+          "description": "Saved manual title updates without replacing the conversation."
+        },
+        {
+          "id": "options",
+          "label": "Options",
+          "description": "Memory is available here. Panel-position controls are not shown."
+        }
+      ],
+      "surface": "header",
+      "contract": [
+        "Title opens details; the pencil edits the title in-place.",
+        "Enter saves. Escape cancels editing first, then closes details.",
+        "Copy uses the browser clipboard, with selectable ID fallback.",
+        "Renaming changes metadata only; messages and unsent context are preserved."
+      ],
+      "owner": "SavantLibraryShell"
+    },
+    {
+      "id": "history",
+      "title": "Chat history",
+      "group": "Shell",
+      "description": "A compact recent-session list with optional search and draft restoration.",
+      "glyph": "history",
+      "sources": [
+        "savant-topbar-component.js",
+        "savant-input-component.js"
+      ],
+      "states": [
+        {
+          "id": "list",
+          "label": "Recent chats",
+          "description": "Single-line titles with timestamps; search expands smoothly from its icon and rows have no rename action."
+        },
+        {
+          "id": "filtered",
+          "label": "Filtered",
+          "description": "Title and message excerpts match the search."
+        },
+        {
+          "id": "empty",
+          "label": "No matches",
+          "description": "The existing empty search state with a clear action."
+        },
+        {
+          "id": "search",
+          "label": "Search expanded",
+          "description": "The search icon reveals a compact filter field."
+        },
+        {
+          "id": "return",
+          "label": "Return to draft",
+          "description": "Two fixture chats demonstrate draft restoration when switching back."
+        }
+      ],
+      "surface": "header",
+      "contract": [
+        "Arrow keys navigate history results. Escape returns focus to History.",
+        "Selecting the current chat does not cancel its running work.",
+        "Per-module routing is owned by the main prototype bridge; this story demonstrates chat-local state."
+      ],
+      "owner": "SavantLibraryShell"
+    },
+    {
+      "id": "orb",
+      "title": "Savant orb",
+      "group": "Identity & motion",
+      "description": "The shared blue voice membrane renderer and its supported motion states.",
+      "glyph": "audio-lines",
+      "sources": [
+        "assets/voice-membrane/savant-membrane.js",
+        "savant-studio-identity.js"
+      ],
+      "states": [
+        {
+          "id": "idle",
+          "label": "Idle",
+          "description": "The actual membrane renderer with its idle state input."
+        },
+        {
+          "id": "listening",
+          "label": "Listening",
+          "description": "The actual membrane renderer with its listening state input."
+        },
+        {
+          "id": "thinking",
+          "label": "Thinking",
+          "description": "The actual membrane renderer with its thinking state input."
+        },
+        {
+          "id": "speaking",
+          "label": "Speaking",
+          "description": "The actual membrane renderer with its speaking state input."
+        },
+        {
+          "id": "success",
+          "label": "Success",
+          "description": "The actual membrane renderer with its success state input."
+        },
+        {
+          "id": "paused",
+          "label": "Paused",
+          "description": "The actual membrane renderer with its paused state input."
+        }
+      ],
+      "surface": "header",
+      "contract": [
+        "Uses the shared canvas renderer, not a video or a substitute animation.",
+        "State is supplied via the renderer’s data-state contract.",
+        "Reduced motion and hidden-page handling remain owned by the renderer."
+      ],
+      "owner": "SavantLibraryShell"
+    },
+    {
+      "id": "layout",
+      "title": "Panel placement",
+      "group": "Shell",
+      "description": "Host API examples for dock, floating, full-view and minimized panels. Placement controls are hidden in the product header.",
+      "glyph": "panel-left",
+      "sources": [
+        "savant-studio-layout.js",
+        "savant-combined-panel.css"
+      ],
+      "states": [
+        {
+          "id": "beside",
+          "label": "Beside navigation",
+          "description": "Default integrated panel placement."
+        },
+        {
+          "id": "right",
+          "label": "Right dock",
+          "description": "Dock to the right while keeping the conversation."
+        },
+        {
+          "id": "bottom",
+          "label": "Bottom dock",
+          "description": "Dock beneath the workspace."
+        },
+        {
+          "id": "floating",
+          "label": "Floating",
+          "description": "The movable floating panel with its controls."
+        },
+        {
+          "id": "full",
+          "label": "Full view",
+          "description": "Expanded chat view."
+        },
+        {
+          "id": "minimized",
+          "label": "Minimized",
+          "description": "Minimized state with a working restore action."
+        }
+      ],
+      "surface": "workspace",
+      "contract": [
+        "Layout changes preserve chat and draft ownership.",
+        "The preview frame represents the workspace viewport; use Full width for placement comparisons."
+      ],
+      "owner": "SavantLibraryShell"
+    },
+    {
+      "id": "memory",
+      "title": "Memory library",
+      "group": "Memory",
+      "description": "Personal and shared context, search, detail reading and pause controls.",
+      "glyph": "brain",
+      "sources": [
+        "savant-memory.js",
+        "savant-memory-model.js",
+        "savant-memory.css"
+      ],
+      "states": [
+        {
+          "id": "list",
+          "label": "Personal",
+          "description": "Personal memory with search and status filters."
+        },
+        {
+          "id": "no-results",
+          "label": "No results",
+          "description": "A genuine search with no matching saved memories."
+        },
+        {
+          "id": "loading",
+          "label": "Reading",
+          "description": "The real detail loading animation before content appears."
+        },
+        {
+          "id": "detail",
+          "label": "Detail",
+          "description": "A readable saved memory with edit, pause and delete controls."
+        },
+        {
+          "id": "paused",
+          "label": "Paused item",
+          "description": "A saved memory is paused for future requests."
+        },
+        {
+          "id": "personal-paused",
+          "label": "Personal paused",
+          "description": "All personal memory is paused; organisation context remains eligible."
+        },
+        {
+          "id": "organisation",
+          "label": "Shared · member",
+          "description": "Shared context with member read-only controls."
+        },
+        {
+          "id": "admin",
+          "label": "Shared · admin",
+          "description": "Admin access exposes editing controls."
+        },
+        {
+          "id": "dark",
+          "label": "Dark appearance",
+          "description": "The supported semantic dark theme of the Memory surface."
+        }
+      ],
+      "surface": "dialog",
+      "contract": [
+        "The library uses an isolated in-memory storage adapter. Changes never reach your working prototype’s saved memory.",
+        "Pause affects future requests; existing answers remain unchanged.",
+        "Role switches here are prototype fixtures, not authentication."
+      ],
+      "owner": "SavantLibraryShell"
+    },
+    {
+      "id": "memory-editor",
+      "title": "Memory editor & import",
+      "group": "Memory",
+      "description": "Create and edit context, import a file, and review destructive actions.",
+      "glyph": "notebook-pen",
+      "sources": [
+        "savant-memory.js",
+        "savant-memory-import.js"
+      ],
+      "states": [
+        {
+          "id": "empty",
+          "label": "New",
+          "description": "Empty editor with disabled Save."
+        },
+        {
+          "id": "filled",
+          "label": "Ready to save",
+          "description": "A valid title and memory; Save writes only to this preview."
+        },
+        {
+          "id": "saved",
+          "label": "Saved",
+          "description": "A newly created fixture appears in the library."
+        },
+        {
+          "id": "edit",
+          "label": "Edit",
+          "description": "Change an existing memory in the actual editor."
+        },
+        {
+          "id": "import",
+          "label": "Imported file",
+          "description": "A local Markdown file is parsed into the editor."
+        },
+        {
+          "id": "import-error",
+          "label": "Import error",
+          "description": "An empty local text file exercises the importer error state."
+        },
+        {
+          "id": "delete",
+          "label": "Delete confirmation",
+          "description": "A destructive action asks for explicit confirmation."
+        },
+        {
+          "id": "deleted",
+          "label": "Deleted",
+          "description": "The fixture is removed from this preview store."
+        }
+      ],
+      "surface": "dialog",
+      "contract": [
+        "File import is draft context until Save; removing a file preserves later manual edits.",
+        "Closing or changing scope cancels a pending import.",
+        "Delete preserves earlier conversations and answers."
+      ],
+      "owner": "SavantLibraryShell"
+    },
+    {
+      "id": "memory-policy",
+      "title": "Memory policy",
+      "group": "Memory",
+      "description": "Organisation age controls, impact preview and saved configuration.",
+      "glyph": "shield-check",
+      "sources": [
+        "savant-memory.js",
+        "savant-memory-model.js"
+      ],
+      "states": [
+        {
+          "id": "default",
+          "label": "No age limit",
+          "description": "Admin policy with no exclusion period."
+        },
+        {
+          "id": "enabled",
+          "label": "Unsaved changes",
+          "description": "Enable age exclusion and inspect the impact before saving."
+        },
+        {
+          "id": "saved",
+          "label": "Saved policy",
+          "description": "Saved configuration with the primary action disabled."
+        }
+      ],
+      "surface": "dialog",
+      "contract": [
+        "Only the admin fixture has policy controls.",
+        "The policy applies to organisation context, not personal memory.",
+        "Age uses creation or last content update, never the last read."
+      ],
+      "owner": "SavantLibraryShell"
+    },
+    {
+      "id": "composer",
+      "title": "Text composer",
+      "group": "Input",
+      "description": "The real editable composer, send control and working state.",
+      "glyph": "message-square",
+      "sources": [
+        "savant-input-component.js",
+        "savant-main-input.js",
+        "savant-composer-motion.js"
+      ],
+      "contract": [
+        "Empty Send is disabled; working replaces Send with Stop.",
+        "The next draft remains editable while Savant works.",
+        "Enter sends; Shift+Enter adds a line."
+      ],
+      "states": [
+        {
+          "id": "empty",
+          "label": "Empty",
+          "description": "An empty draft with the placeholder and disabled Send."
+        },
+        {
+          "id": "draft",
+          "label": "Draft",
+          "description": "A short editable request with Send available."
+        },
+        {
+          "id": "multiline",
+          "label": "Multiline",
+          "description": "A longer draft uses the existing height transition."
+        },
+        {
+          "id": "busy",
+          "label": "Working",
+          "description": "A real local thinking task with Stop and an editable next draft."
+        },
+        {
+          "id": "disabled",
+          "label": "Disabled controls",
+          "description": "During work, Dictation and Voice are disabled; the text field remains editable."
+        }
+      ],
+      "surface": "composer",
+      "owner": "SavantLibraryInput"
+    },
+    {
+      "id": "plan-mode",
+      "title": "Plan mode",
+      "group": "Input",
+      "description": "The composer preference and its attached review banner.",
+      "glyph": "lightbulb",
+      "sources": [
+        "savant-input-component.js",
+        "savant-main-input.js"
+      ],
+      "contract": [
+        "Plan is a request preference, not approval.",
+        "Dismiss the banner to turn Plan off without losing the draft."
+      ],
+      "states": [
+        {
+          "id": "off",
+          "label": "Off",
+          "description": "Default request mode."
+        },
+        {
+          "id": "on",
+          "label": "On",
+          "description": "The selected lightbulb and review banner."
+        },
+        {
+          "id": "draft",
+          "label": "With a draft",
+          "description": "Plan remains selected while the request is edited."
+        },
+        {
+          "id": "voice",
+          "label": "With voice",
+          "description": "Toggle Plan directly in voice mode. The shared review banner stays visible while Plan is on."
+        }
+      ],
+      "surface": "composer",
+      "owner": "SavantLibraryInput"
+    },
+    {
+      "id": "add-context",
+      "title": "Add context menu",
+      "group": "Input",
+      "description": "The existing attachment, skill and context menu.",
+      "glyph": "plus",
+      "sources": [
+        "savant-input-component.js",
+        "savant-studio.js"
+      ],
+      "contract": [
+        "Selection uses the production prototype menu handlers.",
+        "Escape returns to the initiating control."
+      ],
+      "states": [
+        {
+          "id": "open",
+          "label": "Open",
+          "description": "Explore the actual Add context menu."
+        },
+        {
+          "id": "with-draft",
+          "label": "With a draft",
+          "description": "Opening context preserves the current draft."
+        },
+        {
+          "id": "voice",
+          "label": "During voice",
+          "description": "Add remains available while voice is listening."
+        }
+      ],
+      "surface": "composer",
+      "owner": "SavantLibraryInput"
+    },
+    {
+      "id": "attachments",
+      "title": "Attachment strip",
+      "group": "Input",
+      "description": "Actual image and file attachments with removal and preview.",
+      "glyph": "paperclip",
+      "sources": [
+        "savant-input-component.js",
+        "savant-main-input.js",
+        "savant-files.js"
+      ],
+      "contract": [
+        "Files remain local to this browser; no upload service is invoked.",
+        "Loading is a real transition and settles automatically.",
+        "Image failure preserves a removable attachment."
+      ],
+      "states": [
+        {
+          "id": "images",
+          "label": "Images",
+          "description": "Two sample images; select either to open the gallery."
+        },
+        {
+          "id": "loading",
+          "label": "Image loading",
+          "description": "Replay the real image decode/loading transition."
+        },
+        {
+          "id": "files",
+          "label": "File types",
+          "description": "PDF, spreadsheet, document, video, audio and archive cards."
+        },
+        {
+          "id": "mixed",
+          "label": "Mixed context",
+          "description": "Images, file cards and a draft coexist in one composer."
+        },
+        {
+          "id": "error",
+          "label": "Image unavailable",
+          "description": "An intentionally invalid local PNG exercises the existing No preview state."
+        }
+      ],
+      "surface": "composer",
+      "owner": "SavantLibraryInput"
+    },
+    {
+      "id": "file-preview",
+      "title": "File preview",
+      "group": "Input",
+      "description": "Shared preview dialogs use actual sample files and parsers.",
+      "glyph": "file-text",
+      "sources": [
+        "savant-files.js",
+        "savant-input-component.js"
+      ],
+      "contract": [
+        "Escape closes and returns focus to the attachment.",
+        "Original files are local; media never autoplays.",
+        "Errors retain the attachment rather than replacing the composer."
+      ],
+      "states": [
+        {
+          "id": "image",
+          "label": "Image gallery",
+          "description": "Two-image gallery with next/previous navigation."
+        },
+        {
+          "id": "pdf",
+          "label": "PDF",
+          "description": "Local PDF pages and viewer controls."
+        },
+        {
+          "id": "sheet",
+          "label": "Spreadsheet",
+          "description": "Local workbook preview."
+        },
+        {
+          "id": "document",
+          "label": "Document",
+          "description": "Local DOCX reading view."
+        },
+        {
+          "id": "video",
+          "label": "Video",
+          "description": "Local video with native playback controls."
+        },
+        {
+          "id": "audio",
+          "label": "Audio",
+          "description": "Local audio with native playback controls."
+        },
+        {
+          "id": "archive",
+          "label": "Archive",
+          "description": "Local ZIP contents preview."
+        },
+        {
+          "id": "text",
+          "label": "Text",
+          "description": "Local text attachment preview."
+        },
+        {
+          "id": "unavailable",
+          "label": "Unavailable",
+          "description": "An older attachment with no bytes shows the existing recovery message."
+        }
+      ],
+      "surface": "dialog",
+      "owner": "SavantLibraryInput"
+    },
+    {
+      "id": "skills-input",
+      "title": "Slash commands & skills",
+      "group": "Input",
+      "description": "The real slash picker and staged skill context.",
+      "glyph": "wand-sparkles",
+      "sources": [
+        "savant-slash-commands.js",
+        "savant-input-component.js",
+        "savant-studio-destinations.js"
+      ],
+      "contract": [
+        "Selecting a skill stages context and never submits the request.",
+        "Arrow keys navigate; Escape dismisses the picker.",
+        "Skill creation uses the existing local settings surface."
+      ],
+      "states": [
+        {
+          "id": "picker",
+          "label": "Picker",
+          "description": "All available slash commands."
+        },
+        {
+          "id": "filtered",
+          "label": "Filtered",
+          "description": "The catalog filtered by an actual command prefix."
+        },
+        {
+          "id": "empty",
+          "label": "No matches",
+          "description": "The existing empty search state."
+        },
+        {
+          "id": "selected",
+          "label": "Selected",
+          "description": "A real catalog skill is attached to the draft."
+        },
+        {
+          "id": "create",
+          "label": "Create skill",
+          "description": "The existing name/instructions editor; Save and use remains interactive."
+        }
+      ],
+      "surface": "composer",
+      "owner": "SavantLibraryInput"
+    },
+    {
+      "id": "inline-voice",
+      "title": "Voice conversation",
+      "group": "Input",
+      "description": "Continuous local sample turns with a compact voice dock.",
+      "glyph": "audio-lines",
+      "sources": [
+        "savant-main-input.js",
+        "savant-voice-session.js",
+        "assets/voice-membrane/savant-membrane.js"
+      ],
+      "contract": [
+        "No microphone permission or real speech capture is requested.",
+        "Type reveals the input; Return to voice preserves the session.",
+        "Mute cancels partial capture. End cancels the session and preserves the typed draft.",
+        "Thinking and speaking are live states and may advance."
+      ],
+      "states": [
+        {
+          "id": "listening",
+          "label": "Listening",
+          "description": "Start the sample conversation and watch live transcription."
+        },
+        {
+          "id": "muted",
+          "label": "Muted",
+          "description": "Capture is paused; Unmute remains available."
+        },
+        {
+          "id": "thinking",
+          "label": "Thinking",
+          "description": "A local task activates the session thinking state."
+        },
+        {
+          "id": "speaking",
+          "label": "Responding",
+          "description": "The sample reply enters the real speaking phase, then returns to listening."
+        },
+        {
+          "id": "type",
+          "label": "Type",
+          "description": "The text field is revealed with Return to voice and End voice."
+        },
+        {
+          "id": "attachments",
+          "label": "With attachments",
+          "description": "Attachments remain available; a completed sample spoken turn consumes them."
+        },
+        {
+          "id": "ended",
+          "label": "Ended",
+          "description": "The session ends cleanly and restores the unsent typed draft."
+        }
+      ],
+      "surface": "composer",
+      "owner": "SavantLibraryInput"
+    },
+    {
+      "id": "dictation",
+      "title": "Dictation",
+      "group": "Input",
+      "description": "Local transcript capture, editable result and transcription recovery.",
+      "glyph": "mic",
+      "sources": [
+        "savant-dictation.js",
+        "savant-main-input.js"
+      ],
+      "contract": [
+        "Uses the existing deterministic dictation preview controls, not a microphone.",
+        "Finish places the transcript into the draft; it does not send.",
+        "Cancel restores the original text and selection."
+      ],
+      "states": [
+        {
+          "id": "idle",
+          "label": "Off",
+          "description": "Dictation is off; the original draft remains editable."
+        },
+        {
+          "id": "listening",
+          "label": "Listening",
+          "description": "Live sample transcript and voice waveform."
+        },
+        {
+          "id": "paused",
+          "label": "Paused",
+          "description": "Existing paused capture state."
+        },
+        {
+          "id": "transcribing",
+          "label": "Transcribing",
+          "description": "The existing held processing preview; cancel remains available."
+        },
+        {
+          "id": "ready",
+          "label": "Ready",
+          "description": "The transcript has been inserted and is ready to edit."
+        },
+        {
+          "id": "error",
+          "label": "Error",
+          "description": "Transcription recovery with Retry and Cancel."
+        }
+      ],
+      "surface": "composer",
+      "owner": "SavantLibraryInput"
+    },
+    {
+      "id": "reply-context",
+      "title": "Reply context",
+      "group": "Input",
+      "description": "A response excerpt attached to the next request.",
+      "glyph": "corner-down-right",
+      "sources": [
+        "savant-input-component.js",
+        "savant-response-actions.js"
+      ],
+      "contract": [
+        "Reply is explicit draft context, separate from the typed message.",
+        "Dismiss only removes the excerpt, preserving the draft."
+      ],
+      "states": [
+        {
+          "id": "attached",
+          "label": "Attached",
+          "description": "A local sample response is attached as reply context."
+        },
+        {
+          "id": "with-draft",
+          "label": "With a draft",
+          "description": "The excerpt and an editable follow-up coexist."
+        },
+        {
+          "id": "dismissed",
+          "label": "Dismissed",
+          "description": "The real dismiss control removes the excerpt and retains the follow-up."
+        }
+      ],
+      "surface": "composer",
+      "owner": "SavantLibraryInput"
+    },
+    {
+      "id": "work-activity",
+      "title": "Thinking & activity",
+      "group": "Work & responses",
+      "description": "The live multi-step thinking rail, source disclosure, and completed handoff.",
+      "glyph": "loader-circle",
+      "surface": "panel",
+      "sources": [
+        "savant-studio-activity.js",
+        "savant-studio-activity.css",
+        "savant-studio-conversation.js"
+      ],
+      "contract": [
+        "One conversation job owns phase timing, cancellation, and the Thinking complete handoff.",
+        "Progress reflects completed phases; it is not a fabricated percentage or token estimate.",
+        "Sources are local sample labels. Hidden and reduced-motion states use the production motion rules."
+      ],
+      "states": [
+        {
+          "id": "thinking",
+          "label": "Thinking",
+          "description": "A real cancellable 30-second sample job."
+        },
+        {
+          "id": "progress",
+          "label": "Phase progress",
+          "description": "First phase complete, second active."
+        },
+        {
+          "id": "expanded",
+          "label": "Expanded activity",
+          "description": "Open the live phase/source disclosure."
+        },
+        {
+          "id": "completed",
+          "label": "Thinking complete",
+          "description": "A real job settles into its answer and completed activity."
+        },
+        {
+          "id": "stopped",
+          "label": "Stopped",
+          "description": "Stop the same running job through the native stop event."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "work-response",
+      "title": "Response & actions",
+      "group": "Work & responses",
+      "description": "Streaming text, interruption, latest-answer actions, feedback, and reply context.",
+      "glyph": "message-square",
+      "surface": "panel",
+      "sources": [
+        "savant-studio-activity.js",
+        "savant-response-actions.js",
+        "savant-response-actions.css",
+        "savant-combined-panel.js",
+        "savant-long-response.js"
+      ],
+      "contract": [
+        "Actions belong only to the latest settled assistant message; a new user turn removes the old toolbar.",
+        "Stop preserves the visible prefix. Retry replays presentation and never repeats a side effect.",
+        "Copy uses the real clipboard or its selectable fallback. Feedback is local. Reply preserves a quotation in the composer."
+      ],
+      "states": [
+        {
+          "id": "streaming",
+          "label": "Streaming",
+          "description": "Real incremental rendering of the shipped sample brief."
+        },
+        {
+          "id": "settled",
+          "label": "Settled answer",
+          "description": "Answer with copy, feedback, retry, and reply."
+        },
+        {
+          "id": "stopped",
+          "label": "Interrupted answer",
+          "description": "Stop after visible text has appeared."
+        },
+        {
+          "id": "positive",
+          "label": "Positive feedback",
+          "description": "Good response selected."
+        },
+        {
+          "id": "negative",
+          "label": "Negative feedback",
+          "description": "Bad response selected."
+        },
+        {
+          "id": "retrying",
+          "label": "Retrying response",
+          "description": "Replay the same answer through the real response retry action."
+        },
+        {
+          "id": "reply",
+          "label": "Reply context",
+          "description": "Native reply action places the answer in the composer."
+        },
+        {
+          "id": "older",
+          "label": "Older response",
+          "description": "New user turn removes the previous response toolbar."
+        },
+        {
+          "id": "long",
+          "label": "Long answer",
+          "description": "Complete shipped research brief with real scroll behavior."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "work-question",
+      "title": "Clarifying questions",
+      "group": "Decisions",
+      "description": "Single and multi-step questions with custom answers, navigation, and receipts.",
+      "glyph": "circle-help",
+      "surface": "widget",
+      "sources": [
+        "savant-studio-conversation.js",
+        "savant-studio-conversation.css"
+      ],
+      "contract": [
+        "Use real radio/custom-answer controls and the native form submit path.",
+        "Next requires an answer; Previous preserves drafts; Skip leaves that step unanswered.",
+        "Choices are deterministic local examples, not a model-generated interview."
+      ],
+      "states": [
+        {
+          "id": "single",
+          "label": "Single question",
+          "description": "One buying-role decision."
+        },
+        {
+          "id": "selected",
+          "label": "Selected option",
+          "description": "Choice enables Continue."
+        },
+        {
+          "id": "custom",
+          "label": "Custom answer",
+          "description": "Other selected with typed context."
+        },
+        {
+          "id": "multi",
+          "label": "Multi-step",
+          "description": "Three-question discovery flow at step one."
+        },
+        {
+          "id": "next",
+          "label": "Next step",
+          "description": "Selected role retained while seniority is requested."
+        },
+        {
+          "id": "previous",
+          "label": "Previous step",
+          "description": "Return to the role with its draft preserved."
+        },
+        {
+          "id": "answered",
+          "label": "Answered",
+          "description": "Single answer submitted and receipt shown."
+        },
+        {
+          "id": "skipped",
+          "label": "Skipped",
+          "description": "Skip the single question through its real control."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "work-plan",
+      "title": "Editable plan",
+      "group": "Decisions",
+      "description": "Plan approval, editable steps, keyboard reordering, validation, Save, and Cancel.",
+      "glyph": "lightbulb",
+      "surface": "widget",
+      "sources": [
+        "savant-studio-conversation.js",
+        "savant-studio-conversation.css"
+      ],
+      "contract": [
+        "No work starts until Start is pressed; approval is blocked while editing.",
+        "Step IDs and plan revision preserve ownership. Save commits the draft; Cancel discards it.",
+        "The preview saves notes and order but still runs the original deterministic workflow. Edited text is not executable automation."
+      ],
+      "states": [
+        {
+          "id": "pending",
+          "label": "Awaiting approval",
+          "description": "Canonical three-step search plan."
+        },
+        {
+          "id": "editing",
+          "label": "Editing",
+          "description": "Actual inline plan editor."
+        },
+        {
+          "id": "reordered",
+          "label": "Reordered draft",
+          "description": "Move step one down with the supported keyboard grip action."
+        },
+        {
+          "id": "invalid",
+          "label": "Empty step",
+          "description": "Blank step disables Save changes."
+        },
+        {
+          "id": "saved",
+          "label": "Saved edits",
+          "description": "Changed wording and order committed with a new revision."
+        },
+        {
+          "id": "edit-cancelled",
+          "label": "Edit cancelled",
+          "description": "Discard draft edits and restore the original plan."
+        },
+        {
+          "id": "approved",
+          "label": "Approved & working",
+          "description": "Approve through Start and begin the real search job."
+        },
+        {
+          "id": "cancelled",
+          "label": "Plan cancelled",
+          "description": "Cancel without beginning any work."
+        },
+        {
+          "id": "impact-plan",
+          "label": "Contact segment plan",
+          "description": "Three-step plan awaiting approval."
+        },
+        {
+          "id": "impact-segment",
+          "label": "Choose segment",
+          "description": "Search or create a destination after plan approval."
+        },
+        {
+          "id": "impact-credit",
+          "label": "Credit approval",
+          "description": "Review estimated credits after selecting a segment."
+        },
+        {
+          "id": "impact-approved",
+          "label": "Enrichment approved",
+          "description": "Approve the estimated credit use."
+        },
+        {
+          "id": "impact-skipped",
+          "label": "Enrichment skipped",
+          "description": "Keep the added contacts without enrichment."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "work-permission",
+      "title": "Enrichment permission",
+      "group": "Decisions",
+      "description": "Scope review, explicit permission, running preview, and unchanged-record receipts.",
+      "glyph": "wand-sparkles",
+      "surface": "widget",
+      "sources": [
+        "savant-studio-conversation.js",
+        "savant-studio-conversation.css"
+      ],
+      "contract": [
+        "Permission is tied to the result revision and the disclosed record scope.",
+        "This sample enrichment changes zero records and spends zero credits.",
+        "Decline and Stop preserve the current result set."
+      ],
+      "states": [
+        {
+          "id": "pending",
+          "label": "Permission required",
+          "description": "Review first 8 of 24 sample contacts."
+        },
+        {
+          "id": "running",
+          "label": "Running preview",
+          "description": "Allow triggers the native preview job."
+        },
+        {
+          "id": "completed",
+          "label": "Preview complete",
+          "description": "Resolved receipt reports the preview honestly."
+        },
+        {
+          "id": "declined",
+          "label": "Declined",
+          "description": "Not now preserves the current contacts."
+        },
+        {
+          "id": "stopped",
+          "label": "Stopped",
+          "description": "Stop the running preview before completion."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "work-save",
+      "title": "Save confirmation",
+      "group": "Decisions",
+      "description": "List naming, required-field validation, confirmation, and cancellation.",
+      "glyph": "notebook-pen",
+      "surface": "widget",
+      "sources": [
+        "savant-studio-conversation.js",
+        "savant-studio-conversation.css",
+        "savant-studio-workspace.js"
+      ],
+      "contract": [
+        "The displayed count and snapshot belong to the current result revision.",
+        "Saving creates a local prototype list only; it does not write to a CRM.",
+        "An empty list name cannot submit. Cancel preserves results without creating a list."
+      ],
+      "states": [
+        {
+          "id": "pending",
+          "label": "Confirm save",
+          "description": "Canonical result snapshot and proposed name."
+        },
+        {
+          "id": "renamed",
+          "label": "Edited name",
+          "description": "Native name field with a custom draft."
+        },
+        {
+          "id": "invalid",
+          "label": "Empty name",
+          "description": "Required-field state with Save disabled."
+        },
+        {
+          "id": "saved",
+          "label": "Saved locally",
+          "description": "Submit through the native confirmation form."
+        },
+        {
+          "id": "cancelled",
+          "label": "Cancelled",
+          "description": "Cancel without saving."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "work-citations",
+      "title": "Citations & source cards",
+      "group": "Work & responses",
+      "description": "Inline citations, one-source and multi-source popovers, and keyboard navigation.",
+      "glyph": "book-open",
+      "surface": "panel",
+      "sources": [
+        "savant-citations.js",
+        "savant-citations.css"
+      ],
+      "contract": [
+        "The shipped source-backed example is used unchanged; its verification date is fixture content, not a new live check.",
+        "Citation cards remain pinned after click and support source navigation and Escape.",
+        "External links stay real reference links; story setup never opens or fetches them."
+      ],
+      "states": [
+        {
+          "id": "inline",
+          "label": "Inline citations",
+          "description": "Completed cited answer."
+        },
+        {
+          "id": "single",
+          "label": "Single source",
+          "description": "Open the OpenAI source card."
+        },
+        {
+          "id": "multiple",
+          "label": "Multiple sources",
+          "description": "Open the three-source group."
+        },
+        {
+          "id": "next",
+          "label": "Next source",
+          "description": "Advance through the actual source navigation."
+        },
+        {
+          "id": "last",
+          "label": "Last source",
+          "description": "Final source with Next disabled."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "work-search",
+      "title": "Search, refine & Undo",
+      "group": "Workspace",
+      "description": "The canonical 24-contact search, 8-contact refinement, and reversible result snapshot.",
+      "glyph": "search",
+      "surface": "workspace",
+      "sources": [
+        "savant-studio-conversation.js",
+        "savant-global-search-context.js",
+        "savant-studio-workspace.js"
+      ],
+      "contract": [
+        "Results are the studio’s fictional records, not live prospect data.",
+        "Refinement preserves the base filters; Undo restores the previous snapshot and query.",
+        "A real search-scene iframe is required; no replacement table markup is generated by this library."
+      ],
+      "states": [
+        {
+          "id": "initial",
+          "label": "Empty workspace",
+          "description": "Canonical initial search surface."
+        },
+        {
+          "id": "searching",
+          "label": "Searching",
+          "description": "Real search job with evolving phase rail."
+        },
+        {
+          "id": "results",
+          "label": "Search results",
+          "description": "24 fictional contacts in the actual scene."
+        },
+        {
+          "id": "refining",
+          "label": "Refining",
+          "description": "Real frontier-experience refinement job."
+        },
+        {
+          "id": "refined",
+          "label": "Refined results",
+          "description": "8 contacts with Undo available."
+        },
+        {
+          "id": "undone",
+          "label": "Undo restored",
+          "description": "Invoke Undo to restore the 24-contact snapshot."
+        },
+        {
+          "id": "missing-scope",
+          "label": "Missing starting set",
+          "description": "Refinement without results gives the actual guidance state."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "work-error",
+      "title": "Error & recovery",
+      "group": "Work & responses",
+      "description": "Search failure, retry, interrupted work, and successful recovery.",
+      "glyph": "triangle-alert",
+      "surface": "widget",
+      "sources": [
+        "savant-studio-conversation.js",
+        "savant-studio-activity.js"
+      ],
+      "contract": [
+        "Failures and timing are deterministic local fixtures, not network failures.",
+        "Retry uses the original intent and preserves current results until a successful result commit.",
+        "Stopping produces the native retry receipt; it does not claim successful completion."
+      ],
+      "states": [
+        {
+          "id": "failed",
+          "label": "Search failed",
+          "description": "Error receipt with Retry search."
+        },
+        {
+          "id": "retrying",
+          "label": "Retry started",
+          "description": "Invoke the real retry button."
+        },
+        {
+          "id": "recovered",
+          "label": "Retry completed",
+          "description": "The real search job reaches its successful response."
+        },
+        {
+          "id": "stopped",
+          "label": "Stopped work",
+          "description": "Cancel a search and expose Try again."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "work-computer",
+      "title": "Computer use",
+      "group": "Workspace",
+      "description": "Polished takeover: glowing perimeter, robotic pointer, real fixture profile clicks, selection, and Stop.",
+      "glyph": "monitor",
+      "surface": "workspace",
+      "sources": [
+        "savant-takeover.js",
+        "savant-takeover.css",
+        "savant-takeover-chat.css",
+        "savant-studio-computer-use.js",
+        "savant-global-search-context.js"
+      ],
+      "contract": [
+        "The normal flow uses the full polished takeover against fictional studio records, with the shipped 36-second choreography.",
+        "Stop preserves completed results/selections and prevents later clicks. No real browser agent or external system is connected.",
+        "Error uses the shipped browser-error fixture; retry enters the polished takeover. The error fixture is not represented as a failed live browser request."
+      ],
+      "states": [
+        {
+          "id": "running",
+          "label": "Savant working",
+          "description": "Start the complete takeover and leave it running."
+        },
+        {
+          "id": "stopped",
+          "label": "Stopped takeover",
+          "description": "Stop after the first fixture profile has opened."
+        },
+        {
+          "id": "completed",
+          "label": "Takeover completed",
+          "description": "Wait for all 9 steps and 2 selected fixture contacts."
+        },
+        {
+          "id": "error",
+          "label": "Browser error",
+          "description": "Native browser-error widget with retry exposed."
+        },
+        {
+          "id": "retrying",
+          "label": "Retry takeover",
+          "description": "Retry the error through the real action into polished computer use."
+        }
+      ],
+      "owner": "SavantLibraryWork"
+    },
+    {
+      "id": "credit-notice",
+      "title": "Usage notice",
+      "group": "Input",
+      "description": "The existing attached usage band with its dismiss interaction.",
+      "glyph": "circle-dot",
+      "surface": "composer",
+      "sources": [
+        "savant-input-component.js",
+        "savant-input-component.css"
+      ],
+      "contract": [
+        "The 90% figure is a fixed prototype fixture, not metered usage.",
+        "Dismiss hides the notice without affecting the draft."
+      ],
+      "states": [
+        {
+          "id": "visible",
+          "label": "Near limit",
+          "description": "The 90% usage notice attached above the composer."
+        },
+        {
+          "id": "dismissed",
+          "label": "Dismissed",
+          "description": "The real dismiss action returns to the plain composer."
+        }
+      ],
+      "owner": "SavantLibraryContext"
+    },
+    {
+      "id": "selected-text",
+      "title": "Ask about selected text",
+      "group": "Evidence & context",
+      "description": "Select part of an answer and carry just that excerpt into a follow-up.",
+      "glyph": "scan-text",
+      "surface": "panel",
+      "sources": [
+        "savant-response-actions.js",
+        "savant-response-actions.css"
+      ],
+      "contract": [
+        "Only visible, settled assistant text can become selection context.",
+        "Ask about this or Alt+Enter stages an excerpt; it never sends automatically.",
+        "Selection UI closes on scroll, Escape, or a new response."
+      ],
+      "states": [
+        {
+          "id": "selected",
+          "label": "Text selected",
+          "description": "A real browser selection exposes the contextual reply action."
+        },
+        {
+          "id": "attached",
+          "label": "Excerpt attached",
+          "description": "Ask about this attaches the selected excerpt to the composer."
+        }
+      ],
+      "owner": "SavantLibraryContext"
+    },
+    {
+      "id": "entity-mentions",
+      "title": "People & company mentions",
+      "group": "Evidence & context",
+      "description": "Inline record references open a compact, linked record preview.",
+      "glyph": "user-round",
+      "surface": "panel",
+      "sources": [
+        "savant-response-mentions.js",
+        "savant-response-mentions.css",
+        "savant-combined-panel.js"
+      ],
+      "contract": [
+        "The actual mention owner is mounted inside a rich chat response.",
+        "Selecting a related person or company stays in the same preview.",
+        "Escape closes and returns focus to the mention. Records are local fixtures."
+      ],
+      "states": [
+        {
+          "id": "inline",
+          "label": "Inline references",
+          "description": "Person and company pills appear within the actual rich response."
+        },
+        {
+          "id": "person",
+          "label": "Person preview",
+          "description": "Open the contact card and its linked company."
+        },
+        {
+          "id": "company",
+          "label": "Company preview",
+          "description": "Open the company card and its linked contact."
+        },
+        {
+          "id": "related",
+          "label": "Related record",
+          "description": "Follow a contact’s company reference inside the existing popover."
+        },
+        {
+          "id": "follow-up",
+          "label": "Follow-up staged",
+          "description": "A suggested follow-up goes into the composer without being sent."
+        }
+      ],
+      "owner": "SavantLibraryContext"
+    },
+    {
+      "id": "sent-context",
+      "title": "Sent attachments & quotes",
+      "group": "Evidence & context",
+      "description": "Attachments and reply context travel with a user message into the conversation.",
+      "glyph": "paperclip",
+      "surface": "panel",
+      "sources": [
+        "savant-attachment-transfer.js",
+        "savant-combined-panel.js",
+        "savant-files.js"
+      ],
+      "contract": [
+        "Attachment transfer uses the real send action, not duplicate attachment markup.",
+        "Opening a sent attachment uses the shared viewer.",
+        "A quoted source can be revisited when its original message is still in the chat."
+      ],
+      "states": [
+        {
+          "id": "images",
+          "label": "Sent images",
+          "description": "Sample images are attached to an actual sent user turn."
+        },
+        {
+          "id": "files",
+          "label": "Sent files",
+          "description": "The existing sample file collection travels with the user message."
+        },
+        {
+          "id": "quote",
+          "label": "Sent reply",
+          "description": "A quotation and a follow-up are sent together."
+        }
+      ],
+      "owner": "SavantLibraryContext"
+    }
+  ]
+}

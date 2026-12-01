@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-11",
+  "implemented": [
+    "Discover CSV upload stepper reused",
+    "Borderless 30px close control aligned to 36px title icon",
+    "Connector body and metadata weight600, primary labels700",
+    "Leading Agents colored data-type glyphs in configuration, setup and Sources",
+    "Semantic amber attention banner and activity warning; green authorized events",
+    "Inset dropdown trigger and menu spacing; escaped action attributes fix menu opening",
+    "Persistent detail panel and modal shell; anchored mapping and fixed setup dimensions"
+  ],
+  "checks": {
+    "tests": "56/56 targeted tests pass",
+    "syntax": "connectors.js and s04-ui.js pass node --check",
+    "detail_tabs": "Same tab y312.8125 before/after; scroll unchanged; unsaved Hourly cadence preserved across Activity and back, then cancelled",
+    "mapping_tabs": "Accounts and Contacts same dialog x535.83 y144 width480 height614.32",
+    "setup_steps": "All three steps y144 height560",
+    "mobile": "390px viewport; card x16 width358; no page overflow; footer visible",
+    "themes": "Configuration rendered in light and dark; restored light",
+    "dropdown": "Hourly option opens and applies; menu inset spacing rendered",
+    "visual_qa": "Independent QA reviewed five screenshots; no material issues",
+    "console": "One pre-fix malformed handler error found and fixed; no later errors observed",
+    "build_lint": "No package.json build/lint targets in static prototype"
+  },
+  "user_approved": false,
+  "limitations": [
+    "Connector authorization and sync remain simulated."
+  ]
+}

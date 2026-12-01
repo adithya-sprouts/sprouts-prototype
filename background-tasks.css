@@ -1,0 +1,95 @@
+/* Restored from the September 10/16 Global Search + Prospects task popover.
+   Retains the compact name/status line, progress bars and whole-row result action. */
+#popRoot .bt-popover{padding:5px;min-width:0!important;width:min(372px,calc(100vw - 16px));max-height:calc(100dvh - 24px);overflow:hidden;transform:none}
+.bt-panel{display:flex;flex-direction:column;max-height:calc(100dvh - 36px);color:var(--ink);font-family:Manrope,ui-sans-serif,system-ui,sans-serif}
+.bt-head{display:flex;align-items:center;gap:8px;padding:10px 13px;border-bottom:1px solid var(--hair)}
+.bt-head strong{font-size:12.75px;line-height:20px;font-weight:800;flex:1}.bt-head>.ic{color:var(--text2);flex:none}.bt-head .act-ic{width:24px;height:24px;opacity:1;flex:none}
+.bt-list{max-height:360px;min-height:0;overflow:auto;padding:6px;scrollbar-width:thin;scrollbar-color:transparent transparent}.bt-list:hover,.bt-list:focus-within{scrollbar-color:var(--border) transparent}
+.bt-empty{padding:22px 12px;text-align:center;color:var(--text3);font-size:12px;font-weight:600;line-height:18px}
+.bt-foot{border-top:1px solid var(--hair);padding:8px 13px;font-size:10.5px;line-height:17px;color:var(--text3);font-weight:600}
+.bt-toast .tact{white-space:nowrap;flex:none}
+.task-result-flash td{animation:taskResultFlash 4s ease-out!important}
+@keyframes taskResultFlash{0%,28%,55%{background:var(--accent-soft)}15%,42%{background:var(--surface)}100%{background:var(--surface)}}
+@media(prefers-reduced-motion:reduce){.bt-progress i,.bt-row{transition:none}.task-result-flash td{animation:none!important;background:var(--accent-soft)!important}}
+/* Shared task preview and Notifications history. */
+.bt-notifications button:focus-visible,.bt-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bt-foot{display:flex;flex-direction:column;gap:8px;flex:none}.bt-more{align-self:flex-start;color:var(--accent-ink);font:700 11.5px/18px Manrope,ui-sans-serif,system-ui,sans-serif;padding:2px 0}.bt-more:hover{text-decoration:underline}.bt-more[hidden]{display:none}.bt-panel .bt-foot:has(.bt-more[hidden]){display:none}
+.bt-notifications{position:fixed;inset:16px 16px 16px auto;margin:0;padding:0;width:min(520px,calc(100vw - 32px));height:calc(100dvh - 32px);max-height:none;max-width:none;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-float);font-family:Manrope,ui-sans-serif,system-ui,sans-serif;overflow:hidden}
+.bt-notifications[open]{display:flex;flex-direction:column;animation:btNotificationIn 240ms var(--ease-out,ease-out)}
+.bt-notifications::backdrop{background:rgba(18,24,38,.25)}
+.bt-notification-head{display:flex;align-items:flex-start;gap:16px;padding:24px 24px 20px;flex:none}.bt-notification-head>div{flex:1}.bt-notification-head h2{font-size:18px;line-height:26px;font-weight:800;letter-spacing:-.02em;margin:0}.bt-notification-head p{font-size:12px;line-height:18px;color:var(--text3);margin:4px 0 0;font-weight:500}
+.bt-notification-tabs{display:flex;gap:20px;padding:0 24px;border-bottom:1px solid var(--hair);flex:none}.bt-notification-tabs button{position:relative;padding:0 0 12px;display:flex;align-items:center;gap:6px;font:700 12px/20px Manrope,ui-sans-serif,system-ui,sans-serif;color:var(--text3)}.bt-notification-tabs button[aria-selected=true]{color:var(--accent-ink)}.bt-notification-tabs button[aria-selected=true]::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;border-radius:2px;background:var(--accent)}.bt-notification-tabs span{font-size:10.5px;background:var(--soft);padding:0 6px;border-radius:6px;color:var(--text2)}
+.bt-notification-content{overflow:auto;flex:1;min-height:0;padding:12px}.bt-history-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 12px 8px}.bt-history-head h3{margin:0;flex:1;font-size:12.75px;line-height:20px;font-weight:700}.bt-history-head>span{font-size:10.5px;color:var(--text3);font-weight:600}.bt-notifications .bt-item{padding:4px}.bt-notifications .bt-item+.bt-item{border-top:1px solid var(--hair)}.bt-notifications .bt-row{padding:8px 10px;gap:4px}.bt-notifications .bt-foot{padding:14px 24px}.bt-workspace-link{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:9px;text-align:left;color:var(--text2)}.bt-workspace-link:hover{background:var(--softer)}.bt-workspace-link>span{flex:1;min-width:0}.bt-workspace-link strong{display:block;font-size:12.75px;font-weight:700;line-height:20px;color:var(--ink)}.bt-workspace-link small{display:block;font-size:11.5px;line-height:18px;color:var(--text3)}
+@keyframes btNotificationIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.bt-notifications{inset:8px;width:calc(100vw - 16px);height:calc(100dvh - 16px)}.bt-notification-head{padding:20px 16px 16px}.bt-notification-tabs{padding-inline:16px}.bt-notification-content{padding:8px}.bt-notifications .bt-foot{padding-inline:16px}}
+@media(prefers-reduced-motion:reduce){.bt-notifications[open]{animation:none}}
+
+/* Reuse account identities at a compact inline scale. */
+.bt-account-label{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap}
+.bt-account-marks{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.bt-account-mark{position:relative;display:inline-grid;place-items:center;width:16px;height:16px;flex:none;overflow:hidden;border:1px solid var(--border);border-radius:4px;background:var(--accent-soft);color:var(--accent-ink);font-size:8px;line-height:14px;font-weight:800;vertical-align:middle}
+.bt-account-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--surface)}
+
+/* Compact shared rows: task and account share one line; only actionable detail adds a line. */
+.bt-group+.bt-group{margin-top:4px;padding-top:4px;border-top:1px solid var(--hair)}
+.bt-group-heading{display:flex;align-items:center;gap:6px;padding:2px 8px;font-size:10.5px;line-height:16px;font-weight:700;color:var(--text3)}
+.bt-group-heading>span{font-size:10px;line-height:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.bt-panel .bt-item,.bt-notifications .bt-item{padding:1px 0;border:0}
+.bt-row,.bt-notifications .bt-row{position:relative;display:grid;grid-template-columns:14px minmax(0,1fr);align-items:start;gap:8px;width:100%;padding:6px 8px;border-radius:6px;text-align:left;background:none;color:inherit;font:inherit;transition:background 120ms ease-out}
+.bt-row:hover,.bt-row:focus-within{background:var(--softer)}
+.bt-row.completed{cursor:pointer}
+.bt-row:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bt-state-icon{width:14px;height:20px;display:grid;place-items:center;color:var(--text3)}
+.bt-state-icon>.ic{width:14px;height:14px}
+.bt-row.completed .bt-state-icon{color:var(--pos)}
+.bt-row.failed .bt-state-icon{color:var(--neg);height:24px}
+.bt-row.partial .bt-state-icon{color:var(--warn);height:24px}
+.bt-row.running .bt-state-icon{color:var(--accent)}
+.bt-row.running .bt-state-icon::before{content:"";width:12px;height:12px;box-sizing:border-box;border:1.5px solid var(--accent-line);border-top-color:var(--accent);border-right-color:var(--accent);border-radius:50%;animation:btActivitySpin 900ms linear infinite}
+@keyframes btActivitySpin{to{transform:rotate(360deg)}}
+.bt-task-content{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bt-top{display:flex;align-items:center;gap:8px;min-width:0;min-height:20px}
+.bt-name{flex:1;min-width:0;font-size:12px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-name>strong{font-weight:700;color:var(--ink)}
+.bt-context{font-weight:500;color:var(--text2)}
+.bt-context .bt-account-mark{width:14px;height:14px;font-size:7px;line-height:12px;border-radius:3px}
+.bt-status{font-size:10px;line-height:18px;font-weight:500;color:var(--text3);white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+.bt-time{display:none;position:absolute;right:8px;bottom:calc(100% - 2px);z-index:2;padding:2px 6px;border:1px solid var(--hair);border-radius:4px;background:var(--surface);box-shadow:var(--shadow-float);font-size:10px;line-height:16px;font-weight:500;color:var(--text2);white-space:nowrap;pointer-events:none}
+.bt-row:hover .bt-time,.bt-row:focus-within .bt-time{display:block}
+.bt-progress{display:block;height:3px;border-radius:2px;background:var(--soft);overflow:hidden;margin-top:2px}
+.bt-progress i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width 180ms ease-out}
+.bt-error{font-size:10.5px;line-height:16px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-retry{flex:none;min-height:24px;height:24px;font-size:10.5px;line-height:16px;padding:3px 8px}
+@media(prefers-reduced-motion:reduce){.bt-row.running .bt-state-icon::before{animation:none}.bt-progress i,.bt-row{transition:none}}
+
+/* Partial results reuse Add to Segment's dialog shell and compact content rhythm. */
+.bt-result-summary{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:11.5px;line-height:18px;color:var(--text2)}
+.bt-result-summary>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.bt-result-summary strong{font-weight:700;color:var(--ink)}
+.bt-result-summary>span:first-child>.ic{color:var(--pos)}
+.bt-result-failed>.ic{color:var(--warn)}
+.bt-result-summary>.bt-result-credits{margin-left:auto}
+.bt-result-note{margin:0;color:var(--text3);font-size:11px;line-height:18px}
+.bt-result-failures{max-height:min(260px,40vh);overflow:auto;border-top:1px solid var(--hair)}
+.bt-result-failures>div{display:grid;grid-template-columns:minmax(144px,1.2fr) minmax(0,2fr);align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--hair);font-size:11.5px;line-height:18px}
+.bt-result-failures strong{font-weight:700;overflow-wrap:anywhere}.bt-result-failures>div>span{color:var(--text3);overflow-wrap:anywhere}
+@media(max-width:480px){.bt-result-summary{gap:8px 12px}.bt-result-summary>.bt-result-credits{margin-left:0}.bt-result-failures>div{grid-template-columns:1fr 1.5fr;gap:8px}}
+
+.bt-result-person{display:flex;align-items:center;gap:8px;min-width:0}
+.bt-result-person .co-ava{width:24px;height:24px;font-size:9px;line-height:14px;color:#fff}
+.bt-result-person .ava-initials{color:inherit}
+
+.bt-results-dialog.source-sourcing-step [aria-label="Close dialog"]{display:grid;place-items:center}
+
+
+/* Original checklist illustration from the September 30 deployed Tasks empty state. */
+.bt-empty-illustrated{padding:14px 18px 18px}
+.trk-empty-visual{position:relative;width:72px;height:56px;margin:0 auto 7px;display:grid;place-items:center}
+.trk-empty-visual:before{content:"";position:absolute;inset:8px 4px 0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 68%);filter:blur(7px)}
+.trk-glass-card{position:relative;width:58px;height:42px;padding:8px 9px;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--border));border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 88%,transparent),color-mix(in srgb,var(--accent-soft) 48%,transparent));box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 78%,transparent),0 8px 18px color-mix(in srgb,var(--accent) 10%,transparent);backdrop-filter:blur(10px);transform:rotate(-2deg)}
+.trk-mini-row{height:7px;display:flex;align-items:center;gap:5px}
+.trk-mini-row+.trk-mini-row{margin-top:3px}
+.trk-mini-dot{width:6px;height:6px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--border));background:color-mix(in srgb,var(--surface) 72%,transparent);box-shadow:inset 0 0 0 1.5px var(--surface)}
+.trk-mini-row:first-child .trk-mini-dot{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--surface),0 0 8px color-mix(in srgb,var(--accent) 38%,transparent)}
+.trk-mini-line{height:3px;flex:1;border-radius:99px;background:color-mix(in srgb,var(--text3) 18%,transparent)}
+.trk-mini-row:nth-child(2) .trk-mini-line{max-width:26px}.trk-mini-row:nth-child(3) .trk-mini-line{max-width:20px}

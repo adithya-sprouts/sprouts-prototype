@@ -1,0 +1,36 @@
+/* Global Search's textinput focus treatment, shared by today's Call/Dialer fields. */
+:is(#dialer-manager,#dialer-settings,#studio,.ds-dialog,.ds-confirm,.bs-dialog,#campaigns .cp-call-panel,.cp-call-team-menu){
+  --dialer-focus-line:var(--accent-line,#C9D9FB);
+  --dialer-focus-soft:var(--accent-soft,#EBF1FE);
+}
+html[data-theme=dark] :is(#studio,.bs-dialog){--dialer-focus-line:var(--accent-line,#2C4373);--dialer-focus-soft:var(--accent-soft,#1B2740)}
+:is(#dialer-manager,#dialer-settings,#studio,.ds-dialog,.ds-confirm,.bs-dialog) :is(textarea,input:not([type=checkbox],[type=radio],[type=hidden])){
+  transition:border-color .15s,box-shadow .15s;
+}
+:is(#dialer-manager,#dialer-settings,#studio,.ds-dialog,.ds-confirm,.bs-dialog) :is(textarea,input:not([type=checkbox],[type=radio],[type=hidden])):is(:focus,:focus-visible),
+#campaigns .cp-call-panel .cp-input:is(:focus,:focus-visible){
+  border-color:var(--dialer-focus-line);box-shadow:0 0 0 3px var(--dialer-focus-soft);outline:0;outline-offset:0;
+}
+:is(#dialer-manager,#dialer-settings,#studio,.ds-dialog,.ds-confirm,.bs-dialog) :is(textarea,input)::placeholder{color:var(--text3,#8A919D);opacity:1}
+:is(#dialer-manager,#dialer-settings,#studio,.ds-dialog,.ds-confirm,.bs-dialog) :is(textarea,input:not([type=checkbox],[type=radio],[type=hidden])):disabled,
+#campaigns .cp-call-panel .cp-input:disabled{
+  border-color:var(--border,var(--line));background:var(--softer,var(--soft));color:var(--text2,var(--muted));outline:0;box-shadow:none;cursor:default;
+}
+/* Search fields put the halo on their shell, without a second border inside. */
+:is(#dialer-settings .ds-search,#dialer-manager .dm-search,#campaigns .cp-call-search,.cp-call-team-search):focus-within{
+  border-color:var(--dialer-focus-line,var(--accent-line));box-shadow:0 0 0 3px var(--dialer-focus-soft,var(--accent-soft));outline:0;
+}
+:is(#dialer-settings .ds-search,#dialer-manager .dm-search,#campaigns .cp-call-search,.cp-call-team-search)>input:is(:focus,:focus-visible){
+  border:0;outline:0;box-shadow:none;background:transparent;
+}
+/* Field-like dropdown triggers use the same soft keyboard focus treatment. */
+:is(#dialer-manager,#dialer-settings,#studio,.ds-dialog,.ds-confirm,.bs-dialog) .dialer-select-trigger:focus-visible,
+#studio #caller:focus-visible,
+#studio .cp-schedule-trigger:focus-visible,
+#campaigns .cp-call-panel .cp-select-trigger:focus-visible,
+#campaigns .cp-call-panel .cp-call-team-trigger:focus-visible{
+  border-color:var(--dialer-focus-line);box-shadow:0 0 0 3px var(--dialer-focus-soft);outline:0;outline-offset:0;
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#dialer-manager,#dialer-settings,#studio,.ds-dialog,.ds-confirm,.bs-dialog) :is(textarea,input){transition:none}
+}

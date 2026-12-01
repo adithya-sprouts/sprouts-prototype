@@ -1,0 +1,15 @@
+/* Preserve the feed's 40px lane; tile styling is shared with Agents. */
+html body #app .sd-change-mark.ag-colored-glyph{width:40px;height:40px;border-radius:11px;background:color-mix(in srgb,var(--ag-glyph) 21%,var(--surface));color:color-mix(in srgb,var(--ag-glyph) 88%,var(--ink));border:1px solid color-mix(in srgb,var(--ag-glyph) 24%,var(--border));box-shadow:inset 0 1px 0 var(--surface),0 2px 3px color-mix(in srgb,var(--ag-glyph) 8%,transparent)}
+html body #app .sd-change-mark.ag-colored-glyph>.ic{width:20px;height:20px;stroke-width:2}
+html[data-theme=dark] body #app .sd-change-mark.ag-colored-glyph{color:color-mix(in srgb,var(--ag-glyph) 52%,var(--ink));border-color:color-mix(in srgb,var(--ag-glyph) 35%,var(--border-strong))}
+.ai-drawer-footer[hidden]{display:none!important}
+.pai-whats-v5-feed{--ag-enrichment-ink:#247260;--ag-outreach-ink:#a75532}
+
+/* Own the two Agents palette aliases here so embedded feeds do not depend on an Agents ancestor. */
+html body #app .sd-change-mark[data-tone=green]{--ag-glyph:#247260}
+html body #app .sd-change-mark[data-tone=orange]{--ag-glyph:#a75532}
+html body #app .sd-publisher-mark{background:var(--surface);border:1px solid var(--border);box-shadow:none}
+html body #app .pai2-suggest-strip>.ag-colored-glyph{--ag-glyph:#7655d6;width:36px;height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+html body #app .pai2-suggest-strip:has(>.ag-colored-glyph){grid-template-columns:36px minmax(0,1fr) auto!important;column-gap:12px}
+html body #app .pai-coverage-overview>.ag-colored-glyph{--ag-glyph:#7655d6;width:36px;height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+html body #app .pai-coverage-overview:has(>.ag-colored-glyph){grid-template-columns:36px minmax(0,1fr)!important;column-gap:12px!important}

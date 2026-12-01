@@ -1,0 +1,145 @@
+/* AI-P01 composition only. Controls, chips and tabs inherit Global Search.
+   Scope is deliberately on the contacts root / a drawer opened from that root. */
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint { display:grid; gap:16px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-people-coverage {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:0;
+  padding:0!important; margin:0; background:var(--surface)!important;
+  border:1px solid var(--border)!important; border-radius:var(--r-card)!important; overflow:hidden;
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-coverage-overview {
+  display:grid; grid-template-columns:28px minmax(0,1fr); padding:16px; gap:12px; align-items:start;
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-coverage-icon {
+  display:grid; width:28px; height:28px; border:0; border-radius:8px;
+  background:var(--surface); color:var(--text2);
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-coverage-icon .ic { width:16px; height:16px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-coverage-copy .eyebrow {
+  font:600 11px/16px var(--gs-font); color:var(--text2);
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-coverage-copy h2 {
+  font:var(--gs-cell-font)!important; font-weight:700!important; margin:4px 0 0; letter-spacing:0;
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-coverage-copy p {
+  font:500 12px/18px var(--gs-font)!important; margin:4px 0 0;
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-coverage-next {
+  display:flex; flex-direction:row; align-items:center; justify-content:space-between;
+  padding:12px 16px; gap:12px; border:0; border-top:1px solid var(--hair); background:var(--softer);
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-coverage-detail { gap:6px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-coverage-detail>span:first-child { font:600 11px/16px var(--gs-font); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact-wrap { padding:0; margin:0; overflow:hidden; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact-toolbar { min-height:0; padding:16px; gap:12px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-section-title h3 { font:700 12.75px/1.45 var(--gs-font); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-section-title>span { font:600 12.75px/1.45 var(--gs-font); color:var(--text2); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact-main { display:grid; align-content:start; gap:16px; padding:16px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint #paiContactsView { display:grid; min-width:0; gap:16px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-suggest-strip {
+  display:grid; grid-template-columns:20px minmax(0,1fr) auto; align-items:center;
+  width:auto; min-height:0; margin:0; padding:12px 16px; gap:12px;
+  border:1px solid var(--hair); border-radius:8px; background:var(--softer);
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-suggest-strip>.icon {
+  width:20px; height:20px; background:transparent; color:var(--text2);
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-suggest-strip>.copy { min-width:0; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-suggest-strip>.copy strong { font:700 12px/18px var(--gs-font); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-suggest-strip>.copy small { font:500 11px/16px var(--gs-font); color:var(--text2); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-suggest-strip>.btn { margin:0; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-people-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:12px; padding:0; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-empty-state { grid-column:1/-1; min-height:220px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact {
+  grid-template-columns:var(--people-avatar-size,32px) minmax(0,1fr); gap:8px var(--people-identity-gap,12px);
+  padding:16px; min-width:0; border:1px solid var(--border);
+  border-radius:12px!important; background:var(--surface); box-shadow:none; transform:none;
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact:hover { background:var(--softer); transform:none; box-shadow:none; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-avatar { width:var(--people-avatar-size,32px); height:var(--people-avatar-size,32px); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-copy { min-width:0; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-name button { text-align:left; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-title { font:var(--people-role-font,600 12px/18px var(--gs-font)); color:var(--text2); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-meta { gap:6px; margin-top:8px; font:var(--people-meta-font,500 11px/16px var(--gs-font)); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-actions { grid-column:2; grid-row:auto; justify-content:flex-start; gap:4px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-details {
+  grid-column:1/-1; grid-template-columns:minmax(0,1fr) auto; margin:4px 0 0; padding:12px 0 0; gap:8px; border-top:1px solid var(--hair);
+  font:var(--gs-cell-font);
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-line:first-child { grid-column:1/-1; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-line { gap:8px; min-width:0; flex-wrap:wrap; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-line>span:not(.pai-verified) { overflow-wrap:anywhere; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-line>.ic { width:14px; height:14px; color:var(--text2); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-last { grid-row:2; grid-column:2; font:var(--people-meta-font,500 11px/16px var(--gs-font)); color:var(--text2); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-list-pagination { min-height:0; padding:12px 0 0; font:600 11.5px/1.45 var(--gs-font); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-list-range small { font:500 11px/16px var(--gs-font); color:var(--text2); }
+
+/* The matrix retains its horizontal canvas and source-owned customization. */
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-ai-matrix-toolbar { padding:0; margin:0; gap:12px; flex-wrap:wrap; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-ai-matrix-title strong { font:var(--gs-cell-font); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-ai-matrix-title small { font:var(--people-meta-font); color:var(--text2); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-ai-matrix-scroll { max-width:100%; min-width:0; overflow-x:auto; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-ai-matrix-legend { padding:0; margin:0; font:var(--people-meta-font); }
+
+/* Contact drawer: one identity header, quiet facts, source-owned sections. */
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-main { padding:20px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-identity { grid-template-columns:40px minmax(0,1fr) 28px; gap:12px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-avatar { width:40px; height:40px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-name-row h2 { font:700 20px/28px var(--gs-font); letter-spacing:0; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-title-copy>span { font:600 12.75px/1.45 var(--gs-font); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-facts {
+  margin:16px 0; padding:12px; gap:12px; background:var(--softer); border:0; border-radius:8px;
+}
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-facts>div { padding:0; border:0; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-facts dt { font:600 11px/16px var(--gs-font); color:var(--text2); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-facts dd { font:var(--gs-cell-font); color:var(--ink); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-actions>.btn { flex:none; width:auto; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-tabs { margin:0 20px 16px; max-width:calc(100% - 40px); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-body { padding:20px; background:var(--surface); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-section { padding:0 0 20px; margin:0 0 20px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-section h3 { font:700 12.75px/1.45 var(--gs-font); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-section p { font:500 12.75px/1.6 var(--gs-font); color:var(--text2); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-detail-list { background:var(--softer); border:0; border-radius:8px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-detail-row { padding:12px; gap:8px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-detail-row small { font:600 11px/16px var(--gs-font); color:var(--text2); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-detail-row strong { font:var(--gs-cell-font); overflow-wrap:anywhere; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-experience-logo { width:28px; height:28px; border-radius:8px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-experience-logo img { width:20px; height:20px; object-fit:contain; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-experience-item { grid-template-columns:28px minmax(0,1fr); gap:12px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-experience-copy h4 { font:700 12.75px/1.45 var(--gs-font); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-experience-meta { font:500 11px/16px var(--gs-font); }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-foot { padding:12px 20px; gap:8px; }
+.gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-foot .btn { flex:none; }
+
+@media(min-width:900px) {
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact { grid-template-columns:var(--people-avatar-size,32px) minmax(0,1fr) auto; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-actions { grid-column:3; grid-row:1; }
+}
+@media(max-width:760px) {
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-coverage-next { flex-wrap:wrap; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact-toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 8px; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact-toolbar .spacer { display:none; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact-toolbar .pai-section-title { grid-column:1; grid-row:1; width:auto; min-width:0; gap:6px; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact-toolbar .pai-subnav { grid-column:2; grid-row:1; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-contact-toolbar .pai-search { grid-column:1; grid-row:2; width:auto; min-width:0; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-filter-trigger { grid-column:2; grid-row:2; justify-self:end; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-suggest-strip { grid-template-columns:20px minmax(0,1fr); }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai2-suggest-strip>.btn { grid-column:2; justify-self:start; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-list-pagination { align-items:flex-start; flex-wrap:wrap; gap:8px; }
+}
+@media(min-width:761px) and (max-width:1199px) {
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .with-filter .pai2-people-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:420px) {
+  /* The outer panel reduces the narrow card lane: stack contact facts rather
+     than squeezing the email and phone into competing columns. */
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-contact-details { grid-template-columns:minmax(0,1fr); }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contacts-checkpoint .pai-last { grid-column:1; grid-row:auto; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-main,
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-body { padding:16px; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-tabs { margin-inline:16px; max-width:calc(100% - 32px); }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-facts { grid-template-columns:1fr; gap:8px; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-facts>div { display:grid; grid-template-columns:88px minmax(0,1fr); gap:8px; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-profile-facts dd { margin:0; }
+  .gs-ui.gs-ui :is(#app,#overlays) .ai-contact-checkpoint .pai-contact-sheet-foot { padding:12px 16px; }
+}
