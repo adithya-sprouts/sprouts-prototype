@@ -25,11 +25,11 @@ test('industry, headquarters and headcount intersect and scope every metric',()=
 });
 test('reported activity is read-only and pipeline excludes lost, untouched and won values',()=>{
   const s=seed(),a=s.accounts[0];
-  const rows=T.STATUSES.map((status,i)=>T.report({...a,partnerUpdate:{status,product:'Workstations',deal:(i+1)*10000}},date));
+  const rows=T.STATUSES.map((status,i)=>T.report({...a,pipeline:(i+1)*20000,partnerUpdate:{status,product:'Workstations',deal:(i+1)*10000}},date));
   const stats=T.summary(rows);
   assert.equal(stats.allocated,6);assert.equal(stats.touched,5);assert.equal(stats.meetings,3);
-  assert.equal(stats.pipeline,70000);assert.equal(stats.won,1);assert.equal(stats.wonValue,50000);
-  assert.equal(rows[3].product,'Workstations');assert.equal(rows[3].deal,40000);
+  assert.equal(stats.pipeline,140000);assert.equal(stats.won,1);assert.equal(stats.wonValue,50000);
+  assert.equal(rows[3].product,'Workstations');assert.equal(rows[3].expectedPipeline,80000);assert.equal(rows[3].deal,0);
 });
 test('30-day eligibility respects allocation date and a recorded partner touch',()=>{
   const base={id:'test',stage:'Assigned',assignedAt:'2026-11-01T12:00:00Z'};
@@ -133,7 +133,8 @@ test('legacy Accounts notes stay scoped to their original partner after realloca
 test('sample partner reporting varies products and deal values consistently without changing allocations',()=>{
   const s=seed(),before=M.copy(s),rows=T.accounts(s,'capio',date).filter(a=>a.fieldValues);
   assert.equal(new Set(rows.map(a=>a.product)).size,4);
-  assert(new Set(rows.map(a=>a.deal)).size>=8);
+  assert(new Set(rows.filter(a=>a.status==='Won').map(a=>a.deal)).size>=3);
+  assert(rows.filter(a=>a.status!=='Won').every(a=>a.deal===0));
   for(const row of rows){const same=T.report(s.accounts.find(a=>a.id===row.id),date);assert.equal(same.product,row.product);assert.equal(same.deal,row.deal);}
   assert.deepEqual(s,before);
 });
@@ -148,4 +149,26 @@ test('explicit reported values and newly imported accounts retain their supplied
   assert.equal(changed.product,'Printers');assert.equal(changed.deal,12345);
   const changedLaptopDeal=T.report({...a,pipeline:12345,fieldValues:{...a.fieldValues,product:'Laptops',deal:12345}},date);
   assert.equal(changedLaptopDeal.product,'Laptops');assert.equal(changedLaptopDeal.deal,12345);
+});
+
+
+test('expected estimates never become actual deal values before a won closure',()=>{
+  const base={id:'custom',name:'Example',pipeline:90000,fieldValues:{deal:72000}};
+  for(const status of ['Untouched','Contacted','Meeting set','Interested','Lost']){
+    const row=T.report({...base,partnerUpdate:{status,deal:65000}},date);
+    assert.equal(row.expectedPipeline,90000);assert.equal(row.deal,0);
+  }
+  assert.equal(T.report({...base,partnerUpdate:{status:'Won',deal:65000}},date).deal,65000);
+  assert.equal(T.report({...base,stage:'Won',fieldValues:{}},date).deal,0);
+});
+test('enrichment activity is scoped, searchable, filterable and remains historical after reassignment',()=>{
+  const s=seed();M.syncPartnerProductRequirements(s,date);
+  const before=M.copy(s),rows=T.enrichmentActivity(s,'capio');
+  assert(rows.length);assert(rows.every(e=>e.type==='enrichment'&&e.partnerId==='capio'));
+  const first=rows[0];assert(T.enrichmentActivity(s,'capio',{},first.account.domain.toUpperCase()).some(e=>e.id===first.id));
+  assert(T.enrichmentActivity(s,'capio',{country:'No such country'}).length===0);
+  assert.deepEqual(s,before);
+  s.accounts.find(a=>a.id===first.accountId).partnerId='jk';
+  assert(T.enrichmentActivity(s,'capio').some(e=>e.id===first.id));
+  assert(!T.enrichmentActivity(s,'jk').some(e=>e.id===first.id));
 });

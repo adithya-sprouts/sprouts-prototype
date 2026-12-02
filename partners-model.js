@@ -9,6 +9,7 @@
   const requireValue = (condition, message) => { if (!condition) throw new Error(message); };
   const TYPES = ['Single select', 'Text', 'Number', 'Currency', 'Date'];
   const CREDIT_TYPES = ['accounts', 'emails', 'phones'];
+  const DEFAULT_FIELD_IDS = ['meeting', 'deal'];
   const SIGNAL_TOTALS = [12, 20, 8, 25, 16, 24, 5, 4, 18, 10, 22, 15];
   const normalizeDomain = value => String(value || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0].replace(/:\d+$/, '');
   function assignmentState(accounts) {
@@ -53,9 +54,63 @@
     }
     return state;
   }
+  function syncSetupFields(state) {
+    const status = state.fields.find(field => field.id === 'meeting');
+    if (status && /^meeting status$/i.test(status.name.trim())) status.name = 'Status';
+    return state;
+  }
+  function partnerRequiredFields(state, partner) {
+    const ids = partner?.requiredFields || DEFAULT_FIELD_IDS;
+    return [...new Set(ids)].filter(id => state.fields.some(field => field.id === id));
+  }
+  function companySizeSummary(accounts) {
+    const labels=['< 200','200 – 999','1,000 – 4,999','5,000 – 19,999','20,000+','Unknown'];
+    const counts=labels.map(()=>0);
+    accounts.forEach(account=>{
+      const size=account.employees==null?NaN:Number(account.employees);
+      const index=!Number.isFinite(size)||size<0?5:size<200?0:size<1000?1:size<5000?2:size<20000?3:4;
+      counts[index]++;
+    });
+    return labels.map((label,index)=>({label,count:counts[index]})).filter((row,index)=>index<5||row.count);
+  }
+  function syncPartnerProductRequirements(state,date=new Date()) {
+    if(!state.companySizeReportingVersion){
+      if(!state.widgets.includes('company-size'))state.widgets.push('company-size');
+      state.companySizeReportingVersion=1;
+    }
+    state.partnerActivity ||= [];
+    if(!state.partnerEnrichmentHistoryVersion){
+      state.accounts.filter(a=>a.partnerId&&a.contacts>0).forEach(account=>{
+        const partner=partnerById(state,account.partnerId);
+        const at=Date.parse(account.assignedAt);
+        state.partnerActivity.push({id:`sample-enrichment-${account.id}`,type:'enrichment',partnerId:account.partnerId,accountId:account.id,accountName:account.name,domain:account.domain,actor:partner?.contact||partner?.name||'Partner',emails:account.verifiedEmails||0,phones:Math.min(account.contacts,Math.max(1,Math.round(account.contacts/2))),at:new Date(Number.isFinite(at)?Math.min(date.getTime(),at+86400000):date).toISOString(),sample:true});
+      });
+      state.partnerEnrichmentHistoryVersion=1;
+    }
+    return state;
+  }
+  function recordPartnerEnrichment(state,accountId,details={},date=new Date()) {
+    const account=state.accounts.find(a=>a.id===accountId&&a.partnerId);
+    requireValue(account,'This account needs an assigned partner before activity can be recorded.');
+    const emails=Number(details.emails||0),phones=Number(details.phones||0);
+    requireValue([emails,phones].every(n=>Number.isInteger(n)&&n>=0)&&emails+phones>0,'Enter valid enriched email or phone counts.');
+    const event={id:`enrichment-${date.getTime()}-${(state.partnerActivity||[]).length}`,type:'enrichment',partnerId:account.partnerId,accountId:account.id,accountName:account.name,domain:account.domain,actor:details.actor||'You',emails,phones,at:date.toISOString(),sample:false};
+    state.partnerActivity ||= [];state.partnerActivity.unshift(event);
+    return copy(event);
+  }
+  function updateCreditRequest(state,id,amounts,date=new Date()) {
+    const request=state.requests.find(r=>r.id===id);
+    requireValue(request?.type==='credits'&&request.status==='Pending','Only pending quota requests can be edited.');
+    requireValue(request.quarter===state.quarter,'This request is from a previous quarter.');
+    const clean=Object.fromEntries(CREDIT_TYPES.map(key=>[key,Number(amounts[key])]));
+    requireValue(CREDIT_TYPES.every(key=>String(amounts[key]??'').trim()!==''&&Number.isInteger(clean[key])&&clean[key]>=0),'Use a whole number of zero or more for each amount.');
+    requireValue(CREDIT_TYPES.some(key=>clean[key]>0),'Keep at least one requested amount above zero.');
+    request.reviewCredits=clean;request.amountsEditedAt=date.toISOString();
+    return request;
+  }
   function createSeed(date = new Date()) {
     const fields = [
-      {id: 'meeting', name: 'Meeting status', type: 'Single select', options: ['Not started', 'Scheduled', 'Held', 'No-show']},
+      {id: 'meeting', name: 'Status', type: 'Single select', options: ['Not started', 'Scheduled', 'Held', 'No-show']},
       {id: 'deal', name: 'Deal value', type: 'Currency', options: []}
     ];
     const rows = [
@@ -224,8 +279,10 @@
       requireValue(partner?.status === 'Active', 'This partner must be active before a request can be approved.');
       if (r.type === 'credits') {
         requireValue(r.quarter === s.quarter, 'This request is from a previous quarter. Reject it and ask the partner to request current-quarter credits.');
-        CREDIT_TYPES.forEach(k => requireValue(Number.isInteger(r.credits[k]) && r.credits[k] >= 0, 'The requested credits are invalid.'));
-        CREDIT_TYPES.forEach(k => { partner.quota[k] += r.credits[k]; });
+        const amounts=r.reviewCredits||r.credits;
+        CREDIT_TYPES.forEach(k => requireValue(Number.isInteger(amounts[k]) && amounts[k] >= 0, 'The requested amounts are invalid.'));
+        CREDIT_TYPES.forEach(k => { partner.quota[k] += amounts[k]; });
+        r.approvedCredits=copy(amounts);
       } else {
         const blocked = conflicts(s, r);
         requireValue(!blocked.length || options.skipConflicts, 'An account already belongs to another partner. Exclude conflicting accounts to continue.');
@@ -289,5 +346,5 @@
     s.accountThreads[accountId][partnerId] = [...messages, note];
     return copy(note);
   }
-  return {createSeed, quarter, syncQuarter, syncSignalCoverage, syncAssignedPortfolio, normalizeDomain, assignmentState, stats, partnerById, validatePartner, savePartner, assign, prospectAccounts, assignProspects, planProspectDistribution, applyProspectDistribution, planDistribution, applyDistribution, conflicts, decide, saveField, removeField, accountNotes, addAccountNote, TYPES, CREDIT_TYPES, copy};
+  return {createSeed, quarter, syncQuarter, syncSetupFields, partnerRequiredFields, DEFAULT_FIELD_IDS, companySizeSummary, syncPartnerProductRequirements, recordPartnerEnrichment, updateCreditRequest, syncSignalCoverage, syncAssignedPortfolio, normalizeDomain, assignmentState, stats, partnerById, validatePartner, savePartner, assign, prospectAccounts, assignProspects, planProspectDistribution, applyProspectDistribution, planDistribution, applyDistribution, conflicts, decide, saveField, removeField, accountNotes, addAccountNote, TYPES, CREDIT_TYPES, copy};
 });

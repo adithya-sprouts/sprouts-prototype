@@ -90,10 +90,44 @@ test('quarter rollover resets usage and prevents previous-quarter top-ups',()=>{
 });
 test('field validation rejects duplicate names and unusable select options',()=>{
   const s=seed();
-  assert.throws(()=>M.saveField(s,{name:'Meeting status',type:'Text'}),/already exists/);
+  assert.throws(()=>M.saveField(s,{name:'Status',type:'Text'}),/already exists/);
   assert.throws(()=>M.saveField(s,{name:'Outcome',type:'Single select',options:['Won','Won']}),/two unique options/);
   const f=M.saveField(s,{name:'Outcome',type:'Single select',options:['Won','Lost','Won']});
   assert.deepEqual(f.options,['Won','Lost']);
+});
+test('saved Status naming upgrades without changing field IDs, added options or account values',()=>{
+  const s=seed(),field=s.fields.find(f=>f.id==='meeting');
+  field.name='Meeting status';field.options.push('Follow-up needed');
+  const accounts=M.copy(s.accounts),requirements=s.partners.map(p=>M.copy(p.requiredFields));
+  M.syncSetupFields(s);
+  assert.equal(field.name,'Status');assert.equal(field.id,'meeting');
+  assert.deepEqual(field.options,['Not started','Scheduled','Held','No-show','Follow-up needed']);
+  assert.deepEqual(s.accounts,accounts);assert.deepEqual(s.partners.map(p=>p.requiredFields),requirements);
+  const restored=M.copy(s);M.syncSetupFields(restored);assert.deepEqual(restored,s);
+});
+test('reusable custom fields are selected independently and are not auto-added to new partners',()=>{
+  const s=seed(),field=M.saveField(s,{name:'Expected close date',type:'Date'});
+  const p=s.partners[0],other=s.partners[1],otherBefore=M.copy(other.requiredFields);
+  assert.deepEqual(M.partnerRequiredFields(s),['meeting','deal']);
+  M.savePartner(s,{...M.copy(p),requiredFields:[...M.partnerRequiredFields(s,p),field.id]},p.id);
+  const restored=JSON.parse(JSON.stringify(s)),saved=M.partnerById(restored,p.id);
+  assert(restored.fields.some(f=>f.id===field.id));
+  assert(M.partnerRequiredFields(restored,saved).includes(field.id));
+  assert.deepEqual(M.partnerRequiredFields(restored,restored.partners[1]),otherBefore);
+  const next=M.savePartner(restored,{...draft(restored),requiredFields:M.partnerRequiredFields(restored)});
+  assert.deepEqual(next.requiredFields,['meeting','deal']);
+  M.savePartner(restored,{...M.copy(saved),requiredFields:saved.requiredFields.filter(id=>id!==field.id)},saved.id);
+  assert(!M.partnerRequiredFields(restored,saved).includes(field.id));
+  assert(restored.fields.some(f=>f.id===field.id));
+});
+test('all three discovery modes persist without changing independent feature switches',()=>{
+  const s=seed();
+  for(const discovery of ['off','notify','approval']){
+    const p=M.savePartner(s,{...draft(s),email:`${discovery}@example.com`,discovery,enrichment:false,campaigning:true,shareSignals:true,personalization:false});
+    const saved=M.partnerById(JSON.parse(JSON.stringify(s)),p.id);
+    assert.equal(saved.discovery,discovery);assert.equal(saved.enrichment,false);
+    assert.equal(saved.campaigning,true);assert.equal(saved.shareSignals,true);assert.equal(saved.personalization,false);
+  }
 });
 test('assigning the current owner keeps completed work and assignment date',()=>{
   const s=seed(),a=s.accounts.find(a=>a.stage==='Won'),date=a.assignedAt;
@@ -222,4 +256,43 @@ test('blank or oversized notes do not change stored discussions',()=>{
   assert.throws(()=>M.addAccountNote(s,a.id,'nemo','   '),/Write a note/);
   assert.throws(()=>M.addAccountNote(s,a.id,'nemo','x'.repeat(4001)),/4,000/);
   assert.deepEqual(s,before);
+});
+
+
+test('company-size reporting counts each employee-size boundary and unknown once',()=>{
+  const values=[0,199,200,999,1000,4999,5000,19999,20000,null,undefined,-1,NaN];
+  const result=M.companySizeSummary(values.map(employees=>({employees})));
+  assert.deepEqual(result.map(row=>row.count),[2,2,2,2,1,4]);
+  assert.equal(result.reduce((n,row)=>n+row.count,0),values.length);
+  assert(M.companySizeSummary([]).every(row=>row.count===0));
+});
+test('report and enrichment history migration preserves settings and does not re-add removed widgets',()=>{
+  const s=seed(),before=M.copy(s.accounts);M.syncPartnerProductRequirements(s);
+  assert(s.widgets.includes('company-size'));assert(s.partnerActivity.length>0);assert.deepEqual(s.accounts,before);
+  const count=s.partnerActivity.length;s.widgets=s.widgets.filter(id=>id!=='company-size');
+  M.syncPartnerProductRequirements(s);assert(!s.widgets.includes('company-size'));assert.equal(s.partnerActivity.length,count);
+});
+test('recording enrichment keeps ownership and quotas intact and rejects invalid counts',()=>{
+  const s=seed(),account=s.accounts.find(a=>a.partnerId==='capio'),partners=M.copy(s.partners),accounts=M.copy(s.accounts);
+  const event=M.recordPartnerEnrichment(s,account.id,{emails:4,phones:2});
+  assert.equal(event.partnerId,'capio');assert.equal(event.emails,4);assert.equal(event.phones,2);
+  assert.deepEqual(s.accounts,accounts);assert.deepEqual(s.partners,partners);
+  const before=M.copy(s);assert.throws(()=>M.recordPartnerEnrichment(s,account.id,{emails:-1}),/valid enriched/);assert.deepEqual(s,before);
+});
+test('edited top-up amounts preserve the original request and only change quotas on approval',()=>{
+  const s=seed(),p=M.partnerById(s,'nanyang'),quota=M.copy(p.quota),used=M.copy(p.used),request=s.requests.find(r=>r.id==='req-2'),original=M.copy(request.credits);
+  M.updateCreditRequest(s,'req-2',{accounts:'20',emails:'50',phones:'10'});
+  assert.deepEqual(p.quota,quota);assert.deepEqual(request.credits,original);
+  M.decide(s,'req-2','Approved');
+  assert.deepEqual(request.approvedCredits,{accounts:20,emails:50,phones:10});
+  assert.deepEqual(p.quota,{accounts:quota.accounts+20,emails:quota.emails+50,phones:quota.phones+10});assert.deepEqual(p.used,used);
+  assert.deepEqual(request.credits,original);assert.throws(()=>M.updateCreditRequest(s,'req-2',{accounts:1,emails:1,phones:1}),/pending/);
+});
+test('invalid edits and rejected adjusted top-ups never mutate quotas',()=>{
+  const s=seed(),before=M.copy(s);
+  for(const amounts of [{accounts:'',emails:2,phones:1},{accounts:-1,emails:2,phones:1},{accounts:1.2,emails:2,phones:1},{accounts:0,emails:0,phones:0}]){
+    assert.throws(()=>M.updateCreditRequest(s,'req-2',amounts));assert.deepEqual(s,before);
+  }
+  M.updateCreditRequest(s,'req-2',{accounts:1,emails:2,phones:3});const quotas=s.partners.map(p=>M.copy(p.quota));
+  M.decide(s,'req-2','Rejected',{reason:'Use current allocation first.'});assert.deepEqual(s.partners.map(p=>p.quota),quotas);
 });

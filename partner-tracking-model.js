@@ -31,7 +31,9 @@
     const touched = status !== 'Untouched';
     const assignedDays = elapsed(account.assignedAt, date);
     const updatedAt = update.updatedAt || (touched && assignedDays != null ? new Date(Math.min(date.getTime(), Date.parse(account.assignedAt) + (account.firstTouchDays || 1) * DAY)).toISOString() : null);
-    return {...account, status, product: update.product ?? sample?.product ?? values.product ?? 'None yet', deal: Math.max(0, Number(update.deal ?? sample?.deal ?? values.deal ?? (touched ? account.pipeline : 0)) || 0), country: account.hqCountry || account.country || DEMO_HQ[account.domain] || 'Unknown', size: band(account.employees), touched, stale: status === 'Untouched' && assignedDays != null && assignedDays >= 30, assignedDays, updatedAt, updateDays: elapsed(updatedAt, date)};
+    const expectedPipeline=Math.max(0,Number(account.expectedPipeline??account.pipeline)||0);
+    const deal=status==='Won'?Math.max(0,Number(update.deal??sample?.deal??values.deal??0)||0):0;
+    return {...account, status, product: update.product ?? sample?.product ?? values.product ?? 'None yet', expectedPipeline, deal, country: account.hqCountry || account.country || DEMO_HQ[account.domain] || 'Unknown', size: band(account.employees), touched, stale: status === 'Untouched' && assignedDays != null && assignedDays >= 30, assignedDays, updatedAt, updateDays: elapsed(updatedAt, date)};
   }
   function accounts(state, partnerId, date = new Date()) {
     return state.accounts.filter(a => a.partnerId === partnerId).map(a => report(a, date));
@@ -47,7 +49,14 @@
     const touched = rows.filter(a => a.touched).length;
     const meetings = rows.filter(a => ['Meeting set','Interested','Won'].includes(a.status)).length;
     const won = rows.filter(a => a.status === 'Won');
-    return {allocated:rows.length, touched, touchedPct:rows.length ? touched / rows.length * 100 : 0, meetings, meetingsPct:rows.length ? meetings / rows.length * 100 : 0, pipeline:rows.filter(a => ['Meeting set','Interested'].includes(a.status)).reduce((n,a) => n + a.deal, 0), won:won.length, wonValue:won.reduce((n,a) => n+a.deal, 0), stale:rows.filter(a=>a.stale).length};
+    return {allocated:rows.length, touched, touchedPct:rows.length ? touched / rows.length * 100 : 0, meetings, meetingsPct:rows.length ? meetings / rows.length * 100 : 0, pipeline:rows.filter(a => ['Meeting set','Interested'].includes(a.status)).reduce((n,a) => n + a.expectedPipeline, 0), won:won.length, wonValue:won.reduce((n,a) => n+a.deal, 0), stale:rows.filter(a=>a.stale).length};
+  }
+  function enrichmentActivity(state,partnerId,filters={},query='') {
+    const q=query.trim().toLowerCase();
+    return (state.partnerActivity||[]).filter(event=>event.partnerId===partnerId&&event.type==='enrichment').map(event=>{
+      const account=report(state.accounts.find(a=>a.id===event.accountId)||{id:event.accountId,name:event.accountName,domain:event.domain});
+      return {...event,account};
+    }).filter(event=>cohort([event.account],filters).length&&(!q||`${event.account.name} ${event.account.domain} ${event.actor}`.toLowerCase().includes(q))).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
   }
   function owned(state, partnerId, accountId) {
     const account = state.accounts.find(a=>a.id===accountId && a.partnerId===partnerId);
@@ -82,5 +91,5 @@
     state.partnerConversations[key(partnerId,accountId)] = history;
     return note;
   }
-  return {BANDS,STATUSES,band,key,report,accounts,cohort,followups,summary,thread,addNote};
+  return {BANDS,STATUSES,band,key,report,accounts,cohort,followups,summary,enrichmentActivity,thread,addNote};
 });

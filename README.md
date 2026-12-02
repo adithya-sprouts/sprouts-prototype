@@ -46,11 +46,16 @@ The repository contains the editable source, assets, and existing tests, includi
 
 ## Latest Partners changes
 
-- Partner Tracking details with filters, metrics, compact follow-ups, and read-only reported activity.
-- Shared account conversation drawer with replies and profile photos.
-- Follow-up checkboxes and bulk reassignment through the existing review flow.
-- Sticky Accounts table headings, draggable columns, Priority / Priority mix labels, and Assigned to.
-- Product Interest removed from partner tables, CSV export, and setup field choices; Share Signals naming in setup.
+- Account discovery modes, count-based quarterly quotas, neutral setup copy, Status defaults, and reusable custom fields for each partner.
+- Separate email and phone counts in the partner list; simplified Status, Partner, and Priority quick filters.
+- Tracking and enrichment Activity views, with one Filter button opening a shared Industry / HQ country / Headcount panel.
+- Signals and Intent in compact follow-ups, with expected pipeline separated from actual closed-won deal value.
+- Shared account conversations, profile photos, replies, multi-selection, and reassignment through the existing review flow.
+- Editable quota top-ups that preserve the original request and change quotas only after approval.
+- Company-size reporting alongside separate expected-pipeline and closed-deal reporting.
+- Visible icon-only Assign to partner action in the Prospects selection bar, immediately before the contacts arrow.
+- Sticky Accounts headings, draggable columns, Priority / Priority mix naming, Assigned to, and Share Signals.
+
 
 ## Run focused checks
 
