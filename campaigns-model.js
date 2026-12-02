@@ -112,25 +112,25 @@
     id: 'kartikay',
     email: 'kartikay@sprouts.ai',
     status: 'Healthy',
-    cap: 30,
+    cap: 20,
     dns: true
   }, {
     id: 'ankit',
     email: 'ankit@sprouts.ai',
     status: 'Healthy',
-    cap: 30,
+    cap: 20,
     dns: true
   }, {
     id: 'sales',
     email: 'sales@getsprouts.ai',
     status: 'Healthy',
-    cap: 30,
+    cap: 20,
     dns: false
   }, {
     id: 'hello',
     email: 'hello@getsprouts.ai',
     status: 'Paused',
-    cap: 30,
+    cap: 20,
     dns: false,
     bounceRate: 5.4
   }, {
@@ -139,6 +139,15 @@
     status: 'Warming',
     cap: 20,
     dns: true
+  }, {
+    id: 'microsoft',
+    email: 'morgan@sprouts.ai',
+    provider: 'Microsoft 365',
+    status: 'Needs reconnect',
+    cap: 20,
+    rampUp: 5,
+    dns: true,
+    totalDelivered: 1240
   }];
   const settings = () => ({
     pool: ['kartikay', 'ankit'],
@@ -192,8 +201,9 @@
         thread: 'New thread',
         reply: 'Stop everything',
         ab: false,
-        type: 'Message',
-        warmup: 'View profile',
+        type: channel === 'LinkedIn' ? 'Connection request' : 'Message',
+        ...(channel === 'LinkedIn' ? {connectionNote:false} : {}),
+        warmup: 'Nothing',
         skipConnected: true,
         advanceOnAccept: true,
         callMode: 'Rep dialer',
@@ -542,6 +552,7 @@
     out.owner = 'You';
     out.status = 'Draft';
     out.archived = false;
+    delete out.channelNotice;
     out.steps = out.steps.map(s => ({
       ...s,
       id: mapping.get(s.id),
@@ -583,12 +594,19 @@
     const mailboxSignature = step?.channel === 'Email' && typeof mailbox?.signature === 'string';
     const vars = Object.assign(Object.create(null), {
       first: String(p.name || '').trim().split(/\s+/)[0],
+      last: String(p.name || '').trim().split(/\s+/).slice(1).join(' '),
       name: p.name,
       title: p.title || p.role,
       email: p.email || p.workEmail,
       linkedin: p.linkedinUrl || p.linkedin,
       company: p.company,
       signal: p.signal || '',
+      email_1: p.email_1 || 'Hi {first|there}, I thought a short conversation about {company|your team} might be useful.',
+      email_2: p.email_2 || 'Hi {first|there}, following up in case this is relevant for {company|your team}.',
+      email_3: p.email_3 || 'Hi {first|there}, happy to reconnect when the timing is right.',
+      linkedin_1: p.linkedin_1 || 'Hi {first|there}, I would like to connect and compare ideas.',
+      linkedin_2: p.linkedin_2 || 'Thanks for connecting, {first|there}. Would a quick conversation be useful?',
+      linkedin_3: p.linkedin_3 || 'Hi {first|there}, following up in case this is relevant for your team.',
       signature: mailboxSignature ? mailbox.signature : c.settings.signature,
       opener: 'I noticed your team’s recent activity.',
       why_now: 'This may be a useful time to compare approaches.',

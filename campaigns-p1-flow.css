@@ -61,6 +61,21 @@
   height:16px;
   object-fit:contain;
 }
+#campaigns .cp-editor .cp-inspector-disclosure>summary>.cp-step-symbol {
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  padding:0;
+  margin:0;
+  color:color-mix(in srgb,var(--ag-glyph) 78%,var(--ink));
+}
+#campaigns .cp-editor .cp-inspector-disclosure>summary>.cp-step-symbol>.ic {
+  display:block;
+  margin:0;
+  padding:0;
+  width:16px;
+  height:16px;
+}
 #campaigns .cp-flow-toolbar {min-height:44px;padding-block:6px}
 #campaigns .cp-flow-toolbar [data-cp=library-toggle] {margin-inline-start:auto}
 #campaigns .cp-step-library[hidden] {display:none!important}
@@ -128,8 +143,8 @@
   background:var(--surface);
   box-shadow:none;
 }
-#campaigns .cp-flow-workbench:not(.cp-composer-open)>.cp-editor {width:min(344px,100%)}
-#campaigns .cp-flow-workbench.cp-composer-open>.cp-editor {width:clamp(368px,43%,512px)}
+#campaigns .cp-flow-workbench:not(.cp-composer-open)>.cp-editor {width:min(440px,100%)}
+#campaigns .cp-flow-workbench.cp-composer-open>.cp-editor {width:min(520px,100%)}
 #campaigns .cp-flow-workbench .cp-editor-head {
   flex:none;
   min-height:60px;

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connect LinkedIn · Sprouts</title>
+  <link rel="icon" href="./assets/sprouts-logo.png">
+  <link rel="stylesheet" href="./campaigns-linkedin-auth.css?v=linkedin-redirect-1202-2">
+  <script src="./campaigns-settings-model.js?v=linkedin-redirect-1202-1" defer></script>
+  <script src="./campaigns-linkedin-auth.js?v=linkedin-redirect-1202-1" defer></script>
+</head>
+<body>
+  <main class="li-connect-page">
+    <div class="li-connect-brand" aria-label="Sprouts">
+      <img src="./assets/sprouts-logo.png" width="52" height="52" alt="">
+      <span>Sprouts</span>
+    </div>
+    <section class="li-connect-card" aria-labelledby="connectionTitle">
+      <header class="li-connect-heading"><h1 id="connectionTitle" tabindex="-1">Connect LinkedIn</h1></header>
+      <div class="li-connect-tabs" role="tablist" aria-label="Connection method">
+        <button type="button" id="credentialsTab" role="tab" aria-controls="credentialsPanel" aria-selected="true">Credentials</button>
+        <button type="button" id="cookiesTab" role="tab" aria-controls="cookiesPanel" aria-selected="false" tabindex="-1">Cookies</button>
+      </div>
+      <div id="credentialsPanel" role="tabpanel" aria-labelledby="credentialsTab">
+        <form id="credentialsForm" novalidate>
+          <label for="linkedinEmail">LinkedIn email</label>
+          <input id="linkedinEmail" type="email" placeholder="alex@example.com" autocomplete="off" required>
+          <label for="linkedinPassword">Password</label>
+          <input id="linkedinPassword" type="password" placeholder="Enter your LinkedIn password" autocomplete="off" required>
+          <p class="li-connect-error" role="alert" data-error></p>
+          <button class="li-connect-primary" type="submit">Continue</button>
+        </form>
+      </div>
+      <div id="cookiesPanel" role="tabpanel" aria-labelledby="cookiesTab" hidden>
+        <form id="cookiesForm" novalidate>
+          <p class="li-connect-hint">Use cookies from LinkedIn in this browser.</p>
+          <label for="classicCookie">Classic cookie <code>li_at</code></label>
+          <input id="classicCookie" type="text" spellcheck="false" autocomplete="off" value="demo_li_at_linkedin_session" required>
+          <label for="navigatorCookie">Sales Navigator cookie <code>li_a</code><span class="li-optional">Optional</span></label>
+          <input id="navigatorCookie" type="text" spellcheck="false" autocomplete="off" value="demo_li_a_sales_navigator_session">
+          <div class="li-extension-row"><span class="li-extension-label">Sprouts Chrome extension</span><button id="extensionConnect" class="li-extension-button" type="button">Connect</button></div>
+          <p id="extensionStatus" class="li-extension-status" role="status" hidden></p>
+          <p class="li-connect-error" role="alert" data-error></p>
+          <button class="li-connect-primary" type="submit">Connect account</button>
+        </form>
+      </div>
+      <div id="verificationPanel" hidden>
+        <p class="li-connect-hint">Enter the code sent to <strong id="verificationEmail"></strong>.</p>
+        <form id="verificationForm" novalidate>
+          <label for="verificationCode">Verification code</label>
+          <input id="verificationCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" required>
+          <p class="li-code-hint">Use 123456 in this preview.</p>
+          <p class="li-connect-error" role="alert" data-error></p>
+          <button class="li-connect-primary" type="submit">Verify and connect</button>
+          <button class="li-connect-secondary" id="verificationBack" type="button">Back</button>
+        </form>
+      </div>
+      <div id="connectionProgress" class="li-connect-progress" role="status" hidden><span class="li-connect-spinner" aria-hidden="true"></span><p>Connecting your account…</p></div>
+      <div id="connectionUnavailable" hidden><p class="li-connect-hint" id="connectionUnavailableMessage">Start from Sprouts to connect your account.</p></div>
+      <a class="li-return-link" id="returnToSprouts" href="./?skipAuth=1&amp;campaigns=1&amp;campaignHome=settings&amp;campaignSettings=linkedin">Back to Sprouts</a>
+    </section>
+    <p class="li-preview-note">Prototype preview · use sample details</p>
+  </main>
+</body>
+</html>

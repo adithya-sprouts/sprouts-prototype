@@ -12,7 +12,7 @@
       ids.add(step.id);
       const copy=Object.fromEntries(fields.filter(key=>step[key]!==undefined).map(key=>[key,clone(step[key])]));
       if(copy.options){
-        for(const key of ['callFrom','senderId','mailboxId','seatId','calendarId'])delete copy.options[key];
+        for(const key of ['callFrom','senderId','mailboxId','seatId','linkedinSeat','calendarId'])delete copy.options[key];
         const panel=copy.options.callPanel;
         if(panel){
           for(const key of ['from','liveFrom','calendar','queue','checkedAgainst','checkedAt','sampleFlags','countryAction','dncReviewed'])delete panel[key];
@@ -33,14 +33,14 @@
         ...(step.conditionRules?{conditionRules:step.conditionRules.map(rule=>({...rule,...(rule.id?{id:M.uid()}:{}),...(rule.property==='currentStep'?{value:route(rule.value)}:{})}))}:{})};
     });
   }
-  function upsert(library,{id='',name='',steps},M){
+  function upsert(library,{id='',name='',description='',goal='',steps},M){
     const captured=capture(steps),now=new Date().toISOString(),existing=library.find(item=>item.id===id);
     if(id&&!existing)throw Error('This template is no longer available. Choose another template.');
     const title=(existing?.name||name).trim();
     if(!title)throw Error('Enter a template name.');
     if(title.length>80)throw Error('Use a name with 80 characters or fewer.');
     if(!existing&&library.some(item=>item.name.toLowerCase()===title.toLowerCase()))throw Error('That name is already in use. Choose a new name or update the existing template.');
-    const record={id:existing?.id||'flow-template-'+M.uid(),name:title,steps:captured,createdAt:existing?.createdAt||now,updatedAt:now,version:(existing?.version||0)+1};
+    const record={description:description.trim()||existing?.description||'',goal:goal.trim()||existing?.goal||'',id:existing?.id||'flow-template-'+M.uid(),name:title,steps:captured,createdAt:existing?.createdAt||now,updatedAt:now,version:(existing?.version||0)+1};
     return {record,library:existing?library.map(item=>item.id===id?record:item):[record,...library]};
   }
   function exampleTemplates(M){
@@ -76,7 +76,7 @@
   function create(deps){
     const {M,E,icon,btn,dialog,closeDialog,notify}=deps;
     const $=selector=>deps.query(selector);
-    let source='saved',query='',selected='',saveMode='new',templateName='',existingId='',snapshot=null,sourceName='';
+    let source='saved',query='',selected='',saveMode='new',templateName='',existingId='',snapshot=null,sourceName='',templateDescription='',templateGoal='';
     const saved=()=>Array.isArray(deps.getDb().flowTemplates)?deps.getDb().flowTemplates:[];
     const writable=()=>!deps.blocked()&&(deps.getDb().flowTemplates===undefined||Array.isArray(deps.getDb().flowTemplates));
     const starters=()=>[['email','Email follow-up'],['signal','Multichannel outreach'],['event','Event follow-up']].map(([id,name])=>({id:'starter-'+id,name,steps:M.create(name,id).steps}));
@@ -85,7 +85,7 @@
     const matches=()=>collection().filter(item=>item.name.toLowerCase().includes(query.toLowerCase()));
     const summary=steps=>[...new Set(steps.filter(s=>!s.branchOf).map(s=>s.channel))].join(' · ');
     function preview(item){
-      if(!item)return `<div class="cp-flow-template-empty">${icon('folder')}<strong>${query?'No matching templates':'No saved templates yet'}</strong><p>${query?'Try another template name.':'Use Add to template on any existing flow, or choose a starter.'}</p></div>`;
+      if(!item)return `<div class="cp-flow-template-empty">${icon('folder')}<strong>${query?'No matching templates':'No saved templates yet'}</strong><p>${query?'Try another template name.':'Use Save as template on any existing flow, or choose a starter.'}</p></div>`;
       const names=new Map(item.steps.map(step=>[step.id,step.name]));
       let elapsed=0,index=0;
       const connector=()=>`<div class="cp-node-connector cp-flow-template-connector" aria-hidden="true"><span class="cp-icon">${icon('plus')}</span></div>`;
@@ -129,19 +129,21 @@
     function openSave(){
       const c=deps.getCampaign();if(!c?.steps.length)return;
       try{snapshot=capture(c.steps);}catch(error){notify(error.message);return;}
-      sourceName=c.name;saveMode='new';templateName='';existingId=saved()[0]?.id||'';
+      sourceName=c.name;saveMode='new';templateName='';templateDescription='';templateGoal=c.goal||'';existingId=saved()[0]?.id||'';
       renderSave();$('#cpFlowTemplateName')?.focus();
     }
-    function rememberSave(){templateName=$('#cpFlowTemplateName')?.value??templateName;existingId=$('#cpFlowTemplateExisting')?.value??existingId;}
+    function rememberSave(){templateDescription=$('#cpFlowTemplateDescription')?.value??templateDescription;templateGoal=$('#cpFlowTemplateGoal')?.value??templateGoal;templateName=$('#cpFlowTemplateName')?.value??templateName;existingId=$('#cpFlowTemplateExisting')?.value??existingId;}
     function renderSave(){
-      dialog('Add to template',`<form id="cpFlowTemplateSaveForm" class="cp-stack"><p class="cp-sub">Reuse these steps, timing and default messages in other campaigns.</p><div class="cp-flow-template-from"><strong>${E(sourceName)}</strong><span>${snapshot.length} steps · ${E(summary(snapshot))}</span></div><div class="seg" role="group" aria-label="Save template as">${[['new','New template'],['existing','Update existing']].map(([id,label])=>`<button type="button" data-cp="flow-template-save-mode" data-value="${id}" class="${saveMode===id?'on':''}" aria-pressed="${saveMode===id}" ${id==='existing'&&!saved().length?'disabled':''}>${label}</button>`).join('')}</div>${saveMode==='new'?`<label class="cp-field">Template name<input class="cp-input" id="cpFlowTemplateName" maxlength="80" placeholder="e.g. Email, LinkedIn & call" value="${E(templateName)}" required></label>`:`<label class="cp-field">Existing template<select class="cp-input" id="cpFlowTemplateExisting">${saved().map(item=>`<option value="${E(item.id)}" ${item.id===existingId?'selected':''}>${E(item.name)} · ${item.steps.length} steps</option>`).join('')}</select></label><p class="cp-muted">Replace this template’s steps with the current flow. Campaigns already using it stay unchanged.</p>`}<p id="cpFlowTemplateSaveError" class="cp-error" role="alert"></p></form>`,btn('Cancel','dialog-close')+`<button type="submit" form="cpFlowTemplateSaveForm" class="btn primary sm">${saveMode==='new'?'Save template':'Update template'}</button>`,{className:'cp-flow-template-save-dialog'});
+      dialog('Save as template',`<form id="cpFlowTemplateSaveForm" class="cp-stack"><p class="cp-sub">Reuse these steps, timing and default messages in other campaigns.</p><div class="cp-flow-template-from"><strong>${E(sourceName)}</strong><span>${snapshot.length} steps · ${E(summary(snapshot))}</span></div><div class="seg" role="group" aria-label="Save template as">${[['new','New template'],['existing','Update existing']].map(([id,label])=>`<button type="button" data-cp="flow-template-save-mode" data-value="${id}" class="${saveMode===id?'on':''}" aria-pressed="${saveMode===id}" ${id==='existing'&&!saved().length?'disabled':''}>${label}</button>`).join('')}</div>${saveMode==='new'?`<label class="cp-field">Template name<input class="cp-input" id="cpFlowTemplateName" maxlength="80" placeholder="e.g. Revisit lost opportunities" value="${E(templateName)}" required></label>`:`<label class="cp-field">Existing template<select class="cp-input" id="cpFlowTemplateExisting">${saved().map(item=>`<option value="${E(item.id)}" ${item.id===existingId?'selected':''}>${E(item.name)} · ${item.steps.length} steps</option>`).join('')}</select></label><p class="cp-muted">Replace this template’s steps with the current flow. Campaigns already using it stay unchanged.</p>`}<label class="cp-field">Description<textarea class="cp-input" id="cpFlowTemplateDescription" maxlength="240" rows="3" placeholder="What does this flow help with?">${E(templateDescription)}</textarea></label><label class="cp-field">Goal<input class="cp-input" id="cpFlowTemplateGoal" maxlength="120" value="${E(templateGoal)}" placeholder="e.g. Book a first meeting"></label><p id="cpFlowTemplateSaveError" class="cp-error" role="alert"></p></form>`,btn('Cancel','dialog-close')+`<button type="submit" form="cpFlowTemplateSaveForm" class="btn primary sm">${saveMode==='new'?'Save template':'Update template'}</button>`,{className:'cp-flow-template-save-dialog'});
       $('#cpFlowTemplateSaveForm')?.addEventListener('submit',event=>{event.preventDefault();commitSave();});
     }
     function commitSave(){
       rememberSave();const error=$('#cpFlowTemplateSaveError');
       if(!writable()){error.textContent='Templates could not be saved. Reload this workspace and try again.';return;}
       try{
-        const db=deps.getDb(),before=db.flowTemplates,result=upsert(saved(),{id:saveMode==='existing'?existingId:'',name:templateName,steps:snapshot},M);
+        if(saveMode==='new'&&![3,4].includes(templateName.trim().split(/\s+/).length))throw Error('Use a short name with 3 or 4 words.');
+        if(!templateDescription.trim()||!templateGoal.trim())throw Error('Add a short description and goal.');
+        const db=deps.getDb(),before=db.flowTemplates,result=upsert(saved(),{id:saveMode==='existing'?existingId:'',name:templateName,description:templateDescription,goal:templateGoal,steps:snapshot},M);
         db.flowTemplates=result.library;
         if(!deps.save()){if(before===undefined)delete db.flowTemplates;else db.flowTemplates=before;error.textContent='The template could not be saved. Try again.';return;}
         closeDialog();notify(saveMode==='new'?'Template saved.':'Template updated.');
@@ -158,7 +160,7 @@
       }catch(problem){if(error)error.textContent=problem.message;}
     }
     return {
-      canvasTools(c){return `<div class="cp-layout-tools cp-flow-template-actions" role="group" aria-label="Flow templates">${btn(icon('folder')+' Templates','flow-templates','ghost','aria-haspopup="dialog"')}${c.steps.length?btn(icon('plus')+' Add to template','flow-template-save','ghost',`aria-haspopup="dialog" ${writable()?'':'disabled'}`):''}</div>`;},
+      canvasTools(c){return `<div class="cp-layout-tools cp-flow-template-actions" role="group" aria-label="Flow templates">${btn(icon('folder')+' Templates','flow-templates','ghost','aria-haspopup="dialog"')}${c.steps.length?btn(icon('plus')+' Save as template','flow-template-save','ghost',`aria-haspopup="dialog" ${writable()?'':'disabled'}`):''}</div>`;},
       emptyAction(){return btn(icon('folder')+' Use a template','flow-templates','ghost','aria-haspopup="dialog"');},
       click(action,el){
         if(!action.startsWith('flow-template'))return false;

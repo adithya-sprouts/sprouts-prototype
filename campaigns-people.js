@@ -11,7 +11,7 @@
       seen.add(step.id);result.push({...step,number:label});
       (campaign.steps||[]).filter(child=>child.branchOf===step.id)
         .sort((a,b)=>(a.branchPath==='yes'?0:1)-(b.branchPath==='yes'?0:1))
-        .forEach((child,i)=>add(child,label+'.'+(child.branchPath==='yes'?1:child.branchPath==='no'?2:i+1)));
+        .forEach((child,i)=>add(child,label+'.'+(child.branchPath==='yes'?1:child.branchPath==='no'?2:i+1)+'.1'));
     }
     (campaign.steps||[]).filter(step=>!step.branchOf).forEach((step,i)=>add(step,String(i+1)));
     (campaign.steps||[]).filter(step=>!seen.has(step.id)).forEach(step=>add(step,String(result.length+1)));

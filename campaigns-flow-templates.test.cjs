@@ -69,7 +69,7 @@ test('applying a template appends fresh steps and preserves existing messages, a
 test('running campaigns can save reusable flows but cannot import steps until they are editable',()=>{
   const h=controller({status:'Running',steps:sequence()}),before=JSON.stringify(h.campaign);
   h.api.click('flow-templates',{});h.api.click('flow-template-apply',{});assert.equal(h.writes.length,0);assert.equal(JSON.stringify(h.campaign),before);
-  h.api.click('flow-template-save',{});h.node('#cpFlowTemplateName').value='Saved running flow';
+  h.api.click('flow-template-save',{});h.node('#cpFlowTemplateName').value='Saved running flow';h.node('#cpFlowTemplateDescription').value='A reusable flow';h.node('#cpFlowTemplateGoal').value='Start a conversation';
   h.node('#cpFlowTemplateSaveForm').submit({preventDefault(){}});
   assert.equal(h.db.flowTemplates.length,2);assert.equal(h.db.flowTemplates[0].name,'Saved running flow');assert.equal(JSON.stringify(h.campaign),before);
 });
@@ -77,7 +77,7 @@ test('failed persistence leaves both campaign flows and template libraries uncha
   const h=controller({saveResult:false,steps:[M.step('Email')]}),before=JSON.stringify(h.campaign),oldLibrary=h.db.flowTemplates;
   h.api.click('flow-templates',{});h.api.click('flow-template-apply',{});
   assert.equal(JSON.stringify(h.campaign),before);assert.match(h.node('#cpFlowTemplateError').textContent,/could not be saved/);
-  h.api.click('flow-template-save',{});h.node('#cpFlowTemplateName').value='Unsaved';h.node('#cpFlowTemplateSaveForm').submit({preventDefault(){}});
+  h.api.click('flow-template-save',{});h.node('#cpFlowTemplateName').value='Unsaved outreach flow';h.node('#cpFlowTemplateDescription').value='A reusable flow';h.node('#cpFlowTemplateGoal').value='Start a conversation';h.node('#cpFlowTemplateSaveForm').submit({preventDefault(){}});
   assert.equal(h.db.flowTemplates,oldLibrary);assert.match(h.node('#cpFlowTemplateSaveError').textContent,/could not be saved/);
 });
 

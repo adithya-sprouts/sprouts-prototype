@@ -4,8 +4,8 @@
 
   const channels = new Set(['Email', 'Call', 'SMS', 'WhatsApp', 'LinkedIn', 'Task']);
   const linkedInActions = [
-    ['Message', 'Send message'],
     ['Connection request', 'Send connection request'],
+    ['Message', 'Send message'],
     ['InMail', 'Send InMail'],
     ['View profile', 'View profile'],
     ['Like recent post', 'Like recent post'],
@@ -15,20 +15,13 @@
   ];
   const personalization = [
     ['first', 'First name', 'there'],
+    ['last', 'Last name', ''],
     ['name', 'Full name', 'there'],
     ['company', 'Company name', 'your team'],
     ['title', 'Job title', 'your role'],
     ['email', 'Work email', 'your email'],
     ['linkedin', 'LinkedIn profile', 'your profile'],
     ['signal', 'Account signal', 'your recent activity'],
-    ['personalized_message_1', 'Personalized message 1', 'I thought this might be useful.'],
-    ['email_1', 'Email 1', 'Would a quick conversation be useful?'],
-    ['email_2', 'Email 2', 'Following up in case this is relevant.'],
-    ['email_3', 'Email 3', 'Happy to reconnect when the timing is right.'],
-    ['opener', 'Opener', 'I noticed your recent activity.'],
-    ['why_now', 'Why now', 'I thought this might be timely.'],
-    ['proof', 'Proof', 'We help teams make outreach more relevant.'],
-    ['ask', 'Ask', 'Would a short conversation be useful?'],
     ['signature', 'Email signature', '']
   ];
   const topicChoices = ['Politics', 'Religion', 'Personal topics', 'Job posting'];
@@ -51,21 +44,44 @@
 
   function render(c, s, deps) {
     const ui = fieldTools(deps);
-    const {E, input, select, field} = ui;
+    const {E} = ui;
     let content = '';
     if (s.channel === 'Email') content = email(c, s, ui);
     else if (s.channel === 'LinkedIn') content = linkedIn(c, s, ui);
     else if (s.channel === 'Call') content = call(c, s, ui);
     else if (s.channel === 'Task') content = task(s, ui);
     else content = compactMessage(s, ui);
+    const writingUI=window.SproutsCampaignAI.render(c,s,ui);
+    return `<div class="cp-p1-compose cp-stack" data-p1-compose data-channel="${E(s.channel)}">${writingUI}<div data-ai-manual>${content}${deps.separateOptions?'':stepOptions(c,s,ui)}</div></div>`;
+  }
+
+  function stepOptions(c,s,ui) {
+    const {select}=ui;
     const {delivery,writing} = channelOptions(c, s, ui);
     const reply = s.channel!=='Task' && s.channel!=='Call' && copyType(s)
       ? select('On reply', s.options.reply ?? 'Stop everything', ['Stop everything', 'Ignore auto-replies'], ui.opt('reply')) : '';
-    return `<div class="cp-p1-compose cp-stack" data-p1-compose data-channel="${E(s.channel)}">${content}${details('Step options', ui.icon, `
-      ${input('Step name', s.name, field('name'))}
+    if(!delivery&&!writing&&!reply)return '';
+    return details('Step options', ui.icon, `
       ${delivery ? `<section class="cp-p1-option-block"><h4>Delivery</h4>${delivery}</section>` : ''}
       ${writing || reply ? `<section class="cp-p1-option-block"><h4>Message behavior</h4>${writing}${reply}</section>` : ''}
-    `)}</div>`;
+    `);
+  }
+
+  function renderLinkedInAction(s,deps) {
+    const ui=fieldTools(deps);
+    const actions=linkedInActions.flatMap(option=>option[0]==='Connection request'?[option,['Connection note','Send connection request with note']]:[option]);
+    const options=s.options.type==='Voice note'?[...actions,['Voice note','Voice note (existing)']]:actions;
+    const type=s.options.type||'Connection request';
+    const value=type==='Connection request'&&(s.options.connectionNote??!!s.body?.trim())?'Connection note':type;
+    return ui.select('Action',value,options,`data-linkedin-action ${ui.dis}`);
+  }
+
+  function setLinkedInAction(s,value) {
+    const type=value==='Connection note'?'Connection request':value;
+    if(s.channel!=='LinkedIn'||!linkedInActions.some(([key])=>key===type)&&type!=='Voice note')return false;
+    s.options.type=type;
+    if(type==='Connection request')s.options.connectionNote=value==='Connection note';
+    return true;
   }
 
   function details(title, icon, content, glyph = 'settings') {
@@ -78,21 +94,9 @@
   function channelOptions(c, s, ui) {
     const {select, checkbox, opt, notes, dis} = ui;
     const o = s.options;
-    const mode = select('Message mode', s.mode, ['AI per contact', 'Message parts', ['Shared', 'Shared template']], ui.field('mode'));
-    const parts = s.mode === 'Message parts' ? `
-      ${[['opener','Opener'],['why_now','Why now'],['proof','Proof'],['ask','Ask']].map(([key, label]) => notes(label, s.parts?.[key], `data-step-part="${key}" ${dis}`)).join('')}
-      ${ui.btn('Use parts in message','use-message-parts','ghost',dis)}` : '';
-    const guidance = s.mode === 'AI per contact' ? `
-      <div class="cp-fields">${select('Tone', o.tone || c.settings.voice, ['Professional','Conversational','Concise'], opt('tone'))}
-      ${select('Length', o.length || 'Short', ['Short','Medium','Detailed'], opt('length'))}</div>
-      ${select('Angle', o.angle || 'Relevant question', ['Relevant question','Useful insight','Proof point'], opt('angle'))}
-      ${select('Call to action', o.cta || 'Start a conversation', ['Start a conversation','Book a meeting','Share a resource'], opt('cta'))}
-      ${select('Personalize from', o.signal || 'Account activity', ['Account activity','Role change','Hiring','Funding'], opt('signal'))}` : '';
-    const writing = mode + parts + guidance;
+    const writing = '';
     if (s.channel === 'Task') return {delivery:'',writing:''};
-    if (s.channel === 'Email') return {writing,delivery:`
-      ${select('Thread', o.thread, ['New thread','Reply in thread'], opt('thread'))}
-      ${checkbox('Plain text for this step', o.plain, opt('plain'))}`};
+    if (s.channel === 'Email') return {writing,delivery:''};
     if (s.channel === 'SMS') return {writing,delivery:`
       ${select('Number', o.number, ['Local presence','Fixed business number'], opt('number'))}
       ${checkbox('STOP opts out on every channel', o.stop, opt('stop'))}`};
@@ -102,7 +106,6 @@
       ${checkbox('Attach one-pager', o.media, opt('media'))}
       <p class="cp-muted">Free text requires an inbound conversation. Confirm template approval and consent with your provider.</p>`};
     if (s.channel === 'LinkedIn') return {writing:copyType(s)?writing:'',delivery:`
-      ${select('Warm up first', o.warmup || 'Nothing', ['Nothing','View profile','Like a post','Comment'], opt('warmup'))}
       ${o.type==='Connection request'?checkbox('Skip if already connected', o.skipConnected, opt('skipConnected'))+
         checkbox('Advance when the connection is accepted', o.advanceOnAccept, opt('advanceOnAccept')):''}`};
     return {writing:'',delivery:`
@@ -126,7 +129,7 @@
       </div>
       <div class="cp-p1-variant-panes">
         <section class="cp-p1-variant-pane" aria-label="Variant A" data-p1-variant-pane="a">
-          <div class="cp-p1-envelope">${input('Subject', s.subject, field('subject')+' maxlength="250"')}${recipients(s, ui)}</div>
+          <div class="cp-p1-envelope">${input('Subject', s.subject, field('subject')+' maxlength="250"')}</div>
           ${rich(s.body, s.bodyHtml)}
         </section>
         <section class="cp-p1-variant-pane" aria-label="Variant B" data-p1-variant-pane="b" hidden>
@@ -136,7 +139,7 @@
       </div>
       ${writeTools(ui, {email: true, preview: ui.btn('Contact preview', 'preview-step', 'ghost', 'aria-label="Preview with a contact"')})}
       <div data-p1-attachments class="cp-p1-attachments"></div>
-      ${c.settings.plain || o.plain ? '<p class="cp-muted cp-p1-form-note">Campaign delivery uses plain text. Formatting is kept in this draft.</p>' : ''}
+      ${c.settings.plain ? '<p class="cp-muted cp-p1-form-note">Campaign delivery uses plain text. Formatting is kept in this draft.</p>' : ''}
       ${ui.disabled ? '' : details('A/B variants', icon, `
         <div class="cp-actions" data-p1-add-variants ${o.ab ? 'hidden' : ''}>
           <button type="button" class="btn ghost sm" data-p1-write="add-variant">${icon('plus')}Add variant</button>
@@ -179,20 +182,13 @@
   function linkedIn(c, s, ui) {
     const {select, checkbox, opt, draftOpt, field, notes, input, icon, E, dis} = ui;
     const o = s.options;
-    const options = o.type === 'Voice note' ? [...linkedInActions, ['Voice note', 'Voice note (existing)']] : linkedInActions;
-    const assigned = assignedSeats(c, ui.linkedinSeats, o.linkedinSeat);
-    const type = o.type || 'Message';
-    let body = `
-      ${select('Action', type, options, opt('type'))}
-      ${select('LinkedIn account', o.linkedinSeat || '', [['', assigned.defaultName ? 'Campaign default · ' + assigned.defaultName : 'No available campaign account'], ...assigned.choices], opt('linkedinSeat'))}`;
+    const type = o.type || 'Connection request';
+    const selected=(ui.linkedinSeats||[]).filter(seat=>(c.settings.linkedinSeats||[]).some(key=>[seat.id,seat.name,seat.owner].includes(key)));
+    const free=selected.some(seat=>/free/i.test(seat.plan)),paid=selected.some(seat=>!/free/i.test(seat.plan));
+    let body = ui.inlineLinkedIn?'':renderLinkedInAction(s,ui);
     if (type === 'Connection request') {
       const hasNote = o.connectionNote ?? !!s.body?.trim();
-      body += `<div class="cp-p1-note-row">
-        ${checkbox('Add a connection note', hasNote, opt('connectionNote'))}
-        <button type="button" class="cp-icon" aria-label="Connection note limits" aria-expanded="false" data-p1-write="linkedin-help">${icon('info')}</button>
-      </div>
-      <p class="cp-note" data-p1-linkedin-help hidden>Sample account limits: 3 requests with a note per month on Free. The paid-plan example allows 300 characters per note, with no monthly note cap. Check the connected plan for its actual limits.</p>
-      ${hasNote ? `<label class="cp-field">Connection note<textarea class="cp-input cp-p1-message" rows="4" maxlength="300" ${field('body')}>${E(s.body || '')}</textarea><span class="cp-muted" data-p1-count></span></label>${writeTools(ui)}` : ''}`;
+      body += hasNote ? `<p class="cp-note-limits" data-p1-note-plan="${free?'free':'paid'}">${free&&paid?'Free: 3 notes/month · 200 characters. Paid: 300 characters.':free?'Free account · 3 notes per month · 200 characters per note':'Paid account · Up to 300 characters per note'}</p><label class="cp-field"><span${ui.inlineLinkedIn?' class="sr-only"':''}>Connection note</span><textarea aria-label="Connection note" class="cp-input cp-p1-message" rows="4" maxlength="300" ${field('body')}>${E(s.body || '')}</textarea><span class="cp-muted" data-p1-count></span></label><p class="cp-note-warning" role="status" data-p1-note-warning ${free&&(s.body||'').length>200?'':'hidden'}>This note exceeds 200 characters and won't be sent from a Free account.</p>${writeTools(ui)}` : '';
     } else if (type === 'Endorse skills') {
       body += select('Number of skills', o.endorseCount || '1', [['1','1 skill'], ['2','2 skills'], ['3','3 skills']], opt('endorseCount'));
     } else if (type === 'Comment on recent post') {
@@ -221,10 +217,10 @@
     const {input, select, notes, field, opt, draftOpt, icon} = ui;
     const o = s.options;
     return `<div class="cp-fields">${select('Task type', o.taskType || 'To-do', ['To-do','Meeting'], opt('taskType'))}
-      ${select('Assignee', o.assignee || 'You', ['You','SDR pod','Unassigned'], opt('assignee'))}</div>
+      ${select('Assignee', o.assignee || 'You', ['You','Kartikay Dhar','Ankit Rao','Unassigned'], opt('assignee'))}</div>
       ${notes(o.taskType === 'Meeting' ? 'Meeting notes' : 'Instructions', s.body || '', field('body'), 'Add context for the person assigned to this task.')}
       ${input('Due after the step (days)', o.due ?? 0, draftOpt('due')+' min="0" max="90" step="1"', 'number')}
-      ${o.taskType === 'Meeting' ? `<p class="cp-note cp-p1-call-route">${icon('cal')}<span>This creates a task to book a meeting with the contact.</span></p>` : ''}`;
+      ${o.taskType === 'Meeting' ? `<p class="cp-note cp-p1-call-route">${icon('cal')}<span>A reminder to arrange the meeting. No booking link or calendar invite is created.</span></p>` : ''}`;
   }
 
   function compactMessage(s, ui) {
@@ -236,7 +232,8 @@
 
   function writeTools(ui, {email = false, preview = ''} = {}) {
     if (ui.disabled) return preview ? `<div class="cp-p1-write"><div class="cp-actions">${preview}</div></div>` : '';
-    const choices = personalization.filter(([key]) => email || key !== 'signature');
+    const choices = personalization.filter(([key]) => key !== 'signature');
+    const generated=Array.from({length:3},(_,i)=>[`${email?'email':'linkedin'}_${i+1}`,`${email?'Email':'LinkedIn'} ${i+1}`]);
     return `<div class="cp-p1-write">
       <div class="cp-actions" aria-label="Message tools">
         <button type="button" class="btn ghost sm" data-p1-write="insert" aria-expanded="false">${ui.icon('plus')}Insert</button>
@@ -244,15 +241,13 @@
         ${preview}
       </div>
       <div class="cp-p1-tool-panel" data-p1-tool-panel="insert" hidden>
-        ${ui.select('Insert content', 'field', [['field','Personalization field'], ['emoji','Emoji'], ...(email ? [['image','Upload image'], ['attachment','Attach a file'], ['video','Video link'], ['meeting','Book meeting link'], ['calendly','Calendly link']] : [])], 'data-p1-insert-kind')}
+        ${ui.select('Insert content', 'field', [['field','Contact field'],['personalization','Personalization field'],['emoji','Emoji']], 'data-p1-insert-kind')}
         <div class="cp-stack" data-p1-insert-section="field">
-          ${ui.select('Personalization field', choices[0][0], choices.map(([key, label]) => [key,label]), 'data-p1-insert-field')}
+          ${ui.select('Contact field', choices[0][0], choices.map(([key, label]) => [key,label]), 'data-p1-insert-field')}
           ${ui.input('Fallback value', '', 'data-p1-fallback maxlength="180" placeholder="Text to use if this field is empty"')}
         </div>
+        <div data-p1-insert-section="personalization" hidden>${ui.select('Personalization field',generated[0][0],generated,'data-p1-personalization-field')}</div>
         <div class="cp-actions cp-p1-emoji" aria-label="Emoji choices" data-p1-insert-section="emoji" hidden>${['👋','💡','📅','🤝','🙂','✅'].map(char => `<button class="btn ghost sm" type="button" data-p1-emoji="${char}">${char}</button>`).join('')}</div>
-        ${email ? `<div data-p1-insert-section="link" hidden>${ui.input('Link URL', '', 'data-p1-url placeholder="https://..." maxlength="2000"', 'url')}</div>
-          <input type="file" data-p1-attachment-input accept=".pdf,.txt,.docx,.png,.jpg,.jpeg" aria-label="Choose attachment" hidden>
-          <p class="cp-muted" data-p1-insert-section="attachment" hidden>Choose a PDF, text document, or image up to 100 KB. Up to 3 per variant.</p>` : ''}
         <div class="cp-actions">
           <button class="btn ghost sm" type="button" data-p1-write="close-tools">Cancel</button>
           <button class="btn primary sm" type="button" data-p1-write="apply-insert">Insert into message</button>
@@ -278,7 +273,7 @@
     return `${original ? 'Hi {first|there},\n\nYour team’s work on {signal|recent initiatives} caught my attention.' : 'Hi {first|there},\n\nI noticed {signal|your recent activity} at {company|your company}.'}\n\nWould it be useful if I shared a short example of how we help teams put research and outreach together?\n\n{signature}`;
   }
 
-  function mount(root, step, {disabled = false, plain = false, onChange = () => {}, notify = () => {}} = {}) {
+  function mount(root, step, {disabled = false, plain = false, campaign, people=[], onChange = () => {}, onPersist = () => {}, notify = () => {}} = {}) {
     const host = root.querySelector('[data-p1-compose]');
     if (!host || host.dataset.p1Bound) return;
     host.dataset.p1Bound = 'true';
@@ -290,15 +285,19 @@
     const field = q('.cp-p1-message');
     const setBody = (text, html) => {
       if (onChange(text, html) === false) return false;
+      const changed = step.body !== text || step.bodyHtml !== html;
       Object.assign(step, {body:text, bodyHtml:html});
+      if (changed) onPersist();
       refreshHint();
       return true;
     };
     if (step.channel === 'Email') {
       rich.a = window.SproutsCampaignSignature.mountMessage(q('[data-p1-variant-pane="a"]'), step, setBody, plain || o.plain);
       rich.b = window.SproutsCampaignSignature.mountMessage(q('[data-p1-variant-pane="b"]'), {body:step.variant, bodyHtml:step.variantHtml}, (text, html) => {
+        const changed = step.variant !== text || step.variantHtml !== html;
         step.variant = text;
         step.variantHtml = html;
+        if (changed) onPersist();
         refreshHint();
         return true;
       }, plain || o.plain);
@@ -318,7 +317,8 @@
               : 'Add a relevant detail and one clear question.';
       }
       const count = q('[data-p1-count]');
-      if (count && field) count.textContent = field.maxLength > 0 ? `${field.value.length} / ${field.maxLength} characters` : `${field.value.length} characters`;
+      if (count && field) count.textContent = field.maxLength > 0 ? `${field.value.length} / ${q('[data-p1-note-plan]')?.dataset.p1NotePlan==='free'?200:field.maxLength} characters` : `${field.value.length} characters`;
+      const warning=q('[data-p1-note-warning]');if(warning)warning.hidden=!(q('[data-p1-note-plan]')?.dataset.p1NotePlan==='free'&&field?.value.length>200);
     }
 
     function setPanel(kind) {
@@ -435,6 +435,7 @@
         q('[data-p1-attachment-input]')?.click();
         return;
       }
+      if (kind === 'personalization') {insertText('{'+q('[data-p1-personalization-field]').value+'}');setPanel('');return;}
       if (kind === 'field') {
         const key = q('[data-p1-insert-field]').value;
         const preset = personalization.find(([name]) => name === key)?.[2] || '';
@@ -486,6 +487,7 @@
       const control = event.target;
       if (!disabled && control.dataset.p1Option) {
         o[control.dataset.p1Option] = control.type === 'number' ? Number(control.value) : control.value;
+        onPersist();
       }
       refreshHint();
     });
@@ -505,7 +507,7 @@
       const button = event.target.closest('button');
       if (!button || button.disabled) return;
       if (button.dataset.p1Variant) chooseVariant(button.dataset.p1Variant);
-      if (button.dataset.p1Write === 'linkedin-help') {
+      if (button.dataset.p1Write === 'linkedin-help' && q('[data-p1-linkedin-help]')) {
         const note = q('[data-p1-linkedin-help]');
         note.hidden = !note.hidden;
         button.setAttribute('aria-expanded', String(!note.hidden));
@@ -523,7 +525,6 @@
         renderAttachments();
         q('[data-p1-write="insert"]')?.focus();
       } else if (button.dataset.p1Emoji) {
-        setPanel('');
         insertText(button.dataset.p1Emoji);
       }
       switch (button.dataset.p1Write) {
@@ -533,7 +534,7 @@
           break;
         case 'suggest': {
           const sample = sampleCopy(step, active, active === 'a' ? step.body : step.variant);
-          q('[data-p1-suggestion]').textContent = sample;
+          if(q('[data-p1-suggestion]'))q('[data-p1-suggestion]').textContent = sample;
           setPanel(button.getAttribute('aria-expanded') === 'true' ? '' : 'suggest');
           break;
         }
@@ -564,6 +565,7 @@
           break;
         }
       }
+      if (button.dataset.p1Topic || button.hasAttribute('data-p1-remove-attachment') || ['add-variant','ai-variant','remove-variant'].includes(button.dataset.p1Write)) onPersist();
     });
 
     function flush() {
@@ -574,24 +576,13 @@
         due.focus();
         return false;
       }
-      for (const key of ['cc','bcc']) {
-        const value = o[key];
-        if (value && value.split(',').some(address => !/^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(address.trim()))) {
-          notify('Enter valid ' + key.toUpperCase() + ' addresses separated by commas.');
-          const row = q(`[data-p1-recipient-field="${key}"]`);
-          if (row) {
-            row.closest('details').open = true;
-            row.querySelector('input')?.focus();
-          }
-          return false;
-        }
-      }
       return true;
     }
 
     chooseVariant(o.ab ? variantChoice.get(step) || 'a' : 'a');
-    return {flush, insertText, update};
+    const ai=campaign&&window.SproutsCampaignAI.mount(host,campaign,step,{people,update,getBody:()=>active==='b'?step.variant||'':field?.value??step.body??'',getSubject:()=>step.subject,setSubject:value=>{const control=q(`[data-p1-variant-pane="${active}"] input`);if(control){control.value=value;control.dispatchEvent(new Event('input',{bubbles:true}));}if(active==='a')step.subject=value;else o.variantSubject=value;},notify});
+    return {flush, insertText, update, showAI:()=>ai?.show()};
   }
 
-  window.CampaignsP1Composer = {supports, render, mount};
+  window.CampaignsP1Composer = {supports, render, mount, renderLinkedInAction, setLinkedInAction, renderStepOptions:(c,s,deps)=>stepOptions(c,s,fieldTools(deps))};
 })();

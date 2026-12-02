@@ -14,15 +14,15 @@
   const generalSections = [
     ['mailboxes', 'Email accounts', 'mail'],
     ['linkedin', 'LinkedIn accounts', 'li-neutral'],
-    ['schedules', 'Schedules', 'clock']
+    ['schedules', 'Schedules', 'clock'],
+    ['reply-statuses','Reply statuses','mail']
   ];
   const mailboxProviders = ['Google Workspace', 'Microsoft 365', 'SMTP / IMAP'];
-  const idleMailboxCheck = {state:'idle', message:'Not tested'};
   const mailboxDeliverySamples = {kartikay:2840, ankit:1836, sales:418, hello:256, outreach:0};
   const linkedinLifetimeSamples = {
     kartikay:[412, 36, 658, 107], ankit:[328, 21, 491, 63], priya:[26, 0, 44, 6], meera:[508, 52, 620, 89]
   };
-  const linkedinPlans = ['Free', 'Premium', 'Business', 'Sales Navigator', 'Other'];
+  const shared = root.SproutsCampaignSettingsModel;
   function defaults() {
     return {
       version: 1,
@@ -38,6 +38,10 @@
         {id:'singapore',number:'+65 6011 2240',location:'Singapore',country:'Singapore',agent:'',capabilities:'Voice',acquired:'28 Sep',cost:'40 cr',status:'Not connected'}
       ],
       setupDrafts: [],
+      schedules: shared ? [
+        {...shared.newSchedule(),id:'schedule-us',name:'US business hours'},
+        {...shared.newSchedule(),id:'schedule-india',name:'India business hours',country:'IN',timezone:'Asia/Kolkata'}
+      ] : [],
       protection: {tasks:true, withdraw:true, withdrawAfter:21, pendingLimit:300, pauseWarning:true},
       calling: {recordingRetention:'90 days',countries:['United States','Singapore'], blocked:[
         {id:'block-lena',key:'phone:+14155550183',label:'Lena Fischer · Freshworks',detail:'+1 415 555 0183',scope:'Company-wide',reason:'Asked not to be called again · call 14 Sep, Pricing-intent',added:'14 Sep',type:'Person'},
@@ -56,7 +60,8 @@
   function create(deps) {
     const {getDb, E, icon, btn, input, select, checkbox, section, status, dialog, closeDialog, save, render:paint, notify, readableTime, campaignEmoji} = deps;
     let activeTab = 'mailboxes', editing = null, dbIdentity = null;
-    let generalSection = 'mailboxes', generalAccount = null, detailTab = 'safety';
+    let generalSection = 'mailboxes', generalAccount = null, detailTab = 'safety', scheduleDraft = null;
+    let scheduleGridController = null;
     const mailboxSelection = new Set();
     const mailboxChecks = new Map();
     const mailboxStats = new Intl.NumberFormat();
@@ -80,6 +85,7 @@
         generalSection = 'mailboxes';
         generalAccount = null;
         detailTab = 'safety';
+        scheduleDraft = null;
         mailboxSelection.clear();
         mailboxChecks.clear();
         disclosureState.clear();
@@ -191,7 +197,9 @@
       const headers = general ? ['Mailbox','Health','Total delivered','Daily limit','Actions'] : ['Mailbox','Health','Bounce','Daily cap','Actions'];
       const result = table(headers, rows.map(m => {
         const attributes = `data-id="${E(m.id)}"`;
-        const toggle = general && m.status === 'Needs connection'
+        const toggle = general && m.status === 'Needs reconnect'
+          ? rowAction('Reconnect','channel-mailbox-reconnect','link',attributes)
+          : general && m.status === 'Needs connection'
           ? rowAction('Connect','channel-mailbox-connect','link',attributes)
           : m.status === 'Paused'
           ? rowAction('Resume','mailbox-pause','play',attributes)
@@ -360,25 +368,24 @@
       }).join('')}</div>`;
     }
     const linkedEmpty = (title, copy) => `<div class="cp-linked-empty"><img src="./assets/website-visitors-connect-glass-v2.png" width="96" height="96" alt=""><h4>${E(title)}</h4><p>${E(copy)}</p></div>`;
-    function mailboxCheckRows(id) {
-      const checks = mailboxChecks.get(id) || {};
-      return [['send','Sending','send','email'],['receive','Receiving','inbox','phone']].map(([key,label,glyph,tone])=>{
-        const result = checks[key] || idleMailboxCheck;
-        return `<div class="st-setting-row cp-account-test">${settingsIcon(glyph,tone)}<div><strong>${label}</strong>
-          <span class="cp-account-check-status" data-test-state="${result.state}" role="status">${E(result.message)}</span></div>
-          ${btn('Test','channel-mailbox-test','ghost',`aria-label="Test ${label.toLowerCase()}" data-id="${E(id)}" data-value="${key}" aria-disabled="${result.state==='running'}"`)}</div>`;
-      }).join('');
+    function mailboxConnection(mailbox) {
+      const result = mailboxChecks.get(mailbox.id)?.connection || {state:'idle',message:''};
+      return `<section class="st-group cp-account-group cp-connection-group"><header class="st-group-title cp-account-test" data-mailbox-checks>
+        ${settingsIcon('pulse','email')}<div class="cp-connection-copy"><h3>Connection</h3>
+          <span class="cp-account-check-status" data-test-state="${result.state}" role="status" ${result.state==='idle'?'hidden':''}>${E(result.message)}</span></div>
+        <div class="cp-actions cp-connection-actions">${mailbox.status==='Needs reconnect'?action('Reconnect','mailbox-reconnect',mailbox.id):''}${btn(result.state==='running'?'Checking…':'Check connection','channel-mailbox-test','ghost',`data-id="${E(mailbox.id)}" data-value="connection" aria-disabled="${result.state==='running'}"`)}</div>
+      </header></section>`;
     }
     function mailboxSafety(mailbox) {
       const rampUp = mailbox.rampUp ?? 0;
       const value = key => `data-account-mailbox="${key}"`;
       const rampToggle = switchControl('Daily ramp-up',rampUp>0,'aria-controls="cpMailboxRampLimit" data-cp="channel-mailbox-ramp-toggle" data-account-ramp-up');
       const writingVoice = select('Writing voice',mailbox.voice || '',[['','Use campaign voice'],...mailboxVoices],value('voice'));
-      return settingsGroup('Connection checks','pulse','email',`<div data-mailbox-checks>${mailboxCheckRows(mailbox.id)}</div>`,'Based on sample connection status.') +
+      return mailboxConnection(mailbox) +
         settingsGroup('Sending limits','roleShield','rules',
-          settingRow('Daily sending limit','Maximum emails per day.',limitInput('Daily email sending limit',mailbox.cap,value('cap')+' min="1" max="100"')) +
-          settingRow('Daily ramp-up','Limit daily sends while this mailbox ramps up.',rampToggle) +
-          settingRow('Daily ramp-up limit','Up to the daily sending limit.',limitInput('Daily ramp-up limit',rampUp || '',value('rampUp')+' min="1" max="100"'),`id="cpMailboxRampLimit" ${rampUp>0?'':'hidden'}`)) +
+          settingRow('Daily sending limit','Maximum emails per day.',limitInput('Daily email sending limit',mailbox.cap ?? 20,value('cap')+' min="1" max="100"')) +
+          settingRow('Daily ramp-up','Increase daily sends gradually.',rampToggle) +
+          settingRow('Daily ramp-up: +N emails per day until the daily limit','Choose how many emails to add each day.',limitInput('Daily ramp-up increment',rampUp || 5,value('rampUp')+' min="1" max="100"','emails/day'),`id="cpMailboxRampLimit" ${rampUp>0?'':'hidden'}`)) +
         settingsGroup('Message preferences','mail','email',settingRow('Writing voice','Default tone for generated emails.',`<div class="cp-setting-select">${writingVoice}</div>`)) +
         `<p class="cp-error cp-account-save-error" aria-live="polite" data-account-error></p>
         <footer class="cp-actions cp-account-footer">${action('Remove mailbox','mailbox-remove',mailbox.id)}${action('Save changes','mailbox-safety-save',mailbox.id,'primary')}</footer>`;
@@ -415,13 +422,15 @@
     const seatSwitch = seat => seat.status === 'Needs reconnect' ? action('Reconnect','seat-reconnect',seat.id) : switchControl(seat.name+' active',seatActive(seat),`data-cp="channel-seat-toggle" data-id="${E(seat.id)}"`);
     function linkedinAccounts() {
       const seats = state().seats;
-      const headers = ['Account','Subscription','Connection requests','InMails','Messages','Replies','Active'];
+      const headers = ['Account','Subscription','Connection requests','InMails','Messages','Replies','Active','Actions'];
       const keys = ['requestsTotal','inmailsTotal','messagesTotal','repliesTotal'];
       return `<div class="cp-stack">${settingsHeader('LinkedIn accounts','Manage the LinkedIn accounts and safety limits shared by your campaigns.',btn(icon('plus')+' Add LinkedIn account','channel-connect','primary','data-kind="linkedin" data-provider="LinkedIn"'))}
         ${seats.length ? table(headers,seats.map(seat=>{
           const totals = keys.map((key,index)=>displayTotal(metric(seat,key) ?? linkedinLifetimeSamples[seat.id]?.[index]));
           const person = `<button type="button" class="co-cell cp-channel-person cp-account-identity" data-cp="channel-general-account" data-id="${E(seat.id)}">${seatIdentity(seat)}<span><strong>${E(seat.name)}</strong><small class="cp-sub">${E(seat.status)}</small></span></button>`;
-          return `<tr><td>${person}</td><td>${E(seat.plan.split(' · ')[0])}</td>${totals.map(total=>`<td class="num">${total}</td>`).join('')}<td>${seatSwitch(seat)}</td></tr>`;
+          const disconnected = seat.status === 'Needs reconnect';
+          const activeControl = disconnected ? switchControl(seat.name+' active',false,'disabled title="Reconnect this account to activate it"') : seatSwitch(seat);
+          return `<tr><td>${person}</td><td>${E(seat.plan.split(' · ')[0])}</td>${totals.map(total=>`<td class="num">${total}</td>`).join('')}<td>${activeControl}</td><td class="cp-linkedin-account-action">${action(disconnected?'Reconnect':'Disconnect',disconnected?'seat-reconnect':'seat-disconnect',seat.id)}</td></tr>`;
         }),'LinkedIn accounts') : empty('No LinkedIn accounts','Add an account to prepare it for campaign sending.')}
         ${seats.length?'<p class="cp-sub cp-account-table-note">Activity totals are lifetime counts.</p>':''}
         ${draftRows('linkedin')}</div>`;
@@ -437,31 +446,59 @@
     }
     function linkedinDetails(seat) {
       const value = key => `data-account-seat="${key}"`;
-      const limit = (label,key,valueIfEmpty,max) => settingRow(label,'',limitInput(label,seat[key] ?? valueIfEmpty,value(key)+' min="1"'+(max ? ` max="${max}"` : ''),'per day'));
+      const limits = shared.seatLimits(seat), policy = shared.linkedinPolicy(seat.plan);
+      const limit = (label,key,max=200) => settingRow(label,key==='inviteCap'?`Max ${policy.inviteMax} per day on ${policy.name}.`:'',limitInput(label,limits[key],value(key)+` min="1" max="${max}"`,'per day'));
       const plan = seat.plan.split(' · ')[0];
-      const plans = linkedinPlans.includes(plan) ? linkedinPlans : [...linkedinPlans,plan];
       const {protection} = state();
       const seatStatus = `<span data-account-active-status>${status(seat.status)}</span>`;
-      const subscription = select('Subscription type',plan,plans,value('plan'));
+      const subscription = `<span class="cp-detected-plan">${E(plan)}</span>`;
       return `<div class="cp-stack cp-account-detail">
         ${accountHeading(seat.name,seat.plan,'li',seatIdentity(seat),seatStatus+seatSwitch(seat))}
-        ${settingsGroup('Account','users','linkedin',settingRow('Subscription type','The LinkedIn plan for this account.',`<div class="cp-setting-select">${subscription}</div>`))}
+        ${settingsGroup('Account','users','linkedin',settingRow('Subscription type','Synced automatically when this account connects.',subscription))}
         ${settingsGroup('Daily activity limits','roleShield','rules',
-          limit('Connection requests per day','inviteCap',25,100) + limit('Profile views per day','profileCap',25) +
-          limit('Post actions per day','postCap',20) + limit('Messages per day','messageCap',60,200),
+          limit('Connection requests per day','inviteCap',policy.inviteMax) + limit('Profile views per day','profileCap') +
+          limit('Likes per day','likeCap') + limit('Comments per day','commentCap') + limit('Messages per day','messageCap'),
           'These limits apply wherever this account is used.')}
         ${settingsGroup('Connection requests','mail','linkedin',settingRow('Withdraw pending connection requests','',switchControl('Withdraw pending connection requests',seat.withdraw ?? protection.withdraw,'data-account-withdraw data-cp="channel-seat-withdraw"')))}
         <p class="cp-error cp-account-save-error" aria-live="polite" data-account-error></p>
-        <footer class="cp-actions cp-account-footer">${action('Save changes','seat-safety-save',seat.id,'primary')}</footer></div>`;
+        <footer class="cp-actions cp-account-footer">${seat.status==='Needs reconnect'?'':action('Disconnect account','seat-disconnect',seat.id)}${action('Save changes','seat-safety-save',seat.id,'primary')}</footer></div>`;
     }
     function generalMailboxList() {
       const controls = `<div class="cp-actions">${action(icon('upload')+' Import CSV','mailbox-import')}${action(icon('plus')+' Add mailbox','mailbox-provider',null,'primary')}</div>`;
       return `<div class="cp-stack">${settingsHeader('Email accounts','Manage the sending mailboxes shared by your campaigns.',controls)}${mailboxManager(true)}${draftRows('mailbox')}</div>`;
     }
     function scheduleLinks() {
-      const campaigns = getDb().campaigns.filter(campaign=>!campaign.archived);
-      return `<div class="cp-stack">${settingsHeader('Schedules','See when each campaign can send.')}
-        ${settingsGroup('Campaign delivery windows','clock','rules',campaigns.length ? campaignLinks(campaigns,'delivery') : linkedEmpty('No campaigns yet','Create a campaign to set its delivery window.'))}</div>`;
+      if (scheduleDraft) return scheduleEditor();
+      scheduleGridController?.dispose();scheduleGridController=null;
+      const schedules = state().schedules;
+      return `<div class="cp-stack cp-schedules">${settingsHeader('Schedules','Create sending schedules to reuse across your campaigns.',action(icon('plus')+' Create schedule','schedule-new',null,'primary'))}
+        ${schedules.length?`<div class="cp-schedule-list">${schedules.map(schedule=>{
+          const country=shared.countries.find(item=>item.code===schedule.country);
+          const names=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+          const dayCircles=schedule.windows.map((window,index)=>`<span class="cp-schedule-day-dot" data-enabled="${!!window.enabled}" title="${names[index]}: ${window.enabled?'on':'off'}"><span aria-hidden="true">${names[index].slice(0,2)}</span><span class="sr-only">${names[index]} ${window.enabled?'on':'off'}</span></span>`).join('');
+          const location=`${country?.name} · ${schedule.timezone.replaceAll('_',' ')}`;
+          return `<button type="button" class="cp-schedule-card" data-cp="channel-schedule-edit" data-id="${E(schedule.id)}"><span class="cp-channel-icon" data-tone="rules">${channelIcon('clock')}</span><span class="cp-schedule-card-copy"><strong>${E(schedule.name)}</strong><small title="${E(location)}">${E(location)}</small></span><span class="cp-schedule-week" aria-label="Sending days">${dayCircles}</span>${channelIcon('chevR')}</button>`;
+        }).join('')}</div>`:linkedEmpty('No saved schedules','Create a schedule to choose when your campaigns send.')}
+        <p class="cp-schedule-note">${icon('info')}<span>${E(shared.deliveryNote)}</span></p></div>`;
+    }
+    function scheduleEditor() {
+      const draft=scheduleDraft,country=shared.countries.find(item=>item.code===draft.country);
+      root.queueMicrotask?.(()=>{
+        if(scheduleDraft!==draft)return;
+        const host=document.querySelector('[data-schedule-timeline]');if(!host)return;
+        scheduleGridController?.dispose();
+        scheduleGridController=root.SproutsScheduleGrid.mount(host,draft.windows,()=>{
+          if(scheduleDraft!==draft)return;
+          const message=document.querySelector('[data-schedule-error]');if(message)message.textContent='';
+        });
+      });
+      return `<div class="cp-stack cp-schedule-editor">${settingsHeader(draft.id?'Edit schedule':'Create schedule','Choose the days and hours your campaigns can send.',action('Back to schedules','schedule-cancel'))}
+        ${input('Schedule name',draft.name,'data-schedule-field="name" maxlength="80" placeholder="e.g. My US schedule" required')}
+        <div class="cp-fields">${select('Country',draft.country,shared.countries.map(item=>[item.code,item.name]),'data-schedule-field="country"')}${select('Time zone',draft.timezone,country.zones.map(zone=>[zone,shared.timezoneLabel(zone)]),'data-schedule-field="timezone"')}</div>
+        ${root.SproutsScheduleGrid.render(draft.windows,{E,checkbox})}
+        ${settingsGroup('Advanced options','settings','rules',settingRow("Use the contact's time zone if known",'Otherwise use the time zone selected above.',switchControl("Use the contact's time zone if known",draft.contactTimezone,'data-cp="channel-schedule-toggle" data-key="contactTimezone"'))+settingRow('Skip public holidays',`Use public holidays in ${country.name}.`,switchControl('Skip public holidays',draft.skipHolidays,'data-cp="channel-schedule-toggle" data-key="skipHolidays"')))}
+        <p class="cp-schedule-note">${icon('info')}<span>${E(shared.deliveryNote)}</span></p><p class="cp-error" role="alert" data-schedule-error></p>
+        <footer class="cp-actions cp-account-footer">${action('Cancel','schedule-cancel')}${action('Save schedule','schedule-save',null,'primary')}</footer></div>`;
     }
     function getGeneralAccount() {
       const records = generalSection === 'mailboxes' ? getDb().mailboxes : generalSection === 'linkedin' ? state().seats : [];
@@ -469,9 +506,11 @@
     }
     function setGeneralSection(value) {
       state();
+      scheduleGridController?.dispose();scheduleGridController=null;
       generalSection = generalSections.some(section=>section[0]===value) ? value : 'mailboxes';
       generalAccount = null;
       detailTab = 'safety';
+      scheduleDraft = null;
     }
     function setGeneralAccount(id) {
       state();
@@ -483,7 +522,7 @@
       const id = getGeneralAccount();
       const content = generalSection==='mailboxes' ? id ? mailboxDetails(getDb().mailboxes.find(m=>m.id===id)) : generalMailboxList()
         : generalSection==='linkedin' ? id ? linkedinDetails(state().seats.find(seat=>seat.id===id)) : linkedinAccounts()
-        : scheduleLinks();
+        : generalSection==='reply-statuses' ? root.SproutsReplyStatuses.renderSettings() : scheduleLinks();
       root.queueMicrotask?.(syncMailboxSelection);
       return `<div class="st-layout cp-settings-workspace cp-settings-shell cp-general-settings">
         <aside class="st-sidebar cp-general-settings-nav">
@@ -541,20 +580,40 @@
     }
     function selectedValues(key) {return [...document.querySelectorAll(`#cpDialog [data-channel-choice="${key}"]:checked`)].map(el=>el.value);}
     function choices(key, list, selected) {return `<div class="cp-fields cp-${key}-choices">${list.map(value=>key==='countries'?`<label class="cp-check cp-country-choice"><input type="checkbox" ${selected.includes(value)?'checked':''} data-channel-choice="${key}" value="${E(value)}">${countryMark(value)}<span>${E(value)}</span></label>`:checkbox(value,selected.includes(value),`data-channel-choice="${key}" value="${E(value)}"`)).join('')}</div>`;}
+    function connectLinkedin(existing, reconnect) {
+      if (save() === false) {notify('Save your settings before connecting LinkedIn.');return;}
+      const request = uid(), seatId = reconnect?.id || uid();
+      const returnTo = new URL(root.location.href);
+      for (const key of ['campaignId','campaignTab','campaignCategory','campaignStep','campaignAccount']) returnTo.searchParams.delete(key);
+      returnTo.searchParams.set('campaigns','1');
+      returnTo.searchParams.set('campaignHome','settings');
+      returnTo.searchParams.set('campaignSettings','linkedin');
+      const connection = {id:request,seatId,reconnect:!!reconnect,draftId:existing?.id,
+        name:reconnect?.name || existing?.label || '',owner:reconnect?.owner || existing?.owner || 'You',
+        stateKey:deps.getStorageKey(),returnTo:returnTo.pathname+returnTo.search,createdAt:Date.now()};
+      try {
+        root.sessionStorage.setItem('sprouts.linkedin-connect.v1:'+request,JSON.stringify(connection));
+        const destination = new URL('./linkedin-connect.html',root.location.href);
+        destination.searchParams.set('request',request);
+        root.location.assign(destination.href);
+      } catch {notify('Could not open the connection page. Check browser storage and try again.');}
+    }
+    function disconnectLinkedin(id) {
+      const seat=state().seats.find(item=>item.id===id);
+      if(!seat)return;
+      const linked=shared.linkedCampaigns(getDb(),seat);
+      editing={type:'linkedin-disconnect',id,value:{}};
+      settingsDialog('Disconnect '+seat.name+'?','','li','blue',
+        linked.length ? `<section class="cp-disconnect-impact"><h3>LinkedIn steps in these campaigns will stop</h3><ul>${linked.map(c=>`<li><span class="cp-disconnect-campaign">${campaignMark(c)}<span>${E(c.name)}</span></span>${status(c.status)}</li>`).join('')}</ul></section>`
+          : '<p class="cp-sub">Disconnecting stops LinkedIn activity for this account.</p>',
+        action('Cancel','cancel')+action('Disconnect account','linkedin-disconnect-confirm',id,'primary cp-danger-button'),'linkedin-disconnect');
+    }
     function setup(kind, provider, existing, reconnect) {
+      if(kind==='linkedin')return connectLinkedin(existing,reconnect);
       const draft = existing ? clone(existing) : {id:uid(), kind, provider, label:'', identifier:'', owner:'Kartikay'};
       editing = {type:'setup', value:draft, reconnect:reconnect || null};
       const title = reconnect ? 'Reconnect '+(reconnect.name || reconnect.number) : 'Connect '+provider;
       const owner = select('Owner',draft.owner,['Kartikay','Ankit','Priya','Meera'],field('owner')+(kind==='linkedin'?' data-linkedin-owner':''));
-      if (kind === 'linkedin') {
-        const seatName = input('Seat name',draft.label,field('label')+' autocomplete="off"');
-        const profile = input('LinkedIn profile URL',draft.identifier,field('identifier')+' placeholder="https://www.linkedin.com/in/…"','url');
-        const saveAnother = reconnect ? '' : action('Save and add another','setup-add-next');
-        settingsDialog(title,'Save a setup draft to prepare this account for browser authentication.','li','blue',
-          `<div class="cp-fields cp-linkedin-setup-fields">${seatName}${owner}</div>${profile}`,
-          saveAnother+action('Save setup draft','save',null,'primary'),'linkedin-setup');
-        return;
-      }
       const label = input(kind==='phone'?'Phone number':'Mailbox email',draft.label,field('label')+(kind==='mailbox'?' autocomplete="email"':''),kind==='mailbox'?'email':'tel');
       const country = kind==='phone' ? select('Country',draft.country || countries[0],countries,field('country')) : '';
       show(title,`${label}${country}${owner}<div class="cp-note">Save these connection details to continue setup.</div>`,'Save setup draft');
@@ -781,7 +840,7 @@
         const email = (row[emailIndex] || '').trim().toLowerCase();
         const providerText = (row[providerIndex] || '').trim();
         const provider = mailboxProviders.find(option=>option.toLowerCase()===providerText.toLowerCase()) || (providerText?'':mailboxProviders[0]);
-        const cap = Number((row[limitIndex] || '').trim() || 30);
+        const cap = Number((row[limitIndex] || '').trim() || 20);
         const issue = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Invalid email'
           : !provider ? 'Unknown provider'
           : !Number.isSafeInteger(cap) || cap < 1 || cap > 100 ? 'Invalid daily limit'
@@ -838,7 +897,7 @@
     }
     function downloadMailboxSample() {
       const link = document.createElement('a');
-      link.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent('email,provider,daily_limit\r\nhello@example.com,Google Workspace,30\r\n');
+      link.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent('email,provider,daily_limit\r\nhello@example.com,Google Workspace,20\r\n');
       link.download = 'email-accounts-example.csv';
       link.click();
     }
@@ -847,17 +906,20 @@
       if (!mailbox) failure = 'Mailbox unavailable';
       else if (mailbox.status === 'Needs connection') failure = 'Connect this mailbox first';
       else if (mailbox.status === 'Needs reconnect') failure = 'Reconnect this mailbox';
-      else if (direction === 'send') {
+      else if (direction === 'connection') {
+        if (!mailbox.dns) failure = 'Not connected · domain authentication needs attention';
+        else if (!['Healthy','Paused','Warming'].includes(mailbox.status)) failure = 'Not connected · check account access';
+      } else if (direction === 'send') {
         if (mailbox.status === 'Paused') failure = 'Sending is paused';
         else if (!mailbox.dns) failure = 'Domain check failed';
         else if (mailbox.status === 'Warming') failure = 'Mailbox is warming up';
         else if (mailbox.status !== 'Healthy') failure = 'Sending needs attention';
       }
-      return failure ? {state:'fail', message:failure} : {state:'pass', message:'Working in demo'};
+      return failure ? {state:'fail', message:failure.startsWith('Not connected')?failure:'Not connected · '+failure} : {state:'pass', message:'Connected'};
     }
     function testMailbox(id, key) {
       const db = getDb();
-      if (!['send','receive'].includes(key) || !db.mailboxes.some(item=>item.id===id)) return;
+      if (key!=='connection' || !db.mailboxes.some(item=>item.id===id)) return;
       const checks = mailboxChecks.get(id) || {};
       if (checks[key]?.state === 'running') return;
       mailboxChecks.set(id,checks);
@@ -868,9 +930,11 @@
         const status = button.closest('.cp-account-test').querySelector('[role="status"]');
         status.dataset.testState = result.state;
         status.textContent = result.message;
+        status.hidden = false;
         button.setAttribute('aria-disabled', String(result.state === 'running'));
+        button.textContent = result.state === 'running' ? 'Checking…' : 'Check connection';
       };
-      update({state:'running', message:'Testing…'});
+      update({state:'running', message:'Checking…'});
       root.setTimeout(()=>{
         if (getDb() !== db || mailboxChecks.get(id) !== checks) return;
         update(mailboxCheckResult(db.mailboxes.find(item=>item.id===id),key));
@@ -898,14 +962,15 @@
       } else {
         const seat = state().seats.find(item=>item.id===id);
         if (!seat) return;
-        const keys = ['inviteCap','messageCap','profileCap','postCap'];
-        if (keys.some(key=>!integer(field(key),1)) || +field('inviteCap') > 100 || +field('messageCap') > 200) {
-          message.textContent = 'Enter 1–100 connection requests and 1–200 messages. Other limits must be positive whole numbers.';
+        const keys = ['inviteCap','messageCap','profileCap','likeCap','commentCap'];
+        const maximum=shared.linkedinPolicy(seat.plan).inviteMax;
+        if (keys.some(key=>!integer(field(key),1)||+field(key)>200) || +field('inviteCap') > maximum) {
+          message.textContent = `Use 1–${maximum} connection requests per day for ${seat.plan.split(' · ')[0]}. Other limits must be whole numbers from 1 to 200.`;
           return;
         }
         const previous = {...seat};
         const changed = Object.fromEntries(keys.map(key=>[key,Number(field(key))]));
-        Object.assign(seat,changed,{plan:field('plan'),withdraw:source.querySelector('[data-account-withdraw]').getAttribute('aria-checked')==='true'});
+        Object.assign(seat,changed,{withdraw:source.querySelector('[data-account-withdraw]').getAttribute('aria-checked')==='true'});
         if (!save()) {Object.assign(seat,previous);message.textContent='Could not save LinkedIn settings. Try again.';return;}
         source.querySelector('[data-account-meta]').textContent = seat.plan;
         notify('LinkedIn settings saved.');
@@ -914,6 +979,49 @@
     function click(a, el) {
       if (!a?.startsWith('channel-')) return false;
       const s = state(), name = a.slice(8), id = el?.dataset.id;
+      if (name==='schedule-new'||name==='schedule-edit') {
+        const saved=s.schedules.find(item=>item.id===id);
+        if(name==='schedule-edit'&&!saved)return true;
+        scheduleDraft=saved?clone(saved):shared.newSchedule();paint();
+        document.querySelector('[data-schedule-field="name"]')?.focus({preventScroll:true});return true;
+      }
+      if (name==='schedule-cancel') {scheduleDraft=null;paint();return true;}
+      if (name==='schedule-toggle'&&scheduleDraft) {
+        const key=el.dataset.key;if(!['contactTimezone','skipHolidays'].includes(key))return true;
+        scheduleDraft[key]=!scheduleDraft[key];el.setAttribute('aria-checked',String(scheduleDraft[key]));return true;
+      }
+      if (name==='schedule-save'&&scheduleDraft) {
+        readScheduleForm();
+        const issue=shared.validateSchedule(scheduleDraft,s.schedules);
+        const message=document.querySelector('[data-schedule-error]');
+        if(issue){message.textContent=issue.message;(document.querySelector(`[data-schedule-field="${issue.field}"],[data-schedule-window="${issue.field}"]`)||document.querySelector('[data-schedule-day]'))?.focus();return true;}
+        const previous=s.schedules;
+        const entry={...clone(scheduleDraft),id:scheduleDraft.id||uid(),name:scheduleDraft.name.trim()};
+        s.schedules=previous.some(item=>item.id===entry.id)?previous.map(item=>item.id===entry.id?entry:item):[...previous,entry];
+        if(!save()){s.schedules=previous;message.textContent='Could not save the schedule. Try again.';return true;}
+        scheduleDraft=null;paint();notify('Schedule saved.');return true;
+      }
+      if(name==='seat-disconnect'){disconnectLinkedin(id);return true;}
+      if(name==='linkedin-disconnect-confirm') {
+        const seat=s.seats.find(item=>item.id===editing?.id);if(!seat)return true;
+        const previous={seats:clone(s.seats),campaigns:clone(getDb().campaigns)};
+        const affected=shared.disconnectSeat(getDb(),seat);
+        if(!save()){s.seats=previous.seats;getDb().campaigns=previous.campaigns;return error('Could not disconnect the account. Try again.');}
+        editing=null;closeDialog();paint();notify(affected.length?'Account disconnected. Affected campaigns have stopped.':'LinkedIn account disconnected.');return true;
+      }
+      if(name==='mailbox-reconnect') {
+        const mailbox=getDb().mailboxes.find(item=>item.id===id);if(!mailbox)return true;
+        editing={type:'mailbox-reconnect',id,value:{}};
+        settingsDialog('Reconnect '+(mailbox.provider||'mailbox'),'Restore access to '+mailbox.email+'.','mail','blue',
+          '<p class="cp-sub">Sign in with your email provider to renew the connection. Your sending limit, ramp-up and signature stay the same.</p><p class="cp-connect-preview">Prototype preview. This continues with sample account access.</p>',
+          action('Cancel','cancel')+action(mailbox.provider==='Microsoft 365'?'Continue with Microsoft':'Reconnect mailbox','mailbox-reconnect-confirm',id,'primary'),'mailbox-reconnect');return true;
+      }
+      if(name==='mailbox-reconnect-confirm') {
+        const mailbox=getDb().mailboxes.find(item=>item.id===editing?.id);if(!mailbox)return true;
+        const outcome=deps.updateMailbox({...mailbox,status:'Healthy',dns:true});
+        if(!outcome.ok)return error(outcome.message);
+        mailboxChecks.delete(mailbox.id);editing=null;closeDialog();paint();notify('Mailbox reconnected in the preview.');return true;
+      }
       if (name==='general-section') {
         setGeneralSection(el.dataset.value);
         paint();
@@ -1045,6 +1153,16 @@
       return true;
     }
     function change(el) {
+      if(scheduleDraft&&el?.matches('[data-schedule-field],[data-schedule-day],[data-schedule-window]')) {
+        readScheduleForm();
+        if(el.dataset.scheduleField==='country') {
+          const country=shared.countries.find(item=>item.code===scheduleDraft.country);
+          scheduleDraft.timezone=country.zones[0];paint();
+        } else if(el.hasAttribute('data-schedule-day')) {
+          const row=el.closest('[data-schedule-row]');row.querySelectorAll('[data-schedule-window]').forEach(input=>input.disabled=!el.checked);
+        }
+        const message=document.querySelector('[data-schedule-error]');if(message)message.textContent='';return true;
+      }
       if (el?.hasAttribute('data-mailbox-target')) {
         if (editing?.type==='mailbox-add' && el.checked) {
           editing.value.campaign = el.value;
@@ -1093,6 +1211,12 @@
         }
       }
       return true;
+    }
+    function readScheduleForm() {
+      if(!scheduleDraft)return;
+      document.querySelectorAll('[data-schedule-field]').forEach(el=>scheduleDraft[el.dataset.scheduleField]=el.value);
+      document.querySelectorAll('[data-schedule-day]').forEach(el=>scheduleDraft.windows.find(window=>window.day===el.dataset.scheduleDay).enabled=el.checked);
+      document.querySelectorAll('[data-schedule-window]').forEach(el=>scheduleDraft.windows.find(window=>window.day===el.dataset.scheduleWindow)[el.dataset.boundary]=el.value.trim());
     }
     function focusMailboxList(id) {
       const edit = [...document.querySelectorAll('[data-cp="channel-mailbox-edit"]')].find(button=>button.dataset.id===id);

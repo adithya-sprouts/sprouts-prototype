@@ -48,6 +48,7 @@
     audienceSelection = new Set(),
     audienceSearch = '',
     audienceFilter = 'In campaign',
+    audienceReplyFilter = 'all',
     audienceMessagesFilter = 'all',
     audienceStepFilter = 'all',
     audiencePage = 1,
@@ -85,6 +86,7 @@
     flowTemplatesApi = null,
     overviewApi = null,
     proposalDraft = null;
+  let campaignScheduleGrid=null, openAIOnMount=false;
   const $ = s => root?.querySelector(s),
     $$ = s => Array.from(root?.querySelectorAll(s) || []);
   let messageContactScope = null;
@@ -490,6 +492,7 @@
       trigger.dataset.formatChoice = signatureKey;
       select.addEventListener('signature-choice-refresh', renderTrigger);
     }
+    select.addEventListener('campaign-choice-refresh',renderTrigger);
     renderTrigger();
     wrap.append(trigger);
     trigger.addEventListener('click',()=>{
@@ -501,7 +504,7 @@
         const tick = decorated && option.selected ? icon('check','ic sm cp-choice-selected') : '';
         return `<button type="button" class="pop-item ${option.selected?'on':''}" role="option" aria-selected="${option.selected}" data-option="${i}" ${(callPointPicker||callSelect)&&(option.disabled||option.parentElement?.disabled)?'disabled':''}>${lead}<span${signature?' class="cp-format-option"':''}>${content}</span>${tick}</button>`;
       }).join('');
-      const classes = ['cp-choice-menu',callSelect?'cp-call-choice-menu':'', callPointPicker?'cp-call-point-menu':'',['cpAudienceFilter','cpAudienceStepFilter'].includes(select.id)?'cp-status-choice-menu':'',
+      const classes = ['cp-choice-menu',select.closest('.cp-step-inspector')?'cp-step-choice-menu':'',callSelect?'cp-call-choice-menu':'', callPointPicker?'cp-call-point-menu':'',['cpAudienceFilter','cpAudienceStepFilter'].includes(select.id)?'cp-status-choice-menu':'',
         settingsOwner||linkedinOwner?'cp-settings-owner-menu':'', signature?'cp-format-choice-menu':''].join(' ');
       const width=signature?(signatureKey==='fontName'?194:166)
         : select.id==='cpAudienceStepFilter'?288:callPointPicker?Math.min(340,Math.max(trigger.offsetWidth,280)):select.dataset.conditionField?Math.max(trigger.offsetWidth,200):trigger.offsetWidth;
@@ -562,6 +565,8 @@
   function render() {
     if (!root?.isConnected) return;
     peopleCallCache.clear();
+    for(const campaign of db.campaigns){window.SproutsCampaignReview.syncSchedule(campaign.settings,channelControls().getState().schedules);let emailIndex=0;for(const step of campaign.steps)if(step.channel==='Email')step.options.thread=emailIndex++?'Reply in thread':'New thread';}
+    campaignScheduleGrid?.dispose();campaignScheduleGrid=null;
     releasePeopleAudio($('#cpDialog'));
     const formerMoment=root.querySelector('[data-cj-moment]')?.dataset.cjMoment;
     reconcileLinkedAudience();
@@ -615,12 +620,13 @@
     }
     composerRichEditor = null;
     const composing = composerDraft?.value || c?.steps.find(step => step.id === stepId);
-    if (c && composing && inspectorTab==='composer' && window.CampaignsP1Composer?.supports(composing)) {
+    if (c && composing && (inspectorTab==='composer'||['Email','LinkedIn'].includes(composing.channel)) && window.CampaignsP1Composer?.supports(composing)) {
       composerRichEditor=window.CampaignsP1Composer.mount(root,composing,{
-        plain: c.settings.plain || composing.options.plain,
+        plain: c.settings.plain, campaign:c,people:audience(c),
         disabled: !editable(c),
         notify,
-        onChange:()=>root.isConnected&&editable(c)&&camp()===c&&!!composerDraft
+        onChange:()=>root.isConnected&&editable(c)&&camp()===c&&(!!composerDraft||['Email','LinkedIn'].includes(composing.channel)),
+        onPersist:()=>{if(!composerDraft&&root.isConnected&&editable(c)&&camp()===c){invalidate(c);touch(c);}}
       });
     } else if (c && composing?.channel === 'Email' && inspectorTab === 'composer') {
       composerRichEditor = window.SproutsCampaignSignature?.mountMessage(root, composing, (body, bodyHtml) => {
@@ -633,6 +639,9 @@
         return false;
       }, c.settings.plain || composing.options.plain);
     }
+    if(openAIOnMount&&composerRichEditor){composerRichEditor.showAI?.();openAIOnMount=false;}
+    const scheduleHost=root.querySelector('.cp-campaign-custom [data-schedule-timeline]');
+    if(scheduleHost&&c){const schedule=window.SproutsCampaignReview.customSchedule(c.settings);if(editable(c)){c.settings.customSchedule=schedule;campaignScheduleGrid=window.SproutsScheduleGrid.mount(scheduleHost,schedule.windows,()=>{window.SproutsCampaignReview.syncSchedule(c.settings,channelControls().getState().schedules);touch(c);});}else{scheduleHost.querySelectorAll('input').forEach(el=>el.disabled=true);scheduleHost.style.pointerEvents='none';}}
     const nextActivity=$('.cp-canvas-activity');
     if(nextActivity&&canvasActivityState.has(nextActivity.dataset.campaign))nextActivity.open=canvasActivityState.get(nextActivity.dataset.campaign);
     if(activityFocused&&nextActivity?.dataset.campaign===activity.dataset.campaign)nextActivity.querySelector('summary')?.focus({preventScroll:true});
@@ -935,7 +944,7 @@
     </div></div>`;
   }
   function channelControls(){
-    if(!channelsApi&&window.SproutsCampaignChannels)channelsApi=window.SproutsCampaignChannels.create({getDb:()=>db,E,icon,btn,input,select,checkbox,section,status,dialog,closeDialog,save,render,notify,people,mailboxRemovalImpact,removeMailbox,updateMailbox,openGeneral,readableTime,campaignEmoji,openCampaign(id,category){
+    if(!channelsApi&&window.SproutsCampaignChannels)channelsApi=window.SproutsCampaignChannels.create({getDb:()=>db,getStorageKey:()=>key,E,icon,btn,input,select,checkbox,section,status,dialog,closeDialog,save,render,notify,people,mailboxRemovalImpact,removeMailbox,updateMailbox,openGeneral,readableTime,campaignEmoji,openCampaign(id,category){
       if(!db.campaigns.some(c=>c.id===id))return;
       settingsCategoryToRestore=category||null;
       open(id,category?'settings':'audience');
@@ -1198,6 +1207,9 @@
       </div>
     </section>`;
   }
+  function channelStopNotice(c) {
+    return c.channelNotice ? `<div class="cp-note cp-channel-stop-notice" role="status">${icon('info')}<span>${E(c.channelNotice.text)}</span></div>` : '';
+  }
   function detail(c) {
     return legacyDetail(c)
       .replace(/<header class="cp-head">[\s\S]*?<\/h1>/, `<header class="cp-head res-head"><div class="crumb cp-grow"><button class="ent" data-cp="back">${icon('send')}Campaigns</button>${icon('chevR')}<h1 class="sr-only">${E(c.name)}</h1><button type="button" class="qchip cp-campaign-switcher" data-cp="campaign-switcher" aria-haspopup="dialog" aria-expanded="false" aria-label="Switch campaign, current campaign: ${E(c.name)}" title="Switch campaign"><span aria-hidden="true">${campaignEmoji(c.name)}</span><span class="qtxt">${E(c.name)}</span>${icon('chevD','ic xs')}</button></div>`)
@@ -1209,7 +1221,7 @@
       .replace('<main class="cp-main"', `<main class="cp-main ${tab === 'flow' ? 'cp-builder-main' : ''}"`)
       .replace(/<div class="cp-note">(?:This campaign is running|Pause the campaign)[\s\S]*?<\/div>/, '')
       .replace(/<div class="cp-note" style="margin-top:20px">[\s\S]*?<\/div>/, '')
-      .replace('<main class="cp-main', setupProgress(c)+'<main class="cp-main');
+      .replace('<main class="cp-main', setupProgress(c)+channelStopNotice(c)+'<main class="cp-main');
   }
   function emailLimit(c){
     if(!c.steps.some(s=>s.channel==='Email'))return '';
@@ -1311,22 +1323,9 @@
     return `Wait ${hours} ${hours===1?'hour':'hours'}`;
   }
   function flowLabels(c) {
-    const labels=new Map();
-    let elapsed=0, index=0;
-    for (const step of c.steps.filter(item=>!item.branchOf)) {
-      elapsed+=M.stepWaitHours(step);
-      index++;
-      labels.set(step.id,`Step ${index} · Day ${Math.floor(elapsed/24)+1}`);
-      if (step.channel!=='Condition') continue;
-      const monitor=Number(step.monitorHours)||0;
-      for (const child of c.steps.filter(item=>item.branchOf===step.id)) {
-        const branchDay=Math.floor((elapsed+monitor+M.stepWaitHours(child))/24)+1;
-        labels.set(child.id,`Step ${index}.${child.branchPath==='yes'?1:2} · Day ${branchDay}`);
-      }
-      elapsed+=monitor;
-    }
-    return labels;
+    return window.SproutsCampaignReview.flowLabels(c.steps,M.stepWaitHours);
   }
+
   function canvasStart(c) {
     const senders=db.mailboxes.filter(m=>c.settings.pool.includes(m.id)&&m.status==='Healthy');
     const issues=currentChecks(c);
@@ -1464,9 +1463,7 @@
     const dis=editable(c)?'':'disabled',attr=k=>`data-setting="${k}" ${dis}`,issues=currentChecks(c);
     const tabs=`<div class="seg cp-start-tabs">${['configure','checks'].map(v=>`<button data-cp="inspector-tab" data-value="${v}" class="${inspectorTab===v?'on':''}">${v==='configure'?'Setup':'Checks · '+issues.length}</button>`).join('')}</div>`;
     const setup=`${input('New contacts per day',c.settings.daily,attr('daily')+' min="1" max="1000"','number')}
-      <details class="cp-inspector-disclosure"><summary>Delivery window<span>${E(c.settings.days.join(', '))} · ${E(readableTime(c.settings.start))} – ${E(readableTime(c.settings.end))}</span></summary>
-        <div class="cp-stack"><div class="cp-actions">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<button class="cp-day" aria-pressed="${c.settings.days.includes(d)}" data-cp="day" data-value="${d}" ${dis}>${d}</button>`).join('')}</div>
-        <div class="cp-fields">${input('From',c.settings.start,attr('start'),'time')}${input('To',c.settings.end,attr('end'),'time')}</div>${select('Timezone',c.settings.timezone,['Recipient timezone','Sender timezone','UTC'],attr('timezone'))}</div></details>
+      <div class="cp-inspector-window"><strong>${E(window.SproutsCampaignSettingsModel.scheduleSummary(window.SproutsCampaignReview.resolveSchedule(c.settings,channelControls().getState().schedules)))}</strong>${btn('Schedule & delivery','campaign-delivery','ghost')}</div>
       <details class="cp-inspector-disclosure"><summary>Sending accounts<span>${c.settings.pool.length} ${c.settings.pool.length===1?'account':'accounts'} selected</span></summary>
         <div class="cp-stack"><p class="cp-muted">Emails are sent from these accounts. Contacts keep the same sender throughout the campaign.</p>${senderRows(c)}<details class="cp-mailbox-choices"><summary>Change sending accounts</summary>${senderRows(c,true)}</details></div></details>`;
     return inspectorShell('Start',tabs+(inspectorTab==='checks'?startCheckList(issues):setup));
@@ -1486,6 +1483,26 @@
       const readiness=inspectorSection('Readiness checks','','check',btn('All campaign checks','start-checks'));
       return composerEditor(c,s).replace('</div><footer class="cp-inspector-footer">',readiness+'</div><footer class="cp-inspector-footer">');
     }
+    if(['Email','LinkedIn'].includes(s.channel)){
+      const linkedin=s.channel==='LinkedIn',connection=linkedin&&(s.options.type||'Connection request')==='Connection request';
+      const ui={E,icon,input,select,checkbox,btn,disabled:!editable(c),linkedinSeats:channelControls().getState().seats,inlineLinkedIn:linkedin,separateOptions:linkedin};
+      const content=window.CampaignsP1Composer.render(c,s,ui);
+      const hasMessage=s.channel==='Email'||(connection?(s.options.connectionNote??!!s.body?.trim()):['Message','InMail','Voice note'].includes(s.options.type));
+      const title=connection?'Connection note':'Edit message';
+      const message=hasMessage
+        ? `<details class="cp-inspector-disclosure cp-message-disclosure"><summary data-detail-key="${title}">${icon('edit')}<strong>${title}</strong>${icon('chevR','ic cp-disclosure-chevron')}</summary><div class="cp-message-disclosure-body">${content}</div></details>`
+        : connection?'':content;
+      const action=linkedin?window.CampaignsP1Composer.renderLinkedInAction(s,ui):'';
+      const options=linkedin?window.CampaignsP1Composer.renderStepOptions(c,s,ui):'';
+      const footer=(s.channel==='Email'?btn('Delete step','remove-step','ghost',`data-id="${s.id}" ${canRequestEdit(c)?'':'disabled'}`):'')+btn('Done','close-editor','primary');
+      const ready=!!s.body?.trim()&&!!s.subject?.trim();
+      const mailboxes=db.mailboxes.filter(m=>c.settings.pool.includes(m.id)&&m.status==='Healthy');
+      const readiness=s.channel==='Email'?inspectorSection('Readiness checks',ready?'Content added':'Needs attention',ready?'check':'circle-alert',
+        inspectorCheck(!!s.body?.trim(),s.body?.trim()?'Message content is ready.':'Add message content before launch.')+
+        inspectorCheck(!!s.subject?.trim(),s.subject?.trim()?'Subject is ready.':'Add an email subject.')+
+        inspectorCheck(mailboxes.length>0,`${mailboxes.length} healthy ${mailboxes.length===1?'mailbox':'mailboxes'} in the sender pool.`)+btn('All campaign checks','start-checks'),ready?'green':'red'):'';
+      return inspectorShell(s.name,input('Step name',s.name,attr('name'))+stepTiming(c,s)+action+message+options+readiness,footer,stepIdentity(c,s));
+    }
     const pool=db.mailboxes.filter(m=>c.settings.pool.includes(m.id)&&m.status==='Healthy');
     const sender=s.channel==='Email'?pool.map(m=>m.email).join(', ')||'No healthy mailbox selected':s.channel==='LinkedIn'?c.settings.linkedinSeats.join(', ')||'No LinkedIn seats selected':c.settings.phone;
     const linkedInControls=s.channel==='LinkedIn'&&!window.CampaignsP1Composer?.supports(s)
@@ -1498,7 +1515,7 @@
       : '';
     const content = {
       Email:['Message',s.subject || 'Add a subject and message','Edit message'],
-      LinkedIn:['Action',s.options.type || 'Message','Edit action'],
+      LinkedIn:['Action',s.options.type || 'Connection request','Edit message'],
       Call:['Call brief',s.options.callMode || 'Live Assist','Edit call'],
       Task:['Task details',`${s.options.taskType || 'To-do'} · ${s.options.assignee || 'You'}`,'Edit task'],
     }[s.channel] || ['Message',s.body?.trim() || 'Add a message','Edit message'];
@@ -1509,13 +1526,7 @@
       <p class="cp-step-content-preview">${E(content[1])}</p>
       ${!hasMessage||!hasSubject?`<p class="cp-step-missing">${icon('alert')}${!hasMessage?'Message content needed':'Subject needed'}</p>`:''}
       </section>`;
-    const schedule=inspectorSection('Sending schedule',scheduleTitle,'clock',
-      `<p class="cp-inspector-window"><strong>${E(c.settings.days.join(', '))} · ${E(scheduleTitle)}</strong><small>${E(c.settings.timezone)}</small></p>
-        ${s.channel==='Email'?senderRows(c):`<p class="cp-sub">${E(sender)}</p>`}
-        ${btn('Edit delivery window','start-schedule','ghost')}`,'violet');
-    const options=inspectorSection('Step options','','settings',`${input('Step name',s.name,attr('name'))}
-      ${select('Message mode',s.mode,['AI per contact','Message parts',['Shared','Shared template']],attr('mode'))}
-      ${select('If they reply',s.options.reply,['Stop everything','Ignore auto-replies'],`data-step-option="reply" ${dis}`)}`);
+    const options=inspectorSection('Step options','','settings',select('If they reply',s.options.reply,['Stop everything','Ignore auto-replies'],`data-step-option="reply" ${dis}`));
     const contentReady=hasMessage&&hasSubject;
     const readiness=inspectorSection('Readiness checks',contentReady?'Content added':'Needs attention',contentReady?'check':'circle-alert',
       inspectorCheck(hasMessage,hasMessage?(!M.channelNeedsMessage(s)?'Step configuration is ready.':'Message content is ready.'):'Add message content before launch.')+
@@ -1523,7 +1534,7 @@
         inspectorCheck(pool.length>0,`${pool.length} healthy ${pool.length===1?'mailbox':'mailboxes'} in the sender pool.`):'')+
       btn('All campaign checks','start-checks'),contentReady?'green':'red');
     const footer=btn('Delete step','remove-step','ghost',`data-id="${s.id}" ${canRequestEdit(c)?'':'disabled'}`)+btn('Done','close-editor','primary');
-    return inspectorShell(s.name,main+linkedInControls+stepTiming(c,s)+`<div class="cp-inspector-sections">${options}${schedule}${readiness}</div>`,footer,stepIdentity(c,s));
+    return inspectorShell(s.name,input('Step name',s.name,attr('name'))+main+(s.channel==='Email'?btn(icon('sparkle')+' Write with AI','write-with-ai','ghost',dis):'')+linkedInControls+stepTiming(c,s)+`<div class="cp-inspector-sections">${options}${readiness}</div>`,footer,stepIdentity(c,s));
   }
   function callPanelPeople(c){
     const rules=channelControls().getState(),eligible=new Set(M.eligible(c,audience(c)).map(p=>p.id));
@@ -1534,6 +1545,7 @@
     let stored;try{stored=JSON.parse(localStorage.getItem('calling-studio.v1.'+key+':'+c.id+':'+s.id));}catch{}
     return window.SproutsCallPanel.render({campaign:c,step:s,people:callPanelPeople(c),rules:callPanelRules(),legacy:stored?.auto,
       editable:editable(c),sampleChecks:true,E,icon,avatar:ava,visualIcon:stepPickerIcon,savantIcon:()=>savantOrbMarkup('orb sm'),identity:stepSymbol('Call',icon('phone')),label:flowLabels(c).get(s.id),
+      nameField:input('Step name',s.name,`data-step-field="name" ${editable(c)?'':'disabled'}`),timing:stepTiming(c,s),
       checks:()=>currentChecks(c),notify,refresh:render,
       persist(state){
         if(!editable(c)||storageBlocked)return false;
@@ -1645,14 +1657,10 @@
     }).join('')}</div>`;
   }
   function stepTiming(c,s) {
-    const disabled=editable(c)?'':'disabled', hours=M.stepWaitHours(s);
-    const waiting=hours>0;
-    const attrs=`data-step-field="waitHours" min="1" max="2160" step="1" required ${disabled}`;
-    return `<div class="cp-inspector-delay cp-step-timing">
-      ${select('Timing',waiting?'wait':'now',[['now','Right away'],['wait','Wait after previous step']],`data-step-timing ${disabled}`)}
-      ${waiting?input('Wait (hours)',hours || 1,attrs,'number'):''}
-    </div>`;
+    const disabled=editable(c)?'':'disabled',hours=M.stepWaitHours(s),unit=s.waitUnit||(hours>=24&&hours%24===0?'days':'hours');
+    return `<div class="cp-inspector-delay cp-step-timing">${select('Timing',hours>0?'wait':'now',[['now','Right away'],['wait','Wait after previous…']],`data-step-timing ${disabled}`)}${hours>0?`<div class="cp-delay-amount">${input('Wait',unit==='days'?hours/24:hours,`data-step-wait-amount inputmode="numeric" min="1" max="${unit==='days'?90:2160}" step="1" required ${disabled}`,'number')}${select('Unit',unit,[['hours','Hours'],['days','Days']],`data-step-wait-unit ${disabled}`)}</div>`:''}</div>`;
   }
+
   function ruleValue(c,rule,attrs) {
     const meta=M.conditionProperties[rule.property];
     if (meta?.type==='boolean') return select('Value',rule.value,[['true','Yes'],['false','No']],attrs);
@@ -1677,7 +1685,7 @@
     const field=key=>`data-step-field="${key}" ${dis}`;
     const routes=inspectorSection('Branch destinations','','route',
       routeSelect(c,s,index,'yes','Yes destination',field('yes'))+routeSelect(c,s,index,'no','No destination',field('no')));
-    const options=inspectorSection('Step options',waitLabel(s),'settings',input('Step name',s.name,field('name'))+stepTiming(c,s));
+    const options='';
     const recipients=audience(c).filter(p=>contactState(c,p)!=='Excluded');
     const preview=previewConditionId===s.id?M.previewConditionSplit(c,s,recipients):null;
     const previewStatus=preview?`Preview · ${preview.yes+preview.no} evaluated${preview.pending?` · ${preview.pending} awaiting data`:''}`:'';
@@ -1687,7 +1695,7 @@
       : select('Condition',s.condition,M.conditions,field('condition'))+(!dis?btn('Use condition rows','condition-upgrade'): '');
     const content=`<section class="cp-step-primary cp-condition-config"><div class="cp-step-primary-heading"><h3>Rules</h3></div>
       <p class="cp-sub">Send contacts to Yes when every rule matches.</p>${rows}</section>`;
-    return inspectorShell(s.name,content+`<div class="cp-inspector-sections">${routes}${options}</div>`,btn('Done','close-editor','primary'),stepIdentity(c,s));
+    return inspectorShell(s.name,input('Step name',s.name,field('name'))+stepTiming(c,s)+content+`<div class="cp-inspector-sections">${routes}${options}</div>`,btn('Delete step','remove-step','ghost',`data-id="${s.id}" ${editable(c)?'':'disabled'}`)+btn('Done','close-editor','primary'),stepIdentity(c,s));
   }
   function composerEditor(c, s) {
     const module=window.CampaignsP1Composer, readOnly=!editable(c);
@@ -1695,8 +1703,8 @@
       const body=module.render(c,s,{E,icon,input,select,checkbox,btn,disabled:readOnly,linkedinSeats:channelControls()?.getState().seats});
       const footer=btn('Cancel','cancel-composer')+btn('Save changes','save-composer','primary',readOnly?'disabled':'');
       const back=`<button type="button" class="cp-icon cp-composer-back" data-cp="inspector-tab" data-value="configure" aria-label="Back to step settings" title="Back to step settings">${lucideIcon('arrow-left','<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>')}</button>`;
-      const title={Task:'Edit task',Call:'Edit call',LinkedIn:'Edit LinkedIn action',Email:'Edit email',SMS:'Edit SMS',WhatsApp:'Edit WhatsApp message'}[s.channel]||'Edit message';
-      return inspectorShell(title,body,footer,stepIdentity(c,s,back));
+      const title={Task:'Edit task',Call:'Edit call',LinkedIn:'Edit message',Email:'Edit message',SMS:'Edit SMS',WhatsApp:'Edit WhatsApp message'}[s.channel]||'Edit message';
+      return inspectorShell(title,input('Step name',s.name,`data-step-field="name" ${readOnly?'disabled':''}`)+body,footer,stepIdentity(c,s,back));
     }
     const dis = editable(c) ? '' : 'disabled',
       stepAttr = k => `data-step-field="${k}" ${dis}`,
@@ -1881,6 +1889,11 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
     }
     peopleCallCache.set(c.id,records);return records;
   }
+  function replyAssignment(c,p){
+    for(const step of c.steps){const replies=(c.peopleActivity?.[p.id]?.[step.id]||[]).filter(event=>event.type==='replied'||event.direction==='inbound');if(replies.length)window.SproutsReplyStatuses.ensure(p,step.channel,c.id,replies.at(-1).body);}
+    return window.SproutsReplyStatuses.assignment(p);
+  }
+  window.addEventListener('sprouts-reply-status-update',()=>{if(root?.isConnected)render();});
   function peopleJourney(c,p){return window.SproutsCampaignPeople.journey(c,p,{calls:campaignPeopleCalls(c),state:contactState(c,p),personalize:M.personalize});}
   function peopleActivityPill(row){
     if(!row)return '<span class="cp-sub">Not started</span>';
@@ -1940,7 +1953,7 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
   }
   function profileJourneyBody(c,p,state,selectedStep='all',{heading=true,showDates=false}={}){
     const rows=peopleJourney(c,p),summary=window.SproutsCampaignPeople.summary(rows);
-    return `${heading?`<div class="cp-people-journey-heading"><span>${icon('flow')}<h3>Campaign journey</h3></span><small>${summary.completed} of ${summary.total} completed</small></div><p class="cp-people-campaign-name">${E(c.name)}</p>`:''}${rows.length?`<ol class="cp-people-journey" aria-label="Campaign journey steps">${rows.map(row=>{
+    return window.SproutsReplyStatuses.timeline(p)+`${heading?`<div class="cp-people-journey-heading"><span>${icon('flow')}<h3>Campaign journey</h3></span><small>${summary.completed} of ${summary.total} completed</small></div><p class="cp-people-campaign-name">${E(c.name)}</p>`:''}${rows.length?`<ol class="cp-people-journey" aria-label="Campaign journey steps">${rows.map(row=>{
       const open=selectedStep==='all'?row.step.id===summary.current?.step.id:row.step.id===selectedStep;
       const hours=M.stepWaitHours(row.step),timing=hours?`Wait ${hours>=24&&hours%24===0?hours/24+' days':hours+' hours'}`:'Right away';
       const evidence=['Email','LinkedIn','SMS','WhatsApp'].includes(row.step.channel)?peopleMessage(row,p):row.step.channel==='Call'?peopleCallEvidence(row,p):`<p class="cp-people-quiet">${E(row.step.channel==='Wait'?timing:row.step.body||row.step.name)}</p>`;
@@ -2052,6 +2065,7 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
   const audienceColumns = [
     ['contact','Person','users',236,'col-company'],
     ['account','Account name','building',168],
+    ['replyStatus','Reply status','message',176],
     ['messages','Latest activity','flow',200,'cp-people-activity-col'],
     ['drafts','Message drafts','mail',168,'cp-audience-message-col'],
     ['status','Campaign status','check',148],
@@ -2084,7 +2098,7 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
   }
   function audiencePageRows(c, all = audience(c)) {
     const query = audienceSearch.trim().toLowerCase();
-    const matching = all.filter(p=>(audienceFilter==='In campaign'||contactState(c,p)===audienceFilter)&&
+    const matching = all.filter(p=>(audienceReplyFilter==='all'||(replyAssignment(c,p)?.status||'unassigned')===audienceReplyFilter)&&(audienceFilter==='In campaign'||contactState(c,p)===audienceFilter)&&
       [p.name,p.company,p.email].join(' ').toLowerCase().includes(query));
     const filtered = audienceMessagesFilter === 'all' ? matching : matching.filter(person =>
       campaignContactHasMessages(c,person) === (audienceMessagesFilter === 'generated'));
@@ -2108,6 +2122,7 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
         contact:()=>`<button class="co-cell cp-audience-person" data-cp="journey" data-id="${p.id}">${ava(p)}<span><span class="co-nm">${E(p.name)}</span><small class="cp-sub">${E(p.title)}</small></span></button>`,
         messages:()=>peopleActivityCell(c,p,journey),
         drafts:()=>campaignContactMessageAction(c,p),
+        replyStatus:()=>{const assigned=replyAssignment(c,p);return window.SproutsReplyStatuses.selector(p,`data-campaign-reply-person="${p.id}"`,assigned?.status);},
         account:()=>peopleAccountCell(p),
         email:()=>`<div class="cp-people-contact-value">${audienceEmailCell(c,p)}</div>`,
         phone:()=>`<div class="cp-people-contact-value">${contactField(p,'phone')}</div>`,
@@ -2269,7 +2284,7 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
     const onboarding=!all.length&&!c.steps.length&&c.status==='Draft'&&can;
     const guidance=onboarding?empty('Set up your campaign','Add contacts or build your flow to get started.',`<div class="cp-p1-draft-actions">${btn('Add contacts','add-contacts','primary')}${btn('Build flow','tab','ghost','data-value="flow"')}</div>${btn('Use a starting sequence','starter')}`):'';
     return `<div class="cp-audience-workspace"><div class="res-tools cp-audience-tools"><strong>People ${countBadge(all.length)}</strong><span class="cp-audience-eligibility">${good.length} eligible · ${all.length-good.length} excluded</span><span class="cp-grow"></span>${btn('Add contacts','add-contacts',c.callingJourney?'ghost':'primary',canAddContacts(c)?'':'disabled')}</div>
-      <div class="cp-toolbar cp-contact-toolbar"><label class="psearch cp-search">${icon('search')}<input id="cpAudienceSearch" aria-label="Search campaign people" placeholder="Search people" value="${E(audienceSearch)}"></label><select id="cpAudienceFilter" aria-label="Contact status">${['In campaign','No drafts','Ready','Active','Paused','Replied','Finished','Excluded'].map(v=>`<option ${audienceFilter===v?'selected':''}>${v}</option>`).join('')}</select><select id="cpAudienceStepFilter" aria-label="Campaign step"><option value="all" ${audienceStepFilter==='all'?'selected':''}>All steps</option>${window.SproutsCampaignPeople.orderedSteps(c).map(step=>`<option value="${E(step.id)}" data-channel="${E(step.channel)}" data-step-name="${E(step.name)}" ${audienceStepFilter===step.id?'selected':''}>Step ${E(step.number)}</option>`).join('')}</select><span class="cp-grow"></span><div class="cp-audience-table-tools"><button type="button" class="tool" id="cpAudienceSources" data-cp="audience-sources" aria-haspopup="dialog" aria-expanded="false" title="Manage contact sources">${icon('users')} Sources ${sourceRecords(c).length?countBadge(sourceRecords(c).length):''}${icon('chevD','ic xs')}</button><button type="button" class="tool" id="cpAudienceColumns" data-cp="audience-columns" aria-haspopup="dialog" aria-expanded="false" title="Show or hide columns">${icon('columns')} Columns ${countBadge(visibleAudienceColumns().length)}</button></div></div>
+      <div class="cp-toolbar cp-contact-toolbar"><label class="psearch cp-search">${icon('search')}<input id="cpAudienceSearch" aria-label="Search campaign people" placeholder="Search people" value="${E(audienceSearch)}"></label><select id="cpAudienceFilter" aria-label="Contact status">${['In campaign','No drafts','Ready','Active','Paused','Replied','Finished','Excluded'].map(v=>`<option ${audienceFilter===v?'selected':''}>${v}</option>`).join('')}</select><select id="cpAudienceStepFilter" aria-label="Campaign step"><option value="all" ${audienceStepFilter==='all'?'selected':''}>All steps</option>${window.SproutsCampaignPeople.orderedSteps(c).map(step=>`<option value="${E(step.id)}" data-channel="${E(step.channel)}" data-step-name="${E(step.name)}" ${audienceStepFilter===step.id?'selected':''}>Step ${E(step.number)}</option>`).join('')}</select><select class="cp-reply-filter" id="cpAudienceReplyFilter" aria-label="Filter reply status">${window.SproutsReplyStatuses.options(audienceReplyFilter,{all:true,custom:false})}</select><span class="cp-grow"></span><div class="cp-audience-table-tools"><button type="button" class="tool" id="cpAudienceSources" data-cp="audience-sources" aria-haspopup="dialog" aria-expanded="false" title="Manage contact sources">${icon('users')} Sources ${sourceRecords(c).length?countBadge(sourceRecords(c).length):''}${icon('chevD','ic xs')}</button><button type="button" class="tool" id="cpAudienceColumns" data-cp="audience-columns" aria-haspopup="dialog" aria-expanded="false" title="Show or hide columns">${icon('columns')} Columns ${countBadge(visibleAudienceColumns().length)}</button></div></div>
       <div class="cp-audience-data tablecard">${all.length?`<div class="cp-table cp-audience-scroll" tabindex="0" aria-label="Campaign people">${audienceGrid(c,shown)}</div>`:''}
       ${shown.length?'':guidance||empty(all.length?'No matching contacts':'No contacts in this audience',all.length?'Try another name or campaign status.':'Attach a segment or add contacts.',btn(all.length?'Clear filters':'Add contacts',all.length?'audience-reset':'add-contacts','primary',can||all.length?'':'disabled'))}
       <div class="cp-footer"><span>${filtered.length?(audiencePage-1)*10+1:0}–${Math.min(audiencePage*10,filtered.length)} of ${filtered.length}</span><div class="cp-actions">${tiny('chevL','Previous contact page','audience-prev',audiencePage===1?'disabled':'')}<span>${audiencePage} / ${pages}</span>${tiny('chevR','Next contact page','audience-next',audiencePage===pages?'disabled':'')}</div></div><div class="cp-audience-footer" ${!handoffContacts.length&&!c.excluded.length?'hidden':''}>${handoffContacts.length?'<span data-audience-handoff>Selected contacts shown first</span>':''}${c.excluded.length?`<span>${c.excluded.length} manually excluded</span>${btn('Restore excluded contacts','restore-excluded','ghost',can?'':'disabled')}`:''}</div></div>
@@ -2555,32 +2570,15 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
   }
 
   function openCallSchedule(){
-    const c=camp();if(!c)return;
-    const draft={...c.settings,days:[...c.settings.days]},canEdit=editable(c);
-    const fields=window.SproutsCampaignSettings.renderDelivery({...c,settings:draft},{E,icon,input,select,editable:()=>canEdit},{fieldAttribute:'data-call-schedule-field',dayAttribute:'data-call-schedule-day',includeEnrollment:false});
-    const d=dialog('Schedule & delivery',`<p class="cp-sub" id="cpCallScheduleDescription">Choose the sending days, timezone and hours for this campaign.</p>${canEdit?'':'<p class="cp-sub">Pause the campaign to edit its schedule.</p>'}<form id="cpCallScheduleForm" novalidate><div class="cp-call-schedule-fields">${fields}</div><p class="cp-error" data-call-schedule-error role="alert" hidden></p></form>`,canEdit?btn('Cancel','dialog-close')+'<button type="submit" form="cpCallScheduleForm" class="btn primary sm">Save changes</button>':btn('Done','dialog-close'),{className:'cp-call-schedule-dialog',descriptionId:'cpCallScheduleDescription'});
-    const form=d.querySelector('form'),error=form.querySelector('[data-call-schedule-error]');
-    form.addEventListener('click',event=>{
-      const day=event.target.closest('[data-call-schedule-day]');if(!day||day.disabled)return;
-      const on=day.getAttribute('aria-pressed')==='true';day.setAttribute('aria-pressed',String(!on));
-    });
-    form.addEventListener('submit',event=>{
-      event.preventDefault();if(!canEdit||camp()!==c||!editable(c))return;
-      const value=key=>form.querySelector(`[data-call-schedule-field="${key}"]`).value;
-      const next={days:[...form.querySelectorAll('[data-call-schedule-day][aria-pressed="true"]')].map(el=>el.dataset.value),timezone:value('timezone'),start:value('start'),end:value('end')};
-      const issue=window.SproutsCampaignSettings.deliveryIssues(next,{includeEnrollment:false});
-      if(issue){error.textContent=issue.message;error.hidden=false;(issue.field==='days'?form.querySelector('[data-call-schedule-day]'):form.querySelector(`[data-call-schedule-field="${issue.field}"]`))?.focus();return;}
-      const previous=c.settings,updated=c.updated;c.settings={...previous,...next};c.updated=new Date().toISOString();
-      if(!save()){c.settings=previous;c.updated=updated;error.textContent=persistError||'Could not save the schedule. Please try again.';error.hidden=false;return;}
-      closeDialog();render();returnFocus=root.querySelector('[data-cp="call-schedule"]');returnFocus?.focus({preventScroll:true});notify('Campaign schedule updated.');
-    });
-    d.querySelector('[data-call-schedule-day]:not(:disabled)')?.focus({preventScroll:true});
+    const c=camp();if(!c)return;stepId=null;tab='settings';settingsCategoryToRestore='delivery';render();
   }
+
   function campaignResultsEmpty(c) {
     const canGenerate = !c.archived && c.status !== 'Completed';
     return empty('No results yet','Generate messages for your contacts to get started. Results appear after the campaign sends.',canGenerate?btn('Generate messages','results-generate-messages','ghost'):'');
   }
-  function results(c) {
+  function results(c) {return window.SproutsCampaignReports.render(c,{E,icon,people:audience(c),overview:()=>resultsDashboard(c)});}
+  function resultsDashboard(c) {
     const snapshot = M.resultsSnapshot(c);
     const reporting = window.SproutsCampaignReporting;
     const dashboard = window.SproutsResultsDashboard;
@@ -3435,6 +3433,11 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
     if(c&&view==='outline'&&['tab','back','add-step','start-config','start-checks'].includes(a)&&!applyTextDraft())return;
     if(c&&view==='outline'&&['flow-templates','flow-template-save','flow-template-apply'].includes(a)&&!applyTextDraft())return;
     if(c&&flowTemplateControls().click(a,el))return;
+    if(c&&window.SproutsCampaignReports.click(a,el,c,{render,people:audience(c)}))return;
+    if(a==='focus-step-message'){const field=$('.cp-p1-message');if(field)field.focus();else{const note=$('[data-step-option="connectionNote"]');if(note&&!note.checked)note.click();}return;}
+    if(a==='campaign-delivery'){openCallSchedule();return;}
+    if(a==='edit-saved-schedule'){const id=el.dataset.id;openGeneral('schedules');channelControls().click('schedule-edit',{dataset:{id}});return;}
+    if(a==='write-with-ai'){openAIOnMount=true;composerDraft={campaignId:c.id,stepId,value:M.clone(c.steps.find(s=>s.id===stepId))};openStepInspector(stepId,'composer');render();return;}
     if (c && (c.archived || c.status === 'Completed') && a === 'regenerate-person') {
       notify('Restore or duplicate this campaign before editing messages.');
       return;
@@ -4563,6 +4566,21 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
     }
   }
   function onChange(e) {
+    const campaign=camp(),target=e.target;
+    if(target.hasAttribute('data-linkedin-action')){
+      const step=composerDraft?.value||campaign?.steps.find(s=>s.id===stepId);
+      if(!campaign||!editable(campaign)||!step||!window.CampaignsP1Composer.setLinkedInAction(step,target.value))return;
+      if(!composerDraft){invalidate(campaign);touch(campaign);}
+      render();
+      root.querySelector('[data-linkedin-action]')?.parentElement.querySelector('.cp-select-trigger')?.focus({preventScroll:true});
+      return;
+    }
+    if(window.SproutsCampaignReports.change(target,campaign,render))return;
+    if(target.id==='cpAudienceReplyFilter'){audienceReplyFilter=target.value;audiencePage=1;render();return;}
+    if(target.dataset.campaignReplyPerson&&campaign){if(target.value==='unassigned')return;const person=audience(campaign).find(p=>String(p.id)===target.dataset.campaignReplyPerson);if(!person)return;const apply=id=>{if(!window.SproutsReplyStatuses.set(person,id,{campaignId:campaign.id,channel:replyAssignment(campaign,person)?.channel||'Email',actor:window.SproutsProfile?.get?.()?.name||'Dharam Chauhan'}))notify('Could not save the reply status.');render();};if(target.value==='custom')window.SproutsReplyStatuses.openForm(null,record=>apply(record.id));else apply(target.value);return;}
+    if(target.hasAttribute('data-campaign-schedule')&&campaign&&editable(campaign)){const saved=channelControls().getState().schedules;campaign.settings.scheduleId=target.value;campaign.settings.customSchedule||=window.SproutsCampaignReview.customSchedule(campaign.settings);window.SproutsCampaignReview.syncSchedule(campaign.settings,saved);touch(campaign);render();return;}
+    if(target.dataset.campaignCustom&&campaign&&editable(campaign)){const custom=campaign.settings.customSchedule||=window.SproutsCampaignReview.customSchedule(campaign.settings);custom[target.dataset.campaignCustom]=target.type==='checkbox'?target.checked:target.value;if(target.dataset.campaignCustom==='country')custom.timezone=window.SproutsCampaignSettingsModel.countries.find(c=>c.code===custom.country).zones[0];window.SproutsCampaignReview.syncSchedule(campaign.settings,channelControls().getState().schedules);touch(campaign);render();return;}
+    if(target.hasAttribute('data-step-wait-amount')||target.hasAttribute('data-step-wait-unit')){const step=campaign?.steps.find(s=>s.id===stepId);if(!step||!editable(campaign))return;const amount=root.querySelector('[data-step-wait-amount]'),unit=root.querySelector('[data-step-wait-unit]').value;if(!amount.checkValidity()){amount.reportValidity();return;}const value=Number(amount.value)*(unit==='days'?24:1);if(value<1||value>2160){notify('Choose a wait of up to 90 days.');render();return;}step.waitHours=value;step.waitUnit=unit;touch(campaign);render();return;}
     if(channelsApi?.change(e.target)||reportingApi?.change?.(e.target))return;
     if(e.target.id==='cpNewTemplate')refreshTemplatePreview();
     if(e.target.id==='cpNewName')rememberCampaignName();

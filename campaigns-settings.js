@@ -43,10 +43,10 @@
   function deliveryIssues(s,options={}){
     if(options.includeEnrollment!==false&&(!Number.isInteger(Number(s.daily))||Number(s.daily)<1||Number(s.daily)>1000))return {field:'daily',message:'Enter a daily limit between 1 and 1,000.'};
     if(!s.days?.length||s.days.some(d=>!['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].includes(d)))return {field:'days',message:'Choose at least one sending day.'};
-    if(!['Recipient timezone','Sender timezone','UTC'].includes(s.timezone))return {field:'timezone',message:'Choose a timezone.'};
+    if(!['Recipient timezone','Sender timezone','UTC',...window.SproutsCampaignSettingsModel.countries.flatMap(country=>country.zones)].includes(s.timezone))return {field:'timezone',message:'Choose a timezone.'};
     const valid=t=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t||'');
     if(!valid(s.start))return {field:'start',message:'Enter a valid start time.'};
-    if(!valid(s.end)||s.end<=s.start)return {field:'end',message:'End time must be after start time.'};
+    if(!(valid(s.end)||s.end==='24:00')||s.end<=s.start)return {field:'end',message:'End time must be after start time.'};
     return null;
   }
   function renderDelivery(c,deps,options={}){
@@ -54,10 +54,14 @@
     const attr=key=>`${options.fieldAttribute||'data-setting'}="${key}" ${dis}`;
     const row=(label,control)=>`<div class="st-setting-row cp-setting-row"><div class="cp-setting-row-label"><strong>${E(label)}</strong></div><div class="cp-setting-row-control">${control}</div></div>`;
     const section=(title,glyph,body,tone='email')=>`<section class="st-group cp-account-group"><header class="st-group-title"><span class="cp-channel-icon" data-tone="${tone}" aria-hidden="true">${icon(glyph)}</span><h3>${E(title)}</h3></header>${body}</section>`;
-    const dayAttr=options.dayAttribute||'data-cp="day"';
-    const days=`<div class="cp-settings-days" role="group" aria-label="Sending days">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<button type="button" class="cp-day" aria-pressed="${s.days.includes(d)}" ${dayAttr} data-value="${d}" ${dis}>${d}</button>`).join('')}</div>`;
+    const shared=window.SproutsCampaignSettingsModel,review=window.SproutsCampaignReview;
+    const schedules=deps.db?.channelSettings?.schedules||[],chosen=review.resolveSchedule(s,schedules),saved=schedules.some(schedule=>schedule.id===s.scheduleId);
+    const country=shared.countries.find(country=>country.code===chosen.country)||shared.countries[0];
+    const picker=row('Schedule',select('Schedule',saved?s.scheduleId:'custom',[...schedules.map(schedule=>[schedule.id,schedule.name]),['custom','Custom schedule (this campaign only)']],'data-campaign-schedule '+dis));
+    const summary=`<div class="cp-saved-schedule"><div class="cp-saved-schedule-head"><div><strong>${E(chosen.name)}</strong><small>${E(country.name)} · ${E(chosen.timezone.replaceAll('_',' '))}</small></div><button type="button" class="btn ghost sm" data-cp="edit-saved-schedule" data-id="${E(chosen.id)}">Edit in Settings</button></div><div class="cp-saved-schedule-week">${chosen.windows.map(w=>`<div data-on="${w.enabled}"><b>${w.day}</b><small>${w.enabled?E(w.from+'–'+w.to):'Off'}</small></div>`).join('')}</div></div>`;
+    const custom=saved?'':`<div class="cp-campaign-custom"><div class="cp-fields">${select('Country',chosen.country,shared.countries.map(country=>[country.code,country.name]),'data-campaign-custom="country" '+dis)}${select('Time zone',chosen.timezone,[...new Set([...country.zones,chosen.timezone])].map(zone=>[zone,shared.timezoneLabel(zone)]),'data-campaign-custom="timezone" '+dis)}</div>${window.SproutsScheduleGrid.render(chosen.windows,{E,checkbox:deps.checkbox})}<div class="cp-stack" style="margin-top:18px">${deps.checkbox?.("Use the contact's time zone if known",chosen.contactTimezone,'data-campaign-custom="contactTimezone" '+dis)||''}${deps.checkbox?.('Skip public holidays',chosen.skipHolidays,'data-campaign-custom="skipHolidays" '+dis)||''}</div></div>`;
     return (options.includeEnrollment===false?'':section('Enrollment','users',row('New contacts per day',input('New contacts per day',s.daily,attr('daily')+' min="1" max="1000" required','number'))))+
-      section('Sending window','clock',row('Sending days',days)+row('Timezone',select('Timezone',s.timezone,['Recipient timezone','Sender timezone','UTC'],attr('timezone')))+row('Start time',input('Start time',s.start,attr('start')+' required','time'))+row('End time',input('End time',s.end,attr('end')+' required','time')),'rules');
+      section('Sending window','clock',picker+(saved?summary:custom),'rules');
   }
   function render(c, deps) {
     const { E, icon, btn, input, select, checkbox, status, db, editable, campaignOwner, owners, ownerLabel, seats } = deps;
@@ -77,7 +81,7 @@
       ? previous.querySelector('[data-settings-sender-search]')?.value || '' : '';
     const query = senderSearch.trim().toLowerCase();
     const accounts=`${input('Search email accounts',senderSearch,'data-settings-sender-search','search')}<div class="cp-settings-mailboxes">${db.mailboxes.map(m=>`<div class="cp-settings-mailbox" data-settings-sender="${E(m.email.toLowerCase())}" ${m.email.toLowerCase().includes(query)?'':'hidden'}>${checkbox(m.email,s.pool.includes(m.id),`data-mailbox="${E(m.id)}" ${dis}`)}<div class="cp-settings-mailbox-meta">${status(m.status)}<span>${E(m.cap)}/day</span>${m.dns?'':'<span>DNS needs attention</span>'}</div></div>`).join('')}<p class="cp-sub" data-settings-senders-empty ${db.mailboxes.some(m=>m.email.toLowerCase().includes(query))?'hidden':''}>No matching mailboxes.</p></div>`;
-    const selectedAccounts=selected.length?`<div class="cp-settings-selected">${selected.map(m=>`<div class="cp-settings-selected-row"><strong>${E(m.email)}</strong>${status(m.status)}<span>${E(m.cap)}/day</span></div>`).join('')}</div>`:'<p class="cp-settings-hint cp-settings-scope">No email accounts selected.</p>';
+    const selectedAccounts=selected.length?`<div class="cp-settings-selected">${selected.map(m=>`<div class="cp-settings-selected-row"><span class="cp-sender-email" tabindex="0" aria-describedby="cpSenderDetails-${E(m.id)}"><strong>${E(m.email)}</strong><span class="cp-sender-tooltip" role="tooltip" id="cpSenderDetails-${E(m.id)}"><strong>${E(m.email)}</strong><span class="cp-sender-tooltip-row"><span>Daily limit</span><b>${E(m.cap)}/day</b></span><span class="cp-sender-tooltip-row"><span>DNS status</span><b class="${m.dns?'is-pass':'is-fail'}">${m.dns?'Verified':'Needs attention'}</b></span></span></span>${status(m.status)}<span>${E(m.cap)}/day</span></div>`).join('')}</div>`:'<p class="cp-settings-hint cp-settings-scope">No email accounts selected.</p>';
     const rotation=fields(select('Mailbox rotation',s.rotation,['Round-robin','Weighted by health','Account owner'],attr('rotation'))+select('Maximum domain share',s.domainShare||'No limit',['50%','35%','No limit'],attr('domainShare')))+checkbox('Match email providers when known',s.providerMatch===true,attr('providerMatch'))+'<p class="cp-settings-hint cp-settings-scope">New contacts follow this rotation. Existing assignments keep their selected sender.</p>'+(s.rotation==='Account owner'?'<p class="cp-settings-hint cp-settings-scope">Matches the contact’s owner to an eligible account when available; otherwise uses another eligible account. Campaign ownership is separate.</p>':'')+(s.rotation==='Weighted by health'?group('Sender weights',fields(s.pool.map(id=>input((db.mailboxes.find(m=>m.id===id)?.email||id)+' weight',s.weights[id]??1,`data-weight="${E(id)}" ${dis} min="1" max="100"`,'number')).join(''))):'');
     const linkedinSeats = `<div class="cp-settings-group">
       <div class="cp-senders-intro">
@@ -110,6 +114,7 @@
       row('Owner',select('Owner',campaignOwner(c),owners().map(n=>[n,ownerLabel(n)]),`data-campaign-field="owner" ${dis}`)) +
       row('Goal',input('Goal',c.goal,`data-campaign-field="goal" ${dis}`)));
     const senderActions = `<button type="button" class="cp-senders-health-link" data-cp="manage-mailboxes">${icon('mail')}<span>Mailbox health</span>${icon('chevR')}</button>`;
+
     const senders = section('Email accounts','mail',`<div class="cp-settings-section-body">
       <div class="cp-senders-intro"><p class="cp-settings-hint cp-settings-scope">Account health and daily caps are shared across the workspace.</p>${senderActions}</div>
       ${selectedAccounts}
@@ -140,5 +145,11 @@
       </div>
     </div>`;
   }
+  if(typeof document!=='undefined'){
+    document.addEventListener('pointerover',event=>{const trigger=event.target.closest?.('.cp-sender-email');if(trigger&&!trigger.contains(event.relatedTarget))trigger.removeAttribute('data-tooltip-dismissed');});
+    document.addEventListener('focusin',event=>{event.target.closest?.('.cp-sender-email')?.removeAttribute('data-tooltip-dismissed');});
+    document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;document.querySelectorAll('.cp-sender-email:hover,.cp-sender-email:focus-visible').forEach(trigger=>trigger.setAttribute('data-tooltip-dismissed','true'));});
+  }
+
   window.SproutsCampaignSettings={render,renderDelivery,deliveryIssues,activate,showField,filterSenders};
 })();

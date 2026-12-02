@@ -200,7 +200,7 @@
             </div>
             <div class="cp-signature-group" role="group" aria-label="Insert">
               ${format('link', 'Insert link', glyph('link-2'))}
-              ${format('image', 'Upload image', glyph('image-plus'))}
+              ${message?'':format('image', 'Upload image', glyph('image-plus'))}
             </div>
             <button type="button" class="btn ghost sm cp-signature-more" data-signature-action="formatting" aria-label="More formatting" aria-expanded="false" data-format-hint="More formatting" ${dis}>${glyph('sliders-horizontal')}<span>More formatting</span></button>
           </div>

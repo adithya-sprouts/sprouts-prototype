@@ -48,7 +48,7 @@ test('multiple call attempts use the latest outcome and keep every attempt avail
 test('branch steps are beside their parent and an unvisited branch never becomes completed',()=>{
   const c=make();c.steps=[{id:'condition',channel:'Condition'},...c.steps,{id:'yes',branchOf:'condition',branchPath:'yes',channel:'Email'},
     {id:'no',branchOf:'condition',branchPath:'no',channel:'Call'}];
-  assert.deepEqual(P.orderedSteps(c).slice(0,3).map(step=>[step.id,step.number]),[['condition','1'],['yes','1.1'],['no','1.2']]);
+  assert.deepEqual(P.orderedSteps(c).slice(0,3).map(step=>[step.id,step.number]),[['condition','1'],['yes','1.1.1'],['no','1.2.1']]);
   const rows=P.journey(c,person,{state:'Active'});
   assert.equal(rows.find(row=>row.step.id==='no').phase,'upcoming');
 });
@@ -78,9 +78,9 @@ test('skipping remaining steps does not fabricate completed calls or sent emails
   assert.ok(rows.every(row=>row.label==='Skipped'&&row.phase==='upcoming'));
   assert.equal(P.summary(rows).completed,0);
 });
-test('branch numbers remain Yes .1 and No .2 even when No was inserted first',()=>{
+test('branch numbers remain Yes .1.1 and No .2.1 even when No was inserted first',()=>{
   const c={steps:[{id:'gate',channel:'Condition'},{id:'no',branchOf:'gate',branchPath:'no'},{id:'yes',branchOf:'gate',branchPath:'yes'}]};
-  assert.deepEqual(P.orderedSteps(c).map(step=>[step.id,step.number]),[['gate','1'],['yes','1.1'],['no','1.2']]);
+  assert.deepEqual(P.orderedSteps(c).map(step=>[step.id,step.number]),[['gate','1'],['yes','1.1.1'],['no','1.2.1']]);
 });
 
 for(const type of ['opened','delivered'])test('later '+type+' metadata keeps original sent content separate from edited drafts',()=>{

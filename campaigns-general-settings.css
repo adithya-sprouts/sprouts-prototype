@@ -1,4 +1,93 @@
 /* Shared settings rail, Channels table, and Global Search bulk bar. */
+#campaigns .cp-detected-plan {display:grid;gap:3px;font-size:14px;font-weight:700;text-align:right}
+#campaigns .cp-detected-plan small {font-size:12px;font-weight:500;color:var(--text2)}
+#campaigns [data-cp=channel-seat-disconnect] {color:var(--neg)}
+#campaigns .cp-general-settings .cp-linkedin-account-action .btn {min-width:104px;justify-content:center}
+#campaigns .cp-general-settings .cp-account-test [data-test-state=pass]::before {content:'✓';margin-right:6px}
+#campaigns .cp-general-settings .cp-account-test [data-test-state=fail]::before {content:'×';margin-right:6px}
+#campaigns .cp-connection-group .st-group-title {border-bottom:0;margin-bottom:0;padding-bottom:0;align-items:center}
+#campaigns .cp-connection-copy {flex:1;min-width:0}
+#campaigns .cp-connection-actions {margin-left:auto;flex:none;flex-wrap:wrap;justify-content:flex-end}
+#campaigns .cp-settings-shell .cp-connection-group.cp-account-group .cp-account-check-status {margin-top:4px;font-size:11px;font-weight:500;line-height:1.45;min-height:0}
+#campaigns .cp-settings-shell .cp-connection-group.cp-account-group .cp-account-check-status[hidden] {display:none}
+#campaigns .cp-schedules {container-type:inline-size}
+#campaigns .cp-schedule-list {display:grid;gap:8px}
+#campaigns .cp-schedule-card {display:grid;grid-template-columns:32px minmax(0,1fr) auto 16px;align-items:center;gap:12px;width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
+#campaigns .cp-schedule-card:hover {border-color:var(--accent);background:var(--accent-soft)}
+#campaigns .cp-schedule-card:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#campaigns .cp-schedule-card>.ic {flex:none;color:var(--text3)}
+#campaigns .cp-schedule-card-copy {display:grid;gap:3px;min-width:0}
+#campaigns .cp-schedule-card-copy strong {font-size:14px;line-height:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#campaigns .cp-schedule-card-copy>small {font-size:12px;line-height:19px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#campaigns .cp-schedule-week {display:flex;gap:4px;align-items:center}
+#campaigns .cp-schedule-day-dot {display:grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid var(--border);border-radius:50%;background:var(--softer);color:var(--text3);font-size:11px;line-height:16px;font-weight:600}
+#campaigns .cp-schedule-day-dot[data-enabled=true] {background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 30%,var(--border));color:var(--accent-ink)}
+@container (max-width:510px) {
+  #campaigns .cp-schedule-card {grid-template-columns:32px minmax(0,1fr) 16px;gap:6px 12px}
+  #campaigns .cp-schedule-card>.cp-channel-icon {grid-row:1 / span 2}
+  #campaigns .cp-schedule-card>.ic {grid-column:3;grid-row:1 / span 2}
+  #campaigns .cp-schedule-week {grid-column:2}
+}
+#campaigns .cp-schedule-note {display:flex;align-items:flex-start;gap:9px;border:1px solid var(--border);border-radius:9px;background:var(--softer);padding:12px 14px;font-size:13px;line-height:21px;color:var(--text2);margin:4px 0}
+#campaigns .cp-schedule-note>.ic {flex:none;width:16px;height:16px;margin-top:2.5px}
+#campaigns .cp-schedule-editor>.cp-field,#campaigns .cp-schedule-editor .cp-fields>.cp-field {font-size:14px;line-height:22px}
+#campaigns .cp-schedule-editor .cp-input {font-size:14px}
+#campaigns .cp-settings-shell .cp-schedule-editor input.cp-input:focus-visible {outline:0;border-color:color-mix(in srgb,var(--accent) 52%,var(--border));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent)}
+#campaigns .cp-schedule-grid {border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+#campaigns .cp-schedule-grid [hidden] {display:none!important}
+#campaigns .cp-schedule-grid-scroll {overflow:auto}
+#campaigns .cp-schedule-timetable {width:100%;min-width:520px;border-collapse:collapse;table-layout:fixed}
+#campaigns .cp-grid-day-column {width:112px}
+#campaigns .cp-schedule-timetable th,#campaigns .cp-schedule-timetable td {border:0;margin:0;text-align:left;vertical-align:middle}
+#campaigns .cp-schedule-timetable thead {background:var(--softer)}
+#campaigns .cp-schedule-timetable thead th:first-child {padding:12px 14px;font-size:12px;font-weight:600;color:var(--text2)}
+#campaigns .cp-schedule-timetable th:first-child {position:sticky;left:0;z-index:2}
+#campaigns .cp-schedule-timetable thead th:first-child {background:var(--softer)}
+#campaigns .cp-schedule-timetable thead th:last-child {padding:0 14px 0 0}
+#campaigns .cp-grid-axis {position:relative;height:42px;color:var(--text3);font-size:11px;font-weight:500;font-variant-numeric:tabular-nums}
+#campaigns .cp-grid-axis>span {position:absolute;top:14px;transform:translateX(-50%);white-space:nowrap}
+#campaigns .cp-grid-axis>span.first {transform:none}
+#campaigns .cp-grid-axis>span.last {transform:translateX(-100%)}
+#campaigns .cp-schedule-timetable tbody th {padding:9px 14px;border-top:1px solid var(--border);background:var(--surface);font-weight:500}
+#campaigns .cp-schedule-timetable tbody td {padding:0 14px 0 0;border-top:1px solid var(--border)}
+#campaigns .cp-grid-day>.cp-check {display:flex;justify-content:flex-start;align-items:center;gap:7px;width:100%;margin:0;font-size:13px;line-height:20px;font-weight:600}
+#campaigns .cp-grid-day>.cp-check input {margin:0;flex:none}
+#campaigns .cp-grid-day-summary {display:block;margin:3px 0 0 23px;font-size:11px;line-height:15px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--text3);white-space:nowrap}
+#campaigns .cp-grid-track {position:relative;height:54px;touch-action:none;user-select:none;cursor:crosshair;background-image:linear-gradient(90deg,var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:25% 100%,calc(100% / 24) 100%}
+#campaigns [data-grid-enabled=false] .cp-grid-track {background-color:var(--softer)}
+#campaigns .cp-grid-window {position:absolute;top:12px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);cursor:grab;outline-offset:2px}
+#campaigns .cp-grid-window:active {cursor:grabbing}
+#campaigns .cp-grid-window:focus-visible {outline:2px solid var(--accent)}
+#campaigns .cp-grid-window-label {font-size:11px;font-weight:600;line-height:16px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+#campaigns .cp-grid-window.is-short .cp-grid-window-label {display:none}
+#campaigns .cp-grid-handle {position:absolute;top:2px;bottom:2px;width:12px;cursor:ew-resize;border-radius:3px}
+#campaigns .cp-grid-handle[data-grid-handle=start] {left:-4px}
+#campaigns .cp-grid-handle[data-grid-handle=end] {right:-4px}
+#campaigns .cp-grid-handle::after {content:'';position:absolute;top:6px;bottom:6px;left:5px;width:2px;border-radius:2px;background:var(--accent);opacity:.7}
+#campaigns .cp-grid-handle:focus-visible {outline:2px solid var(--accent);background:var(--surface)}
+#campaigns .cp-grid-off {position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--text3);pointer-events:none}
+#campaigns .cp-grid-help {margin:0;padding:10px 14px;border-top:1px solid var(--border);font-size:11px;line-height:18px;color:var(--text3)}
+#campaigns .cp-connect-preview {font-size:12px;line-height:19px;color:var(--text3);padding-top:14px;margin:0}
+#campaigns .cp-disconnect-impact h3 {margin:0 0 16px;font-size:14px;line-height:22px;font-weight:700}
+#campaigns .cp-disconnect-impact ul {list-style:none;margin:0;padding:0}
+#campaigns .cp-disconnect-impact li {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px;line-height:21px;font-weight:500}
+#campaigns .cp-disconnect-campaign {display:flex;align-items:center;gap:10px;min-width:0}
+#campaigns .cp-disconnect-campaign .cp-account-campaign-mark {flex:none}
+#campaigns .cp-disconnect-impact li:first-child {padding-top:0}
+#campaigns .cp-disconnect-impact li:last-child {border-bottom:0;padding-bottom:0}
+#campaigns .cp-disconnect-impact .cp-status {flex:none}
+#campaigns .cp-channel-stop-notice {display:flex;gap:10px;align-items:center;flex-shrink:0;margin:0 20px 8px;background:var(--warn-soft);color:var(--warn)}
+@container (max-width:550px) {
+  #campaigns .cp-channel-stop-notice {margin-inline:12px}
+}
+@media (max-width:760px) {
+  #campaigns .cp-settings-workspace.cp-settings-shell {grid-template-columns:1fr}
+  #campaigns .cp-settings-shell .st-sidebar {position:static}
+  #campaigns .cp-settings-shell .st-sidebar nav>section {display:flex;flex-wrap:wrap}
+  #campaigns .cp-settings-shell .st-sidebar nav>section>button {flex:1;min-width:140px}
+  #campaigns .cp-connection-group .st-group-title {flex-wrap:wrap}
+  #campaigns .cp-connection-actions {flex-basis:100%;margin-top:10px}
+}
 #campaigns .cp-main:has(>.cp-general-settings)>:is(.cp-home-intro,.cp-general-settings){
   width:100%;max-width:1256px;margin-inline:auto;
 }
@@ -137,7 +226,7 @@
 #campaigns .cp-settings-shell .cp-account-test :is(.cp-channel-icon,.btn) {flex:none}
 #campaigns .cp-settings-shell .cp-account-test .cp-channel-icon {width:30px;height:30px}
 #campaigns .cp-settings-shell .cp-account-test .cp-channel-icon .ic {width:15px;height:15px}
-#campaigns .cp-settings-shell .cp-account-test .btn {width:58px}
+#campaigns .cp-settings-shell .cp-account-test .btn {width:auto;min-width:130px}
 #campaigns .cp-settings-shell .cp-account-test .btn[aria-disabled=true] {opacity:.45;cursor:default}
 #campaigns .cp-settings-shell .cp-account-test .btn:focus-visible {
   outline:none;

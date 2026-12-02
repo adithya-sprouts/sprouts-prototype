@@ -2,28 +2,25 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const scope={window:{}};vm.runInNewContext(fs.readFileSync(__dirname+'/campaigns-settings.js','utf8'),scope);
+const review=require('./campaigns-review-model.js'),shared=require('./campaigns-settings-model.js'),grid=require('./campaigns-schedule-grid.js');
+const scope={window:{SproutsCampaignReview:review,SproutsCampaignSettingsModel:shared,SproutsScheduleGrid:grid}};vm.runInNewContext(fs.readFileSync(__dirname+'/campaigns-settings.js','utf8'),scope);
 const api=scope.window.SproutsCampaignSettings;
 const valid=()=>({daily:40,days:['Mon','Tue','Wed','Thu','Fri'],timezone:'Recipient timezone',start:'09:00',end:'17:00'});
-const deps={E:String,icon:n=>`<svg data-icon="${n}"></svg>`,input:(name,value,attrs,type)=>`<input aria-label="${name}" type="${type}" value="${value}" ${attrs}>`,select:(name,value,items,attrs)=>`<select aria-label="${name}" ${attrs}>${items.map(x=>`<option ${x===value?'selected':''}>${x}</option>`).join('')}</select>`,editable:()=>true};
-test('schedule overlay reuses delivery fields with isolated draft attributes',()=>{
-  const c={settings:valid()},before=JSON.stringify(c);
-  const html=api.renderDelivery(c,deps,{fieldAttribute:'data-call-schedule-field',dayAttribute:'data-call-schedule-day'});
-  for(const field of ['daily','timezone','start','end'])assert.match(html,new RegExp(`data-call-schedule-field="${field}"`));
-  assert.equal((html.match(/data-call-schedule-day/g)||[]).length,7);
-  assert.doesNotMatch(html,/data-setting=|data-cp="day"/);
-  assert.match(html,/Enrollment/);assert.match(html,/Sending window/);
-  assert.equal(JSON.stringify(c),before);
+const deps={E:String,icon:()=>'',input:(name,value,attrs,type)=>`<input aria-label="${name}" type="${type}" value="${value}" ${attrs}>`,select:(name,value,items,attrs)=>`<select aria-label="${name}" ${attrs}>${items.map(x=>`<option value="${Array.isArray(x)?x[0]:x}" ${String(Array.isArray(x)?x[0]:x)===String(value)?'selected':''}>${Array.isArray(x)?x[1]:x}</option>`).join('')}</select>`,checkbox:(name,on,attrs)=>`<input type="checkbox" aria-label="${name}" ${on?'checked':''} ${attrs}>`,editable:()=>true};
+test('campaign delivery offers saved schedules and an independent custom schedule',()=>{
+ const saved={...shared.newSchedule(),id:'us',name:'US business hours'},c={settings:valid()},before=JSON.stringify(c);
+ const html=api.renderDelivery(c,{...deps,db:{channelSettings:{schedules:[saved]}}});
+ assert.match(html,/US business hours/);assert.match(html,/Custom schedule \(this campaign only\)/);assert.match(html,/data-schedule-timeline/);assert.equal(JSON.stringify(c),before);
 });
-test('normal campaign Settings retains its native field and day actions',()=>{
-  const html=api.renderDelivery({settings:valid()},deps);
-  assert.match(html,/data-setting="daily"/);assert.match(html,/data-cp="day"/);
-  assert.doesNotMatch(html,/data-call-schedule-field/);
+test('a saved schedule is summarized read-only with an edit link and exact per-day times',()=>{
+ const saved={...shared.newSchedule(),id:'us',name:'US business hours'};saved.windows[2].from='10:15';
+ const html=api.renderDelivery({settings:{...valid(),scheduleId:'us'}},{...deps,db:{channelSettings:{schedules:[saved]}}});
+ assert.match(html,/10:15/);assert.match(html,/Edit in Settings/);assert.doesNotMatch(html,/data-campaign-custom|data-schedule-timeline/);
 });
-test('read-only schedules expose the same values with disabled controls',()=>{
-  const html=api.renderDelivery({settings:valid()},{...deps,editable:()=>false},{fieldAttribute:'data-call-schedule-field',dayAttribute:'data-call-schedule-day'});
-  assert.equal((html.match(/disabled/g)||[]).length,11);
-  assert.match(html,/value="09:00"/);assert.match(html,/value="17:00"/);
+test('read-only campaign schedules disable the schedule picker and preserve the selected summary',()=>{
+ const saved={...shared.newSchedule(),id:'us',name:'US business hours'};
+ const html=api.renderDelivery({settings:{...valid(),scheduleId:'us'}},{...deps,editable:()=>false,db:{channelSettings:{schedules:[saved]}}});
+ assert.match(html,/data-campaign-schedule disabled/);assert.match(html,/US business hours/);
 });
 test('delivery validation accepts valid windows and rejects invalid enrollment/day values',()=>{
   assert.equal(api.deliveryIssues(valid()),null);
@@ -34,5 +31,7 @@ test('delivery validation accepts valid windows and rejects invalid enrollment/d
 test('delivery validation rejects invalid timezone, malformed times and reversed windows',()=>{
   assert.equal(api.deliveryIssues({...valid(),timezone:'Not a timezone'}).field,'timezone');
   for(const start of ['25:00','','9:00'])assert.equal(api.deliveryIssues({...valid(),start}).field,'start');
-  for(const end of ['08:00','09:00','24:00'])assert.equal(api.deliveryIssues({...valid(),end}).field,'end');
+  for(const end of ['08:00','09:00','25:00'])assert.equal(api.deliveryIssues({...valid(),end}).field,'end');
 });
+
+test('delivery validation accepts IANA zones and the end-of-day boundary',()=>{assert.equal(api.deliveryIssues({...valid(),timezone:'Asia/Kolkata',end:'24:00'}),null);});

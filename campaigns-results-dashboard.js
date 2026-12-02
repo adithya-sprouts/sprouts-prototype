@@ -42,7 +42,7 @@
       const summary = id === 'summary';
       const title = `crd-title-${id}`;
       const header = summary
-        ? `<header><h3 class="sr-only" id="${title}">${E(entry.label)}</h3><p class="cp-chart-description cpo-provenance">All recorded activity</p></header>`
+        ? `<h3 class="sr-only" id="${title}">${E(entry.label)}</h3>`
         : `<header class="crd-widget-header">
           <span class="cpo-icon-well is-accent">${icon(entry.icon)}</span>
           <div><p class="crd-provenance">${E(entry.source)}</p><h3 id="${title}">${E(entry.label)}</h3></div>
@@ -70,7 +70,7 @@
       </li>`;
     }).join('');
     return `<section class="cp-results cp-dashboard-page cpr-results crd-results" aria-labelledby="crd-title">
-      <header class="cpo-overview-heading"><h2 id="crd-title">Results dashboard</h2>
+      <header class="cpo-overview-heading"><div><h2 id="crd-title">Results dashboard</h2><p>All recorded activity</p></div>
         <div class="crd-toolbar">
           ${button(icon,'edit','Customize dashboard','settings','ghost','aria-pressed="false"')}
           ${button(icon,'reset','Restore default layout','undo','ghost','hidden')}

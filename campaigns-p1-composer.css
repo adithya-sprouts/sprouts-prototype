@@ -46,13 +46,13 @@
 #campaigns .cp-p1-recipients[open]>summary>.ic {transform:rotate(180deg)}
 #campaigns .cp-p1-recipients-fields {display:grid;gap:8px;margin-top:8px}
 #campaigns .cp-p1-write>.cp-actions>.btn {
-  min-height:28px;
-  border-color:transparent;
-  background:transparent;
+  min-height:30px;
+  border-color:var(--border);
+  background:var(--surface);
   box-shadow:none;
   padding-inline:8px;
 }
-#campaigns .cp-p1-write>.cp-actions>.btn:hover {background:var(--soft)}
+#campaigns .cp-p1-write>.cp-actions>.btn:hover {background:var(--soft);border-color:var(--border-strong)}
 #campaigns .cp-p1-write [data-cp=preview-step] {margin-inline-start:auto;color:var(--text2)}
 #campaigns .cp-p1-compose details.cp-signature-view-menu {border:0;padding:0}
 #campaigns .cp-p1-write .btn[aria-expanded=true],
@@ -102,6 +102,59 @@
 #campaigns .cp-p1-form-note:empty,
 #campaigns .cp-p1-attachments:empty {display:none}
 #campaigns .cp-p1-attachments {display:grid;gap:4px;min-width:0}
+
+/* Inline message authoring shares the same layout for Email and LinkedIn. */
+#campaigns .cp-step-inspector .cp-message-disclosure{overflow:visible}
+#campaigns .cp-step-inspector .cp-message-disclosure>summary{min-height:44px;padding:10px 12px;border-radius:9px;gap:9px}
+#campaigns .cp-step-inspector .cp-message-disclosure>summary>.ic:first-child{padding:0;background:none;width:16px;height:16px;flex:0 0 16px;color:var(--ink)}
+#campaigns .cp-step-inspector .cp-message-disclosure>summary>strong{flex:1;font-size:12px;font-weight:650}
+#campaigns .cp-step-inspector .cp-message-disclosure[open]>summary{background:var(--surface);border-radius:9px 9px 0 0}
+#campaigns .cp-message-disclosure-body{padding:16px 14px}
+#campaigns .cp-p1-compose [data-ai-manual]{display:grid;gap:18px;min-width:0}
+#campaigns .cp-p1-note-setup{display:grid;gap:7px}
+#campaigns .cp-p1-compose .cp-note-limits{font-size:11px;line-height:1.6;margin:0}
+#campaigns .cp-p1-compose .cp-field:has(.cp-p1-message){gap:9px}
+#campaigns .cp-p1-compose textarea.cp-p1-message{min-height:158px;padding:12px;line-height:1.7;resize:vertical}
+#campaigns .cp-p1-compose [data-p1-count]{text-align:right;font-size:10px}
+#campaigns .cp-p1-compose .cp-ai-tabs{margin-bottom:0}
+#campaigns .cp-p1-compose .cp-ai-tabs>button{padding:9px 6px;font-size:11.5px;white-space:nowrap}
+#campaigns .cp-p1-compose .cp-p1-write{gap:8px}
+#campaigns .cp-p1-compose .cp-p1-write>.cp-actions{gap:4px}
+#campaigns .cp-p1-compose .cp-p1-write>.cp-actions>.btn{padding-inline:7px;font-size:11px}
+
+/* A single prompt surface contains both free-form instructions and ideas. */
+#campaigns .cp-ai-prompt-field{display:grid;gap:9px;min-width:0}
+#campaigns .cp-ai-prompt{border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden}
+#campaigns .cp-ai-prompt:focus-within{border-color:#a9b9ed;box-shadow:0 0 0 3px #3262ec12}
+#campaigns .cp-p1-compose .cp-ai-prompt textarea.cp-input{width:100%;min-height:116px;padding:13px;border:0;border-radius:0;resize:none;outline:none;box-shadow:none;background:transparent;line-height:1.65}
+#campaigns .cp-p1-compose .cp-ai-prompt textarea.cp-input:focus-visible{outline:none;box-shadow:none;background:transparent}
+#campaigns .cp-ai-prompt-ideas{display:grid;gap:9px;padding:10px 12px 13px;border-top:1px solid var(--hair)}
+#campaigns .cp-ai-prompt-ideas:has([data-ai-ideas][hidden]){display:none}
+#campaigns .cp-ai-prompt .cp-ai-ideas-head{color:var(--text3);font-size:10px}
+#campaigns .cp-ai-prompt .cp-ai-ideas-head strong{font-weight:600}
+#campaigns .cp-ai-prompt .cp-ai-ideas-head .cp-icon{width:24px;height:24px;min-height:24px}
+#campaigns .cp-ai-prompt .cp-ai-ideas{margin:0;gap:6px}
+#campaigns .cp-ai-prompt .cp-ai-chip{padding:6px 8px;font-size:10px;line-height:1.45;text-align:left}
+#campaigns .cp-ai-panel [data-ai-generate]{align-self:flex-start}
+
+/* Keep every timing control inside its own grid cell. */
+#campaigns .cp-step-inspector .cp-step-timing{grid-template-columns:minmax(0,1fr) 155px;gap:10px}
+#campaigns .cp-step-inspector .cp-delay-amount{grid-template-columns:56px minmax(0,1fr);gap:10px;min-width:0}
+#campaigns .cp-step-inspector .cp-step-timing .cp-field:has(input){width:auto}
+#campaigns .cp-step-inspector .cp-step-timing .cp-select-shell{min-width:0}
+#campaigns .cp-step-inspector .cp-step-timing .cp-select-trigger{min-width:0;max-width:100%;gap:6px}
+#campaigns .cp-step-inspector .cp-step-timing .cp-select-trigger>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#campaigns .cp-step-inspector [data-step-wait-amount]{appearance:textfield;-moz-appearance:textfield;padding-inline:10px}
+#campaigns .cp-step-inspector [data-step-wait-amount]::-webkit-inner-spin-button,
+#campaigns .cp-step-inspector [data-step-wait-amount]::-webkit-outer-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+#campaigns .cp-step-inspector :is(input.cp-input,textarea.cp-input,.cp-select-trigger):is(:focus,:focus-visible){outline:none;border-color:#a9b9ed;box-shadow:0 0 0 3px #3262ec12;background:var(--surface)}
+#campaigns .cp-step-inspector .cp-select-trigger[aria-expanded=true]{border-color:#a9b9ed;box-shadow:0 0 0 3px #3262ec12}
+#popRoot .cp-step-choice-menu .pop-item:is(.on,:focus-visible){outline:none;background:#eef2fc;color:#3157a5}
+#popRoot .cp-step-choice-menu .pop-item:hover{background:#f3f5fa;color:var(--ink)}
+@media(max-width:600px){
+  #campaigns .cp-step-inspector .cp-step-timing{grid-template-columns:minmax(0,1fr) 145px;gap:8px}
+  #campaigns .cp-step-inspector .cp-delay-amount{grid-template-columns:50px minmax(0,1fr);gap:8px}
+}
 #campaigns .cp-p1-attachment {
   display:grid;
   grid-template-columns:minmax(0,1fr) auto auto;
