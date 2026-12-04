@@ -27,9 +27,10 @@ test('status persistence keeps actor history shared across contacts with normali
  const api=window.SproutsReplyStatuses,p={name:'Aditi Rao',company:'Razorpay'};api.ensure(p,'Email','campaign-2','Could you send times for next week?');assert.equal(api.set(p,'not-now',{actor:'Dharam Chauhan',campaignId:'campaign-2'}),true);
  const result=api.assignment({name:'  ADITI RAO ',company:'razorpay'});assert.equal(result.status,'not-now');assert.equal(result.history.length,2);assert.equal(result.history[0].actor,'AI');assert.equal(result.history[1].actor,'Dharam Chauhan');assert.equal(api.counts('campaign-2','Email').find(s=>s.id==='not-now').count,1);assert.ok(storage.size);
 });
-test('draft generation separates first-email subject, channel, length, goal, instruction, and language',()=>{
+test('draft generation separates first-email subject, channel, length, goal and instructions',()=>{
  const first=R.generateDraft({instruction:'Invite them to our webinar on 12 Dec',goal:'Book a meeting',length:'Long'});assert.match(first.subject,/webinar/);assert.match(first.body,/15-minute/);assert.match(first.body,/12 Dec/);assert.match(first.body,/practical example/);
- assert.equal(R.generateDraft({firstEmail:false}).subject,'');assert.doesNotMatch(R.generateDraft({channel:'LinkedIn'}).body,/signature/);assert.match(R.generateDraft({language:'Spanish'}).body,/Hola/);
+ assert.equal(R.generateDraft({firstEmail:false}).subject,'');assert.doesNotMatch(R.generateDraft({channel:'LinkedIn'}).body,/signature/);
+ for(const language of ['Spanish','French','German'])assert.equal(R.generateDraft({language}).body,R.generateDraft({}).body);
 });
 test('improvement returns a specific change note and grammar-only leaves the content intact',()=>{const before='Hi there,\n\ni would  like to connect .';const after=R.improve(before,'Fix grammar only');assert.equal(after.body,'Hi there,\n\nI would like to connect.');assert.match(after.note,/capitalization/);assert.match(R.improve('A useful idea for your team.','More personal').body,/\{company\|your team\}/);});
 test('new LinkedIn steps default to connection requests and whole-message fields preview independently',()=>{assert.equal(M.step('LinkedIn').options.type,'Connection request');const c=M.create('C'),s=M.step('Email');assert.equal(M.personalize('{last}',{name:'Aditi Rao'},c,s),'Rao');assert.match(M.personalize('{email_1}',{name:'Aditi Rao',company:'Razorpay'},c,s),/Aditi/);});

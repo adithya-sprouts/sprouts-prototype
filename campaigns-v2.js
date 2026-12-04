@@ -86,7 +86,7 @@
     flowTemplatesApi = null,
     overviewApi = null,
     proposalDraft = null;
-  let campaignScheduleGrid=null, openAIOnMount=false;
+  let openAIOnMount=false;
   const $ = s => root?.querySelector(s),
     $$ = s => Array.from(root?.querySelectorAll(s) || []);
   let messageContactScope = null;
@@ -566,7 +566,6 @@
     if (!root?.isConnected) return;
     peopleCallCache.clear();
     for(const campaign of db.campaigns){window.SproutsCampaignReview.syncSchedule(campaign.settings,channelControls().getState().schedules);let emailIndex=0;for(const step of campaign.steps)if(step.channel==='Email')step.options.thread=emailIndex++?'Reply in thread':'New thread';}
-    campaignScheduleGrid?.dispose();campaignScheduleGrid=null;
     releasePeopleAudio($('#cpDialog'));
     const formerMoment=root.querySelector('[data-cj-moment]')?.dataset.cjMoment;
     reconcileLinkedAudience();
@@ -640,8 +639,6 @@
       }, c.settings.plain || composing.options.plain);
     }
     if(openAIOnMount&&composerRichEditor){composerRichEditor.showAI?.();openAIOnMount=false;}
-    const scheduleHost=root.querySelector('.cp-campaign-custom [data-schedule-timeline]');
-    if(scheduleHost&&c){const schedule=window.SproutsCampaignReview.customSchedule(c.settings);if(editable(c)){c.settings.customSchedule=schedule;campaignScheduleGrid=window.SproutsScheduleGrid.mount(scheduleHost,schedule.windows,()=>{window.SproutsCampaignReview.syncSchedule(c.settings,channelControls().getState().schedules);touch(c);});}else{scheduleHost.querySelectorAll('input').forEach(el=>el.disabled=true);scheduleHost.style.pointerEvents='none';}}
     const nextActivity=$('.cp-canvas-activity');
     if(nextActivity&&canvasActivityState.has(nextActivity.dataset.campaign))nextActivity.open=canvasActivityState.get(nextActivity.dataset.campaign);
     if(activityFocused&&nextActivity?.dataset.campaign===activity.dataset.campaign)nextActivity.querySelector('summary')?.focus({preventScroll:true});
@@ -3436,6 +3433,7 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
     if(c&&window.SproutsCampaignReports.click(a,el,c,{render,people:audience(c)}))return;
     if(a==='focus-step-message'){const field=$('.cp-p1-message');if(field)field.focus();else{const note=$('[data-step-option="connectionNote"]');if(note&&!note.checked)note.click();}return;}
     if(a==='campaign-delivery'){openCallSchedule();return;}
+    if(a==='manage-saved-schedules'){openGeneral('schedules');return;}
     if(a==='edit-saved-schedule'){const id=el.dataset.id;openGeneral('schedules');channelControls().click('schedule-edit',{dataset:{id}});return;}
     if(a==='write-with-ai'){openAIOnMount=true;composerDraft={campaignId:c.id,stepId,value:M.clone(c.steps.find(s=>s.id===stepId))};openStepInspector(stepId,'composer');render();return;}
     if (c && (c.archived || c.status === 'Completed') && a === 'regenerate-person') {
@@ -4578,8 +4576,7 @@ return `<aside class="cp-editor" aria-label="Step editor"><header class="cp-edit
     if(window.SproutsCampaignReports.change(target,campaign,render))return;
     if(target.id==='cpAudienceReplyFilter'){audienceReplyFilter=target.value;audiencePage=1;render();return;}
     if(target.dataset.campaignReplyPerson&&campaign){if(target.value==='unassigned')return;const person=audience(campaign).find(p=>String(p.id)===target.dataset.campaignReplyPerson);if(!person)return;const apply=id=>{if(!window.SproutsReplyStatuses.set(person,id,{campaignId:campaign.id,channel:replyAssignment(campaign,person)?.channel||'Email',actor:window.SproutsProfile?.get?.()?.name||'Dharam Chauhan'}))notify('Could not save the reply status.');render();};if(target.value==='custom')window.SproutsReplyStatuses.openForm(null,record=>apply(record.id));else apply(target.value);return;}
-    if(target.hasAttribute('data-campaign-schedule')&&campaign&&editable(campaign)){const saved=channelControls().getState().schedules;campaign.settings.scheduleId=target.value;campaign.settings.customSchedule||=window.SproutsCampaignReview.customSchedule(campaign.settings);window.SproutsCampaignReview.syncSchedule(campaign.settings,saved);touch(campaign);render();return;}
-    if(target.dataset.campaignCustom&&campaign&&editable(campaign)){const custom=campaign.settings.customSchedule||=window.SproutsCampaignReview.customSchedule(campaign.settings);custom[target.dataset.campaignCustom]=target.type==='checkbox'?target.checked:target.value;if(target.dataset.campaignCustom==='country')custom.timezone=window.SproutsCampaignSettingsModel.countries.find(c=>c.code===custom.country).zones[0];window.SproutsCampaignReview.syncSchedule(campaign.settings,channelControls().getState().schedules);touch(campaign);render();return;}
+    if(target.hasAttribute('data-campaign-schedule')&&campaign&&editable(campaign)){const saved=channelControls().getState().schedules;if(!saved.some(schedule=>schedule.id===target.value)){render();return;}campaign.settings.scheduleId=target.value;window.SproutsCampaignReview.syncSchedule(campaign.settings,saved);touch(campaign);render();return;}
     if(target.hasAttribute('data-step-wait-amount')||target.hasAttribute('data-step-wait-unit')){const step=campaign?.steps.find(s=>s.id===stepId);if(!step||!editable(campaign))return;const amount=root.querySelector('[data-step-wait-amount]'),unit=root.querySelector('[data-step-wait-unit]').value;if(!amount.checkValidity()){amount.reportValidity();return;}const value=Number(amount.value)*(unit==='days'?24:1);if(value<1||value>2160){notify('Choose a wait of up to 90 days.');render();return;}step.waitHours=value;step.waitUnit=unit;touch(campaign);render();return;}
     if(channelsApi?.change(e.target)||reportingApi?.change?.(e.target))return;
     if(e.target.id==='cpNewTemplate')refreshTemplatePreview();
